@@ -1,0 +1,229 @@
+{
+ "id": "b10_for",
+ "number": 10,
+ "title": {
+  "ar": "حلقة for و range",
+  "en": "The for loop and range"
+ },
+ "name": "حلقة for و range",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نلف على عناصر أو نكرر عدد معين من المرات",
+  "en": "Go over items or repeat a certain number of times"
+ },
+ "overview": {
+  "ar": "for بتلف على أي مجموعة: قايمة أو كلام أو أرقام. وكل لفة بتاخد عنصر واحد. و range بتصنع لنا أرقام نلف عليها. لو عارف عدد المرات أو عندك مجموعة، for هي الأنسب.",
+  "en": "for goes over any collection: a list, text or numbers. Each turn takes one item. And range makes numbers for us to go over. If you know the number of times or have a collection, for is the best fit."
+ },
+ "useCases": [
+  {
+   "ar": "المرور على قايمة",
+   "en": "Going over a list"
+  },
+  {
+   "ar": "جداول الضرب",
+   "en": "Multiplication tables"
+  },
+  {
+   "ar": "تكرار عدد محدد من المرات",
+   "en": "Repeating a set number of times"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "for مع range ومع قايمة",
+    "en": "for with range and with a list"
+   },
+   "explanation": {
+    "ar": "range(3) بتدّي 0 و1 و2.",
+    "en": "range(3) gives 0, 1 and 2."
+   },
+   "code": "for i in range(3):\n    print(\"Hello\", i)\nfor fruit in [\"apple\", \"kiwi\"]:\n    print(fruit)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "range(3) بتدّي 0 و1 و2 (3 أرقام بتبدأ من صفر). كل لفة الرقم بيتحط في i.",
+      "en": "range(3) gives 0, 1 and 2 (3 numbers starting from zero). Each turn the number goes into i."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بيطبع Hello 0 ثم Hello 1 ثم Hello 2.",
+      "en": "It prints Hello 0 then Hello 1 then Hello 2."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "for تقدر تلف على قايمة: كل لفة fruit بتبقى عنصر مختلف.",
+      "en": "for can go over a list: each turn fruit is a different item."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع apple ثم kiwi.",
+      "en": "It prints apple then kiwi."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "خطوة range وenumerate",
+    "en": "range step and enumerate"
+   },
+   "explanation": {
+    "ar": "range(2, 10, 3) فيها بداية ونهاية وخطوة.",
+    "en": "range(2, 10, 3) has a start, an end and a step."
+   },
+   "code": "for n in range(2, 10, 3):\n    print(n)\nfor index, ch in enumerate(\"abc\"):\n    print(index, ch)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "range(2, 10, 3) من 2 لحد قبل 10 بخطوة 3: يعني 2 و5 و8.",
+      "en": "range(2, 10, 3) from 2 up to before 10 in steps of 3: so 2, 5 and 8."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبع كل رقم.",
+      "en": "We print each number."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "enumerate بتدّينا رقم الترتيب مع كل حرف: index و ch.",
+      "en": "enumerate gives us the position number with each letter: index and ch."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع 0 a ثم 1 b ثم 2 c.",
+      "en": "It prints 0 a then 1 b then 2 c."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جدول ضرب 3×3",
+    "en": "A 3x3 multiplication table"
+   },
+   "explanation": {
+    "ar": "حلقة جوه حلقة.",
+    "en": "A loop inside a loop."
+   },
+   "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\" \")\n    print()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "حلقة خارجية: الصفوف i من 1 لـ3.",
+      "en": "Outer loop: the rows i from 1 to 3."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "حلقة داخلية جوه الأولى: الأعمدة j. لكل صف بتلف 3 مرات.",
+      "en": "Inner loop inside the first: the columns j. For each row it turns 3 times."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع ناتج الضرب، و end=\" \" عشان نفضل في نفس السطر.",
+      "en": "We print the product, and end=\" \" to stay on the same line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "print() فاضية بتنزل سطر جديد بعد ما نخلص الصف. النتيجة: 1 2 3 ثم 2 4 6 ثم 3 6 9.",
+      "en": "An empty print() goes to a new line when the row is done. The result: 1 2 3 then 2 4 6 then 3 6 9."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "مجموع قايمة",
+    "en": "Sum of a list"
+   },
+   "explanation": {
+    "ar": "نجمع بإيدينا.",
+    "en": "We add by hand."
+   },
+   "code": "nums = [3, 5, 7]\ntotal = 0\nfor n in nums:\n    total += n\nprint(total)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة 3 أرقام.",
+      "en": "A list of 3 numbers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "المجموع يبدأ من صفر.",
+      "en": "The sum starts at zero."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "لكل رقم n في القايمة.",
+      "en": "For each number n in the list."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نزوّده على المجموع.",
+      "en": "Add it to the sum."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بعد اللفات التلاتة المجموع 15.",
+      "en": "After the three turns the sum is 15."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "range(1, 5) بتدّي 1 لـ4: النهاية مش داخلة.",
+   "en": "range(1, 5) gives 1 to 4: the end is not included."
+  },
+  {
+   "ar": "ما تعدّلش القايمة (تضيف أو تشيل) وانت بتلف عليها، هيحصل لخبطة.",
+   "en": "Do not change a list (add or remove) while looping over it; it causes mix-ups."
+  },
+  {
+   "ar": "السطور اللي جوه for لازم تكون مزاحة.",
+   "en": "The lines inside for must be indented."
+  },
+  {
+   "ar": "استخدم _ كاسم لو مش محتاج الرقم: for _ in range(3).",
+   "en": "Use _ as a name if you do not need the number: for _ in range(3)."
+  }
+ ]
+}

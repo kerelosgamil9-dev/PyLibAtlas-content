@@ -1,0 +1,364 @@
+{
+ "id": "random",
+ "name": "random",
+ "category": {
+  "ar": "مدمجة مع بايثون",
+  "en": "Built-in"
+ },
+ "install": "# built-in, no installation needed\nimport random",
+ "tagline": {
+  "ar": "أرقام واختيارات عشوائية للألعاب والاختبارات",
+  "en": "Random numbers and choices for games and testing"
+ },
+ "overview": {
+  "ar": "random وحدة مدمجة تولّد أرقاماً وقيماً عشوائية (شبه عشوائية فعلياً) وتختار عناصر من القوائم وتخلطها. مناسبة للألعاب والمحاكاة وبيانات الاختبار، لكنها ليست آمنة للأغراض الأمنية؛ لكلمات المرور والرموز السرية استخدم وحدة secrets.",
+  "en": "random is a built-in module that generates pseudo-random numbers, picks items from lists and shuffles them. It is great for games, simulations and test data, but it is NOT secure for passwords or tokens; use the secrets module for those."
+ },
+ "useCases": [
+  {
+   "ar": "ألعاب النرد والتخمين والبطاقات",
+   "en": "Dice, guessing and card games"
+  },
+  {
+   "ar": "اختيار عنصر أو عينة من قائمة",
+   "en": "Picking an item or a sample from a list"
+  },
+  {
+   "ar": "خلط ترتيب الأسئلة أو العناصر",
+   "en": "Shuffling questions or items"
+  },
+  {
+   "ar": "توليد بيانات تجريبية لاختبار برنامجك",
+   "en": "Generating sample data to test your program"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأرقام العشوائية",
+    "en": "Random numbers"
+   },
+   "explanation": {
+    "ar": "تخيّل عندك كيس فيه أرقام مخفية وبتسحب منه من غير ما تبص. المكتبة دي بتسحب لك أرقام مفاجأة.",
+    "en": "Imagine a bag of hidden numbers you pull from without looking. This library pulls surprise numbers for you."
+   },
+   "code": "import random\nprint(random.random())\nprint(random.randint(1, 6))\nprint(random.uniform(1.5, 4.5))\nprint(random.randrange(0, 10, 2))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "كلمة import معناها «هات لي حاجة من المخزن». المخزن هنا اسمه random وفيه ألعاب الحظ جاهزة. لازم نقولها الأول، زي ما تفتح الباب قبل ما تدخل.",
+      "en": "The word import means “bring me something from the store”. The store here is called random and holds ready luck games. We must say it first, like opening the door before you walk in."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "random.random() زي ما تلف عجلة الحظ فيطلع رقم صغير بين 0 و1، زي 0.73. كل مرة رقم جديد. وprint معناها «اعرضه على الشاشة».",
+      "en": "random.random() is like spinning a lucky wheel and getting a small number between 0 and 1, like 0.73. A new number each time. And print means “show it on the screen”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "random.randint(1, 6) زي ما ترمي زهر حقيقي فيه 6 وجوه: يطلع 1 أو 2 أو 3 أو 4 أو 5 أو 6. الأول أصغر وجه والتاني أكبر وجه، والاتنين داخلين في اللعبة.",
+      "en": "random.randint(1, 6) is like throwing a real dice with 6 faces: you get 1, 2, 3, 4, 5 or 6. The first number is the smallest face and the second the biggest, and both are in the game."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "random.uniform(1.5, 4.5) زي ما تحط صباعك على مسطرة بين 1.5 و4.5 وممكن يقع بين الأرقام، زي 2.8317. يعني رقم بكسور.",
+      "en": "random.uniform(1.5, 4.5) is like putting your finger on a ruler between 1.5 and 4.5 and it can land between the marks, like 2.8317. A number with fractions."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "random.randrange(0, 10, 2) زي ما تعدّ بالقفز: تبدأ من 0 وتقفز 2 كل مرة، فتقف على 0 و2 و4 و6 و8. الـ 10 ما بتتحسبش. الرقم الأخير هو حجم القفزة.",
+      "en": "random.randrange(0, 10, 2) is like counting by jumping: start at 0 and jump 2 each time, landing on 0, 2, 4, 6 and 8. The 10 is not counted. The last number is the size of the jump."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الاختيار والخلط",
+    "en": "Choosing and shuffling"
+   },
+   "explanation": {
+    "ar": "عندنا علبة ألوان. هنخلّي الكمبيوتر يسحب لون، أو لونين، ويهز العلبة، ويسحب بحظ مش متساوي.",
+    "en": "We have a box of colors. We will make the computer pull a color, or two, shake the box, and pull with unequal luck."
+   },
+   "code": "import random\ncolors = [\"red\", \"green\", \"blue\", \"yellow\"]\nprint(random.choice(colors))\nprint(random.sample(colors, 2))\nrandom.shuffle(colors)\nprint(colors)\nprint(random.choices(colors, weights=[5, 1, 1, 1], k=3))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح مخزن الحظ random تاني.",
+      "en": "We open the random luck store again."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنعمل علبة ألوان: القايمة (list) زي علبة فيها 4 أقلام. بنكتبها بين أقواس مربعة [ ] وبين كل لون فاصلة، وكل لون بين علامتي تنصيص عشان بايثون تعرف إنه كلام.",
+      "en": "We make a box of colors: a list is like a box with 4 pens. We write it inside square brackets [ ] with a comma between colors, and each color inside quotes so Python knows it is words."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "random.choice(colors) زي ما تغمّض عينك وتسحب قلم واحد من العلبة. العلبة ما بتتغيّرش.",
+      "en": "random.choice(colors) is like closing your eyes and pulling one pen from the box. The box does not change."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "random.sample(colors, 2) زي ما تسحب قلمين مختلفين، ومش هتسحب نفس القلم مرتين. الرقم 2 هو كام قلم عايز.",
+      "en": "random.sample(colors, 2) is like pulling two different pens, never the same pen twice. The 2 is how many pens you want."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "random.shuffle(colors) زي ما تهز العلبة وتخلط الأقلام. العلبة نفسها هي اللي اتغيّرت. وما بترجّعش حاجة، فما تكتبش colors = قبلها عشان العلبة هتبقى فاضية.",
+      "en": "random.shuffle(colors) is like shaking the box and mixing the pens. The box itself changed. It returns nothing, so do not write colors = before it or the box becomes empty."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع العلبة بعد الهز عشان نشوف الترتيب الجديد.",
+      "en": "We print the box after shaking to see the new order."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "random.choices بتسحب 3 مرات (k=3) وبترجّع القلم بعد كل سحبة فممكن يتكرر. weights=[5, 1, 1, 1] زي ما نحط 5 ورقات من اللون الأول وورقة واحدة بس من كل لون تاني، فاللون الأول يتسحب أكتر. (بعد الهز اللون الأول بقى لون تاني.)",
+      "en": "random.choices pulls 3 times (k=3) and puts the pen back after each pull, so repeats are possible. weights=[5, 1, 1, 1] is like putting 5 papers of the first color and only one paper of each other color, so the first color gets pulled more. (After the shake the first color is a different one.)"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "تثبيت النتائج بـ seed",
+    "en": "Repeatable results with seed"
+   },
+   "explanation": {
+    "ar": "seed زي ما تقول للكمبيوتر «ابدأ عجلة الحظ من نفس النقطة»، فتطلع نفس الأرقام بنفس الترتيب كل مرة.",
+    "en": "seed is like telling the computer “start the lucky wheel from the same spot”, so the same numbers come out in the same order every time."
+   },
+   "code": "import random\nrandom.seed(42)\nprint(random.randint(1, 100))\nrandom.seed(42)\nprint(random.randint(1, 100))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح مخزن random.",
+      "en": "We open the random store."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "random.seed(42) زي ما نحط علامة على العجلة. الرقم 42 مجرد علامة، أي رقم ينفع. نفس العلامة = نفس الأرقام.",
+      "en": "random.seed(42) is like putting a mark on the wheel. The number 42 is just a mark, any number works. Same mark = same numbers."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطلّع رقم من 1 لـ100. بسبب العلامة هيطلع نفس الرقم كل مرة نشغّل فيها البرنامج.",
+      "en": "We draw a number from 1 to 100. Because of the mark the same number comes out every time we run the program."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنحط نفس العلامة 42 تاني، فالعجلة ترجع للبداية.",
+      "en": "We put the same mark 42 again, so the wheel goes back to the start."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطلّع رقم تاني، وهيطلع نفس رقم السطر 3 بالظبط، زي ما حد بيعيد نفس الحركة.",
+      "en": "We draw another number, and it is exactly the number of line 3, like someone repeating the same move."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "لعبة النرد",
+    "en": "Dice game"
+   },
+   "explanation": {
+    "ar": "لعبة زهر: هنرمي زهرتين، ولو الاتنين زي بعض نقول Double يعني حظ حلو!",
+    "en": "A dice game: we throw two dice, and if both match we say Double, meaning good luck!"
+   },
+   "code": "import random\n\ndef roll_dice():\n    return random.randint(1, 6), random.randint(1, 6)\n\nd1, d2 = roll_dice()\nprint(f\"You rolled {d1} and {d2}\")\nif d1 == d2:\n    print(\"Double! Roll again\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح مخزن random.",
+      "en": "We open the random store."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "def معناها «علّم الكمبيوتر حاجة جديدة ننادي عليها باسم». هنا علّمناه حركة اسمها roll_dice (يعني ارمي الزهر). الأقواس الفاضية معناها مش محتاجة حاجة من برة. والنقطتين : لازم في آخر السطر.",
+      "en": "def means “teach the computer a new thing we call by name”. Here we taught it a move named roll_dice (throw the dice). Empty brackets mean it needs nothing from outside. And the colon : is required at the end of the line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "السطر ده جوه الحركة، عشان كده فيه مسافات قبله (زي ما تدخل غرفة). return معناها «هرجّع لك الناتج»، وبنرجّع رقمين: رمية الزهرة الأولى والتانية.",
+      "en": "This line is inside the move, which is why it has spaces before it (like walking into a room). return means “I will give you the result back”, and we return two numbers: the first and second dice."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بننادي الحركة. هتدّينا رقمين، فبنحط الأول في صندوق اسمه d1 والتاني في صندوق اسمه d2. الصندوق ده اسمه متغير (variable).",
+      "en": "We call the move. It gives us two numbers, so we put the first in a box named d1 and the second in a box named d2. Such a box is called a variable."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الـ f قبل علامة التنصيص بتخلّينا نحط الصناديق جوه الكلام بين { }. هيطبع مثلاً: You rolled 3 and 5.",
+      "en": "The f before the quote lets us put the boxes inside the words between { }. It prints for example: You rolled 3 and 5."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "if معناها «لو». بنسأل: هل d1 تساوي d2؟ علامة == معناها «يساوي» (علامة = الواحدة معناها «حطّ جوه الصندوق»).",
+      "en": "if means “if”. We ask: does d1 equal d2? The == sign means “equals” (a single = means “put into the box”)."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "السطر ده بيتنفذ بس لو الجواب «أيوه». عشان كده فيه مسافات قبله. هيطبع Double! Roll again.",
+      "en": "This line runs only if the answer is “yes”, which is why it has spaces before it. It prints Double! Roll again."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "لعبة تخمين الرقم",
+    "en": "Number guessing game"
+   },
+   "explanation": {
+    "ar": "الكمبيوتر بيفكر في رقم سري وانت بتخمّن، وهو بيقولك «اطلع لفوق» أو «انزل لتحت» لحد ما تصيب.",
+    "en": "The computer thinks of a secret number and you guess; it says “go up” or “go down” until you get it."
+   },
+   "code": "import random\n\nsecret = random.randint(1, 20)\ntries = 0\nwhile True:\n    guess = int(input(\"Guess (1-20): \"))\n    tries += 1\n    if guess == secret:\n        print(f\"Correct in {tries} tries\")\n        break\n    print(\"Higher\" if guess < secret else \"Lower\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح مخزن random.",
+      "en": "We open the random store."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "secret صندوق فيه الرقم السري من 1 لـ20، والكمبيوتر اختاره بالحظ.",
+      "en": "secret is a box holding the secret number from 1 to 20, which the computer picked by luck."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "tries صندوق بيعدّ كام مرة خمّنت، بيبدأ من 0.",
+      "en": "tries is a box counting how many times you guessed, starting at 0."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "while True معناها «كرر كرر كرر للأبد». هنوقفها بإيدينا بعدين بكلمة break (يعني اكسر).",
+      "en": "while True means “repeat repeat repeat forever”. We stop it by hand later with the word break."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "input زي ما الكمبيوتر يسألك سؤال ويستنى تكتب. اللي بتكتبه بيجيله كأنه كلام، فـ int بتحوّله لرقم عشان نقارنه. لو كتبت حروف هيزعل ويقف.",
+      "en": "input is like the computer asking you a question and waiting for you to type. What you type arrives as words, so int turns it into a number so we can compare. If you type letters it gets upset and stops."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "tries += 1 معناها «زوّد واحد». زي ما تحط حجر في كوباية كل ما تخمّن.",
+      "en": "tries += 1 means “add one”. Like dropping a pebble in a cup every time you guess."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "لو التخمين يساوي الرقم السري...",
+      "en": "If the guess equals the secret number..."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "...نطبع «صح» ونقول خمّنت في كام مرة.",
+      "en": "...we print “correct” and say in how many tries."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "break بتكسر اللفة وتخرج منها، فاللعبة تخلص.",
+      "en": "break breaks the loop and leaves it, so the game ends."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "لو غلط، السطر ده بيشتغل: لو تخمينك أصغر من السري يقول Higher (اطلع لفوق)، ولو لأ يقول Lower (انزل لتحت). وبعدين اللفة ترجع تسألك تاني.",
+      "en": "If wrong, this line runs: if your guess is smaller than the secret it says Higher (go up), otherwise Lower (go down). Then the loop asks you again."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لا تستخدم random لكلمات المرور أو الرموز السرية؛ استخدم secrets.",
+   "en": "Never use random for passwords or tokens; use secrets instead."
+  },
+  {
+   "ar": "random.shuffle تعدّل القائمة نفسها وترجع None، فالسطر colors = random.shuffle(colors) يمسح قائمتك.",
+   "en": "random.shuffle changes the list in place and returns None, so colors = random.shuffle(colors) wipes your list."
+  },
+  {
+   "ar": "choice على قائمة فارغة يعطي IndexError، وsample بعدد أكبر من الطول يعطي ValueError.",
+   "en": "choice on an empty list raises IndexError, and sample with k larger than the list raises ValueError."
+  },
+  {
+   "ar": "randint يشمل الطرفين بينما randrange لا يشمل النهاية.",
+   "en": "randint includes both ends while randrange excludes the end."
+  },
+  {
+   "ar": "لا تسمّي ملفك random.py؛ سيحجب الوحدة الأصلية ويكسر الاستيراد.",
+   "en": "Do not name your file random.py; it shadows the real module and breaks imports."
+  }
+ ]
+}

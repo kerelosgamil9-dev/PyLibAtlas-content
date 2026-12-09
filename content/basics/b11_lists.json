@@ -1,0 +1,278 @@
+{
+ "id": "b11_lists",
+ "number": 11,
+ "title": {
+  "ar": "القوائم (Lists)",
+  "en": "Lists"
+ },
+ "name": "القوائم (Lists)",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "علبة فيها حاجات كتير مرتبة",
+  "en": "A box holding many ordered things"
+ },
+ "overview": {
+  "ar": "القايمة بتخزّن أكتر من قيمة في متغير واحد، مرتبين وليهم أرقام بتبدأ من صفر. تقدر تضيف وتشيل وترتّب وتقص جزء. القايمة بتتغيّر (mutable) يعني تعدّل جواها من غير ما تعمل واحدة جديدة.",
+  "en": "A list stores more than one value in one variable, in order and numbered from zero. You can add, remove, sort and cut a part. A list can change (mutable) meaning you edit inside it without making a new one."
+ },
+ "useCases": [
+  {
+   "ar": "قايمة أسماء أو أسعار أو درجات",
+   "en": "Lists of names, prices or scores"
+  },
+  {
+   "ar": "حفظ نتايج لفات",
+   "en": "Keeping results of loops"
+  },
+  {
+   "ar": "ترتيب وبحث",
+   "en": "Sorting and searching"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نضيف ونشيل ونوصل",
+    "en": "Add, remove and reach"
+   },
+   "explanation": {
+    "ar": "append وremove.",
+    "en": "append and remove."
+   },
+   "code": "fruits = [\"apple\", \"banana\", \"kiwi\"]\nprint(fruits[0])\nprint(fruits[-1])\nfruits.append(\"mango\")\nfruits.remove(\"banana\")\nprint(fruits)\nprint(len(fruits))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "fruits علبة كبيرة فيها 3 فواكه بين [ ] وفاصلة بين كل واحد.",
+      "en": "fruits is a big box with 3 fruits between [ ] and a comma between each."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "fruits[0] بتجيب أول عنصر: apple.",
+      "en": "fruits[0] gets the first item: apple."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "fruits[-1] بتجيب آخر عنصر: kiwi.",
+      "en": "fruits[-1] gets the last item: kiwi."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "append بتضيف في الآخر: mango.",
+      "en": "append adds at the end: mango."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "remove بتشيل banana من القايمة.",
+      "en": "remove takes banana out of the list."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع القايمة: ['apple', 'kiwi', 'mango'].",
+      "en": "We print the list: ['apple', 'kiwi', 'mango']."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "len بتعدّ العناصر: 3.",
+      "en": "len counts the items: 3."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ترتيب وقص وحسابات",
+    "en": "Sorting, cutting and calculations"
+   },
+   "explanation": {
+    "ar": "sort بترتّب القايمة نفسها.",
+    "en": "sort arranges the list itself."
+   },
+   "code": "nums = [5, 2, 9, 1]\nnums.sort()\nprint(nums)\nprint(nums[1:3])\nnums.insert(0, 100)\nprint(nums.pop())\nprint(sum(nums), max(nums), min(nums))\nprint(9 in nums)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة أرقام مش مرتبة.",
+      "en": "A list of unsorted numbers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "sort بترتّب القايمة نفسها من الأصغر للأكبر: [1, 2, 5, 9].",
+      "en": "sort arranges the list itself from smallest to biggest: [1, 2, 5, 9]."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبعها.",
+      "en": "We print it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "nums[1:3] بتقص من 1 لقبل 3: [2, 5].",
+      "en": "nums[1:3] cuts from 1 to before 3: [2, 5]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "insert(0, 100) بتحط 100 في أول مكان (رقم 0).",
+      "en": "insert(0, 100) puts 100 at the first place (number 0)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "pop بتشيل آخر عنصر وترجّعه فبتطبع 9.",
+      "en": "pop removes the last item and returns it, so it prints 9."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "القايمة بقت [100, 1, 2, 5]: المجموع 108 وأكبر 100 وأصغر 1.",
+      "en": "The list is now [100, 1, 2, 5]: sum 108, biggest 100, smallest 1."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "9 اتشالت فبتطبع False.",
+      "en": "9 was removed so it prints False."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "متوسط درجات",
+    "en": "Average of grades"
+   },
+   "explanation": {
+    "ar": "sum ÷ len.",
+    "en": "sum ÷ len."
+   },
+   "code": "grades = [80, 90, 70]\naverage = sum(grades) / len(grades)\nprint(f\"Average: {average}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة 3 درجات.",
+      "en": "A list of 3 grades."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "المتوسط = المجموع (240) ÷ العدد (3) = 80.0.",
+      "en": "The average = the sum (240) ÷ the count (3) = 80.0."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع: Average: 80.0.",
+      "en": "We print: Average: 80.0."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نفلتر الأرقام الزوجية",
+    "en": "Filter the even numbers"
+   },
+   "explanation": {
+    "ar": "نلف ونختار.",
+    "en": "Loop and pick."
+   },
+   "code": "numbers = [1, 2, 3, 4, 5, 6]\nevens = []\nfor n in numbers:\n    if n % 2 == 0:\n        evens.append(n)\nprint(evens)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة أرقام من 1 لـ6.",
+      "en": "A list of numbers from 1 to 6."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "evens قايمة فاضية [] هنملاها.",
+      "en": "evens is an empty list [] we will fill."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "لكل رقم n في القايمة.",
+      "en": "For each number n in the list."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "لو الرقم زوجي (باقي قسمته على 2 صفر).",
+      "en": "If the number is even (remainder of dividing by 2 is zero)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نضيفه لقايمة evens.",
+      "en": "We add it to the evens list."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بيطبع [2, 4, 6].",
+      "en": "It prints [2, 4, 6]."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "fruits[10] لقايمة صغيرة بتعمل IndexError.",
+   "en": "fruits[10] on a small list raises IndexError."
+  },
+  {
+   "ar": "nums = nums.sort() غلط: sort بترجّع None وبتخلّي nums فاضية.",
+   "en": "nums = nums.sort() is wrong: sort returns None and makes nums empty."
+  },
+  {
+   "ar": "b = a ما بيعملش نسخة، الاتنين بيشاوروا على نفس القايمة؛ استخدم a.copy().",
+   "en": "b = a does not make a copy, both point to the same list; use a.copy()."
+  },
+  {
+   "ar": "remove لعنصر مش موجود بتعمل ValueError.",
+   "en": "remove of a missing item raises ValueError."
+  }
+ ]
+}

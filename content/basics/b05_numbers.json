@@ -1,0 +1,264 @@
+{
+ "id": "b05_numbers",
+ "number": 5,
+ "title": {
+  "ar": "الأرقام والعمليات الحسابية",
+  "en": "Numbers and arithmetic"
+ },
+ "name": "الأرقام والعمليات الحسابية",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "جمع وطرح وضرب وقسمة وباقي وأُس",
+  "en": "Add, subtract, multiply, divide, remainder and power"
+ },
+ "overview": {
+  "ar": "بايثون آلة حاسبة قوية. فيها كل العمليات المعروفة، وكمان قسمة صحيحة (//) والباقي (%) والأُس (**). وبتحترم ترتيب العمليات زي الحساب بالظبط: الأقواس الأول، بعدين الأُس، بعدين الضرب والقسمة، وآخر حاجة الجمع والطرح.",
+  "en": "Python is a strong calculator. It has all the known operations, plus whole division (//), remainder (%) and power (**). It respects the order of operations like math: brackets first, then power, then multiply and divide, and finally add and subtract."
+ },
+ "useCases": [
+  {
+   "ar": "حساب الأسعار والخصومات",
+   "en": "Calculating prices and discounts"
+  },
+  {
+   "ar": "معرفة لو الرقم زوجي أو فردي",
+   "en": "Knowing if a number is even or odd"
+  },
+  {
+   "ar": "ألعاب ونقاط",
+   "en": "Games and scores"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "العمليات السبعة",
+    "en": "The seven operations"
+   },
+   "explanation": {
+    "ar": "نجرّب كل علامة.",
+    "en": "Try every sign."
+   },
+   "code": "print(7 + 3)\nprint(7 - 3)\nprint(7 * 3)\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الجمع: 7 + 3 = 10.",
+      "en": "Addition: 7 + 3 = 10."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الطرح: 7 − 3 = 4.",
+      "en": "Subtraction: 7 − 3 = 4."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الضرب بعلامة * : 7 × 3 = 21.",
+      "en": "Multiplication with the * sign: 7 x 3 = 21."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "القسمة بعلامة / : الناتج 3.5 (القسمة بتدّي رقم بكسور دايماً).",
+      "en": "Division with the / sign: the result is 3.5 (division always gives a fraction-type number)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "القسمة الصحيحة // : كام مرة 2 بتدخل في 7 كاملة؟ 3 مرات. زي ما توزّع 7 حلوى على اتنين: كل واحد ياخد 3.",
+      "en": "Whole division //: how many full times does 2 fit in 7? 3 times. Like sharing 7 sweets between two: each takes 3."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "الباقي % : بعد ما وزّعنا فضلت حلاية واحدة: 1.",
+      "en": "The remainder %: after sharing one sweet is left: 1."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الأُس ** : 2 × 2 × 2 = 8.",
+      "en": "Power **: 2 x 2 x 2 = 8."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ترتيب العمليات وزيادة المتغير",
+    "en": "Order of operations and growing a variable"
+   },
+   "explanation": {
+    "ar": "+= و *= اختصارات.",
+    "en": "+= and *= are shortcuts."
+   },
+   "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nscore = 10\nscore += 5\nscore *= 2\nprint(score)\nprint(round(3.14159, 2), abs(-5))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الضرب قبل الجمع زي الحساب: 3×4 = 12 وبعدين 2+12 = 14.",
+      "en": "Multiplication before addition like in math: 3x4 = 12 and then 2+12 = 14."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الأقواس بتغيّر الترتيب: (2+3) = 5 وبعدين ×4 = 20.",
+      "en": "Brackets change the order: (2+3) = 5 and then x4 = 20."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "علبة score فيها 10.",
+      "en": "The box score holds 10."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "+= معناها «زوّد»: 10 + 5 = 15 ونحطها في نفس العلبة.",
+      "en": "+= means “add”: 10 + 5 = 15 put in the same box."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "*= معناها «اضرب»: 15 × 2 = 30.",
+      "en": "*= means “multiply”: 15 x 2 = 30."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع 30.",
+      "en": "We print 30."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "round(3.14159, 2) بتقرّب لرقمين بعد الفاصلة: 3.14، و abs(-5) بتشيل السالب: 5. فبيطبع 3.14 5.",
+      "en": "round(3.14159, 2) rounds to two digits after the point: 3.14, and abs(-5) removes the minus: 5. So it prints 3.14 5."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "حساب الإكرامية",
+    "en": "Calculating a tip"
+   },
+   "explanation": {
+    "ar": "15% معناها نضرب في 0.15.",
+    "en": "15% means multiply by 0.15."
+   },
+   "code": "bill = 120\ntip = bill * 0.15\ntotal = bill + tip\nprint(\"Tip:\", tip)\nprint(\"Total:\", total)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الحساب 120 جنيه.",
+      "en": "The bill is 120 pounds."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الإكرامية 15% يعني نضرب في 0.15: 18.0.",
+      "en": "The tip is 15% meaning multiply by 0.15: 18.0."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الإجمالي = الحساب + الإكرامية = 138.0.",
+      "en": "The total = the bill + the tip = 138.0."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع Tip: 18.0.",
+      "en": "We print Tip: 18.0."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطبع Total: 138.0.",
+      "en": "We print Total: 138.0."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "زوجي ولا فردي وخانات الرقم",
+    "en": "Even or odd and the digits"
+   },
+   "explanation": {
+    "ar": "% و // مع العشرة.",
+    "en": "% and // with ten."
+   },
+   "code": "n = 17\nprint(n % 2 == 0)\nprint(n // 10, n % 10)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الرقم 17.",
+      "en": "The number 17."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "n % 2 باقي القسمة على 2. لو الباقي صفر يبقى زوجي. هنا الباقي 1 فبتطبع False.",
+      "en": "n % 2 is the remainder of dividing by 2. If zero it is even. Here it is 1 so it prints False."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "n // 10 بتجيب خانة العشرات (1) و n % 10 بتجيب خانة الآحاد (7). فبتطبع 1 7.",
+      "en": "n // 10 gets the tens digit (1) and n % 10 gets the ones digit (7). So it prints 1 7."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "/ بتدّي دايماً رقم بكسور حتى لو القسمة تمام: 6 / 2 = 3.0.",
+   "en": "/ always gives a fraction-type number even if exact: 6 / 2 = 3.0."
+  },
+  {
+   "ar": "القسمة على صفر بتعمل ZeroDivisionError.",
+   "en": "Dividing by zero raises ZeroDivisionError."
+  },
+  {
+   "ar": "0.1 + 0.2 مش بالظبط 0.3 في الكمبيوتر؛ ده طبيعي في كل اللغات.",
+   "en": "0.1 + 0.2 is not exactly 0.3 on a computer; that is normal in every language."
+  },
+  {
+   "ar": "استخدم الأقواس لو مش متأكد من ترتيب العمليات.",
+   "en": "Use brackets if you are not sure of the order of operations."
+  }
+ ]
+}

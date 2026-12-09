@@ -1,0 +1,278 @@
+{
+ "id": "b06_strings",
+ "number": 6,
+ "title": {
+  "ar": "النصوص (Strings)",
+  "en": "Strings (text)"
+ },
+ "name": "النصوص (Strings)",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نقص الكلام ونلزقه ونغيّره ونكتب فيه متغيرات",
+  "en": "Cut, glue and change text and put variables inside it"
+ },
+ "overview": {
+  "ar": "النص (string) هو أي كلام بين تنصيص. تخيّله قطار كل حرف فيه عربية، وكل عربية ليها رقم بيبدأ من صفر. تقدر تاخد حرف أو جزء، وتكبّر وتصغّر وتبدّل وتقصّ، وتكتب متغيرات جوه الكلام بـ f-string.",
+  "en": "A string is any words between quotes. Imagine it as a train where each letter is a carriage and each carriage has a number starting from zero. You can take a letter or a part, make it big or small, replace and cut, and put variables inside the words with an f-string."
+ },
+ "useCases": [
+  {
+   "ar": "تنضيف بيانات المستخدم",
+   "en": "Cleaning user data"
+  },
+  {
+   "ar": "بناء رسائل جاهزة",
+   "en": "Building ready messages"
+  },
+  {
+   "ar": "البحث في الكلام",
+   "en": "Searching in text"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نوصل لحروف الكلمة",
+    "en": "Reach a word's letters"
+   },
+   "explanation": {
+    "ar": "الترقيم بيبدأ من صفر.",
+    "en": "Numbering starts from zero."
+   },
+   "code": "word = \"Python\"\nprint(word[0])\nprint(word[-1])\nprint(word[0:3])\nprint(len(word))\nprint(word + \"!\")\nprint(word * 2)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "word علبة فيها كلمة Python. الكلمة زي قطار كل حرف فيه عربية.",
+      "en": "word is a box holding the word Python. The word is like a train with a letter in every carriage."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "word[0] بتجيب أول حرف: P. العدّ بيبدأ من صفر مش من واحد!",
+      "en": "word[0] gets the first letter: P. Counting starts from zero, not one!"
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "word[-1] بتجيب آخر حرف: n. السالب معناه «من الآخر».",
+      "en": "word[-1] gets the last letter: n. The minus means “from the end”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "word[0:3] بتقص من الحرف 0 لحد قبل 3: Pyt. (الأخير مش داخل).",
+      "en": "word[0:3] cuts from letter 0 up to before 3: Pyt. (the last is not included)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "len بتعدّ الحروف: 6.",
+      "en": "len counts the letters: 6."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "علامة + بتلزق الكلام: Python!",
+      "en": "The + sign glues words: Python!"
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "علامة * بتكرر الكلام: PythonPython.",
+      "en": "The * sign repeats words: PythonPython."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أدوات الكلام",
+    "en": "Text tools"
+   },
+   "explanation": {
+    "ar": "كل أداة بتتكتب بنقطة بعد الكلام.",
+    "en": "Each tool is written with a dot after the text."
+   },
+   "code": "text = \"  hello world  \"\nprint(text.strip())\nprint(text.upper())\nprint(text.replace(\"world\", \"Python\"))\nprint(\"hello world\".split())\nprint(\"-\".join([\"a\", \"b\", \"c\"]))\nprint(\"py\" in \"python\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "text كلام فيه مسافات زيادة في الأول والآخر.",
+      "en": "text is words with extra spaces at the start and end."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "strip بتشيل المسافات الزيادة من الأطراف: hello world.",
+      "en": "strip removes the extra spaces from the ends: hello world."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "upper بتكبّر كل الحروف: HELLO WORLD.",
+      "en": "upper makes all letters capital: HELLO WORLD."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "replace بتبدّل كلمة بكلمة: world بقت Python.",
+      "en": "replace swaps a word for a word: world became Python."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "split بتقص الكلام كلمات في قايمة: ['hello', 'world'].",
+      "en": "split cuts the words into a list: ['hello', 'world']."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "join عكسها: بتلزق قايمة بفاصل بينهم: a-b-c.",
+      "en": "join is the opposite: it glues a list with a separator between: a-b-c."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "in بتسأل «py موجودة جوه python؟» الجواب True.",
+      "en": "in asks “is py inside python?” The answer is True."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الـ f-string: متغيرات جوه الكلام",
+    "en": "The f-string: variables inside text"
+   },
+   "explanation": {
+    "ar": "حرف f قبل التنصيص.",
+    "en": "The letter f before the quote."
+   },
+   "code": "name = \"Ali\"\nage = 12\nprint(f\"{name} is {age} years old\")\nprint(f\"Next year: {age + 1}\")\nprice = 3.14159\nprint(f\"Price: {price:.2f}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "علبة name فيها Ali.",
+      "en": "The box name holds Ali."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "علبة age فيها 12.",
+      "en": "The box age holds 12."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "حرف f قبل التنصيص بيحوّله f-string: أي حاجة بين { } بتتبدّل بقيمتها. هيطبع Ali is 12 years old.",
+      "en": "The letter f before the quote makes it an f-string: anything between { } is replaced by its value. It prints Ali is 12 years old."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ممكن نحسب جوه { } كمان: age + 1 = 13.",
+      "en": "We can even calculate inside { }: age + 1 = 13."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "price رقم بكسور كتير.",
+      "en": "price is a number with many fractions."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": ":.2f جوه { } معناها «اكتب رقمين بعد الفاصلة»: Price: 3.14.",
+      "en": ":.2f inside { } means “write two digits after the point”: Price: 3.14."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "ننضّف اسم",
+    "en": "Clean up a name"
+   },
+   "explanation": {
+    "ar": "نركّب أكتر من أداة ورا بعض.",
+    "en": "Chain more than one tool."
+   },
+   "code": "full = \"  ali hassan  \"\nclean = full.strip().title()\nprint(clean)\nprint(f\"Letters: {len(clean.replace(' ', ''))}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "اسم مكتوب بحروف صغيرة ومسافات زيادة.",
+      "en": "A name written in small letters with extra spaces."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنركّب أداتين ورا بعض: strip بتشيل المسافات، و title بتكبّر أول حرف في كل كلمة: Ali Hassan.",
+      "en": "We chain two tools: strip removes the spaces and title capitalizes the first letter of each word: Ali Hassan."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نطبع الاسم النضيف.",
+      "en": "Print the clean name."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "replace(' ', '') بتشيل المسافات، و len بتعدّ الحروف بس: AliHassan = 9. فبيطبع Letters: 9.",
+      "en": "replace(' ', '') removes the spaces and len counts only letters: AliHassan = 9. So it prints Letters: 9."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "النص ما بيتغيّرش من جوه: text.upper() بترجّع نسخة جديدة، ولازم تحطها في علبة.",
+   "en": "Text does not change from inside: text.upper() returns a new copy and you must put it in a box."
+  },
+  {
+   "ar": "word[10] لكلمة قصيرة بتعمل IndexError.",
+   "en": "word[10] for a short word raises IndexError."
+  },
+  {
+   "ar": "مينفعش تجمع كلام مع رقم من غير str: \"a\" + 1 غلط.",
+   "en": "You cannot add words to a number without str: \"a\" + 1 is wrong."
+  },
+  {
+   "ar": "استخدم f-string بدل + لما تلزق كتير، أسهل وأنضف.",
+   "en": "Use an f-string instead of + when gluing a lot; easier and neater."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "id": "b02_print",
+ "number": 2,
+ "title": {
+  "ar": "الطباعة print والتعليقات",
+  "en": "print and comments"
+ },
+ "name": "الطباعة print والتعليقات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نتحكم في شكل الكلام اللي بيظهر",
+  "en": "Control how the words appear"
+ },
+ "overview": {
+  "ar": "print هي أول أداة بنكلّم بيها الشاشة. تقدر تطبع أكتر من حاجة في سطر، وتغيّر الفاصل، وتنزل سطر جديد أو لأ. وكمان نتعلم التعليقات (#) اللي بتكتب بيها ملاحظات لنفسك من غير ما تأثر على البرنامج.",
+  "en": "print is the first tool we talk to the screen with. You can print more than one thing in a line, change the separator, and go to a new line or not. We also learn comments (#) that let you write notes to yourself without affecting the program."
+ },
+ "useCases": [
+  {
+   "ar": "عرض نتايج البرنامج",
+   "en": "Showing the program's results"
+  },
+  {
+   "ar": "كتابة ملاحظات جوه الكود",
+   "en": "Writing notes inside the code"
+  },
+  {
+   "ar": "تنسيق الكلام",
+   "en": "Formatting words"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "طباعة أكتر من حاجة",
+    "en": "Printing more than one thing"
+   },
+   "explanation": {
+    "ar": "sep و end بيغيّروا الشكل.",
+    "en": "sep and end change the shape."
+   },
+   "code": "print(\"Hello\", \"World\")\nprint(\"A\", \"B\", \"C\", sep=\"-\")\nprint(\"No new line\", end=\" \")\nprint(\"same line\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نعطي print حاجتين مفصولين بفاصلة، فبتكتبهم جنب بعض ومعاهم مسافة: Hello World.",
+      "en": "We give print two things separated by a comma, so it writes them side by side with a space: Hello World."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "sep معناها «الفاصل». بنقول بدل المسافة حط شرطة -، فيطلع A-B-C.",
+      "en": "sep means “the separator”. We say instead of the space put a dash -, so it prints A-B-C."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print عادةً بتنزل سطر جديد بعد ما تخلص. end=\" \" بيقولها «بدل النزول سطر، حط مسافة». فبتكتب No new line وتفضل في نفس السطر.",
+      "en": "print normally goes to a new line when it finishes. end=\" \" tells it “instead of going down, put a space”. So it writes No new line and stays on the same line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "أمر الطباعة اللي بعده بيكمّل على نفس السطر: No new line same line.",
+      "en": "The next print command continues on the same line: No new line same line."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "التعليقات والحروف الخاصة",
+    "en": "Comments and special characters"
+   },
+   "explanation": {
+    "ar": "\\n بتنزل سطر و\\t مسافة كبيرة.",
+    "en": "\\n goes to a new line and \\t is a big space."
+   },
+   "code": "# This is a comment\nprint(\"Line 1\\nLine 2\")\nprint(\"Tab\\there\")\nprint('He said \"hi\"')",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "تعليق: بايثون تتجاهله. بنستخدمه نشرح بيه الكود لنفسنا.",
+      "en": "A comment: Python ignores it. We use it to explain the code to ourselves."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "\\n جوه الكلام معناها «انزل سطر جديد». فيطلع Line 1 في سطر و Line 2 في السطر اللي تحته.",
+      "en": "\\n inside the words means “go to a new line”. So Line 1 comes in one line and Line 2 in the line below."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "\\t معناها «مسافة كبيرة» (Tab). فيطلع Tab وبعدها مسافة كبيرة وبعدها here.",
+      "en": "\\t means “a big space” (Tab). So it prints Tab then a big space then here."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "لو عايز تكتب علامة تنصيص مزدوجة \" جوه الكلام، حط الكلام كله بين تنصيص مفرد ' '. فيطلع: He said \"hi\".",
+      "en": "If you want to write a double quote \" inside the words, put the whole thing between single quotes ' '. It prints: He said \"hi\"."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "إيصال بسيط",
+    "en": "A simple receipt"
+   },
+   "explanation": {
+    "ar": "sep=\" : \" بتحط نقطتين بين الصنف والسعر.",
+    "en": "sep=\" : \" puts a colon between the item and the price."
+   },
+   "code": "print(\"=== Receipt ===\")\nprint(\"Pen\", \"5\", sep=\" : \")\nprint(\"Book\", \"40\", sep=\" : \")\nprint(\"===============\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "عنوان الإيصال بين علامات = للزينة.",
+      "en": "The receipt title between = signs for decoration."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبع الصنف والسعر والفاصل بينهم ' : ' فيطلع: Pen : 5.",
+      "en": "We print the item and price with ' : ' between them, giving: Pen : 5."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نفس الفكرة للكتاب: Book : 40.",
+      "en": "The same idea for the book: Book : 40."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "خط ختام للإيصال.",
+      "en": "A closing line for the receipt."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "كلام على أكتر من سطر",
+    "en": "Words over more than one line"
+   },
+   "explanation": {
+    "ar": "ثلاث علامات تنصيص بتسمح بكلام على أسطر كتير.",
+    "en": "Three quotes allow words over many lines."
+   },
+   "code": "poem = \"\"\"Roses are red,\nViolets are blue\"\"\"\nprint(poem)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "بنفتح كلام طويل بـ ثلاث علامات تنصيص \"\"\" وبنقفله بنفس الشكل بعد كذا سطر. اللي بينهم بيتخزّن زي ما هو بالنزول للسطر الجديد. وبنحطه في علبة poem.",
+      "en": "We open a long text with three quotes \"\"\" and close it the same way after a few lines. What is between is stored as it is, with the new line. And we put it in a box poem."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print بتعرض العلبة كلها على سطرين: Roses are red, ثم Violets are blue.",
+      "en": "print shows the whole box on two lines: Roses are red, then Violets are blue."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "print بحروف صغيرة، والتنصيص لازم يتقفل بنفس النوع اللي اتفتح بيه.",
+   "en": "print is lowercase, and a quote must close with the same kind it opened with."
+  },
+  {
+   "ar": "التعليق # بيشتغل لحد آخر السطر بس.",
+   "en": "A # comment works only until the end of the line."
+  },
+  {
+   "ar": "end=\"\" من غير مسافة بتلزق الكلام ببعض.",
+   "en": "end=\"\" with no space glues the words together."
+  },
+  {
+   "ar": "\\n و\\t بتشتغل بس جوه الكلام بين تنصيص.",
+   "en": "\\n and \\t only work inside words between quotes."
+  }
+ ]
+}

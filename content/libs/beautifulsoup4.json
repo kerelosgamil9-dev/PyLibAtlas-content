@@ -1,0 +1,204 @@
+{
+ "id": "beautifulsoup4",
+ "name": "BeautifulSoup",
+ "category": {
+  "ar": "الويب",
+  "en": "Web"
+ },
+ "install": "pip install beautifulsoup4 requests",
+ "tagline": {
+  "ar": "استخرج بيانات من صفحات HTML",
+  "en": "Pull data out of HTML pages"
+ },
+ "overview": {
+  "ar": "BeautifulSoup بتحلّل كود HTML وتخليك تلاقي العناوين والروابط والجداول بسهولة. بتتثبّت باسم beautifulsoup4 وتُستدعى باسم bs4، وغالباً تتستخدم مع requests.",
+  "en": "BeautifulSoup parses HTML so you can easily find titles, links and tables. You install beautifulsoup4 and import bs4, usually together with requests."
+ },
+ "useCases": [
+  {
+   "ar": "جمع عناوين وروابط من موقع",
+   "en": "Collecting titles and links from a site"
+  },
+  {
+   "ar": "تحويل صفحة لبيانات منظمة",
+   "en": "Turning a page into organized data"
+  },
+  {
+   "ar": "أتمتة قراءة صفحات",
+   "en": "Automating page reading"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "البحث بالوسم",
+    "en": "Find by tag"
+   },
+   "explanation": {
+    "ar": "صفحة الويب مكتوبة بلغة HTML زي علب جوه علب. BeautifulSoup زي ولد ذكي بيفتح العلب ويطلّعلك اللي جواها.",
+    "en": "A web page is written in HTML like boxes inside boxes. BeautifulSoup is like a clever boy opening the boxes and handing you what is inside."
+   },
+   "code": "from bs4 import BeautifulSoup\nhtml = \"<html><body><h1>Title</h1><a href='/a'>Link A</a><a href='/b'>Link B</a></body></html>\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.h1.text)\nfor a in soup.find_all(\"a\"):\n    print(a.text, a[\"href\"])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بتتثبّت بـ pip install beautifulsoup4 لكن بتتنادى bs4. BeautifulSoup هو الولد الذكي اللي بيحلّل HTML.",
+      "en": "It is installed with pip install beautifulsoup4 but called bs4. BeautifulSoup is the clever boy who analyzes HTML."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "html كلام فيه صفحة صغيرة: عنوان h1 ورابطين a. بنستخدم تنصيص مفرد جوه href عشان ما يتلخبطش مع المزدوج اللي برة.",
+      "en": "html is words holding a small page: an h1 heading and two a links. We use single quotes inside href so they do not clash with the double ones outside."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "BeautifulSoup(html, \"html.parser\") بتحلّل الكلام وتعمله شجرة علب. html.parser هو المحلل اللي جاي مع بايثون.",
+      "en": "BeautifulSoup(html, \"html.parser\") analyzes the words and makes a tree of boxes. html.parser is the analyzer that comes with Python."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "soup.h1 بتجيب أول علبة h1، و text الكلام اللي جواها: Title.",
+      "en": "soup.h1 brings the first h1 box and text is the words inside it: Title."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "find_all(\"a\") بتجيب كل علب a في قايمة، والـ for بتلف عليهم. a.text كلام الرابط و a[\"href\"] عنوانه. فيطبع Link A /a ثم Link B /b.",
+      "en": "find_all(\"a\") brings every a box in a list and for goes over them. a.text is the link's words and a[\"href\"] its address. It prints Link A /a then Link B /b."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "البحث بـ CSS",
+    "en": "Find with CSS"
+   },
+   "explanation": {
+    "ar": "نبحث بطريقة CSS اللي بيستخدمها المصمّمين: select بتجيب علب بشكل معين، و find بتجيب أول علبة.",
+    "en": "We search the way designers use with CSS: select brings boxes of a certain look, and find brings the first box."
+   },
+   "code": "from bs4 import BeautifulSoup\nhtml = \"<ul><li class='item'>Pen</li><li class='item'>Book</li><li>Other</li></ul>\"\nsoup = BeautifulSoup(html, \"html.parser\")\nitems = soup.select(\"li.item\")\nprint([li.get_text() for li in items])\nprint(soup.find(\"li\", class_=\"item\").text)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح BeautifulSoup.",
+      "en": "Open BeautifulSoup."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "قايمة HTML فيها 3 عناصر li، اتنين منهم class=item.",
+      "en": "An HTML list with 3 li items, two of them class=item."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نحلّل الكلام.",
+      "en": "Analyze the words."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "select(\"li.item\") معناها «علب li اللي class بتاعها item». بترجّع الاتنين Pen و Book من غير Other.",
+      "en": "select(\"li.item\") means “li boxes whose class is item”. It returns the two Pen and Book without Other."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "get_text بتاخد كلام كل علبة، والـ [...] بتجمعهم: ['Pen', 'Book'].",
+      "en": "get_text takes each box's words and the [...] gathers them: ['Pen', 'Book']."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "find(\"li\", class_=\"item\") بتجيب أول li بالـ class ده. لاحظ class_ بشرطة سفلية لأن class كلمة محجوزة في بايثون. النتيجة Pen.",
+      "en": "find(\"li\", class_=\"item\") brings the first li with that class. Notice class_ with an underscore because class is a reserved word in Python. The result is Pen."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قراءة صفحة من الإنترنت",
+    "en": "Read a page from the web"
+   },
+   "explanation": {
+    "ar": "نجيب صفحة حقيقية ونطبع عنوانها وكل فقراتها.",
+    "en": "Fetch a real page and print its title and all its paragraphs."
+   },
+   "code": "import requests\nfrom bs4 import BeautifulSoup\n\nr = requests.get(\"https://example.com\", timeout=10)\nsoup = BeautifulSoup(r.text, \"html.parser\")\nprint(soup.title.text)\nfor p in soup.find_all(\"p\"):\n    print(p.get_text(strip=True))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح requests (يجيب الصفحة) و BeautifulSoup (يقراها).",
+      "en": "We open requests (fetches the page) and BeautifulSoup (reads it)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نطلب الصفحة مع timeout.",
+      "en": "Ask for the page with a timeout."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "text هو كود HTML ككلام، فبنحلّله.",
+      "en": "text is the HTML code as words, so we analyze it."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "title.text عنوان الصفحة.",
+      "en": "title.text is the page's title."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "نلف على كل علب p (الفقرات) ونطبع كلام كل واحدة. strip=True بتشيل المسافات والأسطر الزيادة من الأطراف.",
+      "en": "Go over every p box (the paragraphs) and print each one's words. strip=True removes extra spaces and lines from the ends."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "احترم شروط الموقع وملف robots.txt.",
+   "en": "Respect the site's terms and robots.txt."
+  },
+  {
+   "ar": "لو الصفحة بتتحمّل بالجافاسكربت، المحتوى مش هيظهر في HTML.",
+   "en": "If a page loads with JavaScript, the content will not be in the HTML."
+  },
+  {
+   "ar": "find ممكن يرجّع None، فاتأكد قبل .text.",
+   "en": "find may return None, so check before .text."
+  },
+  {
+   "ar": "اتثبّت beautifulsoup4 لكن اتستدعى bs4.",
+   "en": "You install beautifulsoup4 but import bs4."
+  }
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "id": "json",
+ "name": "json",
+ "category": {
+  "ar": "مدمجة مع بايثون",
+  "en": "Built-in"
+ },
+ "install": "# built-in, no installation needed\nimport json",
+ "tagline": {
+  "ar": "قراءة وكتابة بيانات JSON وتبادلها مع الويب",
+  "en": "Read, write and exchange JSON data"
+ },
+ "overview": {
+  "ar": "JSON صيغة نصية لتبادل البيانات، وهي شكل البيانات الأشهر في واجهات الويب وملفات الإعدادات. وحدة json تحوّل بين كائنات بايثون (dict وlist ونصوص وأرقام) ونص JSON وبالعكس.",
+  "en": "JSON is a text format for exchanging data, the most common format for web APIs and config files. The json module converts between Python objects (dict, list, str, numbers) and JSON text."
+ },
+ "useCases": [
+  {
+   "ar": "حفظ إعدادات التطبيق وبياناته في ملف",
+   "en": "Saving app settings and data to a file"
+  },
+  {
+   "ar": "التعامل مع ردود واجهات الويب",
+   "en": "Handling web API responses"
+  },
+  {
+   "ar": "تبادل البيانات بين لغات مختلفة",
+   "en": "Exchanging data between languages"
+  },
+  {
+   "ar": "طباعة البيانات المتداخلة بشكل مرتب",
+   "en": "Pretty printing nested data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "التحويل بين نص وكائن",
+    "en": "Converting between text and objects"
+   },
+   "explanation": {
+    "ar": "JSON زي ورقة بيانات مكتوبة بطريقة كل الكمبيوترات بتفهمها. هنحوّل دفتر بيانات لورقة، وبعدين نرجّعها دفتر.",
+    "en": "JSON is like a data paper written in a way all computers understand. We turn a notebook of data into a paper, then back into a notebook."
+   },
+   "code": "import json\ndata = {\"name\": \"Sara\", \"age\": 25, \"skills\": [\"Python\", \"SQL\"], \"active\": True}\ntext = json.dumps(data, indent=2)\nprint(text)\nback = json.loads(text)\nprint(back[\"skills\"][0])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق json.",
+      "en": "We open the json box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "data قاموس، زي دفتر: كل سطر فيه اسم (مفتاح) وقيمته، بين أقواس { }. هنا: الاسم كلام، السن رقم، المهارات قايمة، وTrue معناها «أيوه».",
+      "en": "data is a dictionary, like a notebook: each line has a name (key) and its value, inside { }. Here: the name is words, the age a number, the skills a list, and True means “yes”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "dumps بتحوّل الدفتر لورقة JSON. الحرف s معناه string يعني كلام. indent=2 بتخلّي الورقة مرتبة بمسافتين جنب كل مستوى، عشان تتقري بسهولة.",
+      "en": "dumps turns the notebook into a JSON paper. The s means string, i.e. words. indent=2 keeps the paper neat with two spaces per level so it reads easily."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع الورقة. هتلاقي True بقت true بحروف صغيرة لأن ده شكلها في JSON.",
+      "en": "We print the paper. You will see True became true in small letters, because that is how it looks in JSON."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "loads بتعمل العكس: بتاخد الورقة وتحوّلها دفتر بايثون تاني.",
+      "en": "loads does the opposite: it takes the paper and turns it into a Python notebook again."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "back[\"skills\"] بتفتح صفحة المهارات و[0] بتجيب أول واحدة (العدّ يبدأ من صفر مش واحد). هيطبع Python.",
+      "en": "back[\"skills\"] opens the skills page and [0] gets the first one (counting starts from zero, not one). It prints Python."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "القراءة والكتابة من ملف",
+    "en": "Reading and writing files"
+   },
+   "explanation": {
+    "ar": "هنكتب الدفتر في ملف زي ما بنكتب في كراسة، ونقراه بعدين، حتى لو بالعربي.",
+    "en": "We will write the notebook into a file like writing in an exercise book, then read it later, even in Arabic."
+   },
+   "code": "import json\ndata = {\"name\": \"سارة\", \"age\": 25}\nwith open(\"user.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f, ensure_ascii=False, indent=2)\nwith open(\"user.json\", \"r\", encoding=\"utf-8\") as f:\n    loaded = json.load(f)\nprint(loaded[\"name\"])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق json.",
+      "en": "We open the json box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "قاموس فيه الاسم العربي سارة والسن 25.",
+      "en": "A dictionary with the Arabic name سارة and age 25."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "with open بتفتح الكراسة وتقفلها لوحدها لما نخلص. \"user.json\" اسم الكراسة، \"w\" معناها write يعني «اكتب» (وهتمسح القديم)، و utf-8 بيخلّي العربي يتكتب صح. as f معناها «هسمّي الكراسة f».",
+      "en": "with open opens the exercise book and closes it by itself when we finish. \"user.json\" is the book's name, \"w\" means write (it erases the old content), and utf-8 makes Arabic write correctly. as f means “I will call the book f”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "dump من غير s بتكتب الدفتر في الكراسة على طول. ensure_ascii=False بتخلّي العربي يتكتب عربي مش رموز غريبة.",
+      "en": "dump without the s writes the notebook straight into the book. ensure_ascii=False keeps Arabic as Arabic, not strange symbols."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنفتح الكراسة تاني، المرة دي \"r\" يعني read «اقرا».",
+      "en": "We open the book again, this time \"r\" meaning read."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "load بتقرا الكراسة وتحوّلها دفتر تاني نسمّيه loaded.",
+      "en": "load reads the book and turns it into a notebook again that we name loaded."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع الاسم فيطلع سارة. يعني العربي اتحفظ واتقري سليم.",
+      "en": "We print the name and get سارة. So Arabic was saved and read safely."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "معالجة الأخطاء",
+    "en": "Handling errors"
+   },
+   "explanation": {
+    "ar": "لو الورقة مكتوبة غلط، الكمبيوتر بيزعل. هنعلّمه ما يوقفش، ويقول لنا إيه المشكلة.",
+    "en": "If the paper is written wrongly the computer gets upset. We teach it not to stop and to tell us what the problem is."
+   },
+   "code": "import json\ntry:\n    json.loads(\"{'a': 1}\")\nexcept json.JSONDecodeError as e:\n    print(\"Invalid JSON:\", e)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق json.",
+      "en": "We open the json box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "try معناها «جرّب». زي ما تقول للكمبيوتر: جرّب الحاجات دي، ولو حصلت مشكلة ما توقعش.",
+      "en": "try means “try”. Like telling the computer: try these things, and if a problem happens do not fall."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنحاول نقرا ورقة JSON فيها علامات تنصيص مفردة 'a'. ده غلط لأن JSON بيحب المزدوجة \"a\" بس.",
+      "en": "We try to read a JSON paper with single quotes 'a'. That is wrong because JSON likes only double quotes \"a\"."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "except معناها «لو حصلت المشكلة دي». بتمسك المشكلة، و as e بتحط شرحها في صندوق اسمه e.",
+      "en": "except means “if this problem happens”. It catches the problem, and as e puts its description in a box named e."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطبع رسالة Invalid JSON ومعاها شرح المشكلة، بدل ما البرنامج يقع.",
+      "en": "We print the message Invalid JSON with the problem's description, instead of the program falling."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "ملف إعدادات بقيم افتراضية",
+    "en": "Settings file with defaults"
+   },
+   "explanation": {
+    "ar": "هنعمل ملف إعدادات: لو الملف موجود نقرا منه، ولو مش موجود نستخدم إعدادات جاهزة.",
+    "en": "We make a settings file: if the file exists we read from it, otherwise we use ready settings."
+   },
+   "code": "import json\nfrom pathlib import Path\n\ndef load_settings(path=\"settings.json\"):\n    settings = {\"theme\": \"dark\", \"language\": \"ar\"}\n    p = Path(path)\n    if p.exists():\n        settings.update(json.loads(p.read_text(encoding=\"utf-8\")))\n    return settings\n\nprint(load_settings())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح json.",
+      "en": "We open json."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب Path: أداة بتتعامل مع عناوين الملفات زي دليل العناوين.",
+      "en": "And bring Path: a tool that handles file addresses like an address book."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "علّمنا الكمبيوتر حركة اسمها load_settings (حمّل الإعدادات). بتاخد عنوان ملف، ولو ما قلناش عنوان بتستخدم settings.json.",
+      "en": "We taught the computer a move named load_settings. It takes a file address, and if we give none it uses settings.json."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "settings صندوق فيه الإعدادات الجاهزة: الشكل داكن واللغة عربي.",
+      "en": "settings is a box with the ready settings: dark theme and Arabic language."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "p هو عنوان الملف.",
+      "en": "p is the file's address."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "p.exists() بتسأل: الملف ده موجود؟ لو أيوه ننفذ اللي تحتها.",
+      "en": "p.exists() asks: does this file exist? If yes we run what is below it."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنقرا كلام الملف ونحوّله دفتر بـ json.loads، وبعدين update بتحدّث الإعدادات: اللي مكتوب في الملف يكسب على الجاهز، واللي مش مكتوب يفضل جاهز.",
+      "en": "We read the file's words and turn them into a notebook with json.loads, then update refreshes the settings: what is written in the file wins over the ready one, and what is not stays ready."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "return بترجّع الإعدادات النهائية للي ناداها.",
+      "en": "return gives the final settings back to whoever called it."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "بنجرب ونطبع. من غير ملف هيطبع الإعدادات الجاهزة.",
+      "en": "We try it and print. With no file it prints the ready settings."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "تحويل أنواع غير مدعومة",
+    "en": "Serializing unsupported types"
+   },
+   "explanation": {
+    "ar": "JSON مش بيعرف التاريخ، فهنعلّمه يكتب التاريخ ككلام.",
+    "en": "JSON does not know dates, so we teach it to write the date as words."
+   },
+   "code": "import json\nfrom datetime import datetime\n\ndef encode(o):\n    if isinstance(o, datetime):\n        return o.isoformat()\n    raise TypeError(f\"Cannot serialize {type(o)}\")\n\nprint(json.dumps({\"time\": datetime(2025, 1, 1, 12, 0)}, default=encode))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح json.",
+      "en": "We open json."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب datetime: نوع التاريخ والوقت.",
+      "en": "And bring datetime: the date-and-time type."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "حركة اسمها encode بتاخد أي حاجة o مش معروفة لـ JSON.",
+      "en": "A move named encode takes anything o that JSON does not know."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "isinstance بتسأل: هل o تاريخ ووقت؟",
+      "en": "isinstance asks: is o a date and time?"
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "لو أيوه نكتبه كلام بشكل ثابت اسمه ISO بـ isoformat، زي 2025-01-01T12:00:00.",
+      "en": "If yes we write it as words in a fixed shape called ISO with isoformat, like 2025-01-01T12:00:00."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "لو نوع تاني ما نعرفوش نقول خطأ TypeError (raise) مع رسالة بتقول إيه النوع.",
+      "en": "If it is another type we do not know, we raise an error TypeError with a message saying the type."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "default=encode بتقول لـ json.dumps: لو قابلت حاجة ما تعرفهاش اسألي حركة encode. فيطلع {\"time\": \"2025-01-01T12:00:00\"}.",
+      "en": "default=encode tells json.dumps: if you meet something you do not know, ask the move encode. It prints {\"time\": \"2025-01-01T12:00:00\"}."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "dump/load للملفات وdumps/loads للنصوص؛ الخلط بينهما سبب خطأ شائع.",
+   "en": "dump/load are for files and dumps/loads for strings; mixing them is a common error."
+  },
+  {
+   "ar": "المفاتيح تتحول دائماً إلى نصوص: المفتاح 1 يصبح \"1\".",
+   "en": "Keys always become strings: key 1 becomes \"1\"."
+  },
+  {
+   "ar": "tuple يتحول إلى list بعد الحفظ والقراءة.",
+   "en": "A tuple becomes a list after a save and load round trip."
+  },
+  {
+   "ar": "للعربية استخدم ensure_ascii=False وترميز utf-8.",
+   "en": "For Arabic use ensure_ascii=False and utf-8 encoding."
+  },
+  {
+   "ar": "set وdatetime وكائناتك الخاصة غير مدعومة دون default.",
+   "en": "set, datetime and custom objects are unsupported without default."
+  },
+  {
+   "ar": "JSON ليس تمثيل dict في بايثون: true بحروف صغيرة وnull بدل None.",
+   "en": "JSON is not a Python dict repr: true is lowercase and null replaces None."
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "id": "b04_types",
+ "number": 4,
+ "title": {
+  "ar": "أنواع البيانات",
+  "en": "Data types"
+ },
+ "name": "أنواع البيانات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "رقم صحيح، رقم بكسور، كلام، وصح/غلط",
+  "en": "Whole number, decimal, words and true/false"
+ },
+ "overview": {
+  "ar": "كل قيمة في بايثون ليها نوع. الرقم الصحيح اسمه int، والرقم اللي فيه كسور اسمه float، والكلام اسمه str، والصح والغلط اسمه bool. معرفة النوع مهمة لأن كل نوع بيتصرف بطريقة: مثلاً تقدر تجمع رقمين، وتلزق كلامين، بس مش بسهولة رقم مع كلام.",
+  "en": "Every value in Python has a type. A whole number is called int, a number with fractions is float, words are str, and true/false is bool. Knowing the type matters because each type behaves differently: for example you can add two numbers and glue two texts, but not easily a number with a text."
+ },
+ "useCases": [
+  {
+   "ar": "اختيار النوع المناسب للبيانات",
+   "en": "Choosing the right type for data"
+  },
+  {
+   "ar": "تحويل الأنواع بين بعضها",
+   "en": "Converting between types"
+  },
+  {
+   "ar": "فهم أخطاء الأنواع",
+   "en": "Understanding type errors"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأنواع الأربعة الأساسية",
+    "en": "The four basic types"
+   },
+   "explanation": {
+    "ar": "type بتقولنا النوع.",
+    "en": "type tells us the type."
+   },
+   "code": "age = 25\nprice = 9.99\nname = \"Ali\"\nis_student = True\nprint(type(age))\nprint(type(price))\nprint(type(name))\nprint(type(is_student))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "age = 25 رقم صحيح (من غير كسور) اسمه int، زي عدد الأصابع.",
+      "en": "age = 25 is a whole number (no fractions) called int, like the number of fingers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "price = 9.99 رقم بكسور اسمه float، زي سعر في السوبرماركت.",
+      "en": "price = 9.99 is a number with fractions called float, like a price in the supermarket."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "name = \"Ali\" كلام (نص) اسمه str ودايماً بين تنصيص.",
+      "en": "name = \"Ali\" is words (text) called str and always between quotes."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "is_student = True قيمة «أيوه/لأ» اسمها bool. True يعني أيوه و False يعني لأ، وبتتكتب بحرف كبير في الأول.",
+      "en": "is_student = True is a “yes/no” value called bool. True means yes and False means no, written with a capital letter first."
+     }
+    },
+    {
+     "lines": "5-8",
+     "text": {
+      "ar": "type(...) بتسأل بايثون «ده من نوع إيه؟» فتطبع <class 'int'> ثم <class 'float'> ثم <class 'str'> ثم <class 'bool'>.",
+      "en": "type(...) asks Python “what type is this?” so it prints <class 'int'> then <class 'float'> then <class 'str'> then <class 'bool'>."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نحوّل من نوع لنوع",
+    "en": "Convert from type to type"
+   },
+   "explanation": {
+    "ar": "int و float و str و bool.",
+    "en": "int, float, str and bool."
+   },
+   "code": "print(int(\"42\") + 1)\nprint(float(\"3.5\") * 2)\nprint(str(100) + \" points\")\nprint(bool(0), bool(\"hi\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "int(\"42\") بتحوّل الكلام \"42\" لرقم 42، فنقدر نزوّد عليه 1 فيطلع 43.",
+      "en": "int(\"42\") turns the words \"42\" into the number 42, so we can add 1 and get 43."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "float(\"3.5\") بتحوّله رقم بكسور 3.5 وضربناه في 2 = 7.0.",
+      "en": "float(\"3.5\") turns it into the fraction number 3.5 and we multiplied by 2 = 7.0."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "str(100) بتحوّل الرقم كلام عشان نلزقه بكلام تاني بـ + فيطلع 100 points. من غير str بايثون هتزعل وتقول مينفعش أجمع رقم مع كلام.",
+      "en": "str(100) turns the number into words so we can glue it to other words with + giving 100 points. Without str Python gets upset and says it cannot add a number to words."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "bool(0) بتدّي False لأن صفر معناه «مفيش»، و bool(\"hi\") بتدّي True لأن فيه كلام.",
+      "en": "bool(0) gives False because zero means “nothing”, and bool(\"hi\") gives True because there are words."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قيمة «مفيش» None",
+    "en": "The value “nothing” None"
+   },
+   "explanation": {
+    "ar": "لما لسه معندناش قيمة.",
+    "en": "When we do not have a value yet."
+   },
+   "code": "value = None\nprint(value is None)\nprint(type(None))\nprint(isinstance(5, int))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "None معناها «مفيش حاجة»، زي علبة فاضية. بنستخدمها لما لسه معندناش قيمة.",
+      "en": "None means “nothing”, like an empty box. We use it when we do not have a value yet."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "is None بتسأل «العلبة فاضية؟» الجواب True.",
+      "en": "is None asks “is the box empty?” The answer is True."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نوعها NoneType.",
+      "en": "Its type is NoneType."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "isinstance(5, int) بتسأل «5 من نوع int؟» الجواب True.",
+      "en": "isinstance(5, int) asks “is 5 of type int?” The answer is True."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "\"5\" كلام و5 رقم: \"5\" + \"5\" بتدّي 55 مش 10.",
+   "en": "\"5\" is words and 5 is a number: \"5\" + \"5\" gives 55, not 10."
+  },
+  {
+   "ar": "int(\"abc\") بتعمل ValueError لأن abc مش رقم.",
+   "en": "int(\"abc\") raises ValueError because abc is not a number."
+  },
+  {
+   "ar": "bool(\"False\") بتدّي True لأن فيه كلام، حتى لو الكلام كلمة False.",
+   "en": "bool(\"False\") gives True because there are words, even if the words are False."
+  },
+  {
+   "ar": "None مش صفر ومش كلام فاضي، هي قيمة «مفيش».",
+   "en": "None is not zero and not empty words; it is the “nothing” value."
+  }
+ ]
+}

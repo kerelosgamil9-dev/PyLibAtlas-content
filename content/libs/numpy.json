@@ -1,0 +1,240 @@
+{
+ "id": "numpy",
+ "name": "NumPy",
+ "category": {
+  "ar": "علوم البيانات",
+  "en": "Data science"
+ },
+ "install": "pip install numpy",
+ "tagline": {
+  "ar": "مصفوفات وحسابات رقمية سريعة، أساس علوم البيانات",
+  "en": "Fast arrays and numeric math, the base of data science"
+ },
+ "overview": {
+  "ar": "NumPy تقدم نوع المصفوفة ndarray الذي يخزن الأرقام بكفاءة ويجري العمليات على آلاف القيم دفعة واحدة دون حلقات، وبسرعة تفوق القوائم العادية بكثير. عليها تعتمد Pandas وMatplotlib وScikit-learn.",
+  "en": "NumPy provides the ndarray type, which stores numbers efficiently and applies operations to thousands of values at once without loops, far faster than plain lists. Pandas, Matplotlib and Scikit-learn all build on it."
+ },
+ "useCases": [
+  {
+   "ar": "حسابات رياضية وإحصائية على كميات كبيرة",
+   "en": "Math and statistics on large data"
+  },
+  {
+   "ar": "الجبر الخطي والمصفوفات",
+   "en": "Linear algebra and matrices"
+  },
+  {
+   "ar": "معالجة الصور كمصفوفات أرقام",
+   "en": "Treating images as number arrays"
+  },
+  {
+   "ar": "تجهيز البيانات لتعلم الآلة",
+   "en": "Preparing data for machine learning"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "إنشاء المصفوفات",
+    "en": "Creating arrays"
+   },
+   "explanation": {
+    "ar": "NumPy زي صندوق أرقام سحري: لو قلتله «اضرب كل الأرقام في 2» بيعملها كلها مرة واحدة من غير ما تلف عليهم واحد واحد.",
+    "en": "NumPy is like a magic box of numbers: tell it “multiply all numbers by 2” and it does them all at once without going over them one by one."
+   },
+   "code": "import numpy as np\n\na = np.array([1, 2, 3, 4])\nprint(a * 2)\nprint(a.shape, a.dtype)\nz = np.zeros((2, 3))\nr = np.arange(0, 10, 2)\nprint(z)\nprint(r)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "np بتحمّل NumPy وبنسمّيها np (الاسم اللي الكل بيستخدمه). لازم تتثبّت بـ pip install numpy.",
+      "en": "import numpy as np loads NumPy and names it np (the name everyone uses). It must be installed with pip install numpy."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "array بتحوّل القايمة لمصفوفة NumPy، زي ما تحط الأرقام في صندوق سحري بدل كيس عادي.",
+      "en": "array turns the list into a NumPy array, like putting numbers in a magic box instead of a normal bag."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "a * 2 بتضرب كل رقم في 2 مرة واحدة: [2 4 6 8]. لو دي قايمة عادية كانت هتكرر القايمة مرتين مش تضرب.",
+      "en": "a * 2 multiplies every number by 2 at once: [2 4 6 8]. With a normal list it would repeat the list twice, not multiply."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "shape هو شكل الصندوق (4,) يعني صف واحد فيه 4 أرقام، و dtype نوع الأرقام، غالباً int64 (أرقام صحيحة).",
+      "en": "shape is the box's shape (4,) meaning one row with 4 numbers, and dtype is the number type, usually int64 (whole numbers)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "zeros((2, 3)) صندوق كله أصفار: صفين و3 أعمدة. القوسين المزدوجين لأن (2, 3) الشكل كله في أقواس.",
+      "en": "zeros((2, 3)) is a box full of zeros: 2 rows and 3 columns. Double brackets because (2, 3) is the whole shape in brackets."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "arange(0, 10, 2) زي العدّ بالقفز: من 0 لحد قبل 10 بخطوة 2: [0 2 4 6 8].",
+      "en": "arange(0, 10, 2) is like counting by jumps: from 0 up to before 10 in steps of 2: [0 2 4 6 8]."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "بنطبع الصندوقين: الأصفار بتظهر 0. والتاني الأرقام الزوجية.",
+      "en": "We print both boxes: the zeros show as 0. and the other the even numbers."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الفهرسة والإحصاء",
+    "en": "Indexing and statistics"
+   },
+   "explanation": {
+    "ar": "المصفوفة زي جدول: بنوصل لأي خانة بعنوانها (صف وعمود)، ونحسب مجاميع ومتوسطات.",
+    "en": "The array is like a table: we reach any cell by its address (row and column), and compute sums and averages."
+   },
+   "code": "import numpy as np\n\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m[0, 1])\nprint(m[:, 2])\nprint(m.sum(), m.mean(axis=0))\nprint(m[m > 3])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح NumPy.",
+      "en": "Open NumPy."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "جدول من صفين، كل صف 3 أرقام.",
+      "en": "A table of two rows, 3 numbers each."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "m[0, 1] معناها الصف 0 والعمود 1 (العدّ من صفر) فالناتج 2.",
+      "en": "m[0, 1] means row 0, column 1 (counting from zero) so the result is 2."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "m[:, 2] النقطتين : معناها «كل الصفوف» و2 العمود التالت، فبنجيب العمود كله [3 6].",
+      "en": "m[:, 2] the colon : means “all rows” and 2 is the third column, so we get the whole column [3 6]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "sum بتجمع كل الأرقام = 21. و mean(axis=0) متوسط كل عمود: [2.5 3.5 4.5].",
+      "en": "sum adds all the numbers = 21. And mean(axis=0) is each column's average: [2.5 3.5 4.5]."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "m > 3 بتسأل كل رقم «أكبر من 3؟» فتطلع أيوه/لأ، و m[m > 3] بتختار اللي جوابه أيوه بس: [4 5 6]. زي غربال.",
+      "en": "m > 3 asks every number “bigger than 3?” getting yes/no, and m[m > 3] picks only those with yes: [4 5 6]. Like a sieve."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "تحليل درجات",
+    "en": "Analyzing scores"
+   },
+   "explanation": {
+    "ar": "درجات 5 طلاب: نعرف المتوسط وأعلى درجة والناجحين، ونحوّل الدرجات لأرقام بين 0 و1.",
+    "en": "Scores of 5 students: find the average, top score and who passed, and turn the scores into numbers between 0 and 1."
+   },
+   "code": "import numpy as np\n\nscores = np.array([70, 85, 90, 55, 100])\nprint(\"Mean:\", scores.mean())\nprint(\"Max:\", scores.max())\nprint(\"Passed:\", scores[scores >= 60])\nnormalized = (scores - scores.min()) / (scores.max() - scores.min())\nprint(normalized.round(2))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح NumPy.",
+      "en": "Open NumPy."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "صندوق فيه درجات 5 طلاب.",
+      "en": "A box with the scores of 5 students."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "mean المتوسط = (70+85+90+55+100)/5 = 80.",
+      "en": "mean is the average = (70+85+90+55+100)/5 = 80."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "max أعلى درجة = 100.",
+      "en": "max is the top score = 100."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "scores >= 60 غربال بيسأل «60 فأكتر؟» والنتيجة الدرجات الناجحة بس: [ 70 85 90 100].",
+      "en": "scores >= 60 is a sieve asking “60 or more?” and the result is the passing scores only: [ 70 85 90 100]."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "المعادلة (الدرجة − الأصغر) ÷ (الأكبر − الأصغر) بتخلّي الأصغر 0 والأكبر 1 وباقي الدرجات بينهم.",
+      "en": "The formula (score − smallest) ÷ (largest − smallest) makes the smallest 0, the largest 1 and the rest between them."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "round(2) بتقرّب لرقمين بعد الفاصلة: [0.33 0.67 0.78 0. 1.].",
+      "en": "round(2) rounds to two digits after the point: [0.33 0.67 0.78 0. 1.]."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "ضرب القائمة العادية [1,2]*2 يكررها، أما مصفوفة NumPy فتضرب كل عنصر.",
+   "en": "A plain list [1,2]*2 repeats it, while a NumPy array multiplies each element."
+  },
+  {
+   "ar": "الشرائح تعيد عرضاً (view) لا نسخة؛ تعديلها يغيّر الأصل، استخدم .copy() عند الحاجة.",
+   "en": "Slices return a view, not a copy; editing them changes the original, so use .copy()."
+  },
+  {
+   "ar": "لمقارنة مصفوفتين استخدم np.array_equal بدل == لأنها تقارن عنصراً عنصراً.",
+   "en": "To compare two arrays use np.array_equal; == compares element by element."
+  },
+  {
+   "ar": "أخطاء الشكل (shape mismatch) أشهر الأخطاء؛ اطبع .shape دائماً.",
+   "en": "Shape mismatches are the most common error; always print .shape."
+  },
+  {
+   "ar": "لا تسمّ ملفك numpy.py.",
+   "en": "Do not name your file numpy.py."
+  }
+ ]
+}

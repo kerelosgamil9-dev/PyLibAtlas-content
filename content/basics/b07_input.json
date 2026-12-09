@@ -1,0 +1,174 @@
+{
+ "id": "b07_input",
+ "number": 7,
+ "title": {
+  "ar": "الإدخال input وتحويل الأنواع",
+  "en": "input and converting types"
+ },
+ "name": "الإدخال input وتحويل الأنواع",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نخلّي البرنامج يسأل المستخدم ويستنى إجابته",
+  "en": "Let the program ask the user and wait for the answer"
+ },
+ "overview": {
+  "ar": "input بتخلّي برنامجك يسأل سؤال ويستنى المستخدم يكتب ويدوس Enter. اللي بيكتبه بييجي دايماً ككلام (string) حتى لو كتب رقم. فلو عايزه رقم لازم نحوّله بـ int أو float. بكده برنامجك بيبقى تفاعلي مش بيعرض بس.",
+  "en": "input makes your program ask a question and wait for the user to type and press Enter. What he types always arrives as words (a string) even if he typed a number. So if you want a number you must convert it with int or float. That makes your program interactive, not only showing."
+ },
+ "useCases": [
+  {
+   "ar": "برامج بتسأل وتجاوب",
+   "en": "Programs that ask and answer"
+  },
+  {
+   "ar": "حاسبات وألعاب",
+   "en": "Calculators and games"
+  },
+  {
+   "ar": "نماذج إدخال بيانات",
+   "en": "Data entry forms"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نسأل عن الاسم",
+    "en": "Ask for the name"
+   },
+   "explanation": {
+    "ar": "input بتستنى.",
+    "en": "input waits."
+   },
+   "code": "name = input(\"Your name: \")\nprint(\"Hello\", name)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "input بتسأل المستخدم وتستنى يكتب ويدوس Enter. الكلام اللي بين الأقواس هو السؤال اللي بيظهر. اللي بيكتبه بيتحط في علبة name، وده دايماً كلام (str).",
+      "en": "input asks the user and waits for him to type and press Enter. The words in the brackets are the question shown. What he types goes into the box name, and it is always words (str)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنرحّب بيه: لو كتب Ali هيطبع Hello Ali.",
+      "en": "We greet him: if he typed Ali it prints Hello Ali."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نسأل عن أرقام",
+    "en": "Ask for numbers"
+   },
+   "explanation": {
+    "ar": "int و float بيحوّلوا الكلام لرقم.",
+    "en": "int and float turn words into numbers."
+   },
+   "code": "age = int(input(\"Your age: \"))\nprint(\"Next year you will be\", age + 1)\na = float(input(\"First number: \"))\nb = float(input(\"Second number: \"))\nprint(\"Sum:\", a + b)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "input بتجيب الكلام، و int بتحوّله رقم صحيح عشان نقدر نحسب عليه. الأقواس جوه بعض: الأول input وبعدين int على ناتجها.",
+      "en": "input gets the words and int turns them into a whole number so we can calculate. The brackets are inside each other: first input and then int on its result."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "age + 1 بتحسب: لو كتب 12 هيطبع 13. لو ما كنا حوّلنا بـ int بايثون كانت هتزعل.",
+      "en": "age + 1 calculates: if he typed 12 it prints 13. If we had not converted with int Python would have been upset."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نفس الفكرة بس بـ float عشان نقبل أرقام بكسور زي 2.5.",
+      "en": "The same idea but with float so we accept fraction numbers like 2.5."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الرقم التاني.",
+      "en": "The second number."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نجمع الرقمين: لو كتب 2 و3 يطبع Sum: 5.0.",
+      "en": "We add the two numbers: if he typed 2 and 3 it prints Sum: 5.0."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "حساب العمر من سنة الميلاد",
+    "en": "Computing age from the birth year"
+   },
+   "explanation": {
+    "ar": "نسأل عن حاجتين ونحسب.",
+    "en": "Ask for two things and calculate."
+   },
+   "code": "name = input(\"Name: \")\nyear = int(input(\"Birth year: \"))\nage = 2026 - year\nprint(f\"{name}, you are about {age} years old\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نسأل عن الاسم.",
+      "en": "Ask for the name."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نسأل عن سنة الميلاد ونحوّلها رقم.",
+      "en": "Ask for the birth year and turn it into a number."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "العمر = 2026 ناقص سنة الميلاد.",
+      "en": "The age = 2026 minus the birth year."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نطبع جملة فيها الاسم والعمر بـ f-string. لو كتب Sara و2014 هيطبع Sara, you are about 12 years old.",
+      "en": "We print a sentence with the name and age using an f-string. If he typed Sara and 2014 it prints Sara, you are about 12 years old."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "input دايماً بترجّع كلام، حتى لو كتب 5 فهي \"5\".",
+   "en": "input always returns words, even if he typed 5 it is \"5\"."
+  },
+  {
+   "ar": "لو المستخدم كتب حروف و int حاولت تحوّلها بيحصل ValueError (هنتعلم نمسكه في درس الأخطاء).",
+   "en": "If the user typed letters and int tries to convert them a ValueError happens (we learn to catch it in the errors lesson)."
+  },
+  {
+   "ar": "ما تنساش تحوّل لرقم قبل الحساب.",
+   "en": "Do not forget to convert to a number before calculating."
+  },
+  {
+   "ar": "اكتب سؤال واضح جوه input عشان المستخدم يفهم المطلوب.",
+   "en": "Write a clear question inside input so the user understands what is wanted."
+  }
+ ]
+}

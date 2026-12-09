@@ -1,0 +1,211 @@
+{
+ "id": "argparse",
+ "name": "argparse",
+ "category": {
+  "ar": "أدوات مطوّرين",
+  "en": "Developer tools"
+ },
+ "install": "# built-in, no installation needed\nimport argparse",
+ "tagline": {
+  "ar": "خلي برنامجك يقبل خيارات من سطر الأوامر",
+  "en": "Let your program accept options from the command line"
+ },
+ "overview": {
+  "ar": "argparse بتخليك تعمل برنامج يتشغّل من الطرفية بخيارات زي --times 3، وبتعمل رسالة مساعدة تلقائياً بـ -h.",
+  "en": "argparse lets you build a program run from the terminal with options like --times 3, and it makes a help message automatically with -h."
+ },
+ "useCases": [
+  {
+   "ar": "أدوات سطر أوامر",
+   "en": "Command-line tools"
+  },
+  {
+   "ar": "سكربتات بخيارات مختلفة",
+   "en": "Scripts with different options"
+  },
+  {
+   "ar": "أتمتة مهام",
+   "en": "Automating tasks"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "معطى إجباري واختياري",
+    "en": "Required and optional arguments"
+   },
+   "explanation": {
+    "ar": "تخيّل البرنامج بيسألك أسئلة قبل ما يبدأ: اسمك إيه؟ ترحّب كام مرة؟ بنكتب الإجابات مع الأمر: python greet.py Ali --times 2",
+    "en": "Imagine the program asks you questions before it starts: what is your name? greet how many times? We type the answers with the command: python greet.py Ali --times 2"
+   },
+   "code": "import argparse\nparser = argparse.ArgumentParser(description=\"Greeter\")\nparser.add_argument(\"name\")\nparser.add_argument(\"--times\", type=int, default=1)\nargs = parser.parse_args()\nfor _ in range(args.times):\n    print(\"Hello\", args.name)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح argparse اللي بتقرا اللي بتكتبه جنب اسم البرنامج.",
+      "en": "We open argparse, which reads what you type beside the program's name."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ArgumentParser بتعمل «الأستاذ» اللي هيفهم اللي كتبته. الوصف بيظهر لما تكتب -h (مساعدة).",
+      "en": "ArgumentParser makes the “teacher” who will understand what you typed. The description shows when you type -h (help)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "add_argument(\"name\") بتقول «لازم تكتب اسم». من غير شرطتين يبقى إجباري.",
+      "en": "add_argument(\"name\") says “you must type a name”. With no dashes it is required."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "--times خيار اختياري بشرطتين. type=int يحوّله رقم، و default=1 لو ما كتبتش حاجة.",
+      "en": "--times is an optional option with two dashes. type=int turns it into a number, and default=1 if you typed nothing."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "parse_args بتقرا اللي اتكتب وتحطه في args، ونوصل لكل حاجة بـ args.name و args.times.",
+      "en": "parse_args reads what was typed and puts it in args, and we reach each thing with args.name and args.times."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "نكرر الترحيب args.times مرة. مع الأمر python greet.py Ali --times 2 هيطبع Hello Ali مرتين.",
+      "en": "We repeat the greeting args.times times. With the command python greet.py Ali --times 2 it prints Hello Ali twice."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أنواع تانية من الخيارات",
+    "en": "More option types"
+   },
+   "explanation": {
+    "ar": "في أنواع تانية من الأسئلة: مفتاح (أيوه/لأ)، واختيار من قايمة، وكذا ملف.",
+    "en": "There are other kinds of questions: a switch (yes/no), a choice from a list, and several files."
+   },
+   "code": "import argparse\nparser = argparse.ArgumentParser()\nparser.add_argument(\"-v\", \"--verbose\", action=\"store_true\")\nparser.add_argument(\"--mode\", choices=[\"fast\", \"safe\"], default=\"safe\")\nparser.add_argument(\"files\", nargs=\"+\")\nargs = parser.parse_args([\"-v\", \"a.txt\", \"b.txt\"])\nprint(args.verbose, args.mode, args.files)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح argparse وننشئ الأستاذ.",
+      "en": "Open argparse and create the teacher."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "store_true بتعمل -v مفتاح كهربا: لو كتبته يبقى True، ولو لأ False، من غير ما تكتب قيمة بعده.",
+      "en": "store_true makes -v an electric switch: if typed it is True, if not False, with no value after it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "choices بتحصر الاختيارات في fast أو safe، ولو كتبت حاجة تانية يزعل ويقولك الاختيارات. default=\"safe\" هو اللي بيتختار لو ما كتبتش.",
+      "en": "choices limits the options to fast or safe, and if you type anything else it gets upset and shows the options. default=\"safe\" is picked if you typed nothing."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "nargs=\"+\" يعني الملفات واحد أو أكتر، وتتحط في قايمة.",
+      "en": "nargs=\"+\" means the files are one or more, put in a list."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "parse_args([...]) مع قايمة بتجرّب من غير سطر أوامر حقيقي.",
+      "en": "parse_args([...]) with a list tests without a real command line."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "هيطبع: True safe ['a.txt', 'b.txt'].",
+      "en": "It prints: True safe ['a.txt', 'b.txt']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "عدّاد كلمات لملف",
+    "en": "A file word counter"
+   },
+   "explanation": {
+    "ar": "أداة بتعدّ كلمات ملف: python count.py notes.txt",
+    "en": "A tool counting a file's words: python count.py notes.txt"
+   },
+   "code": "import argparse\n\nparser = argparse.ArgumentParser(description=\"Count words in a file\")\nparser.add_argument(\"path\")\nargs = parser.parse_args()\n\nwith open(args.path, encoding=\"utf-8\") as f:\n    print(len(f.read().split()))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح argparse.",
+      "en": "Open argparse."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الأستاذ بوصف.",
+      "en": "The teacher with a description."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "path إجباري: عنوان الملف.",
+      "en": "path is required: the file's address."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نقرا اللي كتبه.",
+      "en": "Read what he typed."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "نفتح الملف ونقرا كلامه بـ read، ونقصّه كلمات بـ split، و len تعدّها، ونطبع العدد.",
+      "en": "Open the file and read its words with read, cut it into words with split, len counts them, and we print the number."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "-h بيعرض المساعدة تلقائياً.",
+   "en": "-h shows help automatically."
+  },
+  {
+   "ar": "القيم بتيجي نصوص؛ استخدم type=int لو عايز رقم.",
+   "en": "Values arrive as text; use type=int for numbers."
+  },
+  {
+   "ar": "--dry-run بتتقرا args.dry_run (الشرطة تبقى _).",
+   "en": "--dry-run is read as args.dry_run (the dash becomes _)."
+  },
+  {
+   "ar": "للاختبار مرّر قائمة لـ parse_args.",
+   "en": "For tests pass a list to parse_args."
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "id": "openpyxl",
+ "name": "openpyxl",
+ "category": {
+  "ar": "ملفات بيانات",
+  "en": "Data files"
+ },
+ "install": "pip install openpyxl",
+ "tagline": {
+  "ar": "اقرا واكتب ملفات Excel بالمعادلات والتنسيق",
+  "en": "Read and write Excel files with formulas and formatting"
+ },
+ "overview": {
+  "ar": "openpyxl بتخلّيك تعمل ملف Excel من بايثون: تكتب في الخانات (A1 وB2...)، وتحط معادلات، وتغيّر الخط، وتقرا ملفات جاهزة.",
+  "en": "openpyxl lets you make an Excel file from Python: write into cells (A1, B2...), put formulas, change the font and read ready files."
+ },
+ "useCases": [
+  {
+   "ar": "عمل تقارير Excel تلقائياً",
+   "en": "Making Excel reports automatically"
+  },
+  {
+   "ar": "قراءة بيانات من ملف Excel",
+   "en": "Reading data from an Excel file"
+  },
+  {
+   "ar": "ملء جداول كبيرة بكود",
+   "en": "Filling big tables with code"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل ملف ونكتب فيه",
+    "en": "Make a file and write in it"
+   },
+   "explanation": {
+    "ar": "Workbook هو الملف، و worksheet هي الصفحة.",
+    "en": "Workbook is the file, and worksheet is the page."
+   },
+   "code": "from openpyxl import Workbook\n\nwb = Workbook()\nws = wb.active\nws.title = \"Scores\"\nws[\"A1\"] = \"Name\"\nws[\"B1\"] = \"Score\"\nws.append([\"Ali\", 90])\nws.append([\"Sara\", 95])\nwb.save(\"scores.xlsx\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Workbook من المكتبة. Workbook هو ملف Excel كامل.",
+      "en": "We bring Workbook from the library. A Workbook is a whole Excel file."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنعمل ملف Excel جديد فاضي في صندوق wb.",
+      "en": "We make a new empty Excel file in the box wb."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "active بتجيب الصفحة الشغّالة، وهي أول صفحة. بنسمّيها ws (worksheet).",
+      "en": "active gets the working page, the first one. We name it ws (worksheet)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "title بتكتب اسم الصفحة اللي بيظهر تحت: Scores.",
+      "en": "title writes the page's name shown below: Scores."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "ws[\"A1\"] = \"Name\" بتكتب كلمة Name في الخانة A1: العمود A والصف 1، زي مكان في رقعة الشطرنج.",
+      "en": "ws[\"A1\"] = \"Name\" writes the word Name in cell A1: column A and row 1, like a place on a chess board."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نفس الفكرة في الخانة B1: Score.",
+      "en": "The same idea in cell B1: Score."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "append بتضيف صف كامل في أول مكان فاضي تحت: Ali ودرجته 90 في الصف 2.",
+      "en": "append adds a whole row at the first empty place below: Ali with his score 90 in row 2."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "صف تاني: Sara و95 في الصف 3.",
+      "en": "Another row: Sara and 95 in row 3."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "save بتحفظ الملف باسم scores.xlsx، فتقدر تفتحه في Excel.",
+      "en": "save stores the file as scores.xlsx, so you can open it in Excel."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نقرا الملف ونحط معادلة",
+    "en": "Read the file and put a formula"
+   },
+   "explanation": {
+    "ar": "values_only بتجيب القيم بس.",
+    "en": "values_only brings only the values."
+   },
+   "code": "from openpyxl import load_workbook\n\nwb = load_workbook(\"scores.xlsx\")\nws = wb[\"Scores\"]\nfor row in ws.iter_rows(min_row=2, values_only=True):\n    print(row)\nws[\"C1\"] = \"Passed\"\nws[\"C2\"] = '=IF(B2>=60,\"yes\",\"no\")'\nwb.save(\"scores.xlsx\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب load_workbook اللي بتفتح ملف موجود.",
+      "en": "We bring load_workbook which opens an existing file."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنفتح ملف scores.xlsx اللي عملناه.",
+      "en": "We open the scores.xlsx file we made."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "wb[\"Scores\"] بتجيب الصفحة باسمها.",
+      "en": "wb[\"Scores\"] gets the page by its name."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "iter_rows بتلف على الصفوف. min_row=2 معناها «ابدأ من الصف 2» عشان نتخطى العناوين. values_only=True بتجيب القيم بس من غير تفاصيل الخلايا.",
+      "en": "iter_rows goes over the rows. min_row=2 means “start from row 2” to skip the headers. values_only=True brings values only, without cell details."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع كل صف كـ tuple زي ('Ali', 90) ثم ('Sara', 95).",
+      "en": "We print each row as a tuple like ('Ali', 90) then ('Sara', 95)."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نكتب عنوان عمود جديد C1.",
+      "en": "Write a new column header C1."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نكتب معادلة Excel كنص يبدأ بـ =: لو B2 أكبر من أو تساوي 60 اكتب yes وإلا no. Excel هيحسبها لما تفتح الملف.",
+      "en": "We write an Excel formula as text starting with =: if B2 is 60 or more write yes otherwise no. Excel will calculate it when you open the file."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "نحفظ الملف بالتعديلات.",
+      "en": "We save the file with the edits."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "فاتورة بخط عريض ومجموع",
+    "en": "An invoice with bold font and a total"
+   },
+   "explanation": {
+    "ar": "Font(bold=True) بتخلّي الكلام عريض.",
+    "en": "Font(bold=True) makes the words bold."
+   },
+   "code": "from openpyxl import Workbook\nfrom openpyxl.styles import Font\n\nwb = Workbook()\nws = wb.active\nws.append([\"Item\", \"Price\"])\nws.append([\"Pen\", 5])\nws.append([\"Book\", 40])\nws[\"A1\"].font = Font(bold=True)\nws[\"B1\"].font = Font(bold=True)\nws[\"B4\"] = \"=SUM(B2:B3)\"\nwb.save(\"prices.xlsx\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نجيب Workbook.",
+      "en": "Bring Workbook."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب Font من أدوات التنسيق styles.",
+      "en": "And bring Font from the styling tools."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "ملف جديد والصفحة الشغّالة.",
+      "en": "A new file and the working page."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "صف العناوين: Item و Price.",
+      "en": "The header row: Item and Price."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "صف قلم بسعر 5.",
+      "en": "A pen row priced 5."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "صف كتاب بسعر 40.",
+      "en": "A book row priced 40."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "نخلّي خط A1 عريض بـ Font(bold=True).",
+      "en": "Make A1's font bold with Font(bold=True)."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "نفس الشيء لـ B1.",
+      "en": "The same for B1."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "في B4 معادلة =SUM(B2:B3) معناها «اجمع الخانات من B2 لـ B3»: 5 + 40 = 45 هتظهر لما تفتح الملف.",
+      "en": "In B4 the formula =SUM(B2:B3) means “add the cells from B2 to B3”: 5 + 40 = 45 will show when you open the file."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "نحفظ الملف باسم prices.xlsx.",
+      "en": "Save the file as prices.xlsx."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "openpyxl بتعمل المعادلة بس ما بتحسبهاش، Excel هو اللي بيحسب.",
+   "en": "openpyxl writes the formula but does not calculate it; Excel does."
+  },
+  {
+   "ar": "لازم تقفل الملف في Excel قبل ما تحفظ عليه من بايثون.",
+   "en": "Close the file in Excel before saving to it from Python."
+  },
+  {
+   "ar": "بتقرا xlsx بس مش xls القديم.",
+   "en": "It reads xlsx only, not the old xls."
+  }
+ ]
+}

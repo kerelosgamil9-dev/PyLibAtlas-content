@@ -1,0 +1,218 @@
+{
+ "id": "sqlite3",
+ "name": "sqlite3",
+ "category": {
+  "ar": "قواعد بيانات",
+  "en": "Databases"
+ },
+ "install": "# built-in, no installation needed\nimport sqlite3",
+ "tagline": {
+  "ar": "قاعدة بيانات كاملة في ملف واحد بدون سيرفر",
+  "en": "A full database in one file, no server"
+ },
+ "overview": {
+  "ar": "sqlite3 بتديك قاعدة بيانات SQL حقيقية محفوظة في ملف واحد. مفيش سيرفر ولا تثبيت، فهي ممتازة للتطبيقات الصغيرة والمتوسطة.",
+  "en": "sqlite3 gives you a real SQL database saved in a single file. No server and no installation, so it suits small and medium apps."
+ },
+ "useCases": [
+  {
+   "ar": "حفظ بيانات تطبيق بشكل منظم",
+   "en": "Storing app data in an organized way"
+  },
+  {
+   "ar": "بحث وترتيب بيانات كتير بسرعة",
+   "en": "Searching and sorting lots of data quickly"
+  },
+  {
+   "ar": "بديل لملفات JSON لما البيانات تكبر",
+   "en": "An alternative to JSON files when data grows"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "إنشاء جدول وإضافة صف",
+    "en": "Create a table and add a row"
+   },
+   "explanation": {
+    "ar": "قاعدة البيانات زي دولاب فيه أدراج. هنفتح الدولاب، نعمل درج للطلاب، نحط ورقة طالب، ونقفل ونحفظ.",
+    "en": "A database is like a cupboard with drawers. We open the cupboard, make a drawer for students, put in a student paper, then close and save."
+   },
+   "code": "import sqlite3\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT, grade INTEGER)\")\ncur.execute(\"INSERT INTO students (name, grade) VALUES (?, ?)\", (\"Ali\", 90))\nconn.commit()\nconn.close()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق sqlite3.",
+      "en": "We open the sqlite3 box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "connect بتفتح الدولاب المحفوظ في ملف school.db، ولو الملف مش موجود بتعمله. conn هو «المفتاح» اللي فاتح.",
+      "en": "connect opens the cupboard stored in the file school.db, and makes the file if missing. conn is the “key” that is open."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "cursor زي إيد صغيرة بنبعت بيها الأوامر للدولاب.",
+      "en": "cursor is like a small hand we send commands to the cupboard with."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "execute بتنفذ أمر. الأمر ده (SQL): اعمل جدول اسمه students لو مش موجود. فيه عمود id (رقم تلقائي لكل طالب)، name (كلام)، grade (رقم صحيح).",
+      "en": "execute runs a command. This command (SQL): make a table named students if missing. It has a column id (an automatic number per student), name (words), grade (a whole number)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "INSERT بتحط ورقة طالب جديدة. علامتين ؟ أماكن محجوزة بتتملا بالترتيب من (\"Ali\", 90). استخدام ؟ بدل لزق الكلام بيحميك من الحيل الشريرة (SQL injection).",
+      "en": "INSERT puts in a new student paper. The two ? are reserved places filled in order from (\"Ali\", 90). Using ? instead of gluing words protects you from evil tricks (SQL injection)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "commit بتحفظ فعلاً. من غيرها الإضافة بتضيع زي كتابة في الرمل.",
+      "en": "commit really saves. Without it the addition is lost like writing in sand."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "close بتقفل الدولاب.",
+      "en": "close shuts the cupboard."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "البحث والتعديل",
+    "en": "Search and update"
+   },
+   "explanation": {
+    "ar": "هنسأل الدولاب: مين درجته 80 فأكتر؟ وهنعدّل درجة واحد.",
+    "en": "We ask the cupboard: who has 80 or more? And we change one grade."
+   },
+   "code": "import sqlite3\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"SELECT name, grade FROM students WHERE grade >= ?\", (80,))\nfor name, grade in cur.fetchall():\n    print(name, grade)\ncur.execute(\"UPDATE students SET grade = grade + 5 WHERE name = ?\", (\"Ali\",))\nconn.commit()\nconn.close()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح sqlite3.",
+      "en": "We open sqlite3."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "بنفتح الدولاب ونجهّز اليد زي قبل كده.",
+      "en": "We open the cupboard and prepare the hand as before."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "SELECT بتسأل: هاتلي الاسم والدرجة للطلاب اللي درجتهم أكبر من أو تساوي القيمة. القيمة (80,) لازم تتكتب بين أقواس مع فاصلة بعد 80، حتى لو قيمة واحدة.",
+      "en": "SELECT asks: bring me the name and grade of students whose grade is greater than or equal to the value. The value (80,) must be in brackets with a comma after 80, even if it is one value."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "fetchall بتجيب كل الإجابات، وfor بتفك كل إجابة في name و grade ونطبعهم: Ali 90.",
+      "en": "fetchall brings all the answers, and for unpacks each into name and grade and prints them: Ali 90."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "UPDATE بتغيّر: درجة اللي اسمه Ali تزيد 5. من غير WHERE كانت هتغيّر كل الطلاب!",
+      "en": "UPDATE changes: the grade of the one named Ali goes up by 5. Without WHERE it would change every student!"
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "commit عشان التعديل يتحفظ.",
+      "en": "commit so the change is saved."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "نقفل.",
+      "en": "Close."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أعلى طالب",
+    "en": "Top student"
+   },
+   "explanation": {
+    "ar": "هنجيب اسم أعلى طالب. with بتحفظ لوحدها.",
+    "en": "We get the name of the top student. with saves by itself."
+   },
+   "code": "import sqlite3\n\nwith sqlite3.connect(\"school.db\") as conn:\n    best = conn.execute(\"SELECT name FROM students ORDER BY grade DESC LIMIT 1\").fetchone()\n    print(best[0] if best else \"no data\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح sqlite3.",
+      "en": "Open sqlite3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "with بتفتح الدولاب وتحفظ لوحدها لما نخلص من غير خطأ. تنبيه: ما بتقفلش الدولاب.",
+      "en": "with opens the cupboard and saves by itself when we finish without error. Warning: it does not close the cupboard."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "execute بتنفذ مباشرة. ORDER BY grade DESC بترتّب من الأعلى درجة، و LIMIT 1 بتجيب واحد بس. fetchone بتجيب أول إجابة أو None لو مفيش.",
+      "en": "execute runs directly. ORDER BY grade DESC arranges from the highest grade, and LIMIT 1 brings only one. fetchone gets the first answer or None if there is none."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "best[0] أول حاجة في الإجابة (الاسم). بنطبعه لو best موجود وإلا نطبع no data. الشكل A if شرط else B بيختار بين اتنين.",
+      "en": "best[0] is the first thing in the answer (the name). We print it if best exists, otherwise print no data. The form A if condition else B chooses between two."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "من غير commit التعديلات بتضيع.",
+   "en": "Without commit your changes are lost."
+  },
+  {
+   "ar": "ما تركّبش القيم في جملة SQL بـ f-string؛ استخدم علامة ؟ دايماً.",
+   "en": "Never build SQL with f-strings; always use the ? sign."
+  },
+  {
+   "ar": "with مع sqlite3 بتحفظ بس مبتقفلش الاتصال.",
+   "en": "with and sqlite3 commits but does not close the connection."
+  },
+  {
+   "ar": "قيمة واحدة لازم تتكتب بفاصلة: (80,)",
+   "en": "A single value needs a comma: (80,)"
+  }
+ ]
+}

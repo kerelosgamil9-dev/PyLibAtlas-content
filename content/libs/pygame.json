@@ -1,0 +1,526 @@
+{
+ "id": "pygame",
+ "name": "pygame",
+ "category": {
+  "ar": "ألعاب ورسوميات",
+  "en": "Games & graphics"
+ },
+ "install": "pip install pygame",
+ "tagline": {
+  "ar": "صناعة ألعاب ثنائية الأبعاد برسوم وصوت وتحكم",
+  "en": "Make 2D games with graphics, sound and controls"
+ },
+ "overview": {
+  "ar": "pygame مكتبة لصناعة الألعاب ثنائية الأبعاد: رسم أشكال وصور، التقاط ضغط المفاتيح والماوس، تشغيل الصوت، وكشف التصادم. فكرتها الأساسية حلقة لعبة تتكرر 60 مرة في الثانية: تقرأ الأحداث ثم تحدّث الحالة ثم ترسم.",
+  "en": "pygame is a library for 2D games: drawing shapes and images, reading keys and mouse, playing sound and detecting collisions. Its core idea is a game loop running about 60 times a second: read events, update state, then draw."
+ },
+ "useCases": [
+  {
+   "ar": "ألعاب أركيد وبلاتفورمر بسيطة",
+   "en": "Simple arcade and platformer games"
+  },
+  {
+   "ar": "محاكاة ورسوم تفاعلية",
+   "en": "Simulations and interactive graphics"
+  },
+  {
+   "ar": "تعلم البرمجة بصناعة الألعاب",
+   "en": "Learning programming by making games"
+  },
+  {
+   "ar": "نماذج أولية لأفكار ألعاب",
+   "en": "Prototyping game ideas"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نافذة وحلقة اللعبة",
+    "en": "Window and game loop"
+   },
+   "explanation": {
+    "ar": "اللعبة زي فيلم: بيتعرض 60 صورة في الثانية. كل صورة: شوف الأحداث، ارسم، اعرض.",
+    "en": "A game is like a movie: 60 pictures are shown every second. Each picture: check events, draw, show."
+   },
+   "code": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((640, 480))\npygame.display.set_caption(\"My Game\")\nclock = pygame.time.Clock()\nrunning = True\n\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    screen.fill((30, 30, 40))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح صندوق pygame.",
+      "en": "We open the pygame box."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "init بتشغّل كل أجزاء المكتبة: الشاشة والصوت والخطوط. لازم الأول.",
+      "en": "init starts all parts of the library: screen, sound and fonts. Needed first."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "set_mode بتفتح نافذة اللعبة 640 عرض و480 طول بالبكسل، وبترجّع «ورقة الرسم» اللي نسمّيها screen. القوسين المزدوجين لأن الرقمين مع بعض في أقواس واحدة.",
+      "en": "set_mode opens the game window 640 wide and 480 tall in pixels and returns the “drawing paper” we call screen. Double brackets because the two numbers are together in one bracket."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "set_caption بتكتب اسم النافذة.",
+      "en": "set_caption writes the window's name."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "Clock ساعة بنضبط بيها سرعة اللعبة.",
+      "en": "Clock is a clock to set the game's speed."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "running = True صندوق بيقول «اللعبة شغالة». لما نخليه False اللفة تقف.",
+      "en": "running = True is a box saying “the game is running”. When we make it False the loop stops."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "while running حلقة اللعبة: بتلف طول ما اللعبة شغالة. كل لفة اسمها إطار.",
+      "en": "while running is the game loop: it turns while the game runs. Each turn is called a frame."
+     }
+    },
+    {
+     "lines": "10-12",
+     "text": {
+      "ar": "event.get بتجيب كل اللي عمله اللاعب (ضغط، ماوس، قفل). لو قفل النافذة (QUIT) بنخلّي running False فاللعبة تقف. من غيرها النافذة تتجمّد.",
+      "en": "event.get brings everything the player did (press, mouse, close). If he closed the window (QUIT) we make running False so the game stops. Without it the window freezes."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "fill بتدهن الشاشة بلون. اللون 3 أرقام (أحمر، أخضر، أزرق) كل واحد من 0 لـ 255. هنا لون غامق.",
+      "en": "fill paints the screen a color. A color is 3 numbers (red, green, blue), each from 0 to 255. Here a dark color."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "flip بتعرض الرسمة. من غيرها مش هتشوف حاجة.",
+      "en": "flip shows the drawing. Without it you see nothing."
+     }
+    },
+    {
+     "lines": "15",
+     "text": {
+      "ar": "tick(60) بتخلّي اللعبة ما تزيدش عن 60 إطار في الثانية. من غيرها بتجري بأقصى سرعة.",
+      "en": "tick(60) keeps the game from going above 60 frames per second. Without it it runs at full speed."
+     }
+    },
+    {
+     "lines": "17",
+     "text": {
+      "ar": "quit بتقفل المكتبة.",
+      "en": "quit closes the library."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الرسم والتحكم بالمفاتيح",
+    "en": "Drawing and keyboard control"
+   },
+   "explanation": {
+    "ar": "هنحرّك مربع بالأسهم. بنتعلم المستطيل، وقراءة الأزرار المضغوطة، ومنع الخروج برة الشاشة.",
+    "en": "We move a square with arrows. We learn the rectangle, reading pressed keys and keeping inside the screen."
+   },
+   "code": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((640, 480))\nclock = pygame.time.Clock()\nplayer = pygame.Rect(300, 220, 40, 40)\nspeed = 5\nrunning = True\n\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    keys = pygame.key.get_pressed()\n    if keys[pygame.K_LEFT]:\n        player.x -= speed\n    if keys[pygame.K_RIGHT]:\n        player.x += speed\n    if keys[pygame.K_UP]:\n        player.y -= speed\n    if keys[pygame.K_DOWN]:\n        player.y += speed\n    player.clamp_ip(screen.get_rect())\n    screen.fill((20, 20, 30))\n    pygame.draw.rect(screen, (80, 200, 120), player)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح pygame.",
+      "en": "Open pygame."
+     }
+    },
+    {
+     "lines": "3-5",
+     "text": {
+      "ar": "نجهّز المكتبة والنافذة والساعة زي قبل كده.",
+      "en": "Set up the library, window and clock as before."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "Rect(300, 220, 40, 40) مستطيل: بعد من الشمال، بعد من فوق، عرض، طول. النقطة (0,0) أعلى الشمال، و y بتزيد لتحت.",
+      "en": "Rect(300, 220, 40, 40) is a rectangle: distance from the left, from the top, width, height. The point (0,0) is the top left, and y grows downward."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "speed = 5 كام بكسل بيتحرك المربع كل إطار.",
+      "en": "speed = 5 is how many pixels the square moves each frame."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "اللعبة شغالة.",
+      "en": "The game is running."
+     }
+    },
+    {
+     "lines": "10-13",
+     "text": {
+      "ar": "حلقة اللعبة وقفل النافذة.",
+      "en": "The game loop and closing the window."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "get_pressed بتقولك أنهي أزرار مضغوطة دلوقتي.",
+      "en": "get_pressed tells you which keys are pressed now."
+     }
+    },
+    {
+     "lines": "15-16",
+     "text": {
+      "ar": "لو سهم الشمال مضغوط ننقص x فالمربع يمشي شمال.",
+      "en": "If the left arrow is pressed we subtract from x so the square goes left."
+     }
+    },
+    {
+     "lines": "17-18",
+     "text": {
+      "ar": "سهم اليمين: نزوّد x.",
+      "en": "Right arrow: we add to x."
+     }
+    },
+    {
+     "lines": "19-20",
+     "text": {
+      "ar": "سهم فوق: ننقص y لأن y بتقل لما نطلع.",
+      "en": "Up arrow: we subtract from y because y gets smaller as we go up."
+     }
+    },
+    {
+     "lines": "21-22",
+     "text": {
+      "ar": "سهم تحت: نزوّد y.",
+      "en": "Down arrow: we add to y."
+     }
+    },
+    {
+     "lines": "23",
+     "text": {
+      "ar": "clamp_ip بتحبس المربع جوه الشاشة فمايخرجش.",
+      "en": "clamp_ip traps the square inside the screen so it never leaves."
+     }
+    },
+    {
+     "lines": "24-26",
+     "text": {
+      "ar": "ندهن الشاشة، نرسم المربع الأخضر بـ draw.rect، ونعرض بـ flip. الترتيب مهم: ارسم ثم اعرض.",
+      "en": "We paint the screen, draw the green square with draw.rect and show with flip. Order matters: draw then show."
+     }
+    },
+    {
+     "lines": "27",
+     "text": {
+      "ar": "60 إطار في الثانية.",
+      "en": "60 frames per second."
+     }
+    },
+    {
+     "lines": "29",
+     "text": {
+      "ar": "نقفل.",
+      "en": "Close."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "عرض النصوص",
+    "en": "Rendering text"
+   },
+   "explanation": {
+    "ar": "نكتب كلام على الشاشة. الخط يتجهّز مرة، والكلام يتحوّل صورة ويتحط كل إطار.",
+    "en": "Write words on the screen. The font is prepared once, and the words become a picture placed each frame."
+   },
+   "code": "font = pygame.font.Font(None, 36)          # before the loop\ntext = font.render(\"Score: 0\", True, (255, 255, 255))   # inside the loop\nscreen.blit(text, (10, 10))                # before display.flip()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "Font(None, 36) بتجهّز خط حجمه 36 (None معناها الخط العادي). بنعملها قبل الحلقة مرة لأنها تقيلة. الكلام بعد # تعليق ما بيشتغلش.",
+      "en": "Font(None, 36) prepares a font of size 36 (None means the normal font). We do it once before the loop because it is heavy. Words after # are a comment and do not run."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "render بتحوّل الكلام صورة. True معناها حواف ناعمة، و(255,255,255) لون أبيض.",
+      "en": "render turns the words into a picture. True means smooth edges and (255,255,255) is white."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "blit بتلزق الصورة على الشاشة في (10, 10) قرب أعلى الشمال، قبل flip.",
+      "en": "blit sticks the picture on the screen at (10, 10) near the top left, before flip."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "لعبة جمع العملات",
+    "en": "Coin catcher game"
+   },
+   "explanation": {
+    "ar": "لعبة صغيرة: لاعب يتحرك يمين وشمال ويلقط عملة نازلة، وكل لقطة نقطة.",
+    "en": "A small game: a player moves left and right and catches a falling coin, each catch a point."
+   },
+   "code": "import pygame, random\n\npygame.init()\nscreen = pygame.display.set_mode((640, 480))\nclock = pygame.time.Clock()\nfont = pygame.font.Font(None, 36)\nplayer = pygame.Rect(300, 420, 60, 30)\ncoin = pygame.Rect(random.randint(0, 610), 0, 30, 30)\nscore = 0\nrunning = True\n\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    keys = pygame.key.get_pressed()\n    player.x += (keys[pygame.K_RIGHT] - keys[pygame.K_LEFT]) * 7\n    player.clamp_ip(screen.get_rect())\n    coin.y += 5\n    if coin.colliderect(player):\n        score += 1\n        coin.update(random.randint(0, 610), 0, 30, 30)\n    elif coin.top > 480:\n        coin.update(random.randint(0, 610), 0, 30, 30)\n    screen.fill((15, 15, 25))\n    pygame.draw.rect(screen, (90, 160, 255), player)\n    pygame.draw.ellipse(screen, (255, 200, 40), coin)\n    screen.blit(font.render(f\"Score: {score}\", True, (255, 255, 255)), (10, 10))\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "pygame و random (لمكان العملة بالحظ).",
+      "en": "pygame and random (for the coin's place by luck)."
+     }
+    },
+    {
+     "lines": "3-6",
+     "text": {
+      "ar": "نجهّز المكتبة والنافذة والساعة والخط.",
+      "en": "Set up the library, window, clock and font."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "اللاعب مستطيل 60 عرض و30 طول قرب الأرض.",
+      "en": "The player is a rectangle 60 wide and 30 tall near the ground."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "العملة مربع 30، بتبدأ من فوق خالص y=0 وx بالحظ من 0 لـ610 (610+30 = 640 فمتخرجش برة).",
+      "en": "The coin is a 30 square starting at the very top y=0 with x by luck from 0 to 610 (610+30 = 640 so it stays inside)."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "score = 0 النقاط من صفر.",
+      "en": "score = 0 points from zero."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "اللعبة شغالة.",
+      "en": "The game is running."
+     }
+    },
+    {
+     "lines": "12-15",
+     "text": {
+      "ar": "حلقة اللعبة وقفل النافذة.",
+      "en": "The game loop and closing the window."
+     }
+    },
+    {
+     "lines": "16-18",
+     "text": {
+      "ar": "RIGHT ناقص LEFT بيدّي 1 لو يمين، -1 لو شمال، 0 لو الاتنين أو ولا واحد. نضربه في 7 (السرعة) ونزوّده على x. clamp تمنع الخروج.",
+      "en": "RIGHT minus LEFT gives 1 if right, -1 if left, 0 if both or neither. We multiply by 7 (speed) and add to x. clamp prevents leaving."
+     }
+    },
+    {
+     "lines": "19",
+     "text": {
+      "ar": "العملة بتنزل 5 بكسل كل إطار.",
+      "en": "The coin falls 5 pixels every frame."
+     }
+    },
+    {
+     "lines": "20-22",
+     "text": {
+      "ar": "colliderect بتسأل: المستطيلين لمسوا بعض؟ لو أيوه نقطة جديدة، و update بتحط العملة من فوق في مكان جديد.",
+      "en": "colliderect asks: did the two rectangles touch? If yes a new point, and update puts the coin at the top in a new place."
+     }
+    },
+    {
+     "lines": "23-24",
+     "text": {
+      "ar": "elif معناها «ولو لأ لكن...»: لو العملة نزلت تحت الشاشة من غير ما تتلقط نعيدها من فوق.",
+      "en": "elif means “and if not, but...”: if the coin fell below the screen without being caught we put it back at the top."
+     }
+    },
+    {
+     "lines": "25-28",
+     "text": {
+      "ar": "ندهن الشاشة، نرسم اللاعب أزرق والعملة دهبي بيضاوي، ونكتب النقاط فوق شمال بـ blit.",
+      "en": "Paint the screen, draw the player blue and the coin a golden oval, and write the score at the top left with blit."
+     }
+    },
+    {
+     "lines": "29-30",
+     "text": {
+      "ar": "نعرض ونثبّت 60 إطار.",
+      "en": "Show and keep 60 frames."
+     }
+    },
+    {
+     "lines": "32",
+     "text": {
+      "ar": "نقفل.",
+      "en": "Close."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "كرة مرتدة",
+    "en": "Bouncing ball"
+   },
+   "explanation": {
+    "ar": "كرة بتخبط في حيطان الشاشة وترجع. لما تلمس حافة نعكس اتجاهها.",
+    "en": "A ball bouncing off the screen walls. When it touches an edge we flip its direction."
+   },
+   "code": "import pygame\n\npygame.init()\nscreen = pygame.display.set_mode((640, 480))\nclock = pygame.time.Clock()\nx, y = 320, 240\nvx, vy = 4, 3\nr = 20\nrunning = True\n\nwhile running:\n    for event in pygame.event.get():\n        if event.type == pygame.QUIT:\n            running = False\n    x += vx\n    y += vy\n    if x - r < 0 or x + r > 640:\n        vx = -vx\n    if y - r < 0 or y + r > 480:\n        vy = -vy\n    screen.fill((10, 10, 20))\n    pygame.draw.circle(screen, (255, 90, 90), (x, y), r)\n    pygame.display.flip()\n    clock.tick(60)\n\npygame.quit()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح pygame.",
+      "en": "Open pygame."
+     }
+    },
+    {
+     "lines": "3-5",
+     "text": {
+      "ar": "نجهّز المكتبة والنافذة والساعة.",
+      "en": "Set up the library, window and clock."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "x, y = 320, 240 بتحط قيمتين في سطر: مكان الكرة في نص الشاشة.",
+      "en": "x, y = 320, 240 puts two values in one line: the ball's place in the middle of the screen."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "vx, vy = 4, 3 سرعة الكرة: 4 بكسل أفقي و3 رأسي كل إطار.",
+      "en": "vx, vy = 4, 3 the ball's speed: 4 pixels horizontal and 3 vertical each frame."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "r = 20 نصف قطر الكرة.",
+      "en": "r = 20 the ball's radius."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "اللعبة شغالة.",
+      "en": "The game is running."
+     }
+    },
+    {
+     "lines": "11-14",
+     "text": {
+      "ar": "حلقة اللعبة وقفل النافذة.",
+      "en": "The game loop and closing the window."
+     }
+    },
+    {
+     "lines": "15-16",
+     "text": {
+      "ar": "نحرّك الكرة: نزوّد x بالسرعة الأفقية و y بالرأسية.",
+      "en": "Move the ball: add the horizontal speed to x and the vertical to y."
+     }
+    },
+    {
+     "lines": "17-18",
+     "text": {
+      "ar": "لو حافة الكرة الشمال (x - r) نزلت تحت 0 أو اليمين (x + r) عدّت 640 نعكس vx بإشارة ناقص فتمشي عكس الاتجاه.",
+      "en": "If the ball's left edge (x - r) goes below 0 or the right (x + r) passes 640 we flip vx with a minus sign so it goes the opposite way."
+     }
+    },
+    {
+     "lines": "19-20",
+     "text": {
+      "ar": "نفس الفكرة فوق وتحت (480) بعكس vy.",
+      "en": "The same idea top and bottom (480) by flipping vy."
+     }
+    },
+    {
+     "lines": "21-24",
+     "text": {
+      "ar": "ندهن الشاشة، نرسم دايرة بـ draw.circle(الشاشة، اللون، (x, y)، نصف القطر)، نعرض ونثبّت 60 إطار.",
+      "en": "Paint the screen, draw a circle with draw.circle(screen, color, (x, y), radius), show and keep 60 frames."
+     }
+    },
+    {
+     "lines": "26",
+     "text": {
+      "ar": "نقفل.",
+      "en": "Close."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "بدون حلقة أحداث (event.get) تتجمد النافذة وتظهر أنها لا تستجيب.",
+   "en": "Without an event loop (event.get) the window freezes as not responding."
+  },
+  {
+   "ar": "نسيان display.flip أو update يعني أن شيئاً لا يظهر.",
+   "en": "Forgetting display.flip or update means nothing shows."
+  },
+  {
+   "ar": "بدون clock.tick تعمل اللعبة بسرعة جنونية وتستهلك المعالج بالكامل.",
+   "en": "Without clock.tick the game runs wildly fast and eats the CPU."
+  },
+  {
+   "ar": "حمّل الصور والخطوط والأصوات مرة واحدة قبل الحلقة لا داخلها.",
+   "en": "Load images, fonts and sounds once before the loop, not inside it."
+  },
+  {
+   "ar": "pygame-ce نسخة مجتمعية نشطة؛ لا تثبّت النسختين معاً.",
+   "en": "pygame-ce is an actively maintained community fork; do not install both together."
+  },
+  {
+   "ar": "لا تعمل مباشرة على أندرويد؛ للموبايل استخدم Kivy أو أدوات تحويل مخصصة.",
+   "en": "It does not run on Android directly; for mobile use Kivy or dedicated tooling."
+  },
+  {
+   "ar": "النص العربي يحتاج خطاً عربياً وتشكيل الحروف (arabic-reshaper وpython-bidi).",
+   "en": "Arabic text needs an Arabic font plus shaping (arabic-reshaper and python-bidi)."
+  }
+ ]
+}

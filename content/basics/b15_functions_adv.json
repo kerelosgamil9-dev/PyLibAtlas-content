@@ -1,0 +1,257 @@
+{
+ "id": "b15_functions_adv",
+ "number": 15,
+ "title": {
+  "ar": "دوال متقدمة",
+  "en": "More about functions"
+ },
+ "name": "دوال متقدمة",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "قيم افتراضية، عدد مفتوح من المدخلات، lambda، والنطاق",
+  "en": "Default values, open number of inputs, lambda and scope"
+ },
+ "overview": {
+  "ar": "بنتعلم نخلّي الدالة مرنة: مدخل ليه قيمة جاهزة، أو دالة بتقبل أي عدد من المدخلات (*args) أو مدخلات بأسماء (**kwargs). وlambda دالة صغيرة من سطر واحد. وكمان نفهم النطاق (scope): المتغير اللي جوه الدالة بيعيش جواها بس.",
+  "en": "We learn to make a function flexible: an input with a ready value, or a function accepting any number of inputs (*args) or named inputs (**kwargs). And lambda is a small one-line function. We also understand scope: a variable inside a function lives only inside it."
+ },
+ "useCases": [
+  {
+   "ar": "دوال مرنة",
+   "en": "Flexible functions"
+  },
+  {
+   "ar": "دوال صغيرة سريعة",
+   "en": "Small quick functions"
+  },
+  {
+   "ar": "تجنب لخبطة المتغيرات",
+   "en": "Avoiding variable mix-ups"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "قيمة افتراضية",
+    "en": "A default value"
+   },
+   "explanation": {
+    "ar": "greeting=\"Hello\" جاهزة.",
+    "en": "greeting=\"Hello\" is ready."
+   },
+   "code": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ali\"))\nprint(greet(\"Sara\", \"Hi\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "greeting=\"Hello\" معناها لو ما قلتش قيمة، استخدم Hello. المدخل ده اختياري.",
+      "en": "greeting=\"Hello\" means if you give no value use Hello. This input is optional."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بترجّع جملة فيها التحية والاسم.",
+      "en": "It returns a sentence with the greeting and name."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "greet(\"Ali\") من غير تحية فبتستخدم الجاهزة: Hello, Ali!",
+      "en": "greet(\"Ali\") with no greeting uses the ready one: Hello, Ali!"
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "greet(\"Sara\", \"Hi\") بنغيّر التحية: Hi, Sara!",
+      "en": "greet(\"Sara\", \"Hi\") we change the greeting: Hi, Sara!"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "*args و **kwargs",
+    "en": "*args and **kwargs"
+   },
+   "explanation": {
+    "ar": "النجمة بتجمّع المدخلات.",
+    "en": "The star gathers inputs."
+   },
+   "code": "def total(*numbers):\n    return sum(numbers)\n\ndef info(**details):\n    return details\n\nprint(total(1, 2, 3))\nprint(info(name=\"Ali\", age=12))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "*numbers بتجمّع أي عدد من المدخلات في tuple، فـ sum بتجمعهم كلهم.",
+      "en": "*numbers gathers any number of inputs into a tuple, so sum adds them all."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "**details بتجمّع المدخلات اللي ليها أسماء في قاموس وترجّعه.",
+      "en": "**details gathers named inputs into a dictionary and returns it."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "total(1, 2, 3) بتطبع 6.",
+      "en": "total(1, 2, 3) prints 6."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "info بتطبع {'name': 'Ali', 'age': 12}.",
+      "en": "info prints {'name': 'Ali', 'age': 12}."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "lambda والنطاق",
+    "en": "lambda and scope"
+   },
+   "explanation": {
+    "ar": "متغير جوه الدالة غير اللي برة.",
+    "en": "A variable inside a function differs from the one outside."
+   },
+   "code": "double = lambda x: x * 2\nprint(double(4))\nprint(list(map(lambda n: n + 1, [1, 2, 3])))\nx = 10\ndef change():\n    x = 99\n    return x\nprint(change(), x)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "lambda دالة صغيرة من سطر: x هو المدخل و x * 2 هو الناتج. بنحطها في علبة double.",
+      "en": "lambda is a small one-line function: x is the input and x * 2 is the result. We put it in the box double."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "double(4) بتطبع 8.",
+      "en": "double(4) prints 8."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "map بتطبّق دالة على كل عنصر في قايمة، و list بتحوّل الناتج قايمة: [2, 3, 4].",
+      "en": "map applies a function to every item in a list, and list turns the result into a list: [2, 3, 4]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "x برة الدالة قيمته 10.",
+      "en": "x outside the function is 10."
+     }
+    },
+    {
+     "lines": "5-7",
+     "text": {
+      "ar": "جوه الدالة x = 99 بتعمل متغير جديد خاص بالدالة بس، مش بتغيّر الـ x اللي برة.",
+      "en": "Inside the function x = 99 makes a new variable belonging to the function only; it does not change the x outside."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بتطبع 99 10: الـ x اللي برة فضل 10.",
+      "en": "It prints 99 10: the x outside stayed 10."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "آلة حاسبة بسيطة",
+    "en": "A simple calculator"
+   },
+   "explanation": {
+    "ar": "دالة فيها أكتر من اختيار.",
+    "en": "A function with more than one choice."
+   },
+   "code": "def calc(a, b, op=\"+\"):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    return \"unknown\"\n\nprint(calc(6, 3))\nprint(calc(6, 3, \"*\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "دالة بتاخد رقمين وعملية، والعملية الجاهزة هي +.",
+      "en": "A function taking two numbers and an operation; the ready operation is +."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "لو العملية + نجمع ونرجّع الناتج (return بتوقف الدالة).",
+      "en": "If the operation is + we add and return the result (return ends the function)."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "لو - نطرح.",
+      "en": "If - we subtract."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "لو * نضرب.",
+      "en": "If * we multiply."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "لو ما طابقش أي واحدة نرجّع كلمة unknown.",
+      "en": "If it matched none we return the word unknown."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "calc(6, 3) بتجمع: 9.",
+      "en": "calc(6, 3) adds: 9."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "calc(6, 3, \"*\") بتضرب: 18.",
+      "en": "calc(6, 3, \"*\") multiplies: 18."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "القيمة الافتراضية بتتعمل مرة واحدة؛ ما تحطش قايمة فاضية [] كقيمة افتراضية.",
+   "en": "A default value is made once; do not use an empty list [] as a default."
+  },
+  {
+   "ar": "*args لازم يتكتب قبل المدخلات اللي ليها أسماء.",
+   "en": "*args must be written before named inputs."
+  },
+  {
+   "ar": "lambda للحاجات البسيطة بس، لو كبرت اكتب def.",
+   "en": "lambda is for simple things only; if it grows write def."
+  },
+  {
+   "ar": "لو عايز تغيّر متغير برة الدالة استخدم global (بحذر) أو رجّع القيمة.",
+   "en": "If you want to change an outside variable use global (carefully) or return the value."
+  }
+ ]
+}

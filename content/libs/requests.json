@@ -1,0 +1,267 @@
+{
+ "id": "requests",
+ "name": "requests",
+ "category": {
+  "ar": "الويب والشبكات",
+  "en": "Web & networking"
+ },
+ "install": "pip install requests",
+ "tagline": {
+  "ar": "إرسال طلبات HTTP وجلب بيانات الويب بسهولة",
+  "en": "Send HTTP requests and fetch web data easily"
+ },
+ "overview": {
+  "ar": "requests أسهل طريقة في بايثون للتحدث مع الإنترنت: جلب صفحات وواجهات API وإرسال بيانات وتحميل ملفات. تتولى عنك ترميز الروابط والرؤوس وفك JSON.",
+  "en": "requests is the easiest way in Python to talk to the internet: fetch pages and APIs, send data and download files. It handles URL encoding, headers and JSON decoding for you."
+ },
+ "useCases": [
+  {
+   "ar": "استهلاك واجهات REST API",
+   "en": "Consuming REST APIs"
+  },
+  {
+   "ar": "جلب بيانات الطقس والأسعار والأخبار",
+   "en": "Fetching weather, prices and news"
+  },
+  {
+   "ar": "إرسال نماذج وبيانات JSON",
+   "en": "Submitting forms and JSON data"
+  },
+  {
+   "ar": "تحميل الملفات من الويب",
+   "en": "Downloading files from the web"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "طلب GET",
+    "en": "A GET request"
+   },
+   "explanation": {
+    "ar": "requests زي ساعي بريد: بيروح للموقع، يطلب منه الصفحة، ويرجعلك الرد.",
+    "en": "requests is like a postman: he goes to the site, asks for the page and brings you the reply."
+   },
+   "code": "import requests\n\nr = requests.get(\"https://api.github.com\", timeout=10)\nprint(r.status_code)\nprint(r.headers[\"content-type\"])\ndata = r.json()\nprint(type(data))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح requests. لازم تتثبّت: pip install requests.",
+      "en": "We open requests. It must be installed: pip install requests."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "get بتبعت الساعي يطلب الصفحة. timeout=10 معناها لو الموقع ما ردّش في 10 ثواني ارجع واشتكي، ما تستناش للأبد. الرد بيتحط في r.",
+      "en": "get sends the postman to ask for the page. timeout=10 means if the site does not reply in 10 seconds come back and complain, do not wait forever. The reply goes into r."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "status_code رقم حالة الرد: 200 يعني تمام، 404 الصفحة مش موجودة، 500 السيرفر تعبان.",
+      "en": "status_code is the reply's status number: 200 means fine, 404 page not found, 500 the server is in trouble."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "headers معلومات إضافية عن الرد، زي ظرف الجواب. \"content-type\" بيقول نوع المحتوى.",
+      "en": "headers are extra info about the reply, like the envelope. \"content-type\" tells the content type."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "json() بتحوّل كلام الرد (لو JSON) لدفتر بايثون جاهز. لو الرد مش JSON هتزعل.",
+      "en": "json() turns the reply's words (if JSON) into a ready Python notebook. If the reply is not JSON it gets upset."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "type بتقولنا نوعه: <class 'dict'> يعني دفتر.",
+      "en": "type tells its kind: <class 'dict'> meaning a notebook."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "المعاملات والرؤوس وPOST",
+    "en": "Params, headers and POST"
+   },
+   "explanation": {
+    "ar": "ممكن نبعت مع الساعي ورقة بيانات: معاملات في الرابط، وبيانات JSON في طلب POST.",
+    "en": "We can send the postman with a data sheet: parameters in the link and JSON data in a POST request."
+   },
+   "code": "import requests\n\nr = requests.get(\n    \"https://httpbin.org/get\",\n    params={\"q\": \"python\"},\n    headers={\"User-Agent\": \"PyLibAtlas\"},\n    timeout=10,\n)\nprint(r.url)\nr2 = requests.post(\"https://httpbin.org/post\", json={\"name\": \"Ali\"}, timeout=10)\nprint(r2.json()[\"json\"])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح requests.",
+      "en": "We open requests."
+     }
+    },
+    {
+     "lines": "3-8",
+     "text": {
+      "ar": "طلب get مكتوب على أسطر عشان القراءة. params={\"q\": \"python\"} بتتلزق في الرابط كـ ?q=python لوحدها. headers بتعرّف الموقع بنفسك (User-Agent). timeout الانتظار. والسطر الأخير القوس اللي بيقفل.",
+      "en": "A get request written over lines for readability. params={\"q\": \"python\"} gets glued to the link as ?q=python by itself. headers introduce yourself to the site (User-Agent). timeout is the waiting. And the last line is the closing bracket."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "r.url بيطبع الرابط النهائي اللي اتبعت فعلاً، وفيه ?q=python.",
+      "en": "r.url prints the final link actually sent, with ?q=python."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "post بتبعت بيانات للموقع. json={...} بتحوّل الدفتر JSON وتحطه في الطلب وتظبط النوع لوحدها.",
+      "en": "post sends data to the site. json={...} turns the notebook into JSON, puts it in the request and sets the type by itself."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "الموقع بيرد بنفس البيانات اللي استلمها، فبنقرا r2.json() ونجيب منها \"json\": {'name': 'Ali'}.",
+      "en": "The site replies with the same data it received, so we read r2.json() and take \"json\" from it: {'name': 'Ali'}."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "معالجة الأخطاء",
+    "en": "Error handling"
+   },
+   "explanation": {
+    "ar": "الأخطاء بتحصل: الموقع بطيء، أو الصفحة مش موجودة، أو مفيش إنترنت. بنعلّم البرنامج يتصرف.",
+    "en": "Errors happen: the site is slow, the page is missing or there is no internet. We teach the program to cope."
+   },
+   "code": "import requests\n\ntry:\n    r = requests.get(\"https://httpbin.org/status/404\", timeout=5)\n    r.raise_for_status()\nexcept requests.exceptions.Timeout:\n    print(\"Timed out\")\nexcept requests.exceptions.HTTPError as e:\n    print(\"HTTP error:\", e)\nexcept requests.exceptions.RequestException as e:\n    print(\"Request failed:\", e)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح requests.",
+      "en": "We open requests."
+     }
+    },
+    {
+     "lines": "3-5",
+     "text": {
+      "ar": "try معناها «جرّب». بنطلب صفحة بتدّي 404. raise_for_status بتحوّل أي رد فيه مشكلة لخطأ حقيقي، لأن requests لوحدها ما بتزعلش لما الرد 404.",
+      "en": "try means “try”. We ask for a page that gives 404. raise_for_status turns any reply with a problem into a real error, because requests alone does not complain on a 404 reply."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "Timeout: لو الموقع أخد أكتر من 5 ثواني.",
+      "en": "Timeout: if the site took more than 5 seconds."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "HTTPError: لو الموقع رد بمشكلة زي 404، و e فيها التفاصيل.",
+      "en": "HTTPError: if the site replied with a problem like 404, and e holds the details."
+     }
+    },
+    {
+     "lines": "10-11",
+     "text": {
+      "ar": "RequestException أب كل أخطاء المكتبة (زي مفيش إنترنت)، فبنحطه آخر حاجة عشان يمسك اللي فاضل.",
+      "en": "RequestException is the father of all library errors (like no internet), so we put it last to catch what remains."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جلب JSON وحفظه",
+    "en": "Fetch JSON and save it"
+   },
+   "explanation": {
+    "ar": "نجيب مهمة من الإنترنت ونحفظها في ملف.",
+    "en": "Fetch a task from the internet and save it in a file."
+   },
+   "code": "import json\nimport requests\n\nr = requests.get(\"https://jsonplaceholder.typicode.com/todos/1\", timeout=10)\nr.raise_for_status()\ntodo = r.json()\nprint(todo[\"title\"])\nwith open(\"todo.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(todo, f, ensure_ascii=False, indent=2)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "بنفتح json و requests.",
+      "en": "We open json and requests."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نطلب المهمة رقم 1 من موقع للتجريب.",
+      "en": "Ask for task number 1 from a test site."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نتأكد إن مفيش مشكلة في الرد.",
+      "en": "Make sure the reply has no problem."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "json() بتحوّل الرد دفتر نحطه في todo.",
+      "en": "json() turns the reply into a notebook we put in todo."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نطبع عنوان المهمة.",
+      "en": "Print the task's title."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "نفتح ملف todo.json للكتابة ونحفظ فيه الدفتر بـ dump (ensure_ascii=False للعربي، indent=2 للترتيب).",
+      "en": "Open todo.json for writing and save the notebook in it with dump (ensure_ascii=False for Arabic, indent=2 for neatness)."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "بدون timeout قد يعلق البرنامج للأبد.",
+   "en": "Without timeout your program can hang forever."
+  },
+  {
+   "ar": "404 و500 لا ترفع خطأ تلقائياً؛ استدعِ raise_for_status().",
+   "en": "404 and 500 do not raise automatically; call raise_for_status()."
+  },
+  {
+   "ar": "json() تفشل إن لم يكن الرد JSON؛ افحص status_code أولاً.",
+   "en": "json() fails if the reply is not JSON; check status_code first."
+  },
+  {
+   "ar": "لطلبات كثيرة لنفس الموقع استخدم requests.Session لسرعة أعلى.",
+   "en": "For many calls to one site use requests.Session for speed."
+  },
+  {
+   "ar": "في تطبيقات أندرويد بـ Kivy أضف requests وcertifi إلى requirements.",
+   "en": "In Kivy Android apps add requests and certifi to requirements."
+  }
+ ]
+}

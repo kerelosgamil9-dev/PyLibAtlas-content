@@ -1,0 +1,263 @@
+{
+ "id": "dataclasses",
+ "name": "dataclasses",
+ "category": {
+  "ar": "هياكل بيانات",
+  "en": "Data structures"
+ },
+ "install": "# built-in, no installation needed\nimport dataclasses",
+ "tagline": {
+  "ar": "كلاسات بيانات جاهزة بسطرين بدل صفحة كود",
+  "en": "Ready data classes in two lines instead of a page of code"
+ },
+ "overview": {
+  "ar": "dataclasses زي نموذج بطاقة فاضية: بتكتب أسماء الخانات (الاسم، الدرجة)، وبايثون تعمل لك بنفسها كل الشغل: الطباعة والمقارنة وتعبئة البيانات.",
+  "en": "dataclasses is like an empty card form: you write the field names (name, grade), and Python does all the work itself: printing, comparing and filling data."
+ },
+ "useCases": [
+  {
+   "ar": "تمثيل طالب أو منتج أو مستخدم",
+   "en": "Representing a student, a product or a user"
+  },
+  {
+   "ar": "مقارنة وترتيب الكائنات",
+   "en": "Comparing and sorting objects"
+  },
+  {
+   "ar": "تحويل لبيانات JSON",
+   "en": "Turning into JSON data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول dataclass",
+    "en": "First dataclass"
+   },
+   "explanation": {
+    "ar": "@dataclass بتعمل كل شيء من الأنواع.",
+    "en": "@dataclass does everything from the types."
+   },
+   "code": "from dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    grade: int = 0\n\ns = Student(\"Ali\", 90)\nprint(s)\nprint(s.name, s.grade)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب dataclass من المكتبة.",
+      "en": "We bring dataclass from the library."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "@dataclass اسمها «ديكوريتور»: زي ما تلزق استيكر سحري فوق الكلاس يخلّيه بيعمل كل حاجة لوحده.",
+      "en": "@dataclass is called a “decorator”: like sticking a magic sticker on the class that makes it do everything by itself."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "class Student معناها «نموذج اسمه طالب».",
+      "en": "class Student means “a form named student”."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "name: str خانة اسمها name من نوع كلام (str). بايثون هتخلّيها أول حاجة تتكتب لما نعمل طالب.",
+      "en": "name: str is a field named name of the words type (str). Python makes it the first thing written when we make a student."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "grade: int = 0 خانة الدرجة نوعها رقم صحيح، وقيمتها الجاهزة 0 لو ما كتبناش.",
+      "en": "grade: int = 0 is the grade field of whole-number type, with a ready value 0 if we do not write one."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "Student(\"Ali\", 90) بتعمل طالب بالاسم والدرجة. s صندوق فيه الطالب.",
+      "en": "Student(\"Ali\", 90) makes a student with name and grade. s is a box holding the student."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "print(s) بتطبع بشكل مفهوم: Student(name='Ali', grade=90). من غير @dataclass كانت هتطبع كلام غريب.",
+      "en": "print(s) prints in an understandable shape: Student(name='Ali', grade=90). Without @dataclass it would print odd words."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "النقطة بتجيب كل خانة: s.name هو Ali و s.grade هو 90.",
+      "en": "The dot gets each field: s.name is Ali and s.grade is 90."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قوايم جوه الكلاس وتحويل لقاموس",
+    "en": "Lists inside the class and turning into a dictionary"
+   },
+   "explanation": {
+    "ar": "field بتعمل قايمة جديدة لكل فريق.",
+    "en": "field makes a new list for each team."
+   },
+   "code": "from dataclasses import dataclass, field, asdict\n\n@dataclass\nclass Team:\n    name: str\n    members: list = field(default_factory=list)\n\nt = Team(\"Stars\")\nt.members.append(\"Sara\")\nprint(asdict(t))\nprint(t == Team(\"Stars\", [\"Sara\"]))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب dataclass و field و asdict.",
+      "en": "We bring dataclass, field and asdict."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الاستيكر السحري.",
+      "en": "The magic sticker."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نموذج فريق.",
+      "en": "A team form."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "name خانة اسم الفريق.",
+      "en": "name is the team name field."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "members قايمة الأعضاء. field(default_factory=list) معناها «اعمل قايمة فاضية جديدة لكل فريق». لو كتبنا = [] مباشرة بايثون هتمنعنا لأن كل الفرق هتتشارك نفس القايمة بالغلط!",
+      "en": "members is the members list. field(default_factory=list) means “make a new empty list for each team”. If we wrote = [] directly Python would stop us because all teams would wrongly share the same list!"
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنعمل فريق Stars من غير أعضاء.",
+      "en": "We make the team Stars with no members."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "بنضيف Sara لقايمة أعضاءه بـ append.",
+      "en": "We add Sara to its members list with append."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "asdict بتحوّل الكلاس قاموس عادي: {'name': 'Stars', 'members': ['Sara']}. مفيد قبل ما نحوّله JSON.",
+      "en": "asdict turns the class into a normal dictionary: {'name': 'Stars', 'members': ['Sara']}. Useful before turning it into JSON."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "== بتقارن الخانات كلها، فالفريقين متساويين: True. من غير dataclass كان هيطلع False.",
+      "en": "== compares all the fields, so the two teams are equal: True. Without dataclass it would be False."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "ترتيب منتجات بالسعر",
+    "en": "Sorting products by price"
+   },
+   "explanation": {
+    "ar": "order=True بتخلّي المقارنة بالخانات بالترتيب.",
+    "en": "order=True makes comparison by the fields in order."
+   },
+   "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Product:\n    price: float\n    name: str\n\nitems = [Product(9.5, \"pen\"), Product(3.0, \"gum\"), Product(5.25, \"book\")]\nfor p in sorted(items):\n    print(p.name, p.price)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب dataclass.",
+      "en": "We bring dataclass."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "@dataclass(order=True) معناها «خلّي الكائنات تتقارن وتترتّب»، بتقارن بأول خانة (price) وبعدين اللي بعدها.",
+      "en": "@dataclass(order=True) means “let objects be compared and sorted”, comparing by the first field (price) then the next."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نموذج منتج.",
+      "en": "A product form."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "price: float السعر رقم بكسور، وده أول خانة فهو اللي هنرتّب بيه.",
+      "en": "price: float is the price, a fraction-type number, and it is the first field so it is what we sort by."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "name: str اسم المنتج.",
+      "en": "name: str is the product name."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "قايمة فيها 3 منتجات بترتيب مش مرتب.",
+      "en": "A list of 3 products in unsorted order."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "sorted بترتّب المنتجات من الأرخص للأغلى من غير ما نقولها نرتّب بإيه، وعلى القايمة نلف بـ for.",
+      "en": "sorted arranges the products from cheapest to priciest without us saying what to sort by, and for goes over the list."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "بنطبع اسم وسعر كل منتج: gum 3.0 ثم book 5.25 ثم pen 9.5.",
+      "en": "We print each product's name and price: gum 3.0 then book 5.25 then pen 9.5."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "الأنواع (str, int) تلميحات بس، بايثون مش بتمنعك تحط نوع غلط.",
+   "en": "The types (str, int) are only hints; Python does not stop you from putting a wrong type."
+  },
+  {
+   "ar": "القايمة الافتراضية لازم field(default_factory=list) مش = [].",
+   "en": "A default list must be field(default_factory=list), not = []."
+  },
+  {
+   "ar": "الخانات اللي ليها قيمة جاهزة لازم تيجي بعد اللي من غير قيمة.",
+   "en": "Fields with a ready value must come after fields without one."
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "id": "turtle",
+ "name": "turtle",
+ "category": {
+  "ar": "رسوم للمبتدئين",
+  "en": "Beginner graphics"
+ },
+ "install": "# built-in (needs tkinter)\nimport turtle",
+ "tagline": {
+  "ar": "ارسم أشكال بسلحفاة بتمشي وتلف على الشاشة",
+  "en": "Draw shapes with a turtle that walks and turns on screen"
+ },
+ "overview": {
+  "ar": "turtle طريقة ممتعة تتعلم بها البرمجة: سلحفاة بتمشي وتلف وترسم بقلم. بتشتغل على الحاسوب وتحتاج tkinter، ومش على أندرويد.",
+  "en": "turtle is a fun way to learn coding: a turtle walks, turns and draws with a pen. It runs on a computer and needs tkinter, not on Android."
+ },
+ "useCases": [
+  {
+   "ar": "تعلم البرمجة بالرسم",
+   "en": "Learning programming by drawing"
+  },
+  {
+   "ar": "رسم أشكال هندسية",
+   "en": "Drawing geometric shapes"
+  },
+  {
+   "ar": "رسوم وفنون بسيطة",
+   "en": "Simple graphics and art"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول رسمة",
+    "en": "First drawing"
+   },
+   "explanation": {
+    "ar": "السلحفاة بتمشي وتلف وبتسيب ورها خط، زي طفل بيمشي بالطباشير على الأرض.",
+    "en": "The turtle walks and turns and leaves a line behind it, like a child walking with chalk on the floor."
+   },
+   "code": "import turtle\nt = turtle.Turtle()\nt.forward(100)\nt.left(90)\nt.forward(100)\nturtle.done()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح turtle (محتاجة tkinter).",
+      "en": "Open turtle (it needs tkinter)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "Turtle() بتجيب سلحفاة جديدة في نص الشاشة بتبص لليمين، ونسمّيها t.",
+      "en": "Turtle() brings a new turtle in the middle of the screen facing right, and we name it t."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "forward(100) تمشي 100 خطوة لقدام وترسم خط.",
+      "en": "forward(100) walks 100 steps forward and draws a line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "left(90) تلف 90 درجة ناحية الشمال من غير ما تتحرك (زاوية زي ركن الورقة).",
+      "en": "left(90) turns 90 degrees to the left without moving (an angle like a paper's corner)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "forward(100) تمشي 100 تاني في الاتجاه الجديد، فيطلع حرف L.",
+      "en": "forward(100) walks 100 more in the new direction, making the letter L."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "done() بتسيب النافذة مفتوحة لحد ما تقفلها. من غيرها النافذة بتقفل فوراً.",
+      "en": "done() keeps the window open until you close it. Without it the window closes at once."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الألوان والتكرار",
+    "en": "Colors and loops"
+   },
+   "explanation": {
+    "ar": "بدل ما نكرر الأوامر بإيدينا، for بتكررها. وبنغيّر اللون في كل مرة.",
+    "en": "Instead of repeating the commands by hand, for repeats them. And we change the color each time."
+   },
+   "code": "import turtle\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(3)\nfor color in [\"red\", \"green\", \"blue\", \"orange\"]:\n    t.color(color)\n    t.forward(120)\n    t.left(90)\nturtle.done()",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح turtle ونجيب سلحفاة.",
+      "en": "Open turtle and bring a turtle."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "speed(0) أسرع سرعة بدون حركة بطيئة.",
+      "en": "speed(0) is top speed without slow motion."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "pensize(3) سمك القلم 3.",
+      "en": "pensize(3) the pen thickness is 3."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "for color in [...] لكل لون من الأربعة، color بيبقى لون مختلف في كل لفة.",
+      "en": "for color in [...] for each of the four colors, color is a different color each turn."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "color(color) بتغيّر لون القلم للون اللفة دي.",
+      "en": "color(color) changes the pen color to this turn's color."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "نمشي 120 ونلف 90 درجة، فكل لفة بترسم ضلع. 4 أضلاع بزوايا قايمة = مربع ملوّن.",
+      "en": "Walk 120 and turn 90 degrees, so each turn draws a side. 4 sides with right angles = a colorful square."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "نسيب النافذة مفتوحة.",
+      "en": "Keep the window open."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نجمة ذهبية",
+    "en": "A golden star"
+   },
+   "explanation": {
+    "ar": "هنرسم نجمة وناخدها بلون الدهب. السر في اللف 144 درجة.",
+    "en": "We draw a star in gold. The secret is the 144-degree turn."
+   },
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.color(\"gold\")\nt.begin_fill()\nfor _ in range(5):\n    t.forward(150)\n    t.right(144)\nt.end_fill()\nturtle.done()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح turtle.",
+      "en": "Open turtle."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نجيب السلحفاة.",
+      "en": "Bring the turtle."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "color(\"gold\") لون دهبي للقلم والتعبئة.",
+      "en": "color(\"gold\") a golden color for pen and fill."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "begin_fill بتقول «ابدأ ألوّن اللي هترسمه».",
+      "en": "begin_fill says “start coloring what you draw”."
+     }
+    },
+    {
+     "lines": "6-8",
+     "text": {
+      "ar": "كرر 5 مرات: امشي 150 وانعطف يمين 144 درجة. اللف الكبير بيخلّي الخط يعدّي على نفسه فيطلع نجمة. (_ اسم مش محتاجينه.)",
+      "en": "Repeat 5 times: walk 150 and turn right 144 degrees. The big turn makes the line cross itself and form a star. (_ is a name we do not need.)"
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "end_fill بتنهي التلوين وتملا النجمة.",
+      "en": "end_fill ends the coloring and fills the star."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "نسيب النافذة مفتوحة.",
+      "en": "Keep the window open."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "turtle مش بتشتغل على أندرويد؛ جرّبها على الحاسوب.",
+   "en": "turtle does not run on Android; try it on a computer."
+  },
+  {
+   "ar": "من غير turtle.done() النافذة بتقفل فوراً.",
+   "en": "Without turtle.done() the window closes at once."
+  },
+  {
+   "ar": "ما تسمّيش ملفك turtle.py.",
+   "en": "Do not name your file turtle.py."
+  },
+  {
+   "ar": "استخدم speed(0) عشان الرسم السريع.",
+   "en": "Use speed(0) for fast drawing."
+  }
+ ]
+}

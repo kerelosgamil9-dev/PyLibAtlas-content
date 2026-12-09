@@ -1,0 +1,186 @@
+{
+ "id": "time",
+ "name": "time",
+ "category": {
+  "ar": "وقت وتاريخ",
+  "en": "Date & time"
+ },
+ "install": "# built-in, no installation needed\nimport time",
+ "tagline": {
+  "ar": "ساعة إيقاف وانتظار وقياس سرعة الكود",
+  "en": "A stopwatch, waiting and measuring code speed"
+ },
+ "overview": {
+  "ar": "time زي ساعة إيقاف في إيدك: بتقيس كام ثانية عدّت، وبتخلّي البرنامج يستنى، وبتقولك الساعة كام.",
+  "en": "time is like a stopwatch in your hand: it measures how many seconds passed, makes the program wait and tells you the clock."
+ },
+ "useCases": [
+  {
+   "ar": "إيقاف البرنامج لحظات",
+   "en": "Pausing the program for a moment"
+  },
+  {
+   "ar": "قياس سرعة الكود",
+   "en": "Measuring code speed"
+  },
+  {
+   "ar": "كتابة الساعة بشكل معين",
+   "en": "Writing the clock in a certain shape"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "ساعة الإيقاف والانتظار",
+    "en": "Stopwatch and waiting"
+   },
+   "explanation": {
+    "ar": "time.time() بترجّع الوقت بالثواني.",
+    "en": "time.time() returns the time in seconds."
+   },
+   "code": "import time\nprint(time.time())\nstart = time.time()\ntime.sleep(1)\nprint(round(time.time() - start))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق time، الساعات.",
+      "en": "We open the time box, the clocks."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "time.time() بترجّع رقم كبير: كام ثانية عدّت من أول 1970. مش مهم نفهم الرقم، المهم نقارن رقمين.",
+      "en": "time.time() returns a big number: how many seconds passed since the start of 1970. We do not need to understand it, only to compare two numbers."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "start صندوق بنحفظ فيه وقت البداية، زي ما تدوس زرار البداية في ساعة الإيقاف.",
+      "en": "start is a box where we save the starting time, like pressing the start button of a stopwatch."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "sleep(1) بتخلّي البرنامج ينام ثانية واحدة. زي ما تقول «استنى ثانية».",
+      "en": "sleep(1) makes the program sleep for one second. Like saying “wait a second”."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نطرح وقت البداية من الوقت دلوقتي فيطلع كام ثانية عدّت، و round بتقرّبه: 1.",
+      "en": "We subtract the start time from the time now to get how many seconds passed, and round rounds it: 1."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الساعة بشكل جميل",
+    "en": "The clock in a nice shape"
+   },
+   "explanation": {
+    "ar": "localtime بتفكّ الوقت لأجزاء.",
+    "en": "localtime breaks the time into parts."
+   },
+   "code": "import time\nnow = time.localtime()\nprint(now.tm_year, now.tm_mon, now.tm_mday)\nprint(time.strftime(\"%H:%M:%S\", now))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح time.",
+      "en": "Open time."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "localtime بتسأل الساعة «كام دلوقتي عندي؟» وبتحط الإجابة مفكوكة في now: سنة وشهر ويوم وساعة...",
+      "en": "localtime asks the clock “what time is it for me now?” and puts the answer broken into parts in now: year, month, day, hour..."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نطلّع السنة tm_year والشهر tm_mon واليوم tm_mday كل واحد لوحده، مثلاً 2026 12 7.",
+      "en": "We pull out the year tm_year, month tm_mon and day tm_mday each alone, for example 2026 12 7."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "strftime بتكتب الوقت بالشكل اللي نقوله: %H الساعة و%M الدقيقة و%S الثانية، فيطلع زي 14:35:20.",
+      "en": "strftime writes the time in the shape we say: %H the hour, %M the minute and %S the second, giving something like 14:35:20."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نقيس سرعة جمع مليون رقم",
+    "en": "Measuring how fast adding a million numbers is"
+   },
+   "explanation": {
+    "ar": "perf_counter ساعة دقيقة جداً لقياس الكود.",
+    "en": "perf_counter is a very precise clock for measuring code."
+   },
+   "code": "import time\n\nstart = time.perf_counter()\ntotal = sum(range(1_000_000))\nend = time.perf_counter()\nprint(f\"Took {end - start:.4f} seconds\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح time.",
+      "en": "Open time."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "perf_counter ساعة إيقاف دقيقة جداً (أدق من time.time للقياس). بنحفظ وقت البداية.",
+      "en": "perf_counter is a very precise stopwatch (more precise than time.time for measuring). We save the start time."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الشغل اللي هنقيسه: sum بتجمع كل أرقام range(1_000_000) من 0 لحد مليون. الشرطات السفلية في 1_000_000 بس للقراءة الأسهل.",
+      "en": "The work we measure: sum adds all the numbers of range(1_000_000) from 0 to a million. The underscores in 1_000_000 are only for easier reading."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نحفظ وقت النهاية.",
+      "en": "We save the end time."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نطرح البداية من النهاية ونطبع الفرق. :.4f معناها «اكتب 4 أرقام بعد الفاصلة» فيطلع زي 0.0312 seconds.",
+      "en": "We subtract start from end and print the difference. :.4f means “write 4 digits after the point” giving something like 0.0312 seconds."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "sleep بتوقف البرنامج كله، فما تستخدمهاش في برنامج فيه واجهة.",
+   "en": "sleep stops the whole program, so do not use it in a program with a screen."
+  },
+  {
+   "ar": "time.time() ممكن يتغيّر لو حد غيّر ساعة الجهاز، فللقياس استخدم perf_counter.",
+   "en": "time.time() can change if someone changes the device clock, so for measuring use perf_counter."
+  },
+  {
+   "ar": "للتواريخ والحسابات عليها استخدم datetime مش time.",
+   "en": "For dates and calculations on them use datetime, not time."
+  }
+ ]
+}

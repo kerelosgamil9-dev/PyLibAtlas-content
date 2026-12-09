@@ -1,0 +1,179 @@
+{
+ "id": "itertools",
+ "name": "itertools",
+ "category": {
+  "ar": "أدوات تكرار",
+  "en": "Iteration tools"
+ },
+ "install": "# built-in, no installation needed\nimport itertools",
+ "tagline": {
+  "ar": "تركيبات وترتيبات وتكرارات جاهزة بكود قصير",
+  "en": "Combinations, orderings and loops in very short code"
+ },
+ "overview": {
+  "ar": "itertools فيها أدوات سريعة للتعامل مع التكرار: كل الأزواج الممكنة، كل الترتيبات، لزق قوائم، وتكرار لا نهائي.",
+  "en": "itertools has fast tools for looping: all possible pairs, all orderings, joining lists and endless repeating."
+ },
+ "useCases": [
+  {
+   "ar": "توليد كل الاحتمالات",
+   "en": "Generating all possibilities"
+  },
+  {
+   "ar": "جدولة مباريات وأزواج",
+   "en": "Scheduling matches and pairs"
+  },
+  {
+   "ar": "لزق عدة قوائم في واحدة",
+   "en": "Joining several lists into one"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "التوافيق والترتيبات",
+    "en": "Combinations and orderings"
+   },
+   "explanation": {
+    "ar": "تخيّل 3 ألعاب على الأرض: A و B و C. هنعمل كل الاحتمالات من اللعب بيهم.",
+    "en": "Imagine 3 toys on the floor: A, B and C. We make all the possibilities of playing with them."
+   },
+   "code": "from itertools import combinations, permutations, product\nitems = [\"A\", \"B\", \"C\"]\nprint(list(combinations(items, 2)))\nprint(len(list(permutations(items))))\nprint(list(product([0, 1], repeat=2)))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب 3 أدوات.",
+      "en": "We bring 3 tools."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "items قايمة فيها A و B و C.",
+      "en": "items is a list with A, B and C."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "combinations(items, 2) زي ما تختار لعبتين من التلاتة من غير ما يفرق مين الأول. AB هي نفس BA. بيطلع 3 أزواج. بنلفّها بـ list عشان نشوفها.",
+      "en": "combinations(items, 2) is like picking two toys of the three without caring which is first. AB is the same as BA. It gives 3 pairs. We wrap it in list so we can see it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "permutations(items) كل الطرق اللي نرتّب بيها الألعاب في صف (ABC وACB وBAC...). len بتعدّها: 3×2×1 = 6.",
+      "en": "permutations(items) is every way to line the toys up in a row (ABC, ACB, BAC...). len counts them: 3x2x1 = 6."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "product([0, 1], repeat=2) زي ما ترمي عملة مرتين: كل النتايج الممكنة (0,0) (0,1) (1,0) (1,1) يعني 4.",
+      "en": "product([0, 1], repeat=2) is like flipping a coin twice: every possible result (0,0) (0,1) (1,0) (1,1), so 4."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "اللزق والتكرار",
+    "en": "Chaining and repeating"
+   },
+   "explanation": {
+    "ar": "في أدوات بتلزق وأدوات بتلف للأبد. اللي للأبد بنقصّه بـ islice.",
+    "en": "Some tools glue and some loop forever. The forever ones we cut with islice."
+   },
+   "code": "from itertools import chain, islice, count, cycle\nprint(list(chain([1, 2], [3, 4])))\nprint(list(islice(count(10), 3)))\ncolors = cycle([\"red\", \"blue\"])\nprint([next(colors) for _ in range(5)])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب 4 أدوات.",
+      "en": "We bring 4 tools."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "chain بتلزق قايمتين ورا بعض زي ما توصّل قطارين: [1, 2, 3, 4].",
+      "en": "chain glues two lists one after another like joining two trains: [1, 2, 3, 4]."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "count(10) بتعدّ من 10 للأبد: 10 و11 و12... فمستحيل ناخدها كلها. islice(..., 3) بتاخد أول 3 بس: [10, 11, 12].",
+      "en": "count(10) counts from 10 forever: 10, 11, 12... so we can never take it all. islice(..., 3) takes only the first 3: [10, 11, 12]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "cycle بتلف على اللونين للأبد: red blue red blue...",
+      "en": "cycle goes around the two colors forever: red blue red blue..."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "next(colors) بتجيب اللون اللي بعده كل مرة، والـ [...] بتناديها 5 مرات: ['red', 'blue', 'red', 'blue', 'red'].",
+      "en": "next(colors) gets the next color each time, and the [...] calls it 5 times: ['red', 'blue', 'red', 'blue', 'red']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جدول مباريات",
+    "en": "Match schedule"
+   },
+   "explanation": {
+    "ar": "جدول مباريات: كل لاعبين يلعبوا مع بعض مرة واحدة.",
+    "en": "A match table: every two players play each other once."
+   },
+   "code": "from itertools import combinations\n\nplayers = [\"Ali\", \"Sara\", \"Omar\", \"Mona\"]\nfor a, b in combinations(players, 2):\n    print(f\"{a} vs {b}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب combinations.",
+      "en": "We bring combinations."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "4 لاعيبة.",
+      "en": "4 players."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "combinations(players, 2) بتدّي كل زوج مختلف (6 أزواج). for a, b بتفك كل زوج في اسمين، والسطر 5 بيطبع مثلاً Ali vs Sara. يعني 6 مباريات من غير تكرار ومن غير لاعب ضد نفسه.",
+      "en": "combinations(players, 2) gives every different pair (6 pairs). for a, b unpacks each pair into two names, and line 5 prints for example Ali vs Sara. So 6 matches with no repeats and no player against himself."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "النتيجة بتتقرا مرة واحدة بس؛ لفّها بـ list لو عايز تستخدمها تاني.",
+   "en": "The result can be read only once; wrap it in list to reuse it."
+  },
+  {
+   "ar": "count و cycle لا ينتهوا؛ استخدم islice أو break.",
+   "en": "count and cycle never end; use islice or break."
+  },
+  {
+   "ar": "permutations لـ 10 عناصر = 3.6 مليون ترتيب، خد بالك.",
+   "en": "permutations of 10 items is 3.6 million; be careful."
+  }
+ ]
+}

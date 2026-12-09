@@ -1,0 +1,204 @@
+{
+ "id": "re",
+ "name": "re",
+ "category": {
+  "ar": "نصوص",
+  "en": "Text"
+ },
+ "install": "# built-in, no installation needed\nimport re",
+ "tagline": {
+  "ar": "البحث والاستبدال في النصوص بالأنماط (Regex)",
+  "en": "Search and replace in text with patterns (regex)"
+ },
+ "overview": {
+  "ar": "re بتخليك تدوّر في النص بنمط مش بكلمة ثابتة. مثلاً تقول: أي 4 أرقام ورا بعض. بتستخدمها للتحقق من الإيميلات والتليفونات واستخراج بيانات من نص طويل.",
+  "en": "re lets you search text by a pattern, not a fixed word. For example: any 4 digits in a row. Use it to validate emails and phones and to pull data out of long text."
+ },
+ "useCases": [
+  {
+   "ar": "التحقق من الإيميل والتليفون",
+   "en": "Validating email and phone"
+  },
+  {
+   "ar": "استخراج أرقام وروابط من نص",
+   "en": "Extracting numbers and links from text"
+  },
+  {
+   "ar": "تنظيف النصوص",
+   "en": "Cleaning text"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "البحث والاستبدال",
+    "en": "Search and replace"
+   },
+   "explanation": {
+    "ar": "Regex زي لعبة «دوّر على الشكل ده»: بدل ما تدوّر على كلمة بتدوّر على شكل، زي «4 أرقام ورا بعض».",
+    "en": "Regex is like a game of “find this shape”: instead of looking for a word you look for a shape, like “4 digits in a row”."
+   },
+   "code": "import re\ntext = \"Call 0100-123-4567 or 0111-987-6543\"\nprint(re.search(r\"\\d{4}-\\d{3}-\\d{4}\", text).group())\nprint(re.findall(r\"\\d{4}-\\d{3}-\\d{4}\", text))\nprint(re.sub(r\"\\d\", \"#\", \"Room 42\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق re اللي فيه لعبة البحث بالأشكال.",
+      "en": "We open the re box that holds the shape-search game."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "text جملة فيها رقمين تليفون.",
+      "en": "text is a sentence with two phone numbers."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "search بتدوّر وتقف عند أول حاجة تطابق الشكل. الشكل r\"\\d{4}-\\d{3}-\\d{4}\" معناه: \\d أي رقم، {4} يعني 4 مرات، والشرطة - شرطة عادية. يعني 4 أرقام شرطة 3 أرقام شرطة 4 أرقام. حرف r قبل التنصيص بيقول لبايثون «ما تحاولش تفهم الشرطة المايلة، سيبها». و.group() بتجيب اللي لقيناه: 0100-123-4567.",
+      "en": "search looks and stops at the first thing matching the shape. The shape r\"\\d{4}-\\d{3}-\\d{4}\" means: \\d any digit, {4} means 4 times, and - is a normal dash. So 4 digits dash 3 digits dash 4 digits. The r before the quote tells Python “do not try to understand the backslash, leave it”. And .group() brings what we found: 0100-123-4567."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "findall بتجيب كل اللي لقيتها مش أول واحدة بس، في قايمة.",
+      "en": "findall brings everything it found, not just the first, in a list."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "sub بتبدّل: كل رقم \\d نبدّله بعلامة # فـ Room 42 تبقى Room ##.",
+      "en": "sub swaps: every digit \\d becomes a # mark so Room 42 becomes Room ##."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "المجموعات والتقسيم",
+    "en": "Groups and splitting"
+   },
+   "explanation": {
+    "ar": "الأقواس بتعمل «جيب» نحط فيه جزء من اللي لقيناه عشان ناخده.",
+    "en": "Parentheses make a “pocket” holding a part of what we found so we can take it."
+   },
+   "code": "import re\nm = re.match(r\"(\\w+)@(\\w+)\\.com\", \"ali@mail.com\")\nif m:\n    print(m.group(1))\n    print(m.group(2))\nprint(re.split(r\"[,;]\\s*\", \"a, b;c\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح re.",
+      "en": "Open re."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "match بتقارن من أول الجملة بالظبط. الشكل (\\w+)@(\\w+)\\.com: \\w+ يعني حروف أو أرقام كتير ورا بعض. الأقواس بتعمل جيب لكل جزء. @ حرف عادي. و\\. معناها النقطة الحقيقية (من غير الشرطة المايلة النقطة معناها «أي حاجة»). النتيجة في m.",
+      "en": "match compares from the very start of the sentence. The shape (\\w+)@(\\w+)\\.com: \\w+ means many letters or digits in a row. Parentheses make a pocket for each part. @ is a normal character. And \\. means the real dot (without the backslash a dot means “anything”). The result is in m."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "if m: لو لقينا مطابقة. (لو ما لقيناش m بتبقى فاضية None والشرط بيقول لأ.)",
+      "en": "if m: if we found a match. (If not, m is empty None and the condition says no.)"
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "group(1) هو اللي في الجيب الأول: ali.",
+      "en": "group(1) is what is in the first pocket: ali."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "group(2) هو اللي في الجيب التاني: mail.",
+      "en": "group(2) is what is in the second pocket: mail."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "split بتقص الجملة عند أي فاصل مطابق للشكل [,;]\\s*: الأقواس المربعة معناها «واحد من دول» يعني فاصلة أو فاصلة منقوطة، و\\s* يعني مسافات ولا حاجة أو كتير. فـ \"a, b;c\" بتتقص لـ ['a', 'b', 'c'].",
+      "en": "split cuts the sentence at any separator matching the shape [,;]\\s*: square brackets mean “one of these” so a comma or a semicolon, and \\s* means no spaces or many. So \"a, b;c\" is cut into ['a', 'b', 'c']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "التحقق من الإيميل",
+    "en": "Validate an email"
+   },
+   "explanation": {
+    "ar": "هنعمل حارس بيفحص: هل الكلام ده شكله إيميل؟ نجهّز شكل الإيميل مرة وبعدين نفحص بيه.",
+    "en": "We build a guard that checks: does this text look like an email? We prepare the email shape once and then check with it."
+   },
+   "code": "import re\n\npattern = re.compile(r\"^[\\w.+-]+@[\\w-]+\\.[\\w.]+$\")\n\ndef is_email(text):\n    return bool(pattern.match(text))\n\nprint(is_email(\"sara@example.com\"))\nprint(is_email(\"not-an-email\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح re.",
+      "en": "Open re."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "compile بتجهّز الشكل مرة واحدة زي ما تحفظ قالب. الشكل: ^ بداية الكلام، [\\w.+-]+ حروف وأرقام ونقطة وزائد وشرطة (اسم الشخص)، @، [\\w-]+ اسم الموقع، \\. نقطة، [\\w.]+ النهاية زي com، و$ آخر الكلام. يعني الكلام كله لازم يمشي على الشكل.",
+      "en": "compile prepares the shape once like saving a mold. The shape: ^ start of the text, [\\w.+-]+ letters, digits, dot, plus and dash (the person's name), @, [\\w-]+ the site name, \\. a dot, [\\w.]+ the ending like com, and $ the end of the text. So the whole text must follow the shape."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "حركة is_email بتاخد كلام. match بترجّع «لقيت» أو None «ملقيتش»، و bool بتحوّلها لـ True أو False.",
+      "en": "The move is_email takes a text. match returns “found” or None “not found”, and bool turns it into True or False."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "sara@example.com ماشي على كل أجزاء الشكل فالجواب True.",
+      "en": "sara@example.com follows every part of the shape so the answer is True."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "not-an-email مفيهوش @ فالجواب False.",
+      "en": "not-an-email has no @ so the answer is False."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "اكتب النمط بـ r\"...\" (raw string) عشان الشرطة المائلة.",
+   "en": "Write patterns as r\"...\" (raw strings) for the backslashes."
+  },
+  {
+   "ar": "match يدوّر من أول النص بس، و search يدوّر في أي مكان.",
+   "en": "match checks only the start; search looks anywhere."
+  },
+  {
+   "ar": "findall مع الأقواس بترجّع مجموعات مش النص كله.",
+   "en": "findall with parentheses returns the groups, not the whole match."
+  },
+  {
+   "ar": "ما تحلّلش HTML بـ regex؛ استخدم BeautifulSoup.",
+   "en": "Do not parse HTML with regex; use BeautifulSoup."
+  }
+ ]
+}

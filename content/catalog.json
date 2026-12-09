@@ -1,0 +1,974 @@
+{
+ "version": 1,
+ "tracks": [
+  {
+   "id": "basics",
+   "name": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+   },
+   "items": [
+    {
+     "id": "b00_why",
+     "number": 0,
+     "title": {
+      "ar": "ليه بايثون؟",
+      "en": "Why Python?"
+     },
+     "tagline": {
+      "ar": "إيه هي، وليه تتعلمها، وإيه اللي هتقدر تعمله بيها",
+      "en": "What it is, why learn it, and what you can build with it"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "b01_install",
+     "number": 1,
+     "title": {
+      "ar": "تثبيت بايثون وأول برنامج",
+      "en": "Installing Python and your first program"
+     },
+     "tagline": {
+      "ar": "نجهّز الجهاز ونكتب أول سطر",
+      "en": "Set up the device and write the first line"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b02_print",
+     "number": 2,
+     "title": {
+      "ar": "الطباعة print والتعليقات",
+      "en": "print and comments"
+     },
+     "tagline": {
+      "ar": "نتحكم في شكل الكلام اللي بيظهر",
+      "en": "Control how the words appear"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b03_variables",
+     "number": 3,
+     "title": {
+      "ar": "المتغيرات",
+      "en": "Variables"
+     },
+     "tagline": {
+      "ar": "علب بنحط فيها القيم ونستخدمها بعد كده",
+      "en": "Boxes where we keep values and use them later"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b04_types",
+     "number": 4,
+     "title": {
+      "ar": "أنواع البيانات",
+      "en": "Data types"
+     },
+     "tagline": {
+      "ar": "رقم صحيح، رقم بكسور، كلام، وصح/غلط",
+      "en": "Whole number, decimal, words and true/false"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b05_numbers",
+     "number": 5,
+     "title": {
+      "ar": "الأرقام والعمليات الحسابية",
+      "en": "Numbers and arithmetic"
+     },
+     "tagline": {
+      "ar": "جمع وطرح وضرب وقسمة وباقي وأُس",
+      "en": "Add, subtract, multiply, divide, remainder and power"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b06_strings",
+     "number": 6,
+     "title": {
+      "ar": "النصوص (Strings)",
+      "en": "Strings (text)"
+     },
+     "tagline": {
+      "ar": "نقص الكلام ونلزقه ونغيّره ونكتب فيه متغيرات",
+      "en": "Cut, glue and change text and put variables inside it"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "b07_input",
+     "number": 7,
+     "title": {
+      "ar": "الإدخال input وتحويل الأنواع",
+      "en": "input and converting types"
+     },
+     "tagline": {
+      "ar": "نخلّي البرنامج يسأل المستخدم ويستنى إجابته",
+      "en": "Let the program ask the user and wait for the answer"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b08_if",
+     "number": 8,
+     "title": {
+      "ar": "الشروط if / elif / else",
+      "en": "Conditions if / elif / else"
+     },
+     "tagline": {
+      "ar": "نخلّي البرنامج يقرر بنفسه",
+      "en": "Let the program decide by itself"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "b09_while",
+     "number": 9,
+     "title": {
+      "ar": "حلقة while",
+      "en": "The while loop"
+     },
+     "tagline": {
+      "ar": "نكرر الشغل طالما الشرط صح",
+      "en": "Repeat work while the condition is true"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b10_for",
+     "number": 10,
+     "title": {
+      "ar": "حلقة for و range",
+      "en": "The for loop and range"
+     },
+     "tagline": {
+      "ar": "نلف على عناصر أو نكرر عدد معين من المرات",
+      "en": "Go over items or repeat a certain number of times"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b11_lists",
+     "number": 11,
+     "title": {
+      "ar": "القوائم (Lists)",
+      "en": "Lists"
+     },
+     "tagline": {
+      "ar": "علبة فيها حاجات كتير مرتبة",
+      "en": "A box holding many ordered things"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b12_tuples_sets",
+     "number": 12,
+     "title": {
+      "ar": "الـ Tuple والـ Set",
+      "en": "Tuples and Sets"
+     },
+     "tagline": {
+      "ar": "صندوق متقفل، ومجموعة من غير تكرار",
+      "en": "A locked box, and a collection with no repeats"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b13_dicts",
+     "number": 13,
+     "title": {
+      "ar": "القواميس (Dictionaries)",
+      "en": "Dictionaries"
+     },
+     "tagline": {
+      "ar": "دفتر فيه اسم (مفتاح) وقيمة",
+      "en": "A notebook with a name (key) and a value"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b14_functions",
+     "number": 14,
+     "title": {
+      "ar": "الدوال (Functions)",
+      "en": "Functions"
+     },
+     "tagline": {
+      "ar": "وصفة نكتبها مرة ونشغّلها كتير",
+      "en": "A recipe we write once and run many times"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b15_functions_adv",
+     "number": 15,
+     "title": {
+      "ar": "دوال متقدمة",
+      "en": "More about functions"
+     },
+     "tagline": {
+      "ar": "قيم افتراضية، عدد مفتوح من المدخلات، lambda، والنطاق",
+      "en": "Default values, open number of inputs, lambda and scope"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "b16_errors",
+     "number": 16,
+     "title": {
+      "ar": "التعامل مع الأخطاء",
+      "en": "Handling errors"
+     },
+     "tagline": {
+      "ar": "try / except عشان البرنامج ما يقعش",
+      "en": "try / except so the program does not crash"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b17_files",
+     "number": 17,
+     "title": {
+      "ar": "قراءة وكتابة الملفات",
+      "en": "Reading and writing files"
+     },
+     "tagline": {
+      "ar": "نحفظ بيانات البرنامج ونقراها بعد كده",
+      "en": "Save the program's data and read it later"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "b18_modules",
+     "number": 18,
+     "title": {
+      "ar": "الوحدات والمكتبات",
+      "en": "Modules and libraries"
+     },
+     "tagline": {
+      "ar": "نستخدم كود ناس تانية ونقسّم كودنا",
+      "en": "Use other people's code and split our own"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b19_classes",
+     "number": 19,
+     "title": {
+      "ar": "الكلاسات والكائنات (OOP)",
+      "en": "Classes and objects (OOP)"
+     },
+     "tagline": {
+      "ar": "قالب بنعمل منه حاجات كتير زي كلب أو حساب بنك",
+      "en": "A mold we make many things from, like a dog or a bank account"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "b20_inheritance",
+     "number": 20,
+     "title": {
+      "ar": "الوراثة",
+      "en": "Inheritance"
+     },
+     "tagline": {
+      "ar": "كلاس بيرث من كلاس تاني ويضيف عليه",
+      "en": "A class inheriting from another and adding to it"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "b21_comprehensions",
+     "number": 21,
+     "title": {
+      "ar": "القوائم الذكية والمولّدات",
+      "en": "Comprehensions and generators"
+     },
+     "tagline": {
+      "ar": "نبني قايمة أو قاموس في سطر واحد",
+      "en": "Build a list or dictionary in one line"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "b22_project",
+     "number": 22,
+     "title": {
+      "ar": "مشروع: لعبة تخمين الرقم",
+      "en": "Project: the number guessing game"
+     },
+     "tagline": {
+      "ar": "نجمّع كل اللي اتعلمناه في لعبة كاملة",
+      "en": "Put everything we learned together in a full game"
+     },
+     "category": {
+      "ar": "أساسيات بايثون",
+      "en": "Python Basics"
+     },
+     "sizeKb": 9
+    }
+   ]
+  },
+  {
+   "id": "libs",
+   "name": {
+    "ar": "مكتبات بايثون",
+    "en": "Python Libraries"
+   },
+   "items": [
+    {
+     "id": "random",
+     "title": {
+      "ar": "random",
+      "en": "random"
+     },
+     "tagline": {
+      "ar": "أرقام واختيارات عشوائية للألعاب والاختبارات",
+      "en": "Random numbers and choices for games and testing"
+     },
+     "category": {
+      "ar": "مدمجة مع بايثون",
+      "en": "Built-in"
+     },
+     "sizeKb": 18
+    },
+    {
+     "id": "string",
+     "title": {
+      "ar": "string",
+      "en": "string"
+     },
+     "tagline": {
+      "ar": "ثوابت الحروف والأرقام وقوالب النصوص",
+      "en": "Character constants and text templates"
+     },
+     "category": {
+      "ar": "مدمجة مع بايثون",
+      "en": "Built-in"
+     },
+     "sizeKb": 13
+    },
+    {
+     "id": "math",
+     "title": {
+      "ar": "math",
+      "en": "math"
+     },
+     "tagline": {
+      "ar": "جذور وأسس وزوايا وثوابت رياضية جاهزة",
+      "en": "Roots, powers, angles and math constants"
+     },
+     "category": {
+      "ar": "رياضيات",
+      "en": "Math"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "statistics",
+     "title": {
+      "ar": "statistics",
+      "en": "statistics"
+     },
+     "tagline": {
+      "ar": "المتوسط والوسيط والأكثر تكراراً بسطر واحد",
+      "en": "Average, middle and most common value in one line"
+     },
+     "category": {
+      "ar": "رياضيات",
+      "en": "Math"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "datetime",
+     "title": {
+      "ar": "datetime",
+      "en": "datetime"
+     },
+     "tagline": {
+      "ar": "التعامل مع التواريخ والأوقات وحساب الفروق بينها",
+      "en": "Work with dates, times and the gaps between them"
+     },
+     "category": {
+      "ar": "وقت وتاريخ",
+      "en": "Date & time"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "time",
+     "title": {
+      "ar": "time",
+      "en": "time"
+     },
+     "tagline": {
+      "ar": "ساعة إيقاف وانتظار وقياس سرعة الكود",
+      "en": "A stopwatch, waiting and measuring code speed"
+     },
+     "category": {
+      "ar": "وقت وتاريخ",
+      "en": "Date & time"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "json",
+     "title": {
+      "ar": "json",
+      "en": "json"
+     },
+     "tagline": {
+      "ar": "قراءة وكتابة بيانات JSON وتبادلها مع الويب",
+      "en": "Read, write and exchange JSON data"
+     },
+     "category": {
+      "ar": "مدمجة مع بايثون",
+      "en": "Built-in"
+     },
+     "sizeKb": 16
+    },
+    {
+     "id": "re",
+     "title": {
+      "ar": "re",
+      "en": "re"
+     },
+     "tagline": {
+      "ar": "البحث والاستبدال في النصوص بالأنماط (Regex)",
+      "en": "Search and replace in text with patterns (regex)"
+     },
+     "category": {
+      "ar": "نصوص",
+      "en": "Text"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "collections",
+     "title": {
+      "ar": "collections",
+      "en": "collections"
+     },
+     "tagline": {
+      "ar": "Counter وdefaultdict وdeque: أدوات جاهزة للعدّ والتجميع",
+      "en": "Counter, defaultdict and deque: ready tools for counting and grouping"
+     },
+     "category": {
+      "ar": "هياكل بيانات",
+      "en": "Data structures"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "itertools",
+     "title": {
+      "ar": "itertools",
+      "en": "itertools"
+     },
+     "tagline": {
+      "ar": "تركيبات وترتيبات وتكرارات جاهزة بكود قصير",
+      "en": "Combinations, orderings and loops in very short code"
+     },
+     "category": {
+      "ar": "أدوات تكرار",
+      "en": "Iteration tools"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "dataclasses",
+     "title": {
+      "ar": "dataclasses",
+      "en": "dataclasses"
+     },
+     "tagline": {
+      "ar": "كلاسات بيانات جاهزة بسطرين بدل صفحة كود",
+      "en": "Ready data classes in two lines instead of a page of code"
+     },
+     "category": {
+      "ar": "هياكل بيانات",
+      "en": "Data structures"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "os",
+     "title": {
+      "ar": "os",
+      "en": "os"
+     },
+     "tagline": {
+      "ar": "التعامل مع المجلدات والملفات ومتغيرات النظام",
+      "en": "Work with folders, files and system variables"
+     },
+     "category": {
+      "ar": "نظام الملفات",
+      "en": "Files & system"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "sys",
+     "title": {
+      "ar": "sys",
+      "en": "sys"
+     },
+     "tagline": {
+      "ar": "معلومات بايثون والجهاز، وقراءة اللي بنكتبه مع الأمر",
+      "en": "Python and device info, and reading what we type with the command"
+     },
+     "category": {
+      "ar": "نظام",
+      "en": "System"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "pathlib",
+     "title": {
+      "ar": "pathlib",
+      "en": "pathlib"
+     },
+     "tagline": {
+      "ar": "مسارات الملفات ككائنات سهلة: اقرا واكتب وابحث",
+      "en": "File paths as easy objects: read, write and search"
+     },
+     "category": {
+      "ar": "نظام الملفات",
+      "en": "Files & system"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "shutil",
+     "title": {
+      "ar": "shutil",
+      "en": "shutil"
+     },
+     "tagline": {
+      "ar": "نسخ ونقل وحذف الملفات والمجلدات كلها",
+      "en": "Copy, move and delete whole files and folders"
+     },
+     "category": {
+      "ar": "نظام الملفات",
+      "en": "Files & system"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "zipfile",
+     "title": {
+      "ar": "zipfile",
+      "en": "zipfile"
+     },
+     "tagline": {
+      "ar": "إنشاء وقراءة واستخراج ملفات zip",
+      "en": "Create, read and extract zip files"
+     },
+     "category": {
+      "ar": "ملفات بيانات",
+      "en": "Data files"
+     },
+     "sizeKb": 7
+    },
+    {
+     "id": "csv",
+     "title": {
+      "ar": "csv",
+      "en": "csv"
+     },
+     "tagline": {
+      "ar": "قراءة وكتابة ملفات الجداول CSV",
+      "en": "Read and write CSV table files"
+     },
+     "category": {
+      "ar": "ملفات بيانات",
+      "en": "Data files"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "sqlite3",
+     "title": {
+      "ar": "sqlite3",
+      "en": "sqlite3"
+     },
+     "tagline": {
+      "ar": "قاعدة بيانات كاملة في ملف واحد بدون سيرفر",
+      "en": "A full database in one file, no server"
+     },
+     "category": {
+      "ar": "قواعد بيانات",
+      "en": "Databases"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "hashlib",
+     "title": {
+      "ar": "hashlib",
+      "en": "hashlib"
+     },
+     "tagline": {
+      "ar": "بصمة فريدة للكلام والملفات (تأكد إنها ما اتغيّرتش)",
+      "en": "A unique fingerprint for text and files (check they did not change)"
+     },
+     "category": {
+      "ar": "أمان",
+      "en": "Security"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "logging",
+     "title": {
+      "ar": "logging",
+      "en": "logging"
+     },
+     "tagline": {
+      "ar": "سجل أحداث برنامجك بدل print",
+      "en": "Record your program's events instead of print"
+     },
+     "category": {
+      "ar": "أدوات مطوّرين",
+      "en": "Developer tools"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "argparse",
+     "title": {
+      "ar": "argparse",
+      "en": "argparse"
+     },
+     "tagline": {
+      "ar": "خلي برنامجك يقبل خيارات من سطر الأوامر",
+      "en": "Let your program accept options from the command line"
+     },
+     "category": {
+      "ar": "أدوات مطوّرين",
+      "en": "Developer tools"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "unittest",
+     "title": {
+      "ar": "unittest",
+      "en": "unittest"
+     },
+     "tagline": {
+      "ar": "اختبارات تلقائية تتأكد إن كودك شغال صح",
+      "en": "Automatic tests that make sure your code works right"
+     },
+     "category": {
+      "ar": "اختبار الكود",
+      "en": "Testing code"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "threading",
+     "title": {
+      "ar": "threading",
+      "en": "threading"
+     },
+     "tagline": {
+      "ar": "شغّل أكتر من مهمة في نفس الوقت",
+      "en": "Run more than one task at the same time"
+     },
+     "category": {
+      "ar": "تشغيل متوازي",
+      "en": "Concurrency"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "tkinter",
+     "title": {
+      "ar": "tkinter",
+      "en": "tkinter"
+     },
+     "tagline": {
+      "ar": "بناء نوافذ وأزرار لبرامج سطح المكتب",
+      "en": "Build windows and buttons for desktop apps"
+     },
+     "category": {
+      "ar": "واجهات رسومية للحاسوب",
+      "en": "Desktop GUI"
+     },
+     "sizeKb": 17
+    },
+    {
+     "id": "turtle",
+     "title": {
+      "ar": "turtle",
+      "en": "turtle"
+     },
+     "tagline": {
+      "ar": "ارسم أشكال بسلحفاة بتمشي وتلف على الشاشة",
+      "en": "Draw shapes with a turtle that walks and turns on screen"
+     },
+     "category": {
+      "ar": "رسوم للمبتدئين",
+      "en": "Beginner graphics"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "kivy",
+     "title": {
+      "ar": "Kivy",
+      "en": "Kivy"
+     },
+     "tagline": {
+      "ar": "تطبيقات تعمل على أندرويد وiOS والحاسوب بكود واحد",
+      "en": "One codebase for Android, iOS and desktop apps"
+     },
+     "category": {
+      "ar": "واجهات للموبايل واللمس",
+      "en": "Mobile & touch UI"
+     },
+     "sizeKb": 17
+    },
+    {
+     "id": "pygame",
+     "title": {
+      "ar": "pygame",
+      "en": "pygame"
+     },
+     "tagline": {
+      "ar": "صناعة ألعاب ثنائية الأبعاد برسوم وصوت وتحكم",
+      "en": "Make 2D games with graphics, sound and controls"
+     },
+     "category": {
+      "ar": "ألعاب ورسوميات",
+      "en": "Games & graphics"
+     },
+     "sizeKb": 21
+    },
+    {
+     "id": "numpy",
+     "title": {
+      "ar": "NumPy",
+      "en": "NumPy"
+     },
+     "tagline": {
+      "ar": "مصفوفات وحسابات رقمية سريعة، أساس علوم البيانات",
+      "en": "Fast arrays and numeric math, the base of data science"
+     },
+     "category": {
+      "ar": "علوم البيانات",
+      "en": "Data science"
+     },
+     "sizeKb": 10
+    },
+    {
+     "id": "pandas",
+     "title": {
+      "ar": "pandas",
+      "en": "pandas"
+     },
+     "tagline": {
+      "ar": "جداول بيانات قوية: افلتر ورتّب وجمّع بسطر واحد",
+      "en": "Powerful data tables: filter, sort and group in one line"
+     },
+     "category": {
+      "ar": "علوم البيانات",
+      "en": "Data science"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "openpyxl",
+     "title": {
+      "ar": "openpyxl",
+      "en": "openpyxl"
+     },
+     "tagline": {
+      "ar": "اقرا واكتب ملفات Excel بالمعادلات والتنسيق",
+      "en": "Read and write Excel files with formulas and formatting"
+     },
+     "category": {
+      "ar": "ملفات بيانات",
+      "en": "Data files"
+     },
+     "sizeKb": 9
+    },
+    {
+     "id": "matplotlib",
+     "title": {
+      "ar": "matplotlib",
+      "en": "matplotlib"
+     },
+     "tagline": {
+      "ar": "ارسم خطوط وأعمدة ودوائر من بياناتك",
+      "en": "Draw lines, bars and pies from your data"
+     },
+     "category": {
+      "ar": "علوم البيانات",
+      "en": "Data science"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "pillow",
+     "title": {
+      "ar": "Pillow",
+      "en": "Pillow"
+     },
+     "tagline": {
+      "ar": "فتح الصور وتصغيرها وتعديلها وحفظها",
+      "en": "Open, resize, edit and save images"
+     },
+     "category": {
+      "ar": "صور",
+      "en": "Images"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "requests",
+     "title": {
+      "ar": "requests",
+      "en": "requests"
+     },
+     "tagline": {
+      "ar": "إرسال طلبات HTTP وجلب بيانات الويب بسهولة",
+      "en": "Send HTTP requests and fetch web data easily"
+     },
+     "category": {
+      "ar": "الويب والشبكات",
+      "en": "Web & networking"
+     },
+     "sizeKb": 11
+    },
+    {
+     "id": "beautifulsoup4",
+     "title": {
+      "ar": "BeautifulSoup",
+      "en": "BeautifulSoup"
+     },
+     "tagline": {
+      "ar": "استخرج بيانات من صفحات HTML",
+      "en": "Pull data out of HTML pages"
+     },
+     "category": {
+      "ar": "الويب",
+      "en": "Web"
+     },
+     "sizeKb": 8
+    },
+    {
+     "id": "flask",
+     "title": {
+      "ar": "Flask",
+      "en": "Flask"
+     },
+     "tagline": {
+      "ar": "ابني موقع أو API بسيط بكود قليل",
+      "en": "Build a website or simple API with little code"
+     },
+     "category": {
+      "ar": "الويب",
+      "en": "Web"
+     },
+     "sizeKb": 9
+    }
+   ]
+  }
+ ]
+}

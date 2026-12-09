@@ -1,0 +1,218 @@
+{
+ "id": "flask",
+ "name": "Flask",
+ "category": {
+  "ar": "الويب",
+  "en": "Web"
+ },
+ "install": "pip install flask",
+ "tagline": {
+  "ar": "ابني موقع أو API بسيط بكود قليل",
+  "en": "Build a website or simple API with little code"
+ },
+ "overview": {
+  "ar": "Flask إطار خفيف لعمل مواقع وواجهات API. بتربط كل رابط بدالة، والدالة بترد بنص أو JSON. بتشتغل كسيرفر على الحاسوب، مش جوه تطبيق أندرويد.",
+  "en": "Flask is a light framework for websites and APIs. You connect each URL to a function, and the function replies with text or JSON. It runs as a server on a computer, not inside an Android app."
+ },
+ "useCases": [
+  {
+   "ar": "API لتطبيق موبايل",
+   "en": "An API for a mobile app"
+  },
+  {
+   "ar": "مواقع صغيرة",
+   "en": "Small websites"
+  },
+  {
+   "ar": "نماذج أولية سريعة",
+   "en": "Quick prototypes"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول صفحة",
+    "en": "First page"
+   },
+   "explanation": {
+    "ar": "Flask زي محل صغير: كل «باب» (رابط) ليه موظف (حركة) بيرد على الزبون. أصغر محل: باب واحد بيقول كلمة.",
+    "en": "Flask is like a small shop: each “door” (link) has an employee (a move) who answers the customer. The smallest shop: one door saying a word."
+   },
+   "code": "from flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef home():\n    return \"Hello Flask\"\n\napp.run(debug=True)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Flask. بتتثبّت بـ pip install flask.",
+      "en": "We bring Flask. It is installed with pip install flask."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "Flask(__name__) بتبني المحل. __name__ اسم الملف الحالي، بيعرّفها مكان ملفاتك.",
+      "en": "Flask(__name__) builds the shop. __name__ is the current file's name, telling it where your files are."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "@app.route(\"/\") ده «بوّابة»: بتقول لما حد يفتح الباب \"/\" (الصفحة الرئيسية) شغّل الحركة اللي تحتي.",
+      "en": "@app.route(\"/\") is a “gate”: it says when someone opens the door \"/\" (the home page) run the move below me."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الحركة home هي الموظف بتاع الباب ده.",
+      "en": "The move home is this door's employee."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بترد بكلمة Hello Flask بتظهر في المتصفح.",
+      "en": "It replies with the word Hello Flask shown in the browser."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "run بتفتح المحل على جهازك. debug=True بتعيد التشغيل لما تعدّل وبتوريك الأخطاء، بس ما تستخدمهاش في موقع حقيقي.",
+      "en": "run opens the shop on your machine. debug=True restarts when you edit and shows errors, but never use it on a real site."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "JSON ومتغيرات في الرابط",
+    "en": "JSON and URL variables"
+   },
+   "explanation": {
+    "ar": "نكبّر المحل: باب فيه اسم متغير، وباب بيستلم بيانات ويرد بـ JSON.",
+    "en": "We grow the shop: a door with a changing name, and a door receiving data and replying with JSON."
+   },
+   "code": "from flask import Flask, jsonify, request\napp = Flask(__name__)\n\n@app.route(\"/hello/<name>\")\ndef hello(name):\n    return jsonify(message=f\"Hello {name}\")\n\n@app.route(\"/add\", methods=[\"POST\"])\ndef add():\n    data = request.get_json()\n    return jsonify(sum=data[\"a\"] + data[\"b\"])\n\napp.run()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Flask و jsonify (يرد JSON) و request (يقرا اللي الزبون بعته).",
+      "en": "We bring Flask, jsonify (replies JSON) and request (reads what the customer sent)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنبني المحل.",
+      "en": "We build the shop."
+     }
+    },
+    {
+     "lines": "4-6",
+     "text": {
+      "ar": "\"/hello/<name>\" فيه جزء بيتغيّر: اللي المستخدم يكتبه مكان name بيوصل للحركة. jsonify بترد JSON: {\"message\": \"Hello Ali\"} لو الرابط /hello/Ali.",
+      "en": "\"/hello/<name>\" has a changing part: what the user types in place of name reaches the move. jsonify replies JSON: {\"message\": \"Hello Ali\"} if the link is /hello/Ali."
+     }
+    },
+    {
+     "lines": "8-11",
+     "text": {
+      "ar": "methods=[\"POST\"] بتخلّي الباب يستلم بيانات بدل ما يعرض بس. get_json بتقرا اللي اتبعت كدفتر، ونرد بمجموع a و b. لو بعت {\"a\": 2, \"b\": 3} الرد {\"sum\": 5}.",
+      "en": "methods=[\"POST\"] makes the door receive data instead of only showing. get_json reads what was sent as a notebook, and we reply with the sum of a and b. If he sends {\"a\": 2, \"b\": 3} the reply is {\"sum\": 5}."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "نشغّل المحل.",
+      "en": "Open the shop."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "API مهام بسيط",
+    "en": "A simple tasks API"
+   },
+   "explanation": {
+    "ar": "قايمة مهام بسيطة: GET بيعرض القايمة و POST بيضيف مهمة. مخزّنة في الذاكرة بس.",
+    "en": "A simple task list: GET shows the list and POST adds a task. Stored in memory only."
+   },
+   "code": "from flask import Flask, jsonify, request\n\napp = Flask(__name__)\ntodos = []\n\n@app.route(\"/todos\", methods=[\"GET\", \"POST\"])\ndef todos_view():\n    if request.method == \"POST\":\n        todos.append(request.get_json()[\"title\"])\n    return jsonify(todos)\n\napp.run()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Flask و jsonify و request.",
+      "en": "We bring Flask, jsonify and request."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نبني المحل.",
+      "en": "Build the shop."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "todos قايمة فاضية في الذاكرة بنحط فيها العناوين. لو المحل اتقفل بتتمسح.",
+      "en": "todos is an empty list in memory where we put titles. If the shop closes it is wiped."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "الباب /todos بيقبل GET و POST.",
+      "en": "The door /todos accepts GET and POST."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "request.method بتقول نوع الطلب. لو POST: نقرا JSON ونجيب \"title\" ونضيفه للقايمة بـ append.",
+      "en": "request.method tells the request kind. If POST: read JSON, take \"title\" and add it to the list with append."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "في الحالتين نرجّع القايمة كلها JSON.",
+      "en": "In both cases we return the whole list as JSON."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "نشغّل المحل.",
+      "en": "Open the shop."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "ما تستخدمش debug=True في الموقع الحقيقي.",
+   "en": "Never use debug=True on a real site."
+  },
+  {
+   "ar": "ما تسمّيش ملفك flask.py.",
+   "en": "Do not name your file flask.py."
+  },
+  {
+   "ar": "القائمة في الذاكرة بتضيع لما السيرفر يتقفل؛ استخدم قاعدة بيانات.",
+   "en": "Memory data is lost when the server stops; use a database."
+  },
+  {
+   "ar": "Flask سيرفر؛ تطبيق أندرويد يكلمه من الإنترنت.",
+   "en": "Flask is a server; an Android app talks to it over the internet."
+  }
+ ]
+}

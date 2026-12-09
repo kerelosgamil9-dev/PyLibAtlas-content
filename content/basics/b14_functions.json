@@ -1,0 +1,250 @@
+{
+ "id": "b14_functions",
+ "number": 14,
+ "title": {
+  "ar": "الدوال (Functions)",
+  "en": "Functions"
+ },
+ "name": "الدوال (Functions)",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "وصفة نكتبها مرة ونشغّلها كتير",
+  "en": "A recipe we write once and run many times"
+ },
+ "overview": {
+  "ar": "الدالة مجموعة أوامر بنديها اسم، وبننادي عليها وقت ما نحب. زي وصفة طبخ: كتبتها مرة وبتطبخ بيها كل يوم. تقدر تدّيها مدخلات (parameters) وتاخد منها ناتج بـ return. الدوال بتخلّي الكود مرتب وبتمنع التكرار.",
+  "en": "A function is a group of commands we give a name and call when we like. Like a cooking recipe: you wrote it once and cook with it every day. You can give it inputs (parameters) and get a result with return. Functions keep code tidy and prevent repetition."
+ },
+ "useCases": [
+  {
+   "ar": "تقسيم البرنامج لأجزاء",
+   "en": "Splitting the program into parts"
+  },
+  {
+   "ar": "إعادة استخدام الكود",
+   "en": "Reusing code"
+  },
+  {
+   "ar": "حسابات متكررة",
+   "en": "Repeated calculations"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول دالة",
+    "en": "The first function"
+   },
+   "explanation": {
+    "ar": "def بتعرّف.",
+    "en": "def defines."
+   },
+   "code": "def greet():\n    print(\"Hello!\")\n\ngreet()\ngreet()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "def معناها «علّم الكمبيوتر حركة جديدة». greet اسمها، والأقواس الفاضية معناها مفيش مدخلات، والنقطتين لازم. الدالة زي وصفة بتحفظها وتنفذها وقت ما تحب.",
+      "en": "def means “teach the computer a new move”. greet is its name, the empty brackets mean no inputs, and the colon is required. A function is like a recipe you save and run when you like."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ده جوه الدالة (مزاح): اللي هتعمله. لسه ما اتنفذش.",
+      "en": "This is inside the function (indented): what it does. It did not run yet."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "greet() بننادي الدالة فتشتغل: Hello!",
+      "en": "greet() calls the function so it runs: Hello!"
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نناديها تاني: Hello! تاني. كتبنا الوصفة مرة وشغّلناها مرتين.",
+      "en": "We call it again: Hello! once more. We wrote the recipe once and ran it twice."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "مدخلات وناتج",
+    "en": "Inputs and results"
+   },
+   "explanation": {
+    "ar": "return بترجّع الناتج.",
+    "en": "return gives the result back."
+   },
+   "code": "def add(a, b):\n    return a + b\n\nresult = add(2, 3)\nprint(result)\nprint(add(10, 5))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "add دالة بتاخد مدخلين a و b (اسمهم parameters).",
+      "en": "add is a function taking two inputs a and b (called parameters)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "return بترجّع الناتج للي ناداها: a + b.",
+      "en": "return gives the result back to whoever called it: a + b."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "add(2, 3) بننادي ونديها 2 و3 فبترجّع 5 ونحطها في علبة result.",
+      "en": "add(2, 3) we call it giving 2 and 3 so it returns 5 and we put it in the box result."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطبع 5.",
+      "en": "We print 5."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "ممكن نديها لـ print على طول: 15.",
+      "en": "We can give it straight to print: 15."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أكتر من دالة وأسماء المدخلات",
+    "en": "More than one function and input names"
+   },
+   "explanation": {
+    "ar": "ممكن نكتب المدخلات بأسمائها.",
+    "en": "We can write inputs by their names."
+   },
+   "code": "def square(n):\n    return n * n\n\ndef describe(name, age):\n    return f\"{name} is {age}\"\n\nprint(square(4))\nprint(describe(\"Ali\", 12))\nprint(describe(age=10, name=\"Sara\"))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "دالة square بتاخد رقم وترجّع ضربه في نفسه.",
+      "en": "The function square takes a number and returns it times itself."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "دالة describe بتاخد اسم وسن وترجّع جملة بـ f-string.",
+      "en": "The function describe takes a name and age and returns a sentence with an f-string."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "square(4) بتطبع 16.",
+      "en": "square(4) prints 16."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "describe(\"Ali\", 12) بتطبع Ali is 12.",
+      "en": "describe(\"Ali\", 12) prints Ali is 12."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "ممكن نكتب المدخلات بأسمائها بأي ترتيب: Sara is 10.",
+      "en": "We can write the inputs by name in any order: Sara is 10."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نعدّ الأرقام الزوجية",
+    "en": "Counting even numbers"
+   },
+   "explanation": {
+    "ar": "دالة جوه حلقة.",
+    "en": "A function inside a loop."
+   },
+   "code": "def is_even(n):\n    return n % 2 == 0\n\ncount = 0\nfor i in range(1, 11):\n    if is_even(i):\n        count += 1\nprint(count)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "دالة is_even بترجّع True لو الرقم زوجي.",
+      "en": "The function is_even returns True if the number is even."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "عدّاد من صفر.",
+      "en": "A counter from zero."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نلف على الأرقام من 1 لـ10.",
+      "en": "Loop over the numbers 1 to 10."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نسأل الدالة: الرقم ده زوجي؟",
+      "en": "Ask the function: is this number even?"
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "لو أيوه نزوّد العدّاد.",
+      "en": "If yes add to the counter."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "فيه 5 أرقام زوجية فبيطبع 5.",
+      "en": "There are 5 even numbers so it prints 5."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "تعريف الدالة بس ما بيشغّلهاش؛ لازم تناديها greet().",
+   "en": "Defining a function does not run it; you must call it greet()."
+  },
+  {
+   "ar": "لو ما كتبتش return الدالة بترجّع None.",
+   "en": "If you do not write return the function returns None."
+  },
+  {
+   "ar": "اللي جوه الدالة بيتنفذ بس لما تتنادى، والمتغيرات اللي فيها بتختفي بعدها.",
+   "en": "What is inside runs only when called, and its variables vanish after."
+  },
+  {
+   "ar": "اختار اسم واضح للدالة: calculate_total أحسن من f1.",
+   "en": "Choose a clear function name: calculate_total is better than f1."
+  }
+ ]
+}

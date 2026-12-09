@@ -1,0 +1,209 @@
+{
+ "id": "b18_modules",
+ "number": 18,
+ "title": {
+  "ar": "الوحدات والمكتبات",
+  "en": "Modules and libraries"
+ },
+ "name": "الوحدات والمكتبات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نستخدم كود ناس تانية ونقسّم كودنا",
+  "en": "Use other people's code and split our own"
+ },
+ "overview": {
+  "ar": "الوحدة (module) هي ملف بايثون فيه دوال جاهزة. بنستخدمها بـ import. بايثون جاية بمكتبات كتير مدمجة زي math وrandom، وفي مكتبات بتتثبّت بـ pip. وتقدر تعمل ملفاتك الخاصة وتستوردها.",
+  "en": "A module is a Python file with ready functions. We use it with import. Python comes with many built-in libraries like math and random, and some install with pip. You can make your own files and import them."
+ },
+ "useCases": [
+  {
+   "ar": "استخدام مكتبات جاهزة",
+   "en": "Using ready libraries"
+  },
+  {
+   "ar": "تنظيم برنامج كبير",
+   "en": "Organizing a big program"
+  },
+  {
+   "ar": "مشاركة الكود",
+   "en": "Sharing code"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "طرق الاستيراد",
+    "en": "Ways to import"
+   },
+   "explanation": {
+    "ar": "import وfrom وas.",
+    "en": "import, from and as."
+   },
+   "code": "import math\nprint(math.sqrt(25))\nfrom random import randint\nprint(1 <= randint(1, 6) <= 6)\nimport datetime as dt\nprint(type(dt.date.today()).__name__)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "import math بتجيب مكتبة الحساب كلها. بنستخدم حاجة منها بالاسم: math.حاجة.",
+      "en": "import math brings the whole math library. We use something from it by name: math.something."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "math.sqrt(25) الجذر التربيعي: 5.0.",
+      "en": "math.sqrt(25) the square root: 5.0."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "from random import randint بتجيب حاجة واحدة بس من المكتبة، فنكتبها من غير اسم المكتبة.",
+      "en": "from random import randint brings only one thing from the library, so we write it without the library name."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "1 <= randint(1, 6) <= 6 سؤال: الرقم العشوائي بين 1 و6؟ دايماً True.",
+      "en": "1 <= randint(1, 6) <= 6 asks: is the random number between 1 and 6? Always True."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "as dt بتدّي المكتبة اسم مختصر dt.",
+      "en": "as dt gives the library a short name dt."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "dt.date.today() تاريخ النهارده، و type بتجيب نوعه، و __name__ اسم النوع: date.",
+      "en": "dt.date.today() is today's date, type gets its type and __name__ is the type's name: date."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ملفك أنت كوحدة",
+    "en": "Your own file as a module"
+   },
+   "explanation": {
+    "ar": "لو ملف اسمه helpers.py.",
+    "en": "If a file is named helpers.py."
+   },
+   "code": "def double(n):\n    return n * 2\n\nif __name__ == \"__main__\":\n    print(double(5))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "دالة بسيطة. لو الملف ده اسمه helpers.py، أي ملف تاني يقدر يكتب from helpers import double ويستخدمها.",
+      "en": "A simple function. If this file is named helpers.py any other file can write from helpers import double and use it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "__name__ بتبقى \"__main__\" لما نشغّل الملف ده مباشرة، لكن بتبقى اسم الملف لما حد يستورده.",
+      "en": "__name__ is \"__main__\" when we run this file directly, but it is the file's name when someone imports it."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "فالسطر ده بيشتغل بس لما نشغّل الملف بنفسه (يطبع 10)، مش لما يتستورد.",
+      "en": "So this line runs only when we run the file itself (prints 10), not when it is imported."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "إحصائيات رمي زهر",
+    "en": "Dice roll statistics"
+   },
+   "explanation": {
+    "ar": "نستخدم مكتبتين مع بعض.",
+    "en": "Use two libraries together."
+   },
+   "code": "import random\nimport statistics\n\nrolls = []\nfor _ in range(10):\n    rolls.append(random.randint(1, 6))\nprint(len(rolls))\nprint(1 <= statistics.mean(rolls) <= 6)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "random لرمي الزهر بالحظ.",
+      "en": "random for throwing dice by luck."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "statistics للمتوسط.",
+      "en": "statistics for the average."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "قايمة فاضية.",
+      "en": "An empty list."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نكرر 10 مرات.",
+      "en": "Repeat 10 times."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "كل مرة نضيف رمية زهر.",
+      "en": "Each time add a dice throw."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع عدد الرميات: 10.",
+      "en": "We print the number of throws: 10."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "متوسط الرميات لازم بين 1 و6: True.",
+      "en": "The average of the throws must be between 1 and 6: True."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لو سمّيت ملفك زي مكتبة (math.py مثلاً) هيحجب المكتبة الأصلية.",
+   "en": "If you name your file like a library (math.py for example) it hides the real library."
+  },
+  {
+   "ar": "المكتبات الخارجية لازم تتثبّت الأول: pip install اسم_المكتبة.",
+   "en": "External libraries must be installed first: pip install library_name."
+  },
+  {
+   "ar": "from x import * بتجيب كل حاجة وبتلخبط الأسماء، تجنبها.",
+   "en": "from x import * brings everything and mixes names; avoid it."
+  },
+  {
+   "ar": "ملفك لازم يكون جنب الملف اللي بيستورده.",
+   "en": "Your file must be beside the file importing it."
+  }
+ ]
+}

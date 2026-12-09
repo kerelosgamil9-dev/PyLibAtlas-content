@@ -1,0 +1,237 @@
+{
+ "id": "b00_why",
+ "number": 0,
+ "title": {
+  "ar": "ليه بايثون؟",
+  "en": "Why Python?"
+ },
+ "name": "ليه بايثون؟",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "إيه هي، وليه تتعلمها، وإيه اللي هتقدر تعمله بيها",
+  "en": "What it is, why learn it, and what you can build with it"
+ },
+ "overview": {
+  "ar": "بايثون لغة برمجة، يعني طريقة نكلّم بيها الكمبيوتر ونقوله يعمل إيه. اتعملت سنة 1991، وصاحبها سمّاها على اسم فرقة كوميدي اسمها «مونتي بايثون» مش على اسم التعبان! دلوقتي هي من أشهر لغات الدنيا، وشركات كبيرة زي Instagram وNetflix وSpotify بتستخدمها. وأحلى حاجة فيها إنك بتكتبها تقريباً زي ما بتكتب إنجليزي بسيط، فتبقى أسهل لغة تبدأ بيها حتى لو عمرك ما كتبت كود.",
+  "en": "Python is a programming language, meaning a way to talk to the computer and tell it what to do. It was made in 1991 and its creator named it after a comedy group called “Monty Python”, not after the snake! Today it is one of the most popular languages in the world, and big companies like Instagram, Netflix and Spotify use it. The best part is that you write it almost like simple English, which makes it the easiest language to start with even if you never wrote code."
+ },
+ "useCases": [
+  {
+   "ar": "مواقع وتطبيقات ويب",
+   "en": "Websites and web apps"
+  },
+  {
+   "ar": "ذكاء اصطناعي وتعلّم الآلة",
+   "en": "Artificial intelligence and machine learning"
+  },
+  {
+   "ar": "تحليل البيانات والإحصاء",
+   "en": "Data analysis and statistics"
+  },
+  {
+   "ar": "أتمتة الشغل الممل (ملفات، إيميلات، إكسل)",
+   "en": "Automating boring work (files, emails, Excel)"
+  },
+  {
+   "ar": "ألعاب ورسومات",
+   "en": "Games and graphics"
+  },
+  {
+   "ar": "تطبيقات موبايل وسطح مكتب",
+   "en": "Mobile and desktop apps"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "بتتقري زي الإنجليزي",
+    "en": "It reads like English"
+   },
+   "explanation": {
+    "ar": "بص على الكود ده، هتفهمه حتى من غير ما تتعلّم.",
+    "en": "Look at this code, you will understand it even before learning."
+   },
+   "code": "name = \"Ali\"\nif name == \"Ali\":\n    print(\"Welcome back, Ali!\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "name = \"Ali\" زي ما تاخد علبة وتكتب عليها «name» وتحط جواها كلمة Ali. علامة = معناها «حطّ جوه».",
+      "en": "name = \"Ali\" is like taking a box, writing “name” on it and putting the word Ali inside. The = sign means “put inside”."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "if معناها «لو». بنسأل: لو اللي في علبة name يساوي Ali؟ (علامة == معناها «يساوي»). والنقطتين : في الآخر معناها «لو أيوه اعمل اللي تحت».",
+      "en": "if means “if”. We ask: if what is in the box name equals Ali? (The == sign means “equals”). And the colon : at the end means “if yes do what is below”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print معناها «اعرض على الشاشة». السطر ده فيه مسافات قبله، يعني هو جوه الشرط ومش هيشتغل إلا لو الجواب أيوه. هيطبع: Welcome back, Ali!",
+      "en": "print means “show on the screen”. This line has spaces before it, so it is inside the condition and runs only if the answer is yes. It prints: Welcome back, Ali!"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ثواني بدل ساعات",
+    "en": "Seconds instead of hours"
+   },
+   "explanation": {
+    "ar": "بايثون بتعمل الحسابات الطويلة بسطر.",
+    "en": "Python does long calculations in one line."
+   },
+   "code": "prices = [10, 20, 30]\ntotal = sum(prices)\nprint(\"Total:\", total)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "prices علبة فيها قايمة أسعار: 10 و20 و30. القايمة بتتكتب بين أقواس مربعة [ ] وفاصلة بين كل رقم.",
+      "en": "prices is a box with a list of prices: 10, 20 and 30. A list is written between square brackets [ ] with a comma between numbers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "sum معناها «اجمع». بتجمع كل أرقام القايمة (10+20+30 = 60) وبنحط الناتج في علبة total.",
+      "en": "sum means “add up”. It adds all the list's numbers (10+20+30 = 60) and we put the result in a box total."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع الكلمة Total: ومعاها الناتج، فيطلع: Total: 60. لو القايمة فيها ألف رقم نفس السطر هيشتغل!",
+      "en": "We print the word Total: with the result, giving: Total: 60. If the list had a thousand numbers the same line would work!"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "بايثون كآلة حاسبة",
+    "en": "Python as a calculator"
+   },
+   "explanation": {
+    "ar": "أي حاجة بتحسبها بتعملها بايثون.",
+    "en": "Anything you calculate, Python does."
+   },
+   "code": "print(2 + 3)\nprint(10 / 4)\nprint(2 ** 10)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "2 + 3 جمع عادي، هيطلع 5.",
+      "en": "2 + 3 is a normal addition, it prints 5."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "10 / 4 قسمة، هيطلع 2.5 (علامة / معناها قسمة).",
+      "en": "10 / 4 is a division, it prints 2.5 (the / sign means divide)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "2 ** 10 معناها 2 أُس 10 يعني 2 مضروبة في نفسها 10 مرات = 1024. علامة ** معناها «أُس».",
+      "en": "2 ** 10 means 2 to the power 10, i.e. 2 multiplied by itself 10 times = 1024. The ** sign means “power”."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جدول ضرب 5",
+    "en": "The 5 times table"
+   },
+   "explanation": {
+    "ar": "حلقة for بتكرر الشغل لوحدها.",
+    "en": "A for loop repeats work by itself."
+   },
+   "code": "for i in range(1, 6):\n    print(\"5 x\", i, \"=\", 5 * i)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "for معناها «كرر». range(1, 6) بتدّي الأرقام 1 و2 و3 و4 و5 (الـ 6 مش داخلة). وكل لفة الرقم بيتحط في i.",
+      "en": "for means “repeat”. range(1, 6) gives the numbers 1, 2, 3, 4, 5 (6 is not included). Each turn the number goes into i."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "السطر ده جوه الحلقة (فيه مسافات قبله) فبيتنفذ 5 مرات. بيطبع: 5 x 1 = 5 ثم 5 x 2 = 10 ... لحد 5 x 5 = 25.",
+      "en": "This line is inside the loop (it has spaces before it) so it runs 5 times. It prints: 5 x 1 = 5 then 5 x 2 = 10 ... up to 5 x 5 = 25."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نسلّم على الأصحاب",
+    "en": "Greeting friends"
+   },
+   "explanation": {
+    "ar": "نلف على قايمة أسماء.",
+    "en": "Go over a list of names."
+   },
+   "code": "friends = [\"Ali\", \"Sara\", \"Omar\"]\nfor friend in friends:\n    print(\"Hello,\", friend)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "friends قايمة فيها 3 أسماء.",
+      "en": "friends is a list with 3 names."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "for friend in friends معناها «لكل واحد اسمه friend جوه القايمة». كل لفة بيبقى اسم مختلف.",
+      "en": "for friend in friends means “for each one called friend inside the list”. Each turn it is a different name."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بيطبع Hello, Ali ثم Hello, Sara ثم Hello, Omar. لو ضفت اسم للقايمة هيسلّم عليه كمان من غير ما تغيّر الكود.",
+      "en": "It prints Hello, Ali then Hello, Sara then Hello, Omar. If you add a name to the list it greets him too without changing the code."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "مش لازم تكون شاطر في الرياضة عشان تتعلم بايثون. المهم الصبر والتجربة.",
+   "en": "You do not need to be good at math to learn Python. Patience and trying are what matter."
+  },
+  {
+   "ar": "20 دقيقة كل يوم أحسن من 5 ساعات مرة في الشهر. المخ بيحب التكرار.",
+   "en": "20 minutes every day beats 5 hours once a month. The brain loves repetition."
+  },
+  {
+   "ar": "ما تحفظش الكود، افهمه وجرّبه وغيّر فيه وشوف إيه اللي هيحصل.",
+   "en": "Do not memorize code; understand it, try it, change it and see what happens."
+  },
+  {
+   "ar": "الخطأ (Error) مش عيب، ده بيعلّمك. اقرا رسالة الخطأ لأن فيها دليل على المشكلة.",
+   "en": "An Error is not a shame, it teaches you. Read the error message because it holds a clue to the problem."
+  },
+  {
+   "ar": "اكتب الكود بإيدك مش بس تنسخه، عشان صوابعك وعقلك يتعوّدوا.",
+   "en": "Type the code by hand, not just copy it, so your fingers and mind get used to it."
+  }
+ ]
+}

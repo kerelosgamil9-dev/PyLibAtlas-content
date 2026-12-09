@@ -1,0 +1,264 @@
+{
+ "id": "b09_while",
+ "number": 9,
+ "title": {
+  "ar": "حلقة while",
+  "en": "The while loop"
+ },
+ "name": "حلقة while",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نكرر الشغل طالما الشرط صح",
+  "en": "Repeat work while the condition is true"
+ },
+ "overview": {
+  "ar": "while معناها «طالما». بتكرر الأوامر اللي تحتها طالما الشرط صح. مفيدة لما منعرفش بالظبط هنكرر كام مرة. أهم قاعدة: لازم حاجة جوه الحلقة تخلّي الشرط يبقى غلط في الآخر، وإلا الحلقة مش هتقف أبداً!",
+  "en": "while means “as long as”. It repeats the commands below it as long as the condition is true. It is useful when we do not know exactly how many times to repeat. The most important rule: something inside the loop must make the condition false at the end, otherwise the loop never stops!"
+ },
+ "useCases": [
+  {
+   "ar": "عدّ تنازلي",
+   "en": "Countdown"
+  },
+  {
+   "ar": "لعبة بتكرر لحد ما تكسب",
+   "en": "A game repeating until you win"
+  },
+  {
+   "ar": "قراءة مدخلات لحد ما يكتب الصح",
+   "en": "Reading input until he types the right thing"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول حلقة while",
+    "en": "The first while loop"
+   },
+   "explanation": {
+    "ar": "نعدّ من 1 لـ3.",
+    "en": "Count from 1 to 3."
+   },
+   "code": "count = 1\nwhile count <= 3:\n    print(\"Round\", count)\n    count += 1\nprint(\"Done\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "العدّاد بيبدأ من 1.",
+      "en": "The counter starts at 1."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "while معناها «طالما». طالما count أصغر من أو يساوي 3 كرر اللي تحت.",
+      "en": "while means “as long as”. As long as count is smaller than or equal to 3 repeat what is below."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع Round والرقم.",
+      "en": "We print Round and the number."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنزوّد العدّاد واحد، وده مهم جداً: لو نسيناه الحلقة مش هتقف أبداً!",
+      "en": "We add one to the counter, which is very important: if we forget it the loop never stops!"
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "السطر ده برة الحلقة (من غير مسافات)، بيشتغل بعد ما تخلص: Done.",
+      "en": "This line is outside the loop (no spaces), it runs after it finishes: Done."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "break و continue",
+    "en": "break and continue"
+   },
+   "explanation": {
+    "ar": "break بتوقف، و continue بتقفز.",
+    "en": "break stops and continue skips."
+   },
+   "code": "n = 0\nwhile True:\n    n += 1\n    if n == 2:\n        continue\n    if n > 4:\n        break\n    print(n)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "n بيبدأ من 0.",
+      "en": "n starts at 0."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "while True معناها «كرر للأبد». هنوقفها بإيدينا بـ break.",
+      "en": "while True means “repeat forever”. We will stop it by hand with break."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "كل لفة نزوّد n واحد.",
+      "en": "Each turn we add one to n."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "لو n بـ2، continue معناها «اقفز بقية اللفة دي وابدأ اللفة اللي بعدها». فالرقم 2 ما بيتطبعش.",
+      "en": "If n is 2, continue means “skip the rest of this turn and start the next turn”. So the number 2 is not printed."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "لو n أكبر من 4، break بتكسر الحلقة وتخرج منها.",
+      "en": "If n is bigger than 4, break breaks the loop and leaves it."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنطبع n. فبيطبع 1 ثم 3 ثم 4.",
+      "en": "We print n. So it prints 1 then 3 then 4."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "مجموع الأرقام من 1 لـ5",
+    "en": "Sum of numbers 1 to 5"
+   },
+   "explanation": {
+    "ar": "بنجمع واحد واحد.",
+    "en": "We add one by one."
+   },
+   "code": "total = 0\ni = 1\nwhile i <= 5:\n    total += i\n    i += 1\nprint(\"Sum:\", total)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "علبة المجموع بتبدأ من صفر.",
+      "en": "The sum box starts at zero."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "i هو الرقم الحالي، بيبدأ من 1.",
+      "en": "i is the current number, starting at 1."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "طالما i أصغر من أو يساوي 5.",
+      "en": "As long as i is smaller than or equal to 5."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نزوّد الرقم الحالي على المجموع.",
+      "en": "Add the current number to the sum."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نروح للرقم اللي بعده.",
+      "en": "Go to the next number."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "1+2+3+4+5 = 15 فبيطبع Sum: 15.",
+      "en": "1+2+3+4+5 = 15 so it prints Sum: 15."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "عدّ تنازلي",
+    "en": "Countdown"
+   },
+   "explanation": {
+    "ar": "نطرح بدل ما نزوّد.",
+    "en": "We subtract instead of adding."
+   },
+   "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Go!\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نبدأ من 3.",
+      "en": "Start from 3."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "طالما n أكبر من صفر.",
+      "en": "While n is bigger than zero."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نطبع الرقم.",
+      "en": "Print the number."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "-= 1 معناها «انقص واحد».",
+      "en": "-= 1 means “subtract one”."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بعد ما نخلص يطبع Go! بعد 3 و2 و1.",
+      "en": "When finished it prints Go! after 3, 2 and 1."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لو نسيت تغيّر المتغير اللي في الشرط، الحلقة مش هتقف (وقّفها بـ Ctrl+C).",
+   "en": "If you forget to change the variable in the condition the loop never stops (stop it with Ctrl+C)."
+  },
+  {
+   "ar": "while True محتاج break جواه دايماً.",
+   "en": "while True always needs a break inside."
+  },
+  {
+   "ar": "أي سطر عايزه يتكرر لازم يكون مزاح (فيه مسافات) تحت while.",
+   "en": "Any line you want repeated must be indented (with spaces) under while."
+  },
+  {
+   "ar": "لو عارف عدد المرات استخدم for بدل while.",
+   "en": "If you know the number of times use for instead of while."
+  }
+ ]
+}

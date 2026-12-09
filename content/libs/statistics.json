@@ -1,0 +1,200 @@
+{
+ "id": "statistics",
+ "name": "statistics",
+ "category": {
+  "ar": "رياضيات",
+  "en": "Math"
+ },
+ "install": "# built-in, no installation needed\nimport statistics",
+ "tagline": {
+  "ar": "المتوسط والوسيط والأكثر تكراراً بسطر واحد",
+  "en": "Average, middle and most common value in one line"
+ },
+ "overview": {
+  "ar": "statistics زي معلّم بيصحّح امتحان الفصل: بيقولك متوسط الدرجات، والدرجة اللي في النص، والدرجة اللي اتكررت أكتر.",
+  "en": "statistics is like a teacher marking the class exam: he tells you the average score, the middle score and the most repeated score."
+ },
+ "useCases": [
+  {
+   "ar": "متوسط الدرجات والأسعار",
+   "en": "Average of scores and prices"
+  },
+  {
+   "ar": "معرفة القيمة الأكثر تكراراً",
+   "en": "Finding the most repeated value"
+  },
+  {
+   "ar": "قياس مدى تشتّت الأرقام",
+   "en": "Measuring how spread the numbers are"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "المتوسط والوسيط والمنوال",
+    "en": "Mean, median and mode"
+   },
+   "explanation": {
+    "ar": "ثلاث طرق نقول بيها «الأرقام دي عاملة إزاي».",
+    "en": "Three ways to say “how these numbers look”."
+   },
+   "code": "import statistics\nscores = [70, 85, 90, 85, 60]\nprint(statistics.mean(scores))\nprint(statistics.median(scores))\nprint(statistics.mode(scores))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق statistics، فيه آلات حساب الدرجات.",
+      "en": "We open the statistics box, holding score-calculating machines."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "scores قايمة فيها خمس درجات. القايمة زي علبة فيها أرقام بين [ ] وفاصلة بين كل رقم.",
+      "en": "scores is a list of five scores. A list is like a box of numbers between [ ] with commas between them."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "mean هو المتوسط: نجمع كل الدرجات ونقسم على عددها (70+85+90+85+60 = 390 ÷ 5 = 78). زي ما توزّع الحلاوة على الأطفال بالتساوي.",
+      "en": "mean is the average: add all scores and divide by their count (70+85+90+85+60 = 390 ÷ 5 = 78). Like sharing candy equally among children."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "median هو الوسيط: نرتّب الدرجات (60 و70 و85 و85 و90) ونختار اللي في النص: 85. زي الطفل اللي واقف في نص الطابور.",
+      "en": "median is the middle: sort the scores (60, 70, 85, 85, 90) and pick the one in the middle: 85. Like the child standing in the middle of the line."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "mode هو المنوال: القيمة اللي اتكررت أكتر، 85 اتكررت مرتين. زي اللعبة اللي أغلب الأطفال اختاروها.",
+      "en": "mode is the most repeated value, 85 appeared twice. Like the toy most children chose."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قياس التشتت",
+    "en": "Measuring spread"
+   },
+   "explanation": {
+    "ar": "الانحراف المعياري بيقولك الأرقام قريبة من بعض ولا بعيدة.",
+    "en": "The standard deviation tells whether numbers are close to each other or far apart."
+   },
+   "code": "import statistics\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(statistics.pstdev(data))\nprint(round(statistics.stdev(data), 2))\nprint(statistics.quantiles(data, n=4))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح statistics.",
+      "en": "Open statistics."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "data ثمانية أرقام.",
+      "en": "data is eight numbers."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "pstdev بتقيس «الأرقام بعيدة عن المتوسط قد إيه» لما معانا كل الناس (population). الناتج 2.0. كل ما الرقم صغير يبقى الأرقام متقاربة.",
+      "en": "pstdev measures “how far the numbers are from the average” when we have all the people (population). The result is 2.0. The smaller the number the closer the numbers."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "stdev نفس الفكرة لكن لما معانا عينة بس (sample) فبتزوّد حبة احتياط، فالناتج أكبر شوية: 2.14. و round(..., 2) بتقرّب لرقمين بعد الفاصلة.",
+      "en": "stdev is the same idea but when we have only a sample, so it adds a bit of caution and the result is a little bigger: 2.14. And round(..., 2) rounds to two digits after the point."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "quantiles(data, n=4) بتقسّم الأرقام المرتبة لأربع أجزاء متساوية وبتقولك الحدود بينهم: [4.0, 4.5, 6.5]. زي ما تقطّع تورتة 4 حتت.",
+      "en": "quantiles(data, n=4) splits the sorted numbers into four equal parts and tells you the borders: [4.0, 4.5, 6.5]. Like cutting a cake into 4 pieces."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "ملخص درجات فصل",
+    "en": "A class grades summary"
+   },
+   "explanation": {
+    "ar": "نعرف المتوسط وأحسن طالب.",
+    "en": "Find the average and the best student."
+   },
+   "code": "import statistics\n\ngrades = {\"Ali\": 88, \"Sara\": 95, \"Omar\": 72, \"Mona\": 91}\navg = statistics.mean(grades.values())\nbest = max(grades, key=grades.get)\nprint(f\"Average: {avg}\")\nprint(f\"Best student: {best}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح statistics.",
+      "en": "Open statistics."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "grades قاموس: زي دفتر فيه اسم كل طالب ودرجته.",
+      "en": "grades is a dictionary: like a notebook with each student's name and grade."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "values() بتجيب الدرجات بس من الدفتر، و mean بتحسب متوسطهم: (88+95+72+91)÷4 = 86.5.",
+      "en": "values() brings only the grades from the notebook, and mean computes their average: (88+95+72+91)÷4 = 86.5."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "max بتدوّر على أعلى حاجة. key=grades.get معناها «قارن بالدرجة مش بالاسم». فبتجيب اسم صاحب أعلى درجة: Sara.",
+      "en": "max looks for the highest thing. key=grades.get means “compare by the grade, not the name”. So it gets the name of the top grade owner: Sara."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع المتوسط. الـ f بتخلّينا نحط الصندوق avg جوه الكلام.",
+      "en": "We print the average. The f lets us put the box avg inside the words."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع اسم أحسن طالب.",
+      "en": "We print the best student's name."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "mean على قايمة فاضية بتزعل وتديك خطأ، اتأكد إن فيها أرقام.",
+   "en": "mean on an empty list gets upset and gives an error; make sure it has numbers."
+  },
+  {
+   "ar": "لو في قيمتين متكررتين بنفس العدد mode بتجيب أول واحدة (في الإصدارات الجديدة).",
+   "en": "If two values repeat equally mode returns the first one (in newer versions)."
+  },
+  {
+   "ar": "pstdev للكل و stdev للعينة، متخلطش بينهم.",
+   "en": "pstdev is for everyone and stdev for a sample; do not mix them."
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "id": "b13_dicts",
+ "number": 13,
+ "title": {
+  "ar": "القواميس (Dictionaries)",
+  "en": "Dictionaries"
+ },
+ "name": "القواميس (Dictionaries)",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "دفتر فيه اسم (مفتاح) وقيمة",
+  "en": "A notebook with a name (key) and a value"
+ },
+ "overview": {
+  "ar": "القاموس زي دفتر تليفونات: كل مدخل له اسم (مفتاح) وقيمة، وبتوصل للقيمة بالمفتاح مش بالرقم. بنكتبه بين { } والمفتاح والقيمة بينهم نقطتين. ممتاز لتخزين بيانات شخص أو منتج.",
+  "en": "A dictionary is like a phone book: each entry has a name (key) and a value, and you reach the value by the key, not a number. We write it between { } with a colon between key and value. Great for storing a person's or a product's data."
+ },
+ "useCases": [
+  {
+   "ar": "بيانات شخص أو منتج",
+   "en": "A person's or product's data"
+  },
+  {
+   "ar": "عدّ التكرار",
+   "en": "Counting repeats"
+  },
+  {
+   "ar": "تحويل لـ JSON",
+   "en": "Turning into JSON"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نقرا ونضيف ونعدّل",
+    "en": "Read, add and edit"
+   },
+   "explanation": {
+    "ar": "get بتحمينا من الخطأ.",
+    "en": "get protects us from errors."
+   },
+   "code": "student = {\"name\": \"Ali\", \"age\": 12}\nprint(student[\"name\"])\nstudent[\"grade\"] = 90\nstudent[\"age\"] = 13\nprint(student)\nprint(student.get(\"city\", \"unknown\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "القاموس زي دفتر: كل مدخل له اسم (مفتاح) وقيمة بينهم نقطتين، وكله بين { }.",
+      "en": "The dictionary is like a notebook: each entry has a name (key) and a value with a colon between, all inside { }."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "student[\"name\"] بتفتح الدفتر عند «name» وتجيب Ali.",
+      "en": "student[\"name\"] opens the notebook at “name” and gets Ali."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نضيف مدخل جديد اسمه grade وقيمته 90.",
+      "en": "We add a new entry named grade with the value 90."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ونغيّر قيمة موجودة: age بقت 13.",
+      "en": "And change an existing value: age became 13."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطبع: {'name': 'Ali', 'age': 13, 'grade': 90}.",
+      "en": "We print: {'name': 'Ali', 'age': 13, 'grade': 90}."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "get بتدوّر على city، ولو مش موجودة ترجّع القيمة التانية unknown بدل ما تعمل خطأ.",
+      "en": "get looks for city and if it is missing returns the second value unknown instead of raising an error."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نلف على القاموس",
+    "en": "Loop over a dictionary"
+   },
+   "explanation": {
+    "ar": "items بتدّينا المفتاح والقيمة.",
+    "en": "items gives the key and the value."
+   },
+   "code": "prices = {\"pen\": 5, \"book\": 40}\nfor key in prices:\n    print(key, prices[key])\nfor item, price in prices.items():\n    print(item, \"costs\", price)\ndel prices[\"pen\"]\nprint(list(prices.keys()), list(prices.values()))\nprint(\"book\" in prices)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قاموس أسعار.",
+      "en": "A dictionary of prices."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "لو لفينا على القاموس بناخد المفاتيح، وبنجيب القيمة بـ prices[key]: pen 5 ثم book 40.",
+      "en": "If we loop over the dictionary we get the keys and fetch the value with prices[key]: pen 5 then book 40."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "items بتدّينا المفتاح والقيمة مع بعض: pen costs 5 ثم book costs 40.",
+      "en": "items gives the key and the value together: pen costs 5 then book costs 40."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "del بتمسح مدخل pen.",
+      "en": "del deletes the pen entry."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "keys بتجيب المفاتيح و values بتجيب القيم: ['book'] [40].",
+      "en": "keys gets the keys and values gets the values: ['book'] [40]."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "in بتسأل عن مفتاح: book موجود؟ True.",
+      "en": "in asks about a key: is book there? True."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نعدّ الكلمات",
+    "en": "Count the words"
+   },
+   "explanation": {
+    "ar": "نستخدم get مع 0.",
+    "en": "Use get with 0."
+   },
+   "code": "text = \"a b a c a b\"\ncounts = {}\nfor word in text.split():\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "جملة فيها حروف متكررة.",
+      "en": "A sentence with repeated letters."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "{} قاموس فاضي هنملاه.",
+      "en": "{} is an empty dictionary we will fill."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "split بتقص الجملة كلمات ونلف عليها.",
+      "en": "split cuts the sentence into words and we loop over them."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "get(word, 0) بتجيب عدد الكلمة لحد دلوقتي (0 لو أول مرة) ونزوّد عليها واحد ونحطها تاني.",
+      "en": "get(word, 0) gets the word's count so far (0 if the first time), we add one and store it again."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بيطبع {'a': 3, 'b': 2, 'c': 1}.",
+      "en": "It prints {'a': 3, 'b': 2, 'c': 1}."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "student[\"city\"] لمفتاح مش موجود بتعمل KeyError؛ استخدم get.",
+   "en": "student[\"city\"] for a missing key raises KeyError; use get."
+  },
+  {
+   "ar": "المفتاح لازم يكون ثابت (كلام أو رقم) مش قايمة.",
+   "en": "The key must be fixed (text or number), not a list."
+  },
+  {
+   "ar": "لو كتبت نفس المفتاح مرتين، الأخير بيكسب.",
+   "en": "If you write the same key twice the last one wins."
+  },
+  {
+   "ar": "القاموس بيفتكر ترتيب الإضافة في بايثون الحديثة.",
+   "en": "A dictionary remembers insertion order in modern Python."
+  }
+ ]
+}

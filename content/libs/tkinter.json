@@ -1,0 +1,410 @@
+{
+ "id": "tkinter",
+ "name": "tkinter",
+ "category": {
+  "ar": "واجهات رسومية للحاسوب",
+  "en": "Desktop GUI"
+ },
+ "install": "# ships with Python on Windows and macOS\n# Linux (Debian/Ubuntu):\nsudo apt install python3-tk",
+ "tagline": {
+  "ar": "بناء نوافذ وأزرار لبرامج سطح المكتب",
+  "en": "Build windows and buttons for desktop apps"
+ },
+ "overview": {
+  "ar": "tkinter هي مكتبة الواجهات الرسومية المدمجة في بايثون. تنشئ بها نوافذ وأزرار وحقول إدخال وقوائم لبرامج الحاسوب. هي للحاسوب فقط وليست لتطبيقات أندرويد؛ للموبايل استخدم Kivy.",
+  "en": "tkinter is Python's built-in GUI library for windows, buttons, input fields and menus in desktop programs. It is for computers only, not Android apps; for mobile use Kivy."
+ },
+ "useCases": [
+  {
+   "ar": "أدوات صغيرة بواجهة رسومية",
+   "en": "Small tools with a graphical interface"
+  },
+  {
+   "ar": "نماذج إدخال بيانات وآلات حاسبة",
+   "en": "Data entry forms and calculators"
+  },
+  {
+   "ar": "تعلم أساسيات البرمجة الحدثية",
+   "en": "Learning event-driven programming"
+  },
+  {
+   "ar": "واجهة لسكربتات موجودة",
+   "en": "A front end for existing scripts"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول نافذة",
+    "en": "Your first window"
+   },
+   "explanation": {
+    "ar": "نافذة زي لوحة بيضا هنكتب عليها كلمة. أي برنامج tkinter ماشي بنفس الترتيب: نعمل نافذة، نحط فيها حاجات، ونشغّلها.",
+    "en": "A window like a white board we write a word on. Every tkinter program goes in the same order: make a window, put things in it, start it."
+   },
+   "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"My App\")\nroot.geometry(\"300x150\")\nlabel = tk.Label(root, text=\"Hello Tkinter\", font=(\"Arial\", 14))\nlabel.pack(pady=20)\nroot.mainloop()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "tkinter صندوق ألعاب الشاشات. as tk معناها «هسمّيه tk عشان أكتب أقل».",
+      "en": "tkinter is a box of screen toys. as tk means “I will name it tk to type less”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "Tk() بتعمل النافذة الكبيرة، ونسمّيها root (يعني الجذر).",
+      "en": "Tk() makes the big window, and we name it root."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "title بتكتب اسم النافذة فوق، زي اسم الكراسة على الغلاف.",
+      "en": "title writes the window's name on top, like the name on a book cover."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "geometry(\"300x150\") بتحدد الحجم بالبكسل: عرض 300 وارتفاع 150. الحرف x حرف عادي مش ضرب.",
+      "en": "geometry(\"300x150\") sets the size in pixels: width 300 and height 150. The x is a normal letter, not times."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "Label ورقة صغيرة مكتوب عليها كلام. root معناها «حطها جوه النافذة دي». text الكلام. font الخط وحجمه. لسه ما ظهرتش.",
+      "en": "Label is a small paper with words on it. root means “put it inside this window”. text is the words. font is the font and size. It does not show yet."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "pack بتلزق الورقة في النافذة وتظهرها. pady=20 مسافة 20 فوقها وتحتها. من غير pack مفيش حاجة بتظهر.",
+      "en": "pack sticks the paper in the window and shows it. pady=20 is 20 pixels of space above and below. Without pack nothing shows."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "mainloop زي ما تسيب النافذة «صاحية» تسمع كل ضغطة. من غيرها النافذة تظهر وتختفي في لحظة. وأي سطر بعدها مش بيشتغل إلا بعد ما تقفلها.",
+      "en": "mainloop is like leaving the window “awake” listening to every click. Without it the window flashes and disappears. And any line after it only runs once you close it."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الأزرار وحقول الإدخال",
+    "en": "Buttons and entry fields"
+   },
+   "explanation": {
+    "ar": "زرار ومربع كتابة: تكتب اسمك وتدوس الزرار فيرحّب بيك.",
+    "en": "A button and a writing box: you type your name, press the button and it welcomes you."
+   },
+   "code": "import tkinter as tk\n\ndef greet():\n    name = entry.get()\n    label.config(text=f\"Hello, {name}!\")\n\nroot = tk.Tk()\nentry = tk.Entry(root)\nentry.pack(pady=5)\ntk.Button(root, text=\"Greet\", command=greet).pack()\nlabel = tk.Label(root, text=\"\")\nlabel.pack(pady=5)\nroot.mainloop()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح tkinter.",
+      "en": "Open tkinter."
+     }
+    },
+    {
+     "lines": "3-5",
+     "text": {
+      "ar": "علّمنا الكمبيوتر حركة greet (رحّب). السطر 4: get بتقرا اللي اتكتب في المربع. السطر 5: config بتغيّر الكلام على الورقة، والـ f بتخلّينا نحط الاسم جوه الكلام. الحركة دي بس تعريف، ما بتشتغلش إلا لما ندوس الزرار.",
+      "en": "We taught the computer a move greet. Line 4: get reads what was typed in the box. Line 5: config changes the words on the paper, and the f lets us put the name inside the words. This move is only a definition; it runs only when we press the button."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نعمل النافذة.",
+      "en": "Make the window."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "Entry مربع بنكتب فيه سطر واحد. بنحطه في صندوق اسمه entry عشان الحركة تقدر توصله.",
+      "en": "Entry is a box we type one line in. We put it in a box named entry so the move can reach it."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "pack بتظهر المربع.",
+      "en": "pack shows the box."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "Button زرار. text الكلمة اللي عليه. command=greet معناها «لما حد يدوس عليّ شغّل greet». خد بالك: greet من غير أقواس، لأن greet() كانت هتشتغل فوراً مش وقت الدوس.",
+      "en": "Button is a button. text is the word on it. command=greet means “when someone presses me run greet”. Careful: greet without brackets, because greet() would run at once, not on the press."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "ورقة فاضية هيظهر عليها الترحيب، في صندوق label عشان الحركة تغيّر كلامها.",
+      "en": "An empty paper where the greeting will show, in a box label so the move can change its words."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "نظهرها.",
+      "en": "Show it."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "نشغّل النافذة.",
+      "en": "Start the window."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ترتيب العناصر بـ grid",
+    "en": "Layout with grid"
+   },
+   "explanation": {
+    "ar": "grid بترتّب الحاجات في جدول صفوف وأعمدة، زي رقعة الشطرنج. مناسب للنماذج.",
+    "en": "grid arranges things in a table of rows and columns, like a chess board. Good for forms."
+   },
+   "code": "import tkinter as tk\n\nroot = tk.Tk()\ntk.Label(root, text=\"Name:\").grid(row=0, column=0, padx=5, pady=5)\ntk.Entry(root).grid(row=0, column=1)\ntk.Label(root, text=\"Age:\").grid(row=1, column=0, padx=5, pady=5)\ntk.Entry(root).grid(row=1, column=1)\nroot.mainloop()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح tkinter.",
+      "en": "Open tkinter."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نعمل النافذة.",
+      "en": "Make the window."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "Label كلمة Name:، و grid بتحطها في الصف 0 والعمود 0 (العدّ من صفر). padx و pady مسافات حواليها.",
+      "en": "Label is the word Name:, and grid puts it in row 0, column 0 (counting from zero). padx and pady are spaces around it."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "Entry مربع كتابة في نفس الصف جنبها، العمود 1. ما حطيناهوش في صندوق فمش هنعرف نقرا اللي اتكتب. في برنامج حقيقي خزّنه.",
+      "en": "Entry is a writing box on the same row beside it, column 1. We did not put it in a box so we cannot read what is typed. In a real program store it."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "نفس الفكرة للعمر في الصف 1: كلمة في العمود 0 ومربع في العمود 1.",
+      "en": "The same idea for age in row 1: a word in column 0 and a box in column 1."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نشغّل النافذة. تحذير: ما تخلطش pack و grid في نفس المكان.",
+      "en": "Start the window. Warning: never mix pack and grid in the same place."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "عدّاد بسيط",
+    "en": "Simple counter"
+   },
+   "explanation": {
+    "ar": "عدّاد: كل دوسة بتزوّد الرقم واحد.",
+    "en": "A counter: every press adds one to the number."
+   },
+   "code": "import tkinter as tk\n\ncount = 0\n\ndef increase():\n    global count\n    count += 1\n    label.config(text=str(count))\n\nroot = tk.Tk()\nroot.title(\"Counter\")\nlabel = tk.Label(root, text=\"0\", font=(\"Arial\", 32))\nlabel.pack(padx=40, pady=10)\ntk.Button(root, text=\"+1\", command=increase).pack(pady=10)\nroot.mainloop()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح tkinter.",
+      "en": "Open tkinter."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "count صندوق فيه الرقم الحالي، بيبدأ 0.",
+      "en": "count is a box holding the current number, starting at 0."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "حركة increase بتشتغل مع كل دوسة.",
+      "en": "The move increase runs with every press."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "global count بتقول لبايثون «العدّاد اللي أقصده هو اللي برة الحركة». من غيرها بايثون تعمل عدّاد جديد جوه بس وتزعل.",
+      "en": "global count tells Python “the counter I mean is the one outside the move”. Without it Python makes a new counter only inside and gets upset."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "+= 1 معناها «زوّد واحد».",
+      "en": "+= 1 means “add one”."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "config بتغيّر الكلام على الشاشة. str بتحوّل الرقم كلام لأن الورقة بتقبل كلام.",
+      "en": "config changes the words on the screen. str turns the number into words because the paper accepts words."
+     }
+    },
+    {
+     "lines": "10-11",
+     "text": {
+      "ar": "نعمل النافذة ونسميها Counter.",
+      "en": "Make the window and name it Counter."
+     }
+    },
+    {
+     "lines": "12-13",
+     "text": {
+      "ar": "ورقة بخط كبير بتعرض 0.",
+      "en": "A paper with a big font showing 0."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "زرار +1 شغّال بالحركة increase.",
+      "en": "A +1 button running the move increase."
+     }
+    },
+    {
+     "lines": "15",
+     "text": {
+      "ar": "نشغّل.",
+      "en": "Start."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قائمة مهام",
+    "en": "To-do list"
+   },
+   "explanation": {
+    "ar": "قايمة مهام: نكتب مهمة ونضيفها، ونحذف المهام اللي نختارها.",
+    "en": "A to-do list: type a task and add it, and delete the tasks we choose."
+   },
+   "code": "import tkinter as tk\n\nroot = tk.Tk()\nroot.title(\"To-Do\")\nentry = tk.Entry(root, width=30)\nentry.pack(padx=10, pady=5)\nlistbox = tk.Listbox(root, width=30)\nlistbox.pack(padx=10)\n\ndef add():\n    text = entry.get().strip()\n    if text:\n        listbox.insert(tk.END, text)\n        entry.delete(0, tk.END)\n\ndef remove():\n    for i in reversed(listbox.curselection()):\n        listbox.delete(i)\n\ntk.Button(root, text=\"Add\", command=add).pack(side=\"left\", padx=10, pady=5)\ntk.Button(root, text=\"Remove\", command=remove).pack(side=\"left\")\nroot.mainloop()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح tkinter.",
+      "en": "Open tkinter."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "نعمل النافذة وعنوانها To-Do.",
+      "en": "Make the window titled To-Do."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "مربع نكتب فيه المهمة، بعرض 30 حرف.",
+      "en": "A box to type the task in, 30 characters wide."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "Listbox قايمة بنعرض فيها المهام.",
+      "en": "Listbox is a list where we show the tasks."
+     }
+    },
+    {
+     "lines": "10-14",
+     "text": {
+      "ar": "حركة add: السطر 11 بتقرا الكلام وstrip بتشيل المسافات الزيادة. السطر 12 if text يتأكد إنه مش فاضي. السطر 13 insert بتحط المهمة في آخر القايمة (END يعني النهاية). السطر 14 delete بتفضّي المربع.",
+      "en": "The move add: line 11 reads the words and strip removes extra spaces. Line 12 if text makes sure it is not empty. Line 13 insert puts the task at the end of the list (END means the end). Line 14 delete empties the box."
+     }
+    },
+    {
+     "lines": "16-18",
+     "text": {
+      "ar": "حركة remove بتحذف المحدد. curselection بتقولك أرقام المختار. reversed بتعكس الترتيب، وده مهم: لو حذفنا من الأول أرقام اللي بعده بتتغيّر ونحذف الغلط، فبنحذف من الآخر للأول.",
+      "en": "The move remove deletes the selected. curselection tells you the numbers of the chosen. reversed flips the order, which matters: if we deleted from the start the numbers after would shift and we would delete the wrong ones, so we delete from the end to the start."
+     }
+    },
+    {
+     "lines": "20-21",
+     "text": {
+      "ar": "زرارين Add و Remove، side=left بيحطهم جنب بعض.",
+      "en": "Two buttons Add and Remove, side=left puts them side by side."
+     }
+    },
+    {
+     "lines": "22",
+     "text": {
+      "ar": "نشغّل.",
+      "en": "Start."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "command=greet() بأقواس تستدعي الدالة فوراً عند بناء الزر؛ اكتب command=greet.",
+   "en": "command=greet() with parentheses calls the function immediately; write command=greet."
+  },
+  {
+   "ar": "نسيان root.mainloop() يجعل النافذة تظهر وتختفي فوراً.",
+   "en": "Forgetting root.mainloop() makes the window flash and close."
+  },
+  {
+   "ar": "العمليات الطويلة تجمّد الواجهة؛ استخدم root.after أو threading.",
+   "en": "Long tasks freeze the UI; use root.after or threading."
+  },
+  {
+   "ar": "Entry.get() ترجع نصاً دائماً؛ حوّلها بـ int عند الحاجة.",
+   "en": "Entry.get() always returns text; convert with int when needed."
+  },
+  {
+   "ar": "tkinter لا تعمل على أندرويد؛ للموبايل استخدم Kivy.",
+   "en": "tkinter does not run on Android; use Kivy for mobile."
+  },
+  {
+   "ar": "العربية قد تظهر بحروف مقطعة أو معكوسة في بعض الأنظمة؛ جرّب خطاً يدعمها.",
+   "en": "Arabic may render disconnected or reversed on some systems; try a font that supports it."
+  }
+ ]
+}

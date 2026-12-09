@@ -1,0 +1,186 @@
+{
+ "id": "sys",
+ "name": "sys",
+ "category": {
+  "ar": "نظام",
+  "en": "System"
+ },
+ "install": "# built-in, no installation needed\nimport sys",
+ "tagline": {
+  "ar": "معلومات بايثون والجهاز، وقراءة اللي بنكتبه مع الأمر",
+  "en": "Python and device info, and reading what we type with the command"
+ },
+ "overview": {
+  "ar": "sys زي لوحة عدّادات السيارة: بتقولك إصدار بايثون، ونظام الجهاز، وإيه الكلام اللي اتكتب مع أمر التشغيل، وبتقدر توقف البرنامج.",
+  "en": "sys is like a car dashboard: it tells you the Python version, the device system, what words were typed with the run command, and lets you stop the program."
+ },
+ "useCases": [
+  {
+   "ar": "قراءة خيارات من سطر الأوامر",
+   "en": "Reading options from the command line"
+  },
+  {
+   "ar": "معرفة نظام الجهاز",
+   "en": "Knowing the device system"
+  },
+  {
+   "ar": "إيقاف البرنامج برسالة",
+   "en": "Stopping the program with a message"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "معلومات النظام",
+    "en": "System information"
+   },
+   "explanation": {
+    "ar": "نسأل بايثون عن نفسها.",
+    "en": "We ask Python about itself."
+   },
+   "code": "import sys\nprint(sys.version)\nprint(sys.platform)\nprint(sys.argv)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق sys.",
+      "en": "We open the sys box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "version بتقولنا إصدار بايثون اللي شغّالة، زي 3.12.1.",
+      "en": "version tells us the Python version running, like 3.12.1."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "platform بتقولنا نظام الجهاز: win32 للويندوز، linux للينكس، darwin للماك.",
+      "en": "platform tells us the device system: win32 for Windows, linux for Linux, darwin for Mac."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "argv قايمة بكل الكلام اللي اتكتب مع أمر التشغيل. أول حاجة فيها دايماً اسم الملف نفسه، والباقي اللي كتبته بعده.",
+      "en": "argv is a list of all the words typed with the run command. The first thing is always the file's own name, the rest is what you typed after it."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أدوات صغيرة",
+    "en": "Small tools"
+   },
+   "explanation": {
+    "ar": "كتابة بدون سطر جديد، وحجم الحاجات، وإيقاف.",
+    "en": "Writing without a new line, the size of things and stopping."
+   },
+   "code": "import sys\nprint(sys.path[0])\nprint(sys.getsizeof([1, 2, 3]))\nsys.stdout.write(\"no new line\")\nsys.exit(0)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح sys.",
+      "en": "Open sys."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "path قايمة بالأماكن اللي بايثون بتدوّر فيها على المكتبات. [0] بتجيب أول مكان: غالباً مجلد ملفك.",
+      "en": "path is a list of places Python looks in for libraries. [0] gets the first place: usually your file's folder."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "getsizeof بتقولك الحاجة دي واخدة كام بايت من الذاكرة، زي ما تزن شنطة.",
+      "en": "getsizeof tells how many bytes of memory the thing takes, like weighing a bag."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "stdout.write بتكتب على الشاشة من غير ما تنزل سطر جديد، عكس print اللي بتنزل سطر.",
+      "en": "stdout.write writes on the screen without going to a new line, unlike print which goes down a line."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "exit(0) بتوقف البرنامج. الصفر معناه «خلصت بنجاح»، وأي رقم تاني معناه «حصلت مشكلة».",
+      "en": "exit(0) stops the program. Zero means “finished successfully” and any other number means “a problem happened”."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "برنامج بيطلب اسم",
+    "en": "A program asking for a name"
+   },
+   "explanation": {
+    "ar": "python hello.py Ali",
+    "en": "python hello.py Ali"
+   },
+   "code": "import sys\n\nif len(sys.argv) < 2:\n    print(\"Usage: python hello.py NAME\")\n    sys.exit(1)\n\nprint(\"Hello\", sys.argv[1])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح sys.",
+      "en": "Open sys."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "len بتعدّ عناصر argv. لو أقل من 2 يبقى المستخدم ما كتبش اسم (لأن أول عنصر هو اسم الملف).",
+      "en": "len counts argv's items. If less than 2 the user typed no name (because the first item is the file's name)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نطبع إزاي يستخدم البرنامج.",
+      "en": "We print how to use the program."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "exit(1) بتوقف البرنامج برقم 1 يعني «في مشكلة»، فباقي الكود ما بيتنفذش.",
+      "en": "exit(1) stops the program with the number 1 meaning “a problem”, so the rest of the code does not run."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "لو المستخدم كتب اسم، argv[1] هو الاسم (العنصر التاني) ونرحّب بيه.",
+      "en": "If the user typed a name, argv[1] is the name (the second item) and we greet him."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "argv كل حاجة فيها كلام، حتى الأرقام، فحوّلها بـ int.",
+   "en": "Everything in argv is words, even numbers, so convert with int."
+  },
+  {
+   "ar": "exit بتوقف البرنامج فوراً، فما تحطّهاش في نص كود محتاج يكمّل.",
+   "en": "exit stops the program at once, so do not put it in the middle of code that must continue."
+  },
+  {
+   "ar": "لو عايز خيارات كتير بشكل أنضف استخدم argparse.",
+   "en": "If you want many options more neatly use argparse."
+  }
+ ]
+}

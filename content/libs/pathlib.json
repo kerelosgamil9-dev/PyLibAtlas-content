@@ -1,0 +1,204 @@
+{
+ "id": "pathlib",
+ "name": "pathlib",
+ "category": {
+  "ar": "نظام الملفات",
+  "en": "Files & system"
+ },
+ "install": "# built-in, no installation needed\nimport pathlib",
+ "tagline": {
+  "ar": "مسارات الملفات ككائنات سهلة: اقرا واكتب وابحث",
+  "en": "File paths as easy objects: read, write and search"
+ },
+ "overview": {
+  "ar": "pathlib بتتعامل مع المسار ككائن Path، فتقدر تركّبه بعلامة / وتقرا وتكتب الملف من نفس الكائن وتدوّر بالأنماط. هي الطريقة الحديثة بدل os.path.",
+  "en": "pathlib treats a path as a Path object: build it with /, read and write the file from the same object and search with patterns. It is the modern replacement for os.path."
+ },
+ "useCases": [
+  {
+   "ar": "قراءة وكتابة ملفات نصية بسرعة",
+   "en": "Quickly reading and writing text files"
+  },
+  {
+   "ar": "البحث عن ملفات بنمط",
+   "en": "Searching files by pattern"
+  },
+  {
+   "ar": "مسارات تشتغل على ويندوز ولينكس",
+   "en": "Paths that work on Windows and Linux"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "بناء المسار",
+    "en": "Building a path"
+   },
+   "explanation": {
+    "ar": "Path زي بطاقة بيانات للملف: اسمه ونوعه ومجلده.",
+    "en": "Path is like an ID card for a file: its name, kind and folder."
+   },
+   "code": "from pathlib import Path\np = Path(\"data\") / \"notes.txt\"\nprint(p.name, p.suffix, p.stem)\nprint(p.parent)\nprint(p.exists())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Path.",
+      "en": "We bring Path."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "Path(\"data\") / \"notes.txt\" بنركّب عنوان بعلامة /، زي ما نقول «جوه data فيه notes.txt». دي بتشتغل مع Path بس.",
+      "en": "Path(\"data\") / \"notes.txt\" builds an address with the / sign, like saying “inside data there is notes.txt”. It works with Path only."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "name اسم الملف كله (notes.txt)، suffix نوعه (.txt)، stem اسمه من غير النوع (notes).",
+      "en": "name is the whole file name (notes.txt), suffix its kind (.txt), stem its name without the kind (notes)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "parent المجلد اللي فوقه: data.",
+      "en": "parent is the folder above it: data."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "exists() بتسأل: العنوان ده موجود فعلاً؟",
+      "en": "exists() asks: does this address really exist?"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قراءة وكتابة وبحث",
+    "en": "Read, write and search"
+   },
+   "explanation": {
+    "ar": "هنعمل مجلد، نكتب في ملف، نقراه، ونلاقي كل ملفات txt.",
+    "en": "We make a folder, write in a file, read it and find all txt files."
+   },
+   "code": "from pathlib import Path\nfolder = Path(\"demo\")\nfolder.mkdir(exist_ok=True)\nfile = folder / \"hello.txt\"\nfile.write_text(\"Hello من بايثون\", encoding=\"utf-8\")\nprint(file.read_text(encoding=\"utf-8\"))\nfor f in folder.glob(\"*.txt\"):\n    print(f.name)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Path.",
+      "en": "We bring Path."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "folder عنوان مجلد اسمه demo.",
+      "en": "folder is the address of a folder named demo."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "mkdir بتعمله، ولو موجود مفيش مشكلة.",
+      "en": "mkdir makes it, and if it exists there is no problem."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "file عنوان ملف hello.txt جوه المجلد.",
+      "en": "file is the address of a file hello.txt inside the folder."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "write_text بتكتب الكلام في الملف (وبتعمله). utf-8 للعربي. لو الملف موجود بتمسح اللي فيه.",
+      "en": "write_text writes the words into the file (and creates it). utf-8 is for Arabic. If the file exists it erases what was in it."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "read_text بتقرا كل الكلام، وprint بتطبعه: Hello من بايثون.",
+      "en": "read_text reads all the words and print shows them: Hello من بايثون."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "glob(\"*.txt\") بتجيب كل الملفات اللي اسمها بينتهي بـ .txt (النجمة * معناها «أي حاجة»). بنلف عليهم ونطبع اسم كل واحد.",
+      "en": "glob(\"*.txt\") finds every file whose name ends in .txt (the star * means “anything”). We go over them and print each name."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أكبر 3 ملفات",
+    "en": "Three biggest files"
+   },
+   "explanation": {
+    "ar": "هنجيب أكبر 3 ملفات في المجلد، زي ما تدوّر على أتقل 3 كتب.",
+    "en": "We find the 3 biggest files in the folder, like looking for the 3 heaviest books."
+   },
+   "code": "from pathlib import Path\n\nfiles = [f for f in Path(\".\").iterdir() if f.is_file()]\nfiles.sort(key=lambda f: f.stat().st_size, reverse=True)\nfor f in files[:3]:\n    print(f.name, f.stat().st_size, \"bytes\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Path.",
+      "en": "We bring Path."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "iterdir بتلف على كل حاجة في المجلد، و is_file بتخلّي الملفات بس. السطر كله بيعمل قايمة بالملفات.",
+      "en": "iterdir goes over everything in the folder and is_file keeps files only. The whole line makes a list of files."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "sort بترتّب. key معناها «ارتّب بإيه»: lambda f: f.stat().st_size حركة صغيرة بتاخد ملف وترجّع حجمه بالبايت. reverse=True يعني من الأكبر للأصغر.",
+      "en": "sort arranges. key means “arrange by what”: lambda f: f.stat().st_size is a tiny move taking a file and returning its size in bytes. reverse=True means biggest to smallest."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "files[:3] بتاخد أول 3. وبنطبع اسم كل ملف وحجمه.",
+      "en": "files[:3] takes the first 3. And we print each file's name and size."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "علامة / شغالة بين كائنات Path بس، مش بين نصوص عادية.",
+   "en": "The / sign works between Path objects, not plain strings."
+  },
+  {
+   "ar": "اكتب encoding=\"utf-8\" دايماً مع العربي.",
+   "en": "Always write encoding=\"utf-8\" with Arabic."
+  },
+  {
+   "ar": "glob لا يدخل المجلدات الفرعية؛ استخدم rglob.",
+   "en": "glob does not enter subfolders; use rglob."
+  },
+  {
+   "ar": "بعض الدوال القديمة تحتاج نص؛ حوّل بـ str(p).",
+   "en": "Some old functions need a string; convert with str(p)."
+  }
+ ]
+}

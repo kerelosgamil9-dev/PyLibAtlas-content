@@ -1,0 +1,223 @@
+{
+ "id": "b21_comprehensions",
+ "number": 21,
+ "title": {
+  "ar": "القوائم الذكية والمولّدات",
+  "en": "Comprehensions and generators"
+ },
+ "name": "القوائم الذكية والمولّدات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نبني قايمة أو قاموس في سطر واحد",
+  "en": "Build a list or dictionary in one line"
+ },
+ "overview": {
+  "ar": "القايمة الذكية (list comprehension) طريقة مختصرة نبني بيها قايمة جديدة من حلقة for في سطر واحد، ولها شرط اختياري. وبنفس الفكرة للقواميس والـ sets. والمولّد (generator) بيطلّع القيم واحدة واحدة من غير ما يخزّنهم كلهم، فبيوفّر ذاكرة.",
+  "en": "A list comprehension is a short way to build a new list from a for loop in one line, with an optional condition. The same idea works for dictionaries and sets. A generator produces values one by one without storing them all, saving memory."
+ },
+ "useCases": [
+  {
+   "ar": "تحويل قوايم بسرعة",
+   "en": "Quickly transforming lists"
+  },
+  {
+   "ar": "فلترة بيانات",
+   "en": "Filtering data"
+  },
+  {
+   "ar": "معالجة بيانات كبيرة",
+   "en": "Handling big data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "القايمة الذكية",
+    "en": "The list comprehension"
+   },
+   "explanation": {
+    "ar": "[ الشكل for العنصر in المجموعة ]",
+    "en": "[ shape for item in collection ]"
+   },
+   "code": "squares = [n * n for n in range(1, 6)]\nprint(squares)\nevens = [n for n in range(10) if n % 2 == 0]\nprint(evens)\nwords = [\"a\", \"bb\", \"ccc\"]\nprint([len(w) for w in words])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنقرأها: «n × n لكل n في range(1, 6)». بتبني قايمة المربعات في سطر بدل حلقة كاملة.",
+      "en": "We read it: “n x n for each n in range(1, 6)”. It builds the list of squares in one line instead of a full loop."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بتطبع [1, 4, 9, 16, 25].",
+      "en": "It prints [1, 4, 9, 16, 25]."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "if في الآخر بتفلتر: «n لكل n في range(10) لو n زوجي».",
+      "en": "The if at the end filters: “n for each n in range(10) if n is even”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بتطبع [0, 2, 4, 6, 8].",
+      "en": "It prints [0, 2, 4, 6, 8]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "قايمة كلمات.",
+      "en": "A list of words."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنعمل قايمة أطوال الكلمات: [1, 2, 3].",
+      "en": "We make a list of the words' lengths: [1, 2, 3]."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قاموس ومجموعة ومولّد",
+    "en": "Dictionary, set and generator"
+   },
+   "explanation": {
+    "ar": "الأقواس بتحدد النوع.",
+    "en": "The brackets decide the type."
+   },
+   "code": "square_dict = {n: n * n for n in range(1, 4)}\nprint(square_dict)\nunique_lengths = {len(w) for w in [\"a\", \"bb\", \"cc\"]}\nprint(unique_lengths)\ngen = (n * 2 for n in range(3))\nprint(next(gen), next(gen))\nprint(sum(n for n in range(1, 4)))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "أقواس { } ومعاها مفتاح: قيمة بتبني قاموس: {1: 1, 2: 4, 3: 9}.",
+      "en": "Brackets { } with key: value build a dictionary: {1: 1, 2: 4, 3: 9}."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبعه.",
+      "en": "We print it."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "أقواس { } من غير نقطتين بتبني set (من غير تكرار).",
+      "en": "Brackets { } without a colon build a set (no repeats)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بتطبع {1, 2}.",
+      "en": "It prints {1, 2}."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "أقواس عادية ( ) بتبني مولّد: ما بيحسبش حاجة لسه، بيحسب كل قيمة وقت ما نطلبها.",
+      "en": "Normal brackets ( ) build a generator: it computes nothing yet, it computes each value when asked."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "next بتطلب القيمة اللي بعدها: 0 ثم 2.",
+      "en": "next asks for the next value: 0 then 2."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "ممكن نديه لـ sum على طول من غير أقواس زيادة: بتجمع 1+2+3 = 6.",
+      "en": "We can give it straight to sum without extra brackets: it adds 1+2+3 = 6."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نحوّل ونفلتر أسماء",
+    "en": "Transform and filter names"
+   },
+   "explanation": {
+    "ar": "الاتنين في سطر.",
+    "en": "Both in one line."
+   },
+   "code": "names = [\"ali\", \"sara\", \"omar\"]\ncapitalized = [name.title() for name in names]\nlong_names = [name for name in names if len(name) > 3]\nprint(capitalized)\nprint(long_names)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة أسماء بحروف صغيرة.",
+      "en": "A list of names in small letters."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نكبّر أول حرف في كل اسم: ['Ali', 'Sara', 'Omar'].",
+      "en": "Capitalize the first letter of each name: ['Ali', 'Sara', 'Omar']."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نختار الأسماء الأطول من 3 حروف: ['sara', 'omar'].",
+      "en": "Pick the names longer than 3 letters: ['sara', 'omar']."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع الأولى.",
+      "en": "Print the first."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطبع التانية.",
+      "en": "Print the second."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لو القايمة الذكية بقت طويلة ومعقدة، اكتب حلقة عادية أوضح.",
+   "en": "If the comprehension gets long and complex write a normal clearer loop."
+  },
+  {
+   "ar": "المولّد ممكن يتقري مرة واحدة بس.",
+   "en": "A generator can be read only once."
+  },
+  {
+   "ar": "الأقواس المربعة [ ] قايمة، والمعقوصة { } قاموس أو set، والعادية ( ) مولّد.",
+   "en": "Square brackets [ ] make a list, curly { } a dictionary or set, normal ( ) a generator."
+  },
+  {
+   "ar": "استخدمها للتحويل والفلترة البسيطة بس.",
+   "en": "Use them for simple transforming and filtering only."
+  }
+ ]
+}
