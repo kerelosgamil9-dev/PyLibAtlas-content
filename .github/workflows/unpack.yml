@@ -1,0 +1,31 @@
+name: Unpack content
+
+on:
+  push:
+    paths:
+      - "content.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip content.zip into the content folder
+        run: |
+          if [ -f content.zip ]; then
+            rm -rf content
+            unzip -q content.zip
+            rm content.zip
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add -A
+            git commit -m "Update content" || echo "Nothing to commit"
+            git push
+          else
+            echo "No content.zip found"
+          fi
