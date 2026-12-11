@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "tracks": [
   {
    "id": "basics",
@@ -420,6 +420,231 @@
       "en": "Python Basics"
      },
      "sizeKb": 9,
+     "rev": 0
+    }
+   ]
+  },
+  {
+   "id": "course",
+   "name": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+   },
+   "items": [
+    {
+     "id": "c001_intro",
+     "number": 1,
+     "title": {
+      "ar": "المقدمة: إيه هي بايثون؟",
+      "en": "Introduction: what is Python?"
+     },
+     "tagline": {
+      "ar": "إزاي الكمبيوتر بيفهم كودك، وإيه اللي بيميّز بايثون",
+      "en": "How the computer understands your code and what makes Python different"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c002_roadmap",
+     "number": 2,
+     "title": {
+      "ar": "إيه اللي محتاج أتعلمه؟",
+      "en": "What do I need to learn?"
+     },
+     "tagline": {
+      "ar": "خريطة الطريق: من الصفر للمشاريع",
+      "en": "The road map: from zero to projects"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 5,
+     "rev": 0
+    },
+    {
+     "id": "c003_syntax",
+     "number": 3,
+     "title": {
+      "ar": "الصيغة وأول تطبيق",
+      "en": "Syntax and your first app"
+     },
+     "tagline": {
+      "ar": "قواعد كتابة بايثون، وأول سطر نشغّله",
+      "en": "Python's writing rules and the first line we run"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c004_comments",
+     "number": 4,
+     "title": {
+      "ar": "التعليقات",
+      "en": "Comments"
+     },
+     "tagline": {
+      "ar": "ملاحظات بتكتبها في الكود وبايثون بتتجاهلها",
+      "en": "Notes you write in the code that Python ignores"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c005_data",
+     "number": 5,
+     "title": {
+      "ar": "التعامل مع البيانات في بايثون",
+      "en": "Dealing with data in Python"
+     },
+     "tagline": {
+      "ar": "إيه هي البيانات، وإزاي نعرف نوعها",
+      "en": "What data is and how to know its type"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c006_types",
+     "number": 6,
+     "title": {
+      "ar": "نظرة على أنواع البيانات",
+      "en": "Some data types overview"
+     },
+     "tagline": {
+      "ar": "الأنواع الأساسية كلها في مكان واحد",
+      "en": "All the basic types in one place"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c007_variables1",
+     "number": 7,
+     "title": {
+      "ar": "المتغيرات (1)",
+      "en": "Variables (part 1)"
+     },
+     "tagline": {
+      "ar": "علب بنخزّن فيها القيم",
+      "en": "Boxes where we store values"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c008_variables2",
+     "number": 8,
+     "title": {
+      "ar": "المتغيرات (2)",
+      "en": "Variables (part 2)"
+     },
+     "tagline": {
+      "ar": "إسناد متعدد، وفك القيم، والتبديل، والثوابت",
+      "en": "Multiple assignment, unpacking, swapping and constants"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 9,
+     "rev": 0
+    },
+    {
+     "id": "c009_escape",
+     "number": 9,
+     "title": {
+      "ar": "حروف الهروب",
+      "en": "Escape sequences"
+     },
+     "tagline": {
+      "ar": "رموز بتكتبها بـ \\ عشان تعمل حاجات خاصة جوه الكلام",
+      "en": "Symbols written with \\ to do special things inside text"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c010_concat",
+     "number": 10,
+     "title": {
+      "ar": "الدمج والتدريب",
+      "en": "Concatenation and training"
+     },
+     "tagline": {
+      "ar": "نلزق الكلام ونكرره ونطبع معلومات مختلطة",
+      "en": "Glue text, repeat it and print mixed information"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c011_strings",
+     "number": 11,
+     "title": {
+      "ar": "النصوص (Strings)",
+      "en": "Strings"
+     },
+     "tagline": {
+      "ar": "أنواع التنصيص، النص على أكتر من سطر، والبحث جواه",
+      "en": "Quote kinds, multi-line text and searching inside it"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c012_slicing",
+     "number": 12,
+     "title": {
+      "ar": "الفهرسة والقص في النصوص",
+      "en": "String indexing and slicing"
+     },
+     "tagline": {
+      "ar": "نوصل لأي حرف أو جزء من الكلمة",
+      "en": "Reach any letter or part of a word"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
      "rev": 0
     }
    ]

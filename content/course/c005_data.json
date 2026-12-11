@@ -1,0 +1,249 @@
+{
+ "id": "c005_data",
+ "number": 5,
+ "title": {
+  "ar": "التعامل مع البيانات في بايثون",
+  "en": "Dealing with data in Python"
+ },
+ "name": "التعامل مع البيانات في بايثون",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "إيه هي البيانات، وإزاي نعرف نوعها",
+  "en": "What data is and how to know its type"
+ },
+ "overview": {
+  "ar": "أي حاجة بنكتبها في البرنامج هي بيانات: رقم، أو كلام، أو صح/غلط، أو مجموعة حاجات. وكل بيانات ليها نوع (type) بيحدد إيه اللي نقدر نعمله بيها. وفي بايثون كل حاجة هي «كائن» (object) وليه نوع.",
+  "en": "Anything we write in the program is data: a number, words, true/false or a group of things. And each data has a type that decides what we can do with it. In Python everything is an “object” with a type."
+ },
+ "useCases": [
+  {
+   "ar": "اختيار النوع الصح للبيانات",
+   "en": "Choosing the right type for data"
+  },
+  {
+   "ar": "فهم الأخطاء الناتجة عن الأنواع",
+   "en": "Understanding errors caused by types"
+  },
+  {
+   "ar": "التعامل مع مجموعات البيانات",
+   "en": "Handling groups of data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "بيانات بسيطة",
+    "en": "Simple data"
+   },
+   "explanation": {
+    "ar": "أربع قيم بأربع أنواع.",
+    "en": "Four values of four types."
+   },
+   "code": "print(10)\nprint(3.5)\nprint(\"Python\")\nprint(True)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "10 رقم صحيح من غير تنصيص.",
+      "en": "10 is a whole number with no quotes."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "3.5 رقم بكسور.",
+      "en": "3.5 is a number with fractions."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "\"Python\" كلام لأنه بين تنصيص.",
+      "en": "\"Python\" is words because it is between quotes."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "True قيمة «صح»، بحرف T كبير من غير تنصيص.",
+      "en": "True is the value “true”, with a capital T and no quotes."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نسأل عن النوع",
+    "en": "Ask about the type"
+   },
+   "explanation": {
+    "ar": "type بتقولنا النوع.",
+    "en": "type tells us the type."
+   },
+   "code": "print(type(10))\nprint(type(3.5))\nprint(type(\"Python\"))\nprint(type(True))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "type(10) بترجّع <class 'int'> يعني رقم صحيح.",
+      "en": "type(10) returns <class 'int'> meaning a whole number."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "<class 'float'> يعني رقم بكسور.",
+      "en": "<class 'float'> means a fraction-type number."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "<class 'str'> يعني كلام (string).",
+      "en": "<class 'str'> means words (a string)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "<class 'bool'> يعني صح/غلط (boolean).",
+      "en": "<class 'bool'> means true/false (a boolean)."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "مجموعات من البيانات",
+    "en": "Groups of data"
+   },
+   "explanation": {
+    "ar": "أربع أشكال بأقواس مختلفة.",
+    "en": "Four shapes with different brackets."
+   },
+   "code": "print([1, 2, 3])\nprint((1, 2, 3))\nprint({1, 2, 3})\nprint({\"a\": 1})",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "أقواس مربعة [ ] = قايمة (list).",
+      "en": "Square brackets [ ] = a list."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "أقواس عادية ( ) = tuple.",
+      "en": "Normal brackets ( ) = a tuple."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "أقواس معقوصة { } فيها قيم = set (مجموعة من غير تكرار).",
+      "en": "Curly brackets { } with values = a set (a collection with no repeats)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "أقواس معقوصة فيها مفتاح: قيمة = dictionary (قاموس). كل واحد ليه درس خاص بعد كده.",
+      "en": "Curly brackets with key: value = a dictionary. Each has its own lesson later."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نوع كل مجموعة",
+    "en": "The type of each group"
+   },
+   "explanation": {
+    "ar": "type مع المجموعات.",
+    "en": "type with groups."
+   },
+   "code": "print(type([1, 2]))\nprint(type((1, 2)))\nprint(type({1, 2}))\nprint(type({\"a\": 1}))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "list.",
+      "en": "list."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "tuple.",
+      "en": "tuple."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "set.",
+      "en": "set."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "dict.",
+      "en": "dict."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نعدّ العناصر",
+    "en": "Count the items"
+   },
+   "explanation": {
+    "ar": "len بتعدّ.",
+    "en": "len counts."
+   },
+   "code": "print(len(\"Python\"))\nprint(len([1, 2, 3]))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "len(\"Python\") بتعدّ الحروف: 6.",
+      "en": "len(\"Python\") counts the letters: 6."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "len([1, 2, 3]) بتعدّ عناصر القايمة: 3.",
+      "en": "len([1, 2, 3]) counts the list's items: 3."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "\"10\" كلام و10 رقم: بيتصرفوا مختلف.",
+   "en": "\"10\" is words and 10 is a number: they behave differently."
+  },
+  {
+   "ar": "type بتقولك النوع الحالي بس، مش بتغيّره.",
+   "en": "type tells the current type only; it does not change it."
+  },
+  {
+   "ar": "كل حاجة في بايثون كائن، حتى الأرقام.",
+   "en": "Everything in Python is an object, even numbers."
+  },
+  {
+   "ar": "الأقواس بتحدد نوع المجموعة، فخلي بالك منها.",
+   "en": "Brackets decide the group type, so be careful with them."
+  }
+ ]
+}

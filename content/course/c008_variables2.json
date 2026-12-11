@@ -1,0 +1,304 @@
+{
+ "id": "c008_variables2",
+ "number": 8,
+ "title": {
+  "ar": "المتغيرات (2)",
+  "en": "Variables (part 2)"
+ },
+ "name": "المتغيرات (2)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "إسناد متعدد، وفك القيم، والتبديل، والثوابت",
+  "en": "Multiple assignment, unpacking, swapping and constants"
+ },
+ "overview": {
+  "ar": "بايثون بتديك طرق ذكية للتعامل مع المتغيرات: تحط أكتر من قيمة في أكتر من متغير في سطر، وتفك قايمة في متغيرات، وتبدّل قيمتين من غير متغير مؤقت. وبنتعلم عُرف الثوابت.",
+  "en": "Python gives you clever ways to work with variables: put more than one value in more than one variable in a line, unpack a list into variables, and swap two values without a temporary variable. We also learn the convention of constants."
+ },
+ "useCases": [
+  {
+   "ar": "تبديل القيم",
+   "en": "Swapping values"
+  },
+  {
+   "ar": "استلام أكتر من ناتج",
+   "en": "Receiving more than one result"
+  },
+  {
+   "ar": "تعريف قيم ثابتة",
+   "en": "Defining fixed values"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أكتر من متغير مرة واحدة",
+    "en": "More than one variable at once"
+   },
+   "explanation": {
+    "ar": "القيم والأسماء بالترتيب.",
+    "en": "Values and names in order."
+   },
+   "code": "a, b, c = 1, 2, 3\nprint(a, b, c)\nx = y = z = 0\nprint(x, y, z)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "a, b, c = 1, 2, 3 بتوزّع القيم على الأسماء بالترتيب: a بـ1 و b بـ2 و c بـ3. عدد الأسماء لازم يساوي عدد القيم.",
+      "en": "a, b, c = 1, 2, 3 distributes the values to the names in order: a gets 1, b gets 2 and c gets 3. The count of names must equal the count of values."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بيطبع 1 2 3.",
+      "en": "It prints 1 2 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "x = y = z = 0 بتحط نفس القيمة 0 في التلاتة.",
+      "en": "x = y = z = 0 puts the same value 0 in all three."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع 0 0 0.",
+      "en": "It prints 0 0 0."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "فك قايمة",
+    "en": "Unpack a list"
+   },
+   "explanation": {
+    "ar": "النجمة * بتاخد الباقي.",
+    "en": "The star * takes the rest."
+   },
+   "code": "first, second = [10, 20]\nprint(first, second)\nhead, *rest = [1, 2, 3, 4]\nprint(head, rest)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفك قايمة فيها قيمتين في متغيرين: first بـ10 و second بـ20.",
+      "en": "We unpack a list holding two values into two variables: first gets 10 and second gets 20."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بيطبع 10 20.",
+      "en": "It prints 10 20."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "*rest بتاخد «باقي العناصر» في قايمة: head بياخد 1 و rest بياخد [2, 3, 4].",
+      "en": "*rest takes “the remaining items” in a list: head gets 1 and rest gets [2, 3, 4]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع 1 [2, 3, 4].",
+      "en": "It prints 1 [2, 3, 4]."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "التبديل والحذف",
+    "en": "Swap and delete"
+   },
+   "explanation": {
+    "ar": "a, b = b, a",
+    "en": "a, b = b, a"
+   },
+   "code": "a = 1\nb = 2\na, b = b, a\nprint(a, b)\ndel a\nprint(\"a deleted\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "a فيها 1.",
+      "en": "a holds 1."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "b فيها 2.",
+      "en": "b holds 2."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "a, b = b, a بتبدّل القيمتين في سطر واحد من غير علبة مؤقتة.",
+      "en": "a, b = b, a swaps the two values in one line with no temporary box."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع 2 1.",
+      "en": "It prints 2 1."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "del بتمسح المتغير a تماماً، ولو استخدمناه بعد كده هيطلع NameError.",
+      "en": "del deletes the variable a completely, and if we use it afterwards a NameError appears."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بيطبع a deleted.",
+      "en": "It prints a deleted."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الثوابت (بالاتفاق)",
+    "en": "Constants (by convention)"
+   },
+   "explanation": {
+    "ar": "اسم بحروف كبيرة.",
+    "en": "A name in capital letters."
+   },
+   "code": "PI = 3.14\nMAX_USERS = 100\nprint(PI, MAX_USERS)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بايثون ما فيهاش ثوابت حقيقية، لكن الاتفاق إننا نكتب القيمة الثابتة باسم بحروف كبيرة PI عشان نفهم إنها مش هتتغيّر.",
+      "en": "Python has no real constants, but the agreement is to write a fixed value with a capital-letter name PI so we understand it will not change."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "MAX_USERS اسم من كلمتين بحروف كبيرة وبينهم _.",
+      "en": "MAX_USERS is a two-word name in capital letters with _ between."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بيطبع 3.14 100.",
+      "en": "It prints 3.14 100."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نبدّل كوبايتين",
+    "en": "Swap two cups"
+   },
+   "explanation": {
+    "ar": "نفس الفكرة بأسماء مفهومة.",
+    "en": "The same idea with meaningful names."
+   },
+   "code": "cup1 = \"tea\"\ncup2 = \"milk\"\ncup1, cup2 = cup2, cup1\nprint(cup1, cup2)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الكوباية الأولى فيها شاي.",
+      "en": "The first cup holds tea."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "التانية فيها لبن.",
+      "en": "The second holds milk."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنبدّل المحتوى في سطر واحد.",
+      "en": "We swap the contents in one line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع milk tea.",
+      "en": "It prints milk tea."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نقطة x وy",
+    "en": "A point x and y"
+   },
+   "explanation": {
+    "ar": "فك tuple.",
+    "en": "Unpack a tuple."
+   },
+   "code": "point = (4, 7)\nx, y = point\nprint(\"x =\", x, \"y =\", y)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "point tuple فيها إحداثيين.",
+      "en": "point is a tuple holding two coordinates."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنفكها: x بـ4 و y بـ7.",
+      "en": "We unpack it: x gets 4 and y gets 7."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بيطبع x = 4 y = 7.",
+      "en": "It prints x = 4 y = 7."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لازم عدد الأسماء يساوي عدد القيم، وإلا ValueError (إلا لو استخدمت *).",
+   "en": "The count of names must equal the count of values, or ValueError (unless you use *)."
+  },
+  {
+   "ar": "a, b = b, a بتبدّل صح، أما a = b ثم b = a فبتضيّع القيمة الأولى.",
+   "en": "a, b = b, a swaps correctly, while a = b then b = a loses the first value."
+  },
+  {
+   "ar": "الثوابت بالحروف الكبيرة مجرد اتفاق، بايثون ما بتمنعش تغييرها.",
+   "en": "Capital-letter constants are only a convention; Python does not prevent changing them."
+  },
+  {
+   "ar": "بعد del المتغير مبقاش موجود.",
+   "en": "After del the variable no longer exists."
+  }
+ ]
+}

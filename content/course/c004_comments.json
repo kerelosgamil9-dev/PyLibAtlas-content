@@ -1,0 +1,207 @@
+{
+ "id": "c004_comments",
+ "number": 4,
+ "title": {
+  "ar": "التعليقات",
+  "en": "Comments"
+ },
+ "name": "التعليقات",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "ملاحظات بتكتبها في الكود وبايثون بتتجاهلها",
+  "en": "Notes you write in the code that Python ignores"
+ },
+ "overview": {
+  "ar": "التعليق (Comment) كلام بتكتبه جوه الكود عشان تشرح بيه لنفسك أو لغيرك، وبايثون بتتجاهله تماماً. بيبدأ بعلامة #. بنستخدمه لشرح الفكرة، ولإيقاف سطر مؤقتاً من غير ما نمسحه.",
+  "en": "A comment is text you write inside the code to explain to yourself or others, and Python ignores it completely. It starts with the # sign. We use it to explain the idea and to stop a line temporarily without deleting it."
+ },
+ "useCases": [
+  {
+   "ar": "شرح الكود",
+   "en": "Explaining the code"
+  },
+  {
+   "ar": "إيقاف سطر مؤقتاً",
+   "en": "Temporarily stopping a line"
+  },
+  {
+   "ar": "ترك ملاحظات للفريق",
+   "en": "Leaving notes for the team"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "تعليق من سطر",
+    "en": "A one-line comment"
+   },
+   "explanation": {
+    "ar": "# هو اللي بيعمل التعليق.",
+    "en": "# makes the comment."
+   },
+   "code": "# This line is ignored\nprint(\"Hello\")  # this part is ignored too",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "السطر كله تعليق لأنه بيبدأ بـ #. بايثون بتتخطاه.",
+      "en": "The whole line is a comment because it starts with #. Python skips it."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الأمر print بيشتغل، وكل اللي بعد # في نفس السطر تعليق بتتجاهله.",
+      "en": "The print command runs, and everything after # on the same line is a comment ignored."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "تعليق على أكتر من سطر",
+    "en": "A multi-line comment"
+   },
+   "explanation": {
+    "ar": "كل سطر بـ # أو نص بين ثلاث تنصيصات.",
+    "en": "Each line with # or text between three quotes."
+   },
+   "code": "# first line of notes\n# second line of notes\n\"\"\"\nThis is a multi-line text\noften used as a long comment\n\"\"\"\nprint(\"Done\")",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "كل سطر تعليق لازم يبدأ بـ #. دي الطريقة الرسمية للتعليق على أكتر من سطر.",
+      "en": "Each comment line must start with #. This is the official way to comment over more than one line."
+     }
+    },
+    {
+     "lines": "3-6",
+     "text": {
+      "ar": "نص بين ثلاث علامات تنصيص \"\"\" بيتكتب على أسطر كتير. ده تقنياً نص (string) مش تعليق، بس بايثون بتتجاهله لو ما حطّيناهوش في متغير، فناس كتير بتستخدمه كتعليق طويل.",
+      "en": "Text between three quotes \"\"\" can span many lines. This is technically a text (string), not a comment, but Python ignores it if we do not put it in a variable, so many people use it as a long comment."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الأمر ده هو اللي بيتنفذ فعلاً: Done.",
+      "en": "This command is the one that really runs: Done."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نوقف سطر مؤقتاً",
+    "en": "Stop a line temporarily"
+   },
+   "explanation": {
+    "ar": "بنحط # قدامه.",
+    "en": "We put # in front of it."
+   },
+   "code": "print(\"Keep me\")\n# print(\"Do not run me\")\nprint(\"Keep me too\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بيتنفذ: Keep me.",
+      "en": "Runs: Keep me."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "حطينا # قبل الأمر فبقى تعليق ومش هيتنفذ، ومنقدر نشيل # بعدين ويرجع يشتغل.",
+      "en": "We put # before the command so it became a comment and will not run, and we can remove # later to make it work again."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بيتنفذ: Keep me too.",
+      "en": "Runs: Keep me too."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "# جوه الكلام مش تعليق",
+    "en": "# inside text is not a comment"
+   },
+   "explanation": {
+    "ar": "لو جوه تنصيص يبقى كلام.",
+    "en": "If inside quotes it is just text."
+   },
+   "code": "print(\"This # is not a comment\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "علامة # جوه الكلام بين تنصيص بتتطبع عادي لأنها جزء من النص مش بداية تعليق. هيطبع: This # is not a comment.",
+      "en": "The # sign inside text between quotes prints normally because it is part of the text, not the start of a comment. It prints: This # is not a comment."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "برنامج بتعليقاته",
+    "en": "A program with its comments"
+   },
+   "explanation": {
+    "ar": "نكتب لمين كاتب ولإيه.",
+    "en": "We write who wrote it and what for."
+   },
+   "code": "# Program: greeting\n# Author: Sara\nprint(\"Hello\")   # show greeting\nprint(\"Bye\")     # show goodbye",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "أول سطرين تعليق بيعرّفوا البرنامج وكاتبه.",
+      "en": "The first two lines are comments introducing the program and its author."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print بتعرض Hello، والتعليق جنبه بيشرح هي بتعمل إيه.",
+      "en": "print shows Hello and the comment beside it explains what it does."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نفس الفكرة: Bye.",
+      "en": "The same idea: Bye."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "اكتب في التعليق «ليه» عملت الحاجة مش «إيه» اللي بتعمله لو واضح من الكود.",
+   "en": "In a comment write “why” you did a thing, not “what” it does if clear from the code."
+  },
+  {
+   "ar": "التعليق القديم اللي اتغيّر الكود وهو لسه زي ما هو بيلخبط الناس، حدّثه.",
+   "en": "An old comment left unchanged after the code changed confuses people; update it."
+  },
+  {
+   "ar": "ما تكتبش تعليق على كل سطر، هيزحم الكود.",
+   "en": "Do not write a comment on every line; it clutters the code."
+  },
+  {
+   "ar": "# جوه تنصيص مش تعليق.",
+   "en": "# inside quotes is not a comment."
+  }
+ ]
+}

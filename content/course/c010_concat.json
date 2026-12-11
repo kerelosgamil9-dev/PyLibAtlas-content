@@ -1,0 +1,187 @@
+{
+ "id": "c010_concat",
+ "number": 10,
+ "title": {
+  "ar": "الدمج والتدريب",
+  "en": "Concatenation and training"
+ },
+ "name": "الدمج والتدريب",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نلزق الكلام ونكرره ونطبع معلومات مختلطة",
+  "en": "Glue text, repeat it and print mixed information"
+ },
+ "overview": {
+  "ar": "الدمج (Concatenation) معناه لزق نصين مع بعض بعلامة +. وبالضرب في رقم بنكرر النص. ولو عايز تلزق رقم مع نص لازم تحوّله نص بـ str() أو تستخدم الفاصلة في print. وفي تدريبات عملية.",
+  "en": "Concatenation means gluing two texts together with the + sign. Multiplying by a number repeats the text. And if you want to glue a number to text you must turn it into text with str() or use the comma in print. Plus practical training."
+ },
+ "useCases": [
+  {
+   "ar": "بناء رسائل",
+   "en": "Building messages"
+  },
+  {
+   "ar": "رسم خطوط وزخارف",
+   "en": "Drawing lines and decorations"
+  },
+  {
+   "ar": "طباعة معلومات مختلطة",
+   "en": "Printing mixed information"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "اللزق والتكرار",
+    "en": "Glue and repeat"
+   },
+   "explanation": {
+    "ar": "+ بتلزق و* بتكرر.",
+    "en": "+ glues and * repeats."
+   },
+   "code": "print(\"Hello\" + \" \" + \"World\")\nprint(\"Ha\" * 3)\nprint(\"-\" * 20)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنلزق 3 نصوص بـ +: Hello وبعده مسافة وبعده World. المسافة لازم نكتبها بإيدينا: Hello World.",
+      "en": "We glue 3 texts with +: Hello then a space then World. We must write the space ourselves: Hello World."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "\"Ha\" * 3 بتكرر النص 3 مرات: HaHaHa.",
+      "en": "\"Ha\" * 3 repeats the text 3 times: HaHaHa."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "\"-\" * 20 بترسم خط من 20 شرطة.",
+      "en": "\"-\" * 20 draws a line of 20 dashes."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نص مع رقم",
+    "en": "Text with a number"
+   },
+   "explanation": {
+    "ar": "str() أو الفاصلة.",
+    "en": "str() or the comma."
+   },
+   "code": "print(\"Age: \" + str(20))\nprint(\"Age:\", 20)\nprint(\"Total: \" + str(5 + 3))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "20 رقم، فلازم نحوّله نص بـ str() عشان نلزقه بـ +. هيطبع Age: 20.",
+      "en": "20 is a number so we must turn it into text with str() to glue it with +. It prints Age: 20."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الطريقة الأسهل: الفاصلة بتخلّي print تكتب الاتنين وبينهم مسافة لوحدها: Age: 20.",
+      "en": "The easier way: the comma makes print write both with a space between by itself: Age: 20."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنحسب 5 + 3 الأول (8) وبعدين نحوّل الناتج نص ونلزقه: Total: 8.",
+      "en": "We compute 5 + 3 first (8) then turn the result into text and glue it: Total: 8."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "إطار للعنوان",
+    "en": "A frame for the title"
+   },
+   "explanation": {
+    "ar": "خط فوق وخط تحت.",
+    "en": "A line above and a line below."
+   },
+   "code": "print(\"=\" * 20)\nprint(\"Welcome\")\nprint(\"=\" * 20)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "خط من 20 علامة =.",
+      "en": "A line of 20 = signs."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "العنوان.",
+      "en": "The title."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نفس الخط تاني. النتيجة إطار حول كلمة Welcome.",
+      "en": "The same line again. The result is a frame around the word Welcome."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "جملة وتكرار",
+    "en": "A sentence and repetition"
+   },
+   "explanation": {
+    "ar": "تدريب سريع.",
+    "en": "A quick drill."
+   },
+   "code": "print(\"I\" + \" love \" + \"Python\")\nprint(\"Python \" * 2)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "3 نصوص بتتلزق: I love Python.",
+      "en": "3 texts glued: I love Python."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "\"Python \" فيها مسافة في الآخر، فتكرارها مرتين بيدّي Python Python.",
+      "en": "\"Python \" has a space at the end, so repeating it twice gives Python Python."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "\"Age: \" + 20 بتعمل TypeError، لازم str(20).",
+   "en": "\"Age: \" + 20 raises TypeError; you need str(20)."
+  },
+  {
+   "ar": "المسافات بين الكلمات لازم تكتبها بإيدك لما تستخدم +.",
+   "en": "You must write the spaces between words yourself when using +."
+  },
+  {
+   "ar": "الضرب بيشتغل مع رقم صحيح بس: \"a\" * 2.5 خطأ.",
+   "en": "Multiplication works with a whole number only: \"a\" * 2.5 is an error."
+  },
+  {
+   "ar": "الفاصلة في print بتضيف مسافة لوحدها، بينما + لأ.",
+   "en": "The comma in print adds a space by itself, while + does not."
+  }
+ ]
+}
