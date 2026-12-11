@@ -138,15 +138,15 @@
     {
      "lines": "5",
      "text": {
-      "ar": "split بتقص الكلام كلمات في قايمة: ['hello', 'world'].",
-      "en": "split cuts the words into a list: ['hello', 'world']."
+      "ar": "split بتقص الكلام كلمات في قايمة: ['hello', 'world']. (القايمة علبة فيها حاجات كتير، وهنتعلمها بالتفصيل في الدرس 11).",
+      "en": "split cuts the words into a list: ['hello', 'world']. (A list is a box holding many things; we learn it in detail in lesson 11)."
      }
     },
     {
      "lines": "6",
      "text": {
-      "ar": "join عكسها: بتلزق قايمة بفاصل بينهم: a-b-c.",
-      "en": "join is the opposite: it glues a list with a separator between: a-b-c."
+      "ar": "join عكسها: بتلزق قايمة بفاصل بينهم: a-b-c (القوائم في الدرس 11).",
+      "en": "join is the opposite: it glues a list with a separator between: a-b-c (lists are in lesson 11)."
      }
     },
     {

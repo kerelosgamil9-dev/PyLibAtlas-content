@@ -36,6 +36,67 @@
  "basics": [
   {
    "title": {
+    "ar": "أول برنامج: Hello, World!",
+    "en": "The first program: Hello, World!"
+   },
+   "explanation": {
+    "ar": "print بتعرض الكلام على الشاشة. ده أشهر سطر في عالم البرمجة.",
+    "en": "print shows words on the screen. This is the most famous line in programming."
+   },
+   "code": "print(\"Hello, World!\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "print معناها «اعرض على الشاشة». الأقواس ( ) بنحط جواهم اللي عايزين نعرضه. والكلام لازم بين علامتي تنصيص \" \" عشان بايثون تفهم إنه كلام مش أمر. هيطبع: Hello, World! وده تقليد قديم: أول برنامج في أي لغة بيقول «أهلاً يا عالم». احفظه في ملف اسمه hello.py وشغّله بالأمر python hello.py زي ما اتعلمنا في الدرس اللي فات.",
+      "en": "print means “show on the screen”. Inside the brackets ( ) we put what we want to show. Words must be between quotes \" \" so Python understands they are words, not a command. It prints: Hello, World! It is an old tradition: the first program in any language says “hello world”. Save it in a file named hello.py and run it with the command python hello.py as we learned in the last lesson."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ملف فيه أكتر من سطر",
+    "en": "A file with more than one line"
+   },
+   "explanation": {
+    "ar": "بايثون بتنفذ السطور واحد ورا التاني من فوق لتحت.",
+    "en": "Python runs the lines one after another from top to bottom."
+   },
+   "code": "# my first file: hello.py\nprint(\"Hello, Python!\")\nprint(\"My name is Ali\")\nprint(\"I am learning to code\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "السطر اللي بيبدأ بعلامة # اسمه تعليق. بايثون بتتجاهله تماماً، ده كلام لنفسك أو لغيرك يشرح الكود (هنشرحه تفصيلاً بعد شوية).",
+      "en": "A line starting with the # sign is called a comment. Python ignores it completely; it is words for yourself or others explaining the code (we explain it in detail shortly)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "أول أمر طباعة: Hello, Python!",
+      "en": "The first print command: Hello, Python!"
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "تاني أمر: My name is Ali. بيتنفذ بعد الأول مباشرة.",
+      "en": "The second command: My name is Ali. It runs right after the first."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "وتالت أمر. النتيجة 3 سطور على الشاشة بنفس الترتيب اللي كتبناه.",
+      "en": "And the third command. The result is 3 lines on the screen in the same order we wrote."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
     "ar": "طباعة أكتر من حاجة",
     "en": "Printing more than one thing"
    },
@@ -120,6 +181,46 @@
  "examples": [
   {
    "title": {
+    "ar": "مثلث من النجوم",
+    "en": "A triangle of stars"
+   },
+   "explanation": {
+    "ar": "كل print بتنزل سطر جديد.",
+    "en": "Every print goes to a new line."
+   },
+   "code": "print(\"*\")\nprint(\"**\")\nprint(\"***\")\nprint(\"****\")",
+   "notes": [
+    {
+     "lines": "1-4",
+     "text": {
+      "ar": "أربع أوامر طباعة. كل واحد بيكتب نجوم أكتر من اللي قبله. وكل print بتنزل سطر جديد لوحدها، فالنتيجة مثلث من النجوم، زي شجرة صغيرة.",
+      "en": "Four print commands. Each writes more stars than the one before. And every print goes to a new line by itself, so the result is a triangle of stars, like a small tree."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "بطاقة تعريف",
+    "en": "An ID card"
+   },
+   "explanation": {
+    "ar": "نطبع معلومات عن شخص.",
+    "en": "Print information about a person."
+   },
+   "code": "print(\"Name: Sara\")\nprint(\"Age: 10\")\nprint(\"Hobby: drawing\")",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "كل سطر بيطبع معلومة. الكلام كله بين تنصيص عشان هو كلام، حتى الرقم 10 هنا كلام لأنه جوه التنصيص. جرّب غيّر البيانات لبياناتك أنت!",
+      "en": "Each line prints a piece of information. All the words are between quotes because they are words, even the 10 here is words because it is inside quotes. Try changing the data to yours!"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
     "ar": "إيصال بسيط",
     "en": "A simple receipt"
    },
@@ -168,20 +269,13 @@
     "ar": "ثلاث علامات تنصيص بتسمح بكلام على أسطر كتير.",
     "en": "Three quotes allow words over many lines."
    },
-   "code": "poem = \"\"\"Roses are red,\nViolets are blue\"\"\"\nprint(poem)",
+   "code": "print(\"\"\"Roses are red,\nViolets are blue\"\"\")",
    "notes": [
     {
      "lines": "1-2",
      "text": {
-      "ar": "بنفتح كلام طويل بـ ثلاث علامات تنصيص \"\"\" وبنقفله بنفس الشكل بعد كذا سطر. اللي بينهم بيتخزّن زي ما هو بالنزول للسطر الجديد. وبنحطه في علبة poem.",
-      "en": "We open a long text with three quotes \"\"\" and close it the same way after a few lines. What is between is stored as it is, with the new line. And we put it in a box poem."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "print بتعرض العلبة كلها على سطرين: Roses are red, ثم Violets are blue.",
-      "en": "print shows the whole box on two lines: Roses are red, then Violets are blue."
+      "ar": "بنفتح كلام طويل بـ ثلاث علامات تنصيص \"\"\" جوه print، وبنقفله بنفس الشكل بعد سطرين. اللي بينهم بيتطبع زي ما هو بالنزول للسطر الجديد: Roses are red, ثم Violets are blue.",
+      "en": "We open a long text with three quotes \"\"\" inside print and close it the same way after two lines. What is between is printed as it is with the new line: Roses are red, then Violets are blue."
      }
     }
    ]

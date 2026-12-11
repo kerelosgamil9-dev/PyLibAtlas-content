@@ -2,158 +2,285 @@
  "id": "b01_install",
  "number": 1,
  "title": {
-  "ar": "تثبيت بايثون وأول برنامج",
-  "en": "Installing Python and your first program"
+  "ar": "تثبيت بايثون وتجهيز جهازك",
+  "en": "Installing Python and preparing your device"
  },
- "name": "تثبيت بايثون وأول برنامج",
+ "name": "تثبيت بايثون وتجهيز جهازك",
  "category": {
   "ar": "أساسيات بايثون",
   "en": "Python Basics"
  },
  "install": "",
  "tagline": {
-  "ar": "نجهّز الجهاز ونكتب أول سطر",
-  "en": "Set up the device and write the first line"
+  "ar": "نثبّت بايثون، ونتأكد إنها اشتغلت، ونختار أداة نكتب بيها",
+  "en": "Install Python, check it works and choose a tool to write with"
  },
  "overview": {
-  "ar": "عشان تبدأ لازم تجهّز جهازك: 1) ادخل على موقع python.org ونزّل بايثون. 2) وانت بتثبّتها علّم على خانة «Add Python to PATH» (دي مهمة جداً). 3) افتح الطرفية (Terminal أو CMD) واكتب python --version عشان تتأكد إنها اتثبّتت. 4) اكتب برنامجك في ملف اسمه hello.py وشغّله بالأمر python hello.py. ولو معاك موبايل بس، في تطبيقات بتشغّل بايثون على الأندرويد، وتقدر تجرّب فيها كل أمثلة الدروس.",
-  "en": "To start you must prepare your device: 1) go to python.org and download Python. 2) While installing tick the box “Add Python to PATH” (very important). 3) Open the terminal (Terminal or CMD) and type python --version to check it is installed. 4) Write your program in a file named hello.py and run it with the command python hello.py. If you only have a phone, some apps run Python on Android and you can try every lesson example in them."
+  "ar": "",
+  "en": ""
  },
- "useCases": [
+ "useCases": [],
+ "basics": [],
+ "examples": [],
+ "pitfalls": [],
+ "blocks": [
   {
-   "ar": "برنامجك الأول",
-   "en": "Your first program"
-  },
-  {
-   "ar": "اللي بتتعلّمه هنا هو أساس كل حاجة بعد كده",
-   "en": "What you learn here is the base of everything after"
-  },
-  {
-   "ar": "هتبقى جاهز تكتب أي سطر بعد كده",
-   "en": "You will be ready to write any line after this"
-  }
- ],
- "basics": [
-  {
+   "type": "heading",
    "title": {
-    "ar": "أشهر سطر في العالم",
-    "en": "The most famous line in the world"
-   },
-   "explanation": {
-    "ar": "كل مبرمج بيبدأ بيه: Hello, World!",
-    "en": "Every programmer starts with it: Hello, World!"
-   },
-   "code": "print(\"Hello, World!\")",
-   "notes": [
-    {
-     "lines": "1",
-     "text": {
-      "ar": "print معناها «اعرض على الشاشة». الأقواس ( ) بنحط جواهم اللي عايزين نعرضه. والكلام لازم بين علامتي تنصيص \" \" عشان بايثون تفهم إنه كلام مش أمر. هيطبع: Hello, World! وده تقليد قديم: أول برنامج في أي لغة بيقول «أهلاً يا عالم».",
-      "en": "print means “show on the screen”. Inside the brackets ( ) we put what we want to show. Words must be between quotes \" \" so Python understands they are words, not a command. It prints: Hello, World! It is an old tradition: the first program in any language says “hello world”."
-     }
-    }
-   ]
+    "ar": "قبل ما نبدأ",
+    "en": "Before we start"
+   }
   },
   {
+   "type": "text",
+   "text": {
+    "ar": "هنجهّز الجهاز عشان نقدر نكتب ونشغّل برامج بايثون. الدرس ده تجهيز بس، ومش هنكتب فيه أي كود بايثون؛ أول كود هيكون في الدرس اللي بعده.",
+    "en": "We prepare the device so we can write and run Python programs. This lesson is only preparation and we will not write any Python code in it; the first code comes in the next lesson."
+   }
+  },
+  {
+   "type": "heading",
    "title": {
-    "ar": "ملف فيه أكتر من سطر",
-    "en": "A file with more than one line"
-   },
-   "explanation": {
-    "ar": "بايثون بتنفذ السطور واحد ورا التاني من فوق لتحت.",
-    "en": "Python runs the lines one after another from top to bottom."
-   },
-   "code": "# my first file: hello.py\nprint(\"Hello, Python!\")\nprint(\"My name is Ali\")\nprint(\"I am learning to code\")",
-   "notes": [
+    "ar": "تثبيت بايثون على ويندوز",
+    "en": "Installing Python on Windows"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "السطر اللي بيبدأ بعلامة # اسمه تعليق. بايثون بتتجاهله تماماً، ده كلام لنفسك أو لغيرك يشرح الكود.",
-      "en": "A line starting with the # sign is called a comment. Python ignores it completely; it is words for yourself or others explaining the code."
-     }
+     "ar": "افتح المتصفح وادخل على الموقع الرسمي python.org ثم قسم Downloads.",
+     "en": "Open the browser and go to the official site python.org then the Downloads section."
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "أول أمر طباعة: Hello, Python!",
-      "en": "The first print command: Hello, Python!"
-     }
+     "ar": "دوس على زرار Download Python لتنزيل أحدث إصدار (رقمه 3 وحاجة).",
+     "en": "Press the Download Python button to get the latest version (its number is 3 point something)."
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "تاني أمر: My name is Ali. بيتنفذ بعد الأول مباشرة.",
-      "en": "The second command: My name is Ali. It runs right after the first."
-     }
+     "ar": "شغّل الملف اللي نزل.",
+     "en": "Run the file that downloaded."
     },
     {
-     "lines": "4",
-     "text": {
-      "ar": "وتالت أمر. النتيجة 3 سطور على الشاشة بنفس الترتيب اللي كتبناه.",
-      "en": "And the third command. The result is 3 lines on the screen in the same order we wrote."
-     }
-    }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "مثلث من النجوم",
-    "en": "A triangle of stars"
-   },
-   "explanation": {
-    "ar": "كل print بتنزل سطر جديد.",
-    "en": "Every print goes to a new line."
-   },
-   "code": "print(\"*\")\nprint(\"**\")\nprint(\"***\")\nprint(\"****\")",
-   "notes": [
+     "ar": "في أول شاشة علّم على خانة «Add python.exe to PATH» (دي مهمة جداً)، وبعدين دوس Install Now.",
+     "en": "On the first screen tick the box “Add python.exe to PATH” (this is very important), then press Install Now."
+    },
     {
-     "lines": "1-4",
-     "text": {
-      "ar": "أربع أوامر طباعة. كل واحد بيكتب نجوم أكتر من اللي قبله. وكل print بتنزل سطر جديد لوحدها، فالنتيجة مثلث من النجوم، زي شجرة صغيرة.",
-      "en": "Four print commands. Each writes more stars than the one before. And every print goes to a new line by itself, so the result is a triangle of stars, like a small tree."
-     }
+     "ar": "استنى لحد ما تظهر رسالة Setup was successful ودوس Close.",
+     "en": "Wait until the message Setup was successful appears and press Close."
     }
    ]
   },
   {
+   "type": "tip",
    "title": {
-    "ar": "بطاقة تعريف",
-    "en": "An ID card"
+    "ar": "ليه خانة PATH مهمة؟",
+    "en": "Why is the PATH box important?"
    },
-   "explanation": {
-    "ar": "نطبع معلومات عن شخص.",
-    "en": "Print information about a person."
-   },
-   "code": "print(\"Name: Sara\")\nprint(\"Age: 10\")\nprint(\"Hobby: drawing\")",
-   "notes": [
+   "text": {
+    "ar": "هي اللي بتخلّي الكمبيوتر يعرف بايثون من أي مكان. لو نسيتها، أسهل حل إنك تعيد التثبيت وتعلّمها.",
+    "en": "It lets the computer find Python from anywhere. If you forgot it, the easiest fix is to install again and tick it."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "التثبيت على ماك ولينكس",
+    "en": "Installing on Mac and Linux"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
     {
-     "lines": "1-3",
-     "text": {
-      "ar": "كل سطر بيطبع معلومة. الكلام كله بين تنصيص عشان هو كلام، حتى الرقم 10 هنا كلام لأنه جوه التنصيص. جرّب غيّر البيانات لبياناتك أنت!",
-      "en": "Each line prints a piece of information. All the words are between quotes because they are words, even the 10 here is words because it is inside quotes. Try changing the data to yours!"
-     }
+     "ar": "ماك: نزّل من python.org بنفس الطريقة، أو لو عندك Homebrew اكتب الأمر brew install python في Terminal.",
+     "en": "Mac: download from python.org the same way, or if you have Homebrew type the command brew install python in Terminal."
+    },
+    {
+     "ar": "لينكس: غالباً بايثون موجودة أصلاً. لو لأ، في أوبونتو وديبيان اكتب الأمر اللي تحت.",
+     "en": "Linux: Python is usually already there. If not, on Ubuntu and Debian type the command below."
     }
    ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "لازم كل قوس وتنصيص يتفتح يتقفل: print(\"Hi\" من غير قوس تاني غلط.",
-   "en": "Every bracket and quote that opens must close: print(\"Hi\" without the other bracket is wrong."
   },
   {
-   "ar": "حروف print صغيرة. Print بحرف كبير بايثون ما تعرفهاش.",
-   "en": "print is in small letters. Python does not know Print with a capital letter."
+   "type": "terminal",
+   "code": "sudo apt install python3",
+   "title": {
+    "ar": "أمر لينكس (أوبونتو/ديبيان)",
+    "en": "Linux command (Ubuntu/Debian)"
+   }
   },
   {
-   "ar": "ما تحطش مسافات زيادة في أول السطر، لأن بايثون بتهتم بالمسافات.",
-   "en": "Do not put extra spaces at the start of a line, because Python cares about spaces."
+   "type": "heading",
+   "title": {
+    "ar": "اتأكد إنها اتثبّتت",
+    "en": "Check that it is installed"
+   }
   },
   {
-   "ar": "لو الأمر python مش شغّال جرّب py أو python3.",
-   "en": "If the python command does not work try py or python3."
+   "type": "steps",
+   "items": [
+    {
+     "ar": "افتح الطرفية: في ويندوز دوس زرار Windows واكتب cmd وافتح Command Prompt. في ماك ولينكس افتح Terminal.",
+     "en": "Open the terminal: on Windows press the Windows key, type cmd and open Command Prompt. On Mac and Linux open Terminal."
+    },
+    {
+     "ar": "اكتب الأمر اللي تحت ودوس Enter.",
+     "en": "Type the command below and press Enter."
+    },
+    {
+     "ar": "المفروض يظهر رقم الإصدار، زي Python 3.12.1. لو ظهر خطأ جرّب الأمرين التانيين.",
+     "en": "The version number should appear, like Python 3.12.1. If an error appears try the other two commands."
+    }
+   ]
+  },
+  {
+   "type": "terminal",
+   "code": "python --version\npy --version\npython3 --version",
+   "text": {
+    "ar": "الأمر ده بيسأل بايثون «إصدارك كام؟». لو الأول ما اشتغلش جرّب py أو python3.",
+    "en": "This command asks Python “what is your version?”. If the first does not work try py or python3."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "أدوات كتابة الكود",
+    "en": "Tools to write code with"
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "IDLE",
+      "en": "IDLE"
+     },
+     {
+      "ar": "بتيجي مع بايثون نفسها، بسيطة ومناسبة للبداية. دوّر عليها في قايمة ابدأ.",
+      "en": "Comes with Python itself, simple and fit for the start. Look for it in the Start menu."
+     }
+    ],
+    [
+     {
+      "ar": "Thonny",
+      "en": "Thonny"
+     },
+     {
+      "ar": "محرر مصمم للمبتدئين وسهل جداً، وبيتثبّت ومعاه بايثون.",
+      "en": "An editor made for beginners and very easy; it installs together with Python."
+     }
+    ],
+    [
+     {
+      "ar": "VS Code",
+      "en": "VS Code"
+     },
+     {
+      "ar": "محرر مجاني وقوي وأشهر محرر عند المبرمجين. بتنزّل منه إضافة Python.",
+      "en": "A free, powerful editor and the most popular among programmers. You install its Python extension."
+     }
+    ],
+    [
+     {
+      "ar": "PyCharm Community",
+      "en": "PyCharm Community"
+     },
+     {
+      "ar": "بيئة كاملة ومجانية مخصوصة لبايثون، أقوى شوية وأتقل.",
+      "en": "A full free environment made for Python, a bit stronger and heavier."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "لو معاك موبايل بس",
+    "en": "If you only have a phone"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "تقدر تتعلم من غير كمبيوتر: فيه تطبيقات بتشغّل بايثون على الأندرويد (زي Pydroid 3) وعلى الآيفون. وكمان تقدر تجرّب من المتصفح من غير ما تثبّت أي حاجة على مواقع زي Google Colab.",
+    "en": "You can learn without a computer: there are apps that run Python on Android (like Pydroid 3) and on iPhone. You can also try it from the browser without installing anything on sites like Google Colab."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "إزاي بتتشغّل برامج بايثون؟",
+    "en": "How do Python programs run?"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "برنامج بايثون ملف نصي امتداده .py بتكتب فيه الأوامر وتحفظه. وبعدين بتشغّله بإحدى طريقتين: من زرار Run جوه المحرر (IDLE أو Thonny أو VS Code)، أو من الطرفية بالأمر اللي تحت.",
+    "en": "A Python program is a text file ending in .py where you write commands and save it. Then you run it in one of two ways: with the Run button inside the editor (IDLE, Thonny or VS Code), or from the terminal with the command below."
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "ar": "احفظ ملفك في مجلد، واسمه بحروف إنجليزي من غير مسافات، وينتهي بـ .py.",
+     "en": "Save your file in a folder, with an English name without spaces, ending in .py."
+    },
+    {
+     "ar": "افتح الطرفية وروح للمجلد بالأمر cd واسم المجلد.",
+     "en": "Open the terminal and go to the folder with the command cd and the folder's name."
+    },
+    {
+     "ar": "شغّل الملف بالأمر python واسم الملف.",
+     "en": "Run the file with the command python and the file's name."
+    }
+   ]
+  },
+  {
+   "type": "terminal",
+   "code": "cd Desktop\npython my_program.py",
+   "text": {
+    "ar": "مثال: لو ملفك اسمه my_program.py وفي مجلد على سطح المكتب.",
+    "en": "Example: if your file is named my_program.py and is in a folder on the desktop."
+   }
+  },
+  {
+   "type": "warning",
+   "title": {
+    "ar": "مشاكل شائعة وحلها",
+    "en": "Common problems and fixes"
+   },
+   "items": [
+    {
+     "ar": "'python' is not recognized: يعني نسيت Add to PATH. أعد التثبيت وعلّمها، أو جرّب py.",
+     "en": "'python' is not recognized: you forgot Add to PATH. Install again and tick it, or try py."
+    },
+    {
+     "ar": "ظهر Python 2: استخدم python3 بدل python.",
+     "en": "Python 2 appeared: use python3 instead of python."
+    },
+    {
+     "ar": "على ماك ولينكس الأمر غالباً python3 مش python.",
+     "en": "On Mac and Linux the command is usually python3, not python."
+    },
+    {
+     "ar": "اسم الملف فيه مسافات أو حروف عربي: غيّره لاسم إنجليزي من غير مسافات.",
+     "en": "The file name has spaces or Arabic letters: change it to an English name without spaces."
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "خلصنا!",
+    "en": "Done!"
+   },
+   "text": {
+    "ar": "لو الأمر python --version طلّع رقم، يبقى جهازك جاهز. في الدرس اللي جاي هنكتب أول برنامج ونشغّله.",
+    "en": "If the command python --version showed a number, your device is ready. In the next lesson we write the first program and run it."
+   }
   }
  ]
 }

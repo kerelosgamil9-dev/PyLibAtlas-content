@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "tracks": [
   {
    "id": "basics",
@@ -16,31 +16,33 @@
       "en": "Why Python?"
      },
      "tagline": {
-      "ar": "إيه هي، وليه تتعلمها، وإيه اللي هتقدر تعمله بيها",
-      "en": "What it is, why learn it, and what you can build with it"
+      "ar": "مميزاتها، واستخداماتها، وإيه اللي يخليها مختلفة عن باقي اللغات",
+      "en": "Its strengths, its uses and what makes it different from other languages"
      },
      "category": {
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 10
+     "sizeKb": 16,
+     "rev": 2
     },
     {
      "id": "b01_install",
      "number": 1,
      "title": {
-      "ar": "تثبيت بايثون وأول برنامج",
-      "en": "Installing Python and your first program"
+      "ar": "تثبيت بايثون وتجهيز جهازك",
+      "en": "Installing Python and preparing your device"
      },
      "tagline": {
-      "ar": "نجهّز الجهاز ونكتب أول سطر",
-      "en": "Set up the device and write the first line"
+      "ar": "نثبّت بايثون، ونتأكد إنها اشتغلت، ونختار أداة نكتب بيها",
+      "en": "Install Python, check it works and choose a tool to write with"
      },
      "category": {
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 11,
+     "rev": 2
     },
     {
      "id": "b02_print",
@@ -57,7 +59,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 12,
+     "rev": 2
     },
     {
      "id": "b03_variables",
@@ -74,7 +77,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b04_types",
@@ -91,7 +95,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b05_numbers",
@@ -108,7 +113,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b06_strings",
@@ -125,7 +131,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 9
+     "sizeKb": 9,
+     "rev": 2
     },
     {
      "id": "b07_input",
@@ -142,7 +149,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b08_if",
@@ -159,7 +167,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 10
+     "sizeKb": 10,
+     "rev": 0
     },
     {
      "id": "b09_while",
@@ -176,7 +185,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b10_for",
@@ -193,7 +203,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 2
     },
     {
      "id": "b11_lists",
@@ -210,7 +221,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b12_tuples_sets",
@@ -227,7 +239,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b13_dicts",
@@ -244,7 +257,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b14_functions",
@@ -261,7 +275,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b15_functions_adv",
@@ -278,7 +293,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 9
+     "sizeKb": 9,
+     "rev": 0
     },
     {
      "id": "b16_errors",
@@ -295,7 +311,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b17_files",
@@ -312,7 +329,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 8
+     "sizeKb": 8,
+     "rev": 0
     },
     {
      "id": "b18_modules",
@@ -329,7 +347,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b19_classes",
@@ -346,7 +365,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 9
+     "sizeKb": 9,
+     "rev": 0
     },
     {
      "id": "b20_inheritance",
@@ -363,7 +383,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 9
+     "sizeKb": 9,
+     "rev": 0
     },
     {
      "id": "b21_comprehensions",
@@ -380,7 +401,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 7
+     "sizeKb": 7,
+     "rev": 0
     },
     {
      "id": "b22_project",
@@ -397,7 +419,8 @@
       "ar": "أساسيات بايثون",
       "en": "Python Basics"
      },
-     "sizeKb": 9
+     "sizeKb": 9,
+     "rev": 0
     }
    ]
   },
