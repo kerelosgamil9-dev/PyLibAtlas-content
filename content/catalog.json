@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 5,
  "tracks": [
   {
    "id": "basics",
@@ -639,6 +639,510 @@
      "tagline": {
       "ar": "نوصل لأي حرف أو جزء من الكلمة",
       "en": "Reach any letter or part of a word"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c013_str_methods1",
+     "number": 13,
+     "title": {
+      "ar": "دوال النصوص (1): الحروف والمسافات",
+      "en": "String methods (1): letters and spaces"
+     },
+     "tagline": {
+      "ar": "نكبّر ونصغّر الحروف ونشيل المسافات الزيادة",
+      "en": "Make letters big or small and remove extra spaces"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c014_str_methods2",
+     "number": 14,
+     "title": {
+      "ar": "دوال النصوص (2): البحث والاستبدال",
+      "en": "String methods (2): search and replace"
+     },
+     "tagline": {
+      "ar": "نعدّ ونلاقي مكان كلمة ونبدّل جزء",
+      "en": "Count, find a word's place and replace a part"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c015_str_methods3",
+     "number": 15,
+     "title": {
+      "ar": "دوال النصوص (3): القص واللزق",
+      "en": "String methods (3): cut and glue"
+     },
+     "tagline": {
+      "ar": "نقص الجملة كلمات ونلزقها تاني",
+      "en": "Cut a sentence into words and glue it back"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c016_str_methods4",
+     "number": 16,
+     "title": {
+      "ar": "دوال النصوص (4): الفحص والمحاذاة",
+      "en": "String methods (4): checks and alignment"
+     },
+     "tagline": {
+      "ar": "نسأل النص «انت رقم؟ انت حروف؟» ونظبط شكله",
+      "en": "Ask the text “are you digits? letters?” and shape it"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c017_format_old",
+     "number": 17,
+     "title": {
+      "ar": "تنسيق النصوص: الطريقة القديمة (%)",
+      "en": "String formatting: the old way (%)"
+     },
+     "tagline": {
+      "ar": "نحط قيم جوه الجملة بعلامة %",
+      "en": "Put values inside a sentence with the % sign"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c018_format_new",
+     "number": 18,
+     "title": {
+      "ar": "تنسيق النصوص: الطرق الجديدة",
+      "en": "String formatting: the new ways"
+     },
+     "tagline": {
+      "ar": "format وf-string: أحلى وأسهل",
+      "en": "format and f-string: nicer and easier"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c019_numbers",
+     "number": 19,
+     "title": {
+      "ar": "الأرقام",
+      "en": "Numbers"
+     },
+     "tagline": {
+      "ar": "الصحيح والعشري والمركّب، والتقريب والتحويل",
+      "en": "Whole, decimal and complex, rounding and conversion"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c020_arithmetic",
+     "number": 20,
+     "title": {
+      "ar": "العمليات الحسابية",
+      "en": "Arithmetic operators"
+     },
+     "tagline": {
+      "ar": "+ − × ÷ // % ** وترتيب تنفيذها",
+      "en": "+ − × ÷ // % ** and their order"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c021_lists",
+     "number": 21,
+     "title": {
+      "ar": "القوائم (Lists)",
+      "en": "Lists"
+     },
+     "tagline": {
+      "ar": "علبة كبيرة فيها حاجات كتير مرتبة",
+      "en": "A big box holding many ordered things"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c022_list_methods1",
+     "number": 22,
+     "title": {
+      "ar": "دوال القوائم (1): إضافة وحذف",
+      "en": "List methods (1): add and remove"
+     },
+     "tagline": {
+      "ar": "append وextend وinsert وremove وpop",
+      "en": "append, extend, insert, remove and pop"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c023_list_methods2",
+     "number": 23,
+     "title": {
+      "ar": "دوال القوائم (2): ترتيب ونسخ",
+      "en": "List methods (2): sort and copy"
+     },
+     "tagline": {
+      "ar": "sort وreverse وindex وcount وcopy وclear",
+      "en": "sort, reverse, index, count, copy and clear"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c024_tuples1",
+     "number": 24,
+     "title": {
+      "ar": "الـ Tuple (1)",
+      "en": "Tuples (1)"
+     },
+     "tagline": {
+      "ar": "قايمة مقفولة ما بتتغيّرش",
+      "en": "A locked list that does not change"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c025_tuples2",
+     "number": 25,
+     "title": {
+      "ar": "الـ Tuple (2): الدوال",
+      "en": "Tuples (2): methods"
+     },
+     "tagline": {
+      "ar": "count وindex والتحويل وtuple جوه tuple",
+      "en": "count, index, conversion and a tuple inside a tuple"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c026_set",
+     "number": 26,
+     "title": {
+      "ar": "المجموعات (Set)",
+      "en": "Sets"
+     },
+     "tagline": {
+      "ar": "علبة من غير تكرار ومن غير ترتيب",
+      "en": "A box with no repeats and no order"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c027_set_methods1",
+     "number": 27,
+     "title": {
+      "ar": "دوال الـ Set (1): إضافة وحذف",
+      "en": "Set methods (1): add and remove"
+     },
+     "tagline": {
+      "ar": "add وupdate وremove وdiscard وpop وclear وcopy",
+      "en": "add, update, remove, discard, pop, clear and copy"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c028_set_methods2",
+     "number": 28,
+     "title": {
+      "ar": "دوال الـ Set (2): الجمع والفرق",
+      "en": "Set methods (2): union and difference"
+     },
+     "tagline": {
+      "ar": "المشترك، والاتحاد، والفرق بين مجموعتين",
+      "en": "The common, the union and the difference between two sets"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c029_set_methods3",
+     "number": 29,
+     "title": {
+      "ar": "دوال الـ Set (3): الأسئلة والتحديث",
+      "en": "Set methods (3): questions and updates"
+     },
+     "tagline": {
+      "ar": "issubset وissuperset وisdisjoint وأنواع update",
+      "en": "issubset, issuperset, isdisjoint and the update kinds"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c030_dict",
+     "number": 30,
+     "title": {
+      "ar": "القواميس (Dictionary)",
+      "en": "Dictionaries"
+     },
+     "tagline": {
+      "ar": "دفتر فيه اسم (مفتاح) وقيمة",
+      "en": "A notebook with a name (key) and a value"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 8,
+     "rev": 0
+    },
+    {
+     "id": "c031_dict_methods1",
+     "number": 31,
+     "title": {
+      "ar": "دوال القواميس (1)",
+      "en": "Dictionary methods (1)"
+     },
+     "tagline": {
+      "ar": "keys وvalues وitems وget وupdate",
+      "en": "keys, values, items, get and update"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c032_dict_methods2",
+     "number": 32,
+     "title": {
+      "ar": "دوال القواميس (2)",
+      "en": "Dictionary methods (2)"
+     },
+     "tagline": {
+      "ar": "pop وpopitem وsetdefault وfromkeys وcopy وclear",
+      "en": "pop, popitem, setdefault, fromkeys, copy and clear"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c033_boolean",
+     "number": 33,
+     "title": {
+      "ar": "القيم المنطقية (Boolean)",
+      "en": "Booleans"
+     },
+     "tagline": {
+      "ar": "True وFalse، وإيه اللي بيتحسب صح وإيه غلط",
+      "en": "True and False, and what counts as true or false"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c034_bool_ops",
+     "number": 34,
+     "title": {
+      "ar": "العوامل المنطقية",
+      "en": "Boolean operators"
+     },
+     "tagline": {
+      "ar": "and وor وnot: نركّب أسئلة",
+      "en": "and, or and not: combine questions"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c035_assign_ops",
+     "number": 35,
+     "title": {
+      "ar": "عوامل الإسناد",
+      "en": "Assignment operators"
+     },
+     "tagline": {
+      "ar": "= و+= و-= و*= وأخواتها",
+      "en": "=, +=, -=, *= and their brothers"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c036_compare_ops",
+     "number": 36,
+     "title": {
+      "ar": "عوامل المقارنة",
+      "en": "Comparison operators"
+     },
+     "tagline": {
+      "ar": "== و!= و> و< و>= و<=",
+      "en": "==, !=, >, <, >= and <="
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c037_conversion",
+     "number": 37,
+     "title": {
+      "ar": "تحويل الأنواع",
+      "en": "Type conversion"
+     },
+     "tagline": {
+      "ar": "int وfloat وstr وbool وlist وtuple وset وdict",
+      "en": "int, float, str, bool, list, tuple, set and dict"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c038_input",
+     "number": 38,
+     "title": {
+      "ar": "إدخال المستخدم",
+      "en": "User input"
+     },
+     "tagline": {
+      "ar": "input بتسأل وتستنى",
+      "en": "input asks and waits"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 6,
+     "rev": 0
+    },
+    {
+     "id": "c039_email_slice",
+     "number": 39,
+     "title": {
+      "ar": "تطبيق عملي: فصل الإيميل",
+      "en": "Practical: slicing an email"
+     },
+     "tagline": {
+      "ar": "نستخرج اسم المستخدم والموقع من الإيميل",
+      "en": "Extract the user name and the site from an email"
+     },
+     "category": {
+      "ar": "كورس بايثون الشامل",
+      "en": "Complete Python Course"
+     },
+     "sizeKb": 7,
+     "rev": 0
+    },
+    {
+     "id": "c040_age_details",
+     "number": 40,
+     "title": {
+      "ar": "تطبيق عملي: عمرك بالتفصيل",
+      "en": "Practical: your age in detail"
+     },
+     "tagline": {
+      "ar": "نحسب عمرك بالشهور والأيام والساعات والثواني",
+      "en": "Compute your age in months, days, hours and seconds"
      },
      "category": {
       "ar": "كورس بايثون الشامل",

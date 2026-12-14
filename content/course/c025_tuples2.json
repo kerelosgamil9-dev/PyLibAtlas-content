@@ -1,0 +1,208 @@
+{
+ "id": "c025_tuples2",
+ "number": 25,
+ "title": {
+  "ar": "الـ Tuple (2): الدوال",
+  "en": "Tuples (2): methods"
+ },
+ "name": "الـ Tuple (2): الدوال",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "count وindex والتحويل وtuple جوه tuple",
+  "en": "count, index, conversion and a tuple inside a tuple"
+ },
+ "overview": {
+  "ar": "الـ tuple ليها دالتين بس: count بتعدّ تكرار قيمة، و index بتقول مكانها. وفي دوال عامة تشتغل على أي مجموعة: max وmin وsum وlen وin. ونقدر نحوّل بين النصوص والقوائم والـ tuple.",
+  "en": "A tuple has only two methods: count counts a value's repeats and index tells its place. And general functions work on any collection: max, min, sum, len and in. We can convert between text, lists and tuples."
+ },
+ "useCases": [
+  {
+   "ar": "إحصائيات على بيانات ثابتة",
+   "en": "Statistics on fixed data"
+  },
+  {
+   "ar": "التحويل بين الأنواع",
+   "en": "Converting between types"
+  },
+  {
+   "ar": "بيانات متداخلة",
+   "en": "Nested data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "count وindex",
+    "en": "count and index"
+   },
+   "explanation": {
+    "ar": "الدالتين الوحيدتين.",
+    "en": "The only two methods."
+   },
+   "code": "t = (1, 2, 2, 3, 2)\nprint(t.count(2))\nprint(t.index(3))\nprint(max(t), min(t), sum(t))\nprint(2 in t)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "tuple فيها 2 تلات مرات.",
+      "en": "A tuple with 2 three times."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "count بتعدّ تكرار 2: 3.",
+      "en": "count counts the repeats of 2: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "index بتقول مكان أول 3: 3.",
+      "en": "index tells the place of the first 3: 3."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "max و min و sum بيدّوا أكبر وأصغر ومجموع: 3 1 10.",
+      "en": "max, min and sum give the biggest, smallest and total: 3 1 10."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "in بتسأل «2 موجودة؟» True.",
+      "en": "in asks “is 2 there?” True."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "tuple جوه tuple والتحويل",
+    "en": "A tuple inside a tuple and conversion"
+   },
+   "explanation": {
+    "ar": "tuple() وlist().",
+    "en": "tuple() and list()."
+   },
+   "code": "nested = ((1, 2), (3, 4))\nprint(nested[1][0])\nprint(tuple([1, 2]))\nprint(list((3, 4)))\nprint(tuple(\"abc\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "tuple جواها tuple.",
+      "en": "A tuple holding tuples."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[1][0] التاني ثم أول عنصر فيه: 3.",
+      "en": "[1][0] the second then its first item: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "tuple بتحوّل قايمة لـ tuple: (1, 2).",
+      "en": "tuple turns a list into a tuple: (1, 2)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "list بتحوّل tuple لقايمة: [3, 4].",
+      "en": "list turns a tuple into a list: [3, 4]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "tuple لنص بتفكك الحروف: ('a', 'b', 'c').",
+      "en": "tuple on text breaks the letters apart: ('a', 'b', 'c')."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أصغر وأكبر درجة",
+    "en": "Smallest and biggest score"
+   },
+   "explanation": {
+    "ar": "دوال عامة.",
+    "en": "General functions."
+   },
+   "code": "scores = (70, 85, 60)\nprint(min(scores), max(scores))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "درجات ثابتة في tuple.",
+      "en": "Fixed scores in a tuple."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بيطبع 60 85.",
+      "en": "It prints 60 85."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نقص أيام",
+    "en": "Slice days"
+   },
+   "explanation": {
+    "ar": "القص يشتغل على tuple.",
+    "en": "Slicing works on tuples."
+   },
+   "code": "days = (\"Sat\", \"Sun\", \"Mon\")\nprint(days[1:])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "3 أيام.",
+      "en": "3 days."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[1:] من رقم 1 للآخر والناتج tuple جديدة: ('Sun', 'Mon').",
+      "en": "[1:] from number 1 to the end and the result is a new tuple: ('Sun', 'Mon')."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "index بتعمل ValueError لو القيمة مش موجودة.",
+   "en": "index raises ValueError if the value is missing."
+  },
+  {
+   "ar": "الـ tuple مالهاش append ولا remove لأنها ما بتتغيّرش.",
+   "en": "A tuple has no append or remove because it does not change."
+  },
+  {
+   "ar": "tuple(\"abc\") بتفكك النص حرف حرف.",
+   "en": "tuple(\"abc\") breaks the text letter by letter."
+  },
+  {
+   "ar": "sum بتشتغل بس على أرقام.",
+   "en": "sum works only on numbers."
+  }
+ ]
+}
