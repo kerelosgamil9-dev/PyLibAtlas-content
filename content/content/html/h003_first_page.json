@@ -1,0 +1,382 @@
+{
+ "id": "h003_first_page",
+ "number": 3,
+ "title": {
+  "ar": "أول صفحة وهيكل المستند",
+  "en": "Your first page and document structure"
+ },
+ "name": "أول صفحة وهيكل المستند",
+ "category": {
+  "ar": "كورس HTML | 1. الانطلاقة",
+  "en": "HTML Course | 1. Getting started"
+ },
+ "install": "",
+ "lang": "html",
+ "tagline": {
+  "ar": "تفهم شكل أي صفحة HTML من جوه خطوة بخطوة وبدون حفظ أعمى",
+  "en": "Understand any HTML page structure step by step without blind memorization"
+ },
+ "overview": {
+  "ar": "أي صفحة ويب ليها هيكل ثابت يشبه الظرف والجواب: إعلان نوع المستند، ثم العنصر الجذري html، ثم head للمعلومات والإعدادات، ثم body للمحتوى الظاهر للناس. في الدرس ده بنفك كل سطر بالراحة ونشوف ليه المسافات والتداخل مهمين.",
+  "en": "Every web page follows a fixed skeleton: DOCTYPE declaration, root html element, head for metadata/setup, and body for visible content. Here we unpack every line slowly and see why nesting and indentation matter."
+ },
+ "useCases": [
+  {
+   "ar": "بناء قالب صفحة HTML صحيح من الصفر بدون أخطاء هيكلية",
+   "en": "Build a valid HTML page skeleton from scratch"
+  },
+  {
+   "ar": "تحديد مكان العنوان والترميز والـ viewport مقابل المحتوى الظاهر",
+   "en": "Separate title, encoding, and viewport from visible content"
+  },
+  {
+   "ar": "ضبط لغة واتجاه الصفحة العربي (lang='ar' وdir='rtl') بشكل سليم",
+   "en": "Set Arabic language and RTL direction accurately"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "القالب الكامل لأول صفحة",
+    "en": "Complete starter document"
+   },
+   "explanation": {
+    "ar": "ده الشكل القياسي لأي صفحة HTML حديثة. اقرأه من فوق لتحت كأنه بطاقة تعريف للصفحة: أول سطر يعلن النوع، وبعدين الصفحة تبدأ وتتقفل في الآخر.",
+    "en": "Standard modern HTML document. Read top to bottom: declaration first, then root container open and closed."
+   },
+   "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>صفحتي الأولى</title>\n</head>\n<body>\n  <h1>أهلاً بالويب</h1>\n  <p>ده أول سطر بكتبه بإيدي.</p>\n</body>\n</html>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "<!DOCTYPE html> إعلان نوع المستند (مش وسم عادي)، يضمن أن المتصفح يستخدم الوضع القياسي الحديث.",
+      "en": "Doctype declaration (not a regular tag); ensures standards mode rendering."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "العنصر الجذري <html> يلف الصفحة كلها؛ lang=\"ar\" يحدد اللغة، وdir=\"rtl\" يحدد الاتجاه من اليمين لليسار.",
+      "en": "Root <html> wraps the document; lang=\"ar\" sets language, dir=\"rtl\" sets RTL flow."
+     }
+    },
+    {
+     "lines": "3-7",
+     "text": {
+      "ar": "<head> يحوي البيانات الوصفية: ترميز UTF-8، ضبط العرض على الموبايل (viewport)، وعنوان التبويب <title>.",
+      "en": "<head> holds metadata: UTF-8 charset, mobile viewport scaling, and <title>."
+     }
+    },
+    {
+     "lines": "8-11",
+     "text": {
+      "ar": "<body> يحوي المحتوى الفعلي الذي يراه المستخدم على الشاشة مثل العناوين والفقرات.",
+      "en": "<body> contains visible content rendered to the user, such as headings and paragraphs."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "</html> يغلق العنصر الجذري لنهاية المستند.",
+      "en": "</html> closes the root document element."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "النتيجة: تبويب بعنوان «صفحتي الأولى»، وعنوان رئيسي «أهلاً بالويب»، وتحته فقرة بالاتجاه العربي.",
+      "en": "Result: tab titled 'صفحتي الأولى', H1 'أهلاً بالويب', and an RTL paragraph below."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "الفرق الدقيق بين head و body",
+    "en": "Exact difference between head and body"
+   },
+   "explanation": {
+    "ar": "تخيل كارت زيارة: المعلومات اللي على الظرف والبيانات الداخلية هي head، والكلام اللي جوه الصفحة نفسها هو body. لو حطيت عنصر مرئي جوه head أو نسيت charset هتحصل لخبطة.",
+    "en": "Think of an envelope: routing metadata is head, the visible message inside is body. Putting UI elements in head or omitting charset causes issues."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>متجري</title>\n</head>\n<body>\n  <h1>أهلاً بيك</h1>\n  <button>اطلب الآن</button>\n</body>",
+   "notes": [
+    {
+     "lines": "1-4",
+     "text": {
+      "ar": "محتوى <head> لا يُرسم كجزء من نص الصفحة الرئيسي، بل يضبط الترميز والعنوان والروابط الخارجية.",
+      "en": "<head> content is not drawn as body text; it configures charset, title, and links."
+     }
+    },
+    {
+     "lines": "5-8",
+     "text": {
+      "ar": "محتوى <body> يُعرض مباشرة للمستخدم ويشارك في التخطيط والتفاعل.",
+      "en": "<body> content renders directly to users and participates in layout and interaction."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "تفاصيل إضافية: غياب DOCTYPE قد يدفع المتصفح إلى Quirks Mode القديم الذي يغيّر حسابات بعض الأبعاد.",
+      "en": "Extra detail: missing DOCTYPE can trigger legacy Quirks Mode and alter layout math."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "التداخل والمسافات البادئة (Indentation)",
+    "en": "Nesting and indentation"
+   },
+   "explanation": {
+    "ar": "المتصفح يتجاهل المسافات الزائدة في الغالب، لكن المسافات البادئة تحمي عينك من أخطاء إغلاق الوسوم المتداخلة.",
+    "en": "Browsers mostly collapse extra whitespace, but indentation prevents nested closing-tag mistakes."
+   },
+   "code": "<body>\n  <section>\n    <h2>مزايا</h2>\n    <ul>\n      <li>سرعة</li>\n      <li>وضوح</li>\n    </ul>\n  </section>\n</body>",
+   "notes": [
+    {
+     "lines": "1-8",
+     "text": {
+      "ar": "كل مستوى داخلي يزاح مسافتين أو أربع بوضوح لتبيان الأب والابن.",
+      "en": "Each nested level indents cleanly to show parent-child ownership."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "النتيجة: قسم يحتوي عنوانًا فرعيًا وقائمة من عنصرين بنفس الترتيب المنطقي.",
+      "en": "Result: a section with an H2 and a two-item list in proper hierarchy."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "صفحة تعريفية عربي كاملة (RTL)",
+    "en": "Complete Arabic profile page (RTL)"
+   },
+   "explanation": {
+    "ar": "مثال عملي متكامل يجمع الهيكل الصحيح مع عنوان رئيسي وفقرة وقائمة وتعليق HTML يشرح لك الفكرة جوه الكود من غير ما يظهر على الشاشة.",
+    "en": "Practical example combining valid structure, heading, paragraph, list, and an HTML comment hidden from visitors."
+   },
+   "code": "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>صفحة كريم</title>\n</head>\n<body>\n  <!-- ده تعليق ليك إنت بس ومش بيظهر للزائر -->\n  <h1>كريم</h1>\n  <p>بتعلم HTML خطوة بخطوة وبالتفصيل.</p>\n  <ul>\n    <li>قراءة</li>\n    <li>برمجة</li>\n    <li>تجربة الكود في المتصفح</li>\n  </ul>\n</body>\n</html>",
+   "notes": [
+    {
+     "lines": "1-7",
+     "text": {
+      "ar": "رأس المستند: إعلان HTML الحديث، ضبط العربي والاتجاه RTL، ترميز UTF-8، الـ viewport، وعنوان التبويب.",
+      "en": "Document header: modern doctype, Arabic RTL, UTF-8, viewport, and tab title."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "تعليق HTML يبدأ بـ <!-- وينتهي بـ -->. المتصفح يتجاهله تمامًا، لكنه مفيد لكتابة ملاحظات لنفسك.",
+      "en": "HTML comment <!-- ... --> is ignored by rendering but useful for developer notes."
+     }
+    },
+    {
+     "lines": "10-16",
+     "text": {
+      "ar": "المحتوى الظاهر: عنوان رئيسي واحد، فقرة تعريفية، وقائمة غير مرتبة من 3 عناصر.",
+      "en": "Visible body: main H1, intro paragraph, and a 3-item unordered list."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "النتيجة: صفحة عربية مرتبة من اليمين لليسار بدون أي رموز غريبة وبدون ظهور التعليق.",
+      "en": "Result: tidy Arabic RTL page with clean letters and hidden comment."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "مقارنة: هيكل فيه أخطاء vs هيكل سليم",
+    "en": "Comparison: broken vs valid structure"
+   },
+   "explanation": {
+    "ar": "لاحظ إيه اللي بيحصل لما نحط نص جوه <head> أو ننسى إغلاق وسم أو نعكس ترتيب القفل (التداخل الغلط).",
+    "en": "Notice what goes wrong when placing text inside <head>, leaving tags unclosed, or crossing closing order."
+   },
+   "code": "<!-- غلط: تداخل معكوس ونص جوه head -->\n<head>\n  <p>كلام ظاهر</p>\n</head>\n<body>\n  <p><b>كلام تقيل</p></b>\n</body>\n\n<!-- صح: كل وسم في مكانه وبترتيب قفل سليم -->\n<head>\n  <meta charset=\"UTF-8\">\n  <title>صفحة سليمة</title>\n</head>\n<body>\n  <p><b>كلام تقيل</b></p>\n</body>",
+   "notes": [
+    {
+     "lines": "2-4",
+     "text": {
+      "ar": "وضع <p> جوه <head> غلط بنيوي؛ المتصفح هيحاول يصلحه لوحده وينقله لـ body، وده يسبب سلوك غير متوقع.",
+      "en": "Placing <p> inside <head> is invalid; browsers try to auto-fix it unpredictably."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "التداخل المعكوس: فتحت <p> الأول وبعدين <b>، فلازم تقفل </b> الأول وبعدين </p>.",
+      "en": "Crossed nesting: opened <p> then <b>, so close </b> before </p>."
+     }
+    },
+    {
+     "lines": "10-15",
+     "text": {
+      "ar": "النسخة السليمة: الإعدادات في head، والمحتوى في body، والابن بيتقفل قبل الأب.",
+      "en": "Valid version: metadata in head, content in body, child closes before parent."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "نسيان <!DOCTYPE html>: يدفع المتصفح إلى Quirks Mode القديم ويغيّر أبعاد العناصر.",
+   "en": "Omitting <!DOCTYPE html> triggers legacy Quirks Mode and breaks layout expectations."
+  },
+  {
+   "ar": "نسيان <meta charset='UTF-8'>: الحروف العربي تتحول لرموز غير مفهومة.",
+   "en": "Omitting UTF-8 charset can garble Arabic characters."
+  },
+  {
+   "ar": "التداخل المعكوس (<p><b>نص</p></b>): لازم تقفل اللي اتفتح آخر حاجة الأول.",
+   "en": "Crossed closing order: always close the innermost tag first."
+  },
+  {
+   "ar": "وضع بيانات حساسة جوه تعليقات HTML ظنًا إنها مخفية تمامًا.",
+   "en": "Leaving sensitive notes in HTML comments thinking nobody can see them."
+  },
+  {
+   "ar": "نسيان dir='rtl' مع اللغة العربية، فتطلع علامات الترقيم والأسهم معكوسة.",
+   "en": "Omitting dir='rtl' on Arabic pages flips punctuation and list alignment."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "1) تشريح القالب سطر بسطر",
+    "en": "1) Line-by-line skeleton anatomy"
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "الجزء",
+     "en": "Part"
+    },
+    {
+     "ar": "مكانه",
+     "en": "Location"
+    },
+    {
+     "ar": "وظيفته بالتفصيل",
+     "en": "Detailed role"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "<!DOCTYPE html>",
+      "en": "<!DOCTYPE html>"
+     },
+     {
+      "ar": "أول سطر قبل html",
+      "en": "Line 1 before html"
+     },
+     {
+      "ar": "يمنع Quirks Mode ويفرض معيار HTML الحديث",
+      "en": "Prevents Quirks Mode; enforces modern standards mode"
+     }
+    ],
+    [
+     {
+      "ar": "<html lang dir>",
+      "en": "<html lang dir>"
+     },
+     {
+      "ar": "يغلف كامل المستند",
+      "en": "Wraps entire doc"
+     },
+     {
+      "ar": "يعرّف لغة الصفحة وقارئات الشاشة واتجاه النص",
+      "en": "Declares language for screen readers and text flow"
+     }
+    ],
+    [
+     {
+      "ar": "<head>",
+      "en": "<head>"
+     },
+     {
+      "ar": "أول ابن داخل html",
+      "en": "First child of html"
+     },
+     {
+      "ar": "بيانات وصفية، ترميز، viewport، عنوان، CSS",
+      "en": "Metadata, charset, viewport, title, stylesheets"
+     }
+    ],
+    [
+     {
+      "ar": "<body>",
+      "en": "<body>"
+     },
+     {
+      "ar": "ثاني ابن داخل html",
+      "en": "Second child of html"
+     },
+     {
+      "ar": "كل المحتوى المرئي والتفاعلي للصفحة",
+      "en": "All visible and interactive page content"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "2) لماذا نكتب viewport وUTF-8 معًا؟",
+    "en": "2) Why viewport and UTF-8 belong together"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "UTF-8 يحمي الحروف العربية والرموز من التلف، وviewport يمنع الموبايل من تصغير الصفحة كأنها شاشة كمبيوتر 980px.",
+    "en": "UTF-8 keeps Arabic/symbols intact; viewport stops phones from shrinking desktop-width layouts."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "3) قاعدة الذهب في التداخل (الأب والابن)",
+    "en": "3) Golden rule of nesting"
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "4) تعليقات HTML ومتى تستخدمها",
+    "en": "4) HTML comments and when to use them"
+   }
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "تنبيه مهم عن التعليقات",
+    "en": "Comment warning"
+   },
+   "text": {
+    "ar": "التعليق <!-- ... --> مش بيظهر في الصفحة، لكن أي حد يضغط View Source هيشوفه. أوعى تكتب فيه كلمات سر أو بيانات خاصة.",
+    "en": "Comments do not render, but anyone viewing source can read them. Never put secrets inside."
+   }
+  }
+ ]
+}
