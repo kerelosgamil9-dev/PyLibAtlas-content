@@ -1,0 +1,253 @@
+{
+  "id": "b26_oop_more",
+  "number": 26,
+  "title": {
+    "ar": "تفاصيل أعمق في الكلاسات",
+    "en": "More about Classes"
+  },
+  "name": "تفاصيل أعمق في الكلاسات",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "الخصائص والدوال الخاصة بالكلاس والكائن",
+    "en": "Attributes and methods belonging to classes and objects"
+  },
+  "overview": {
+    "ar": "بعد ما عرفنا class وobject والوراثة، هنفهم أنواع الخصائص والدوال، والفرق بين بيانات الكائن وبيانات الكلاس، وطرق classmethod وstaticmethod، والخصائص المحمية باستخدام property. هنشوف كمان أشهر الدوال الخاصة اللي بتخلي الكائن يتصرف بشكل مفهوم مع print والمقارنات.",
+    "en": "After learning classes, objects, and inheritance, we explore attribute and method types, the difference between instance and class data, classmethod and staticmethod, and managed attributes using property. We also see common special methods that make objects behave naturally with print and comparisons."
+  },
+  "useCases": [
+    {
+      "ar": "تنظيم حالة كل كائن",
+      "en": "Organizing each object’s state"
+    },
+    {
+      "ar": "كتابة واجهات واضحة للكلاسات",
+      "en": "Writing clear class interfaces"
+    },
+    {
+      "ar": "التحكم في قراءة وتعديل الخصائص",
+      "en": "Controlling attribute access and updates"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "خصائص الكائن وخصائص الكلاس",
+        "en": "Instance attributes and class attributes"
+      },
+      "explanation": {
+        "ar": "الخاصية اللي بنحطها على self تخص كل كائن. أما الخاصية المكتوبة مباشرة داخل الكلاس فتكون مشتركة افتراضيًا بين الكائنات.",
+        "en": "An attribute assigned through self belongs to each object. An attribute defined directly on the class is shared by instances by default."
+      },
+      "code": "class Player:\n    game = \"Adventure\"\n\n    def __init__(self, name):\n        self.name = name\n\nfirst = Player(\"Mona\")\nsecond = Player(\"Omar\")\nprint(first.name, second.name)\nprint(first.game, second.game)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "game خاصية على مستوى الكلاس، وكل كائن يقدر يقرأها طالما ما عندوش خاصية محلية بنفس الاسم.",
+            "en": "game is a class attribute, and each instance can read it unless it has an instance attribute with the same name."
+          }
+        },
+        {
+          "lines": "3-4",
+          "text": {
+            "ar": "self.name خاصية مستقلة لكل لاعب.",
+            "en": "self.name is an independent attribute for each player."
+          }
+        },
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "أنشأنا كائنين باسمين مختلفين.",
+            "en": "We created two objects with different names."
+          }
+        },
+        {
+          "lines": "8-9",
+          "text": {
+            "ar": "الاسم مختلف لكل كائن، لكن game واحدة مشتركة.",
+            "en": "The name differs per instance, while game is shared."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "classmethod و staticmethod",
+        "en": "Class methods and static methods"
+      },
+      "explanation": {
+        "ar": "classmethod تستقبل الكلاس في cls. staticmethod لا تستقبل self أو cls تلقائيًا؛ هي دالة مرتبطة بالكلاس للتنظيم.",
+        "en": "A classmethod receives the class as cls. A staticmethod receives neither self nor cls automatically; it is a function namespaced under the class."
+      },
+      "code": "class Temperature:\n    scale = \"Celsius\"\n\n    def __init__(self, value):\n        self.value = value\n\n    @classmethod\n    def from_fahrenheit(cls, value):\n        celsius = (value - 32) * 5 / 9\n        return cls(celsius)\n\n    @staticmethod\n    def is_valid(value):\n        return isinstance(value, (int, float))\n\nroom = Temperature.from_fahrenheit(68)\nprint(room.value)\nprint(Temperature.is_valid(20))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "scale خاصية للكلاس.",
+            "en": "scale is a class attribute."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "@classmethod بتغيّر طريقة ربط الدالة، وأول وسيط بيكون الكلاس نفسه cls.",
+            "en": "@classmethod changes how the method is bound; its first argument is the class itself, cls."
+          }
+        },
+        {
+          "lines": "7-9",
+          "text": {
+            "ar": "بنحوّل فهرنهايت إلى مئوي، ثم cls(celsius) تنشئ كائنًا من الكلاس المناسب.",
+            "en": "We convert Fahrenheit to Celsius, then cls(celsius) creates an instance of the appropriate class."
+          }
+        },
+        {
+          "lines": "11-12",
+          "text": {
+            "ar": "@staticmethod لا تحتاج بيانات الكائن أو الكلاس؛ مجرد وظيفة منطقية مرتبطة بالموضوع.",
+            "en": "@staticmethod needs no instance or class data; it is simply a related utility function."
+          }
+        },
+        {
+          "lines": "14-16",
+          "text": {
+            "ar": "بنستخدم classmethod كطريقة إنشاء بديلة، وstaticmethod للتحقق من قيمة.",
+            "en": "We use the classmethod as an alternate constructor and the staticmethod to validate a value."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "property للتحكم في الخاصية",
+        "en": "Use property to manage an attribute"
+      },
+      "explanation": {
+        "ar": "property تسمح لنا نخلي الوصول لخاصية يبدو عاديًا، مع تنفيذ تحقق أو حساب خلف الكواليس.",
+        "en": "property lets attribute access look ordinary while performing validation or calculation behind the scenes."
+      },
+      "code": "class Product:\n    def __init__(self, price):\n        self.price = price\n\n    @property\n    def price(self):\n        return self._price\n\n    @price.setter\n    def price(self, value):\n        if value < 0:\n            raise ValueError(\"Price cannot be negative\")\n        self._price = value\n\nitem = Product(25)\nitem.price = 30\nprint(item.price)",
+      "notes": [
+        {
+          "lines": "1-3",
+          "text": {
+            "ar": "عند إنشاء المنتج، بنسند إلى price. ده هيشغّل setter بدل تخزين القيمة مباشرة.",
+            "en": "When creating the product, we assign to price. This invokes the setter instead of storing directly."
+          }
+        },
+        {
+          "lines": "5-6",
+          "text": {
+            "ar": "getter بتشتغل عند قراءة item.price. بنخزن القيمة الفعلية في _price لتجنب استدعاء property لنفسها.",
+            "en": "The getter runs when reading item.price. We store the actual value in _price to avoid calling the property recursively."
+          }
+        },
+        {
+          "lines": "8-11",
+          "text": {
+            "ar": "setter بتتحقق من القيمة قبل حفظها. القيمة السالبة ترفض.",
+            "en": "The setter validates the value before saving it. Negative values are rejected."
+          }
+        },
+        {
+          "lines": "13-15",
+          "text": {
+            "ar": "الاستعمال من الخارج يظل item.price كأنها خاصية عادية.",
+            "en": "External usage remains item.price, as if it were a normal attribute."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "تمثيل الكائن باستخدام __str__",
+        "en": "Represent an object with __str__"
+      },
+      "explanation": {
+        "ar": "__str__ بتحدد النص المناسب اللي يظهر لما نستخدم print على الكائن.",
+        "en": "__str__ defines the friendly text shown when we print an object."
+      },
+      "code": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n\n    def __str__(self):\n        return f\"{self.title} ({self.pages} pages)\"\n\nbook = Book(\"Python Basics\", 250)\nprint(book)",
+      "notes": [
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "__str__ لازم ترجع string، مش تطبع بنفسها.",
+            "en": "__str__ must return a string; it should not print by itself."
+          }
+        },
+        {
+          "lines": "9-10",
+          "text": {
+            "ar": "print(book) بتطلب التمثيل النصي للكائن، فتظهر النتيجة المقروءة.",
+            "en": "print(book) requests the object’s string representation, producing readable output."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "التحقق من النوع وعلاقة الوراثة",
+        "en": "Check types and inheritance"
+      },
+      "explanation": {
+        "ar": "isinstance بتتحقق هل الكائن من كلاس معين أو من كلاس ابن منه.",
+        "en": "isinstance checks whether an object belongs to a class or one of its subclasses."
+      },
+      "code": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\npet = Dog()\nprint(isinstance(pet, Dog))     # True\nprint(isinstance(pet, Animal))  # True",
+      "notes": [
+        {
+          "lines": "1-4",
+          "text": {
+            "ar": "Dog يرث من Animal، حتى لو الكلاسين فاضيين في المثال.",
+            "en": "Dog inherits from Animal, even though both classes are empty in this example."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "pet كائن من Dog.",
+            "en": "pet is an instance of Dog."
+          }
+        },
+        {
+          "lines": "7-8",
+          "text": {
+            "ar": "النتيجتان True لأن الكائن من Dog، وDog أيضًا نوع فرعي من Animal.",
+            "en": "Both results are True because the object is a Dog, and Dog is also a subclass of Animal."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "ما تستخدمش خاصية class لتخزين بيانات لازم تختلف من كائن للتاني؛ استخدم self.",
+      "en": "Do not use a class attribute for data that should differ per instance; use self."
+    },
+    {
+      "ar": "لو عدّلت قائمة أو قاموس مشترك على مستوى الكلاس، كل الكائنات ممكن تشوف نفس التعديل.",
+      "en": "If you mutate a shared class-level list or dictionary, all instances may see the change."
+    },
+    {
+      "ar": "classmethod وstaticmethod مش بدائل لبعض؛ اختار الأولى لو محتاج الكلاس، والتانية لو لا تحتاجه.",
+      "en": "classmethod and staticmethod are not interchangeable; use the former when you need the class and the latter when you do not."
+    },
+    {
+      "ar": "property لا تخزن القيمة تلقائيًا؛ أنت بتحدد مكان التخزين داخل getter/setter.",
+      "en": "property does not store a value automatically; you choose where to store it inside the getter/setter."
+    },
+    {
+      "ar": "__str__ لازم ترجع نصًا. لو عايز تمثيلًا تقنيًا للمطورين، اتعرف بعد كده على __repr__.",
+      "en": "__str__ must return text. For a developer-oriented representation, learn about __repr__ as well."
+    }
+  ]
+}

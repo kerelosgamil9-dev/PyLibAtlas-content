@@ -1,0 +1,329 @@
+{
+  "id": "b31_testing_debugging",
+  "number": 31,
+  "title": {
+    "ar": "تصحيح الأخطاء واختبار البرامج",
+    "en": "Debugging and Testing"
+  },
+  "name": "تصحيح الأخطاء واختبار البرامج",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "ما نكتفيش إن الكود يشتغل مرة؛ نتأكد إنه صحيح",
+    "en": "Do not just make code run once; verify that it is correct"
+  },
+  "overview": {
+    "ar": "تصحيح الأخطاء debugging هو تحديد سبب السلوك غير المتوقع وإصلاحه. الاختبارات testing بتشغّل أجزاء من البرنامج على مدخلات معروفة وتقارن النتائج المتوقعة بالفعلية. هنستخدم print وassert وunittest، ونتعلم شكل اختبار صغير قابل لإعادة التشغيل.",
+    "en": "Debugging means finding and fixing the cause of unexpected behavior. Testing runs parts of a program with known inputs and compares actual results with expected ones. We use print, assert, and unittest, and learn how to write a small repeatable test."
+  },
+  "useCases": [
+    {
+      "ar": "اكتشاف سبب الخطأ بدل التخمين",
+      "en": "Finding the cause instead of guessing"
+    },
+    {
+      "ar": "منع رجوع الأخطاء القديمة",
+      "en": "Preventing old bugs from returning"
+    },
+    {
+      "ar": "التأكد من الحالات الطبيعية والحدّية",
+      "en": "Checking normal and edge cases"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "اقرأ رسالة الخطأ من آخرها",
+        "en": "Read a traceback from the bottom"
+      },
+      "explanation": {
+        "ar": "Traceback بيعرض سلسلة الاستدعاءات. آخر سطر غالبًا يوضح نوع الخطأ ورسالة مختصرة، والأسطر فوقه بتساعدك تعرف مكان حدوثه.",
+        "en": "A traceback shows the call sequence. The last line usually gives the error type and a short message, while the lines above help locate where it happened."
+      },
+      "code": "def divide(a, b):\n    return a / b\n\nprint(\"Starting\")\nresult = divide(10, 0)\nprint(result)",
+      "notes": [
+        {
+          "lines": "1-2",
+          "text": {
+            "ar": "الدالة بتقسم a على b، والقسمة على صفر غير مسموحة للأرقام العادية.",
+            "en": "The function divides a by b, and ordinary numeric division by zero is not allowed."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "لو شغّلنا البرنامج، هيظهر ZeroDivisionError عند الاستدعاء.",
+            "en": "If we run the program, ZeroDivisionError occurs at this call."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "السطر ده مش هيتنفذ لأن الاستثناء أوقف مسار التنفيذ العادي.",
+            "en": "This line will not run because the exception interrupted normal execution."
+          }
+        },
+        {
+          "lines": "نصيحة",
+          "text": {
+            "ar": "ابدأ بآخر سطر في traceback، ثم ارجع للسطر المشار إليه في كودك.",
+            "en": "Start with the final line of the traceback, then inspect the referenced line in your code."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "استخدم print أو debugger لتفهم الحالة",
+        "en": "Use print or a debugger to inspect state"
+      },
+      "explanation": {
+        "ar": "أحيانًا المشكلة مش في السطر نفسه، لكن في قيمة متغير وصلت له. اطبع القيم المهمة أو استخدم debugger ونفّذ خطوة خطوة.",
+        "en": "Sometimes the problem is not the line itself but the value a variable has reached. Print important values or use a debugger and step through the code."
+      },
+      "code": "def calculate_total(prices):\n    total = 0\n    for price in prices:\n        print(\"Current price:\", price)\n        total += price\n    print(\"Final total:\", total)\n    return total\n\ncalculate_total([10, 15, 20])",
+      "notes": [
+        {
+          "lines": "1-2",
+          "text": {
+            "ar": "نبدأ بمجموع صفر قبل المرور على العناصر.",
+            "en": "Start with a total of zero before iterating over items."
+          }
+        },
+        {
+          "lines": "3-5",
+          "text": {
+            "ar": "بنطبع القيمة الحالية قبل إضافتها، فيسهل نعرف أي عنصر سبب المشكلة.",
+            "en": "We print the current value before adding it, making it easier to identify a problematic item."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "نطبع المجموع بعد انتهاء الحلقة.",
+            "en": "We print the total after the loop ends."
+          }
+        },
+        {
+          "lines": "ملاحظة",
+          "text": {
+            "ar": "بعد ما تفهم المشكلة، شيل طباعات التشخيص أو استبدلها بنظام logging مناسب.",
+            "en": "After understanding the issue, remove diagnostic prints or replace them with suitable logging."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "assert للتحقق من افتراض",
+        "en": "Use assert to check an assumption"
+      },
+      "explanation": {
+        "ar": "assert بتفحص شرطًا أثناء التطوير؛ لو الشرط False، ترفع AssertionError. ما تستخدمهاش للتحقق من مدخلات المستخدم أو الأمان.",
+        "en": "assert checks a condition during development; if it is False, it raises AssertionError. Do not use it to validate user input or security."
+      },
+      "code": "def percentage(part, whole):\n    assert whole > 0, \"whole must be positive\"\n    return part / whole * 100\n\nprint(percentage(25, 100))\n# print(percentage(5, 0))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الدالة تحسب نسبة جزء من كل.",
+            "en": "The function calculates what percentage a part is of a whole."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بنؤكد افتراضًا داخليًا إن whole موجب. لو الشرط فشل، يظهر AssertionError مع الرسالة.",
+            "en": "We assert an internal assumption that whole is positive. If it fails, AssertionError is raised with the message."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "الحساب بعد التأكد من الشرط.",
+            "en": "The calculation happens after checking the condition."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "السطر المعلّق يوضح حالة تفشل الاختبار.",
+            "en": "The commented line shows a case that fails the assertion."
+          }
+        },
+        {
+          "lines": "تحذير",
+          "text": {
+            "ar": "Python ممكن تشغّل وضع -O اللي يتجاهل assert؛ لذلك استخدم if وraise ValueError للتحقق الفعلي من مدخلات المستخدم.",
+            "en": "Python can run with -O, which removes assert statements; use if and raise ValueError for actual user-input validation."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "أول اختبار باستخدام unittest",
+        "en": "Your first unittest"
+      },
+      "explanation": {
+        "ar": "نكتب اختبارًا منفصلًا يتأكد إن الدالة ترجع النتيجة المتوقعة.",
+        "en": "Write a separate test that checks whether a function returns the expected result."
+      },
+      "code": "import unittest\n\ndef add(a, b):\n    return a + b\n\nclass TestAdd(unittest.TestCase):\n    def test_two_positive_numbers(self):\n        self.assertEqual(add(2, 3), 5)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "unittest مكتبة الاختبارات القياسية في بايثون.",
+            "en": "unittest is Python’s standard testing library."
+          }
+        },
+        {
+          "lines": "3-4",
+          "text": {
+            "ar": "الدالة اللي هنختبرها. في مشروع حقيقي ممكن تكون في ملف منفصل.",
+            "en": "The function under test. In a real project, it may live in a separate file."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "كلاس الاختبار يرث من unittest.TestCase.",
+            "en": "The test class inherits from unittest.TestCase."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "اسم الاختبار يبدأ بـ test_ عشان unittest تكتشفه تلقائيًا.",
+            "en": "The test name begins with test_ so unittest discovers it automatically."
+          }
+        },
+        {
+          "lines": "8",
+          "text": {
+            "ar": "assertEqual بتقارن النتيجة الفعلية بالنتيجة المتوقعة.",
+            "en": "assertEqual compares the actual result with the expected result."
+          }
+        },
+        {
+          "lines": "10-11",
+          "text": {
+            "ar": "لو الملف اتشغّل مباشرة، unittest.main تبدأ تشغيل الاختبارات.",
+            "en": "If the file is run directly, unittest.main starts the tests."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "اختبار أكثر من حالة",
+        "en": "Test more than one case"
+      },
+      "explanation": {
+        "ar": "اختبر القيم الطبيعية والصفر والقيم السالبة والحالات اللي ممكن تكشف خطأ.",
+        "en": "Test normal values, zero, negative values, and cases that may reveal a bug."
+      },
+      "code": "import unittest\n\ndef is_even(number):\n    return number % 2 == 0\n\nclass TestEven(unittest.TestCase):\n    def test_even(self):\n        self.assertTrue(is_even(4))\n\n    def test_odd(self):\n        self.assertFalse(is_even(5))\n\n    def test_zero(self):\n        self.assertTrue(is_even(0))\n\nif __name__ == \"__main__\":\n    unittest.main()",
+      "notes": [
+        {
+          "lines": "3-4",
+          "text": {
+            "ar": "الدالة ترجع True لو باقي القسمة على 2 يساوي صفر.",
+            "en": "The function returns True when the remainder after division by 2 is zero."
+          }
+        },
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "اختبار العدد الزوجي.",
+            "en": "Test an even number."
+          }
+        },
+        {
+          "lines": "9-10",
+          "text": {
+            "ar": "اختبار العدد الفردي.",
+            "en": "Test an odd number."
+          }
+        },
+        {
+          "lines": "12-13",
+          "text": {
+            "ar": "الصفر زوجي حسب تعريف الأعداد الزوجية.",
+            "en": "Zero is even by the definition of even integers."
+          }
+        },
+        {
+          "lines": "15-16",
+          "text": {
+            "ar": "تشغيل الاختبارات عند تشغيل الملف مباشرة.",
+            "en": "Run tests when the file is executed directly."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تشغيل الاختبارات من الطرفية",
+        "en": "Run tests from the terminal"
+      },
+      "explanation": {
+        "ar": "ممكن نشغّل ملف الاختبار مباشرة، أو نستخدم وضع اكتشاف الاختبارات لما المشروع يكبر.",
+        "en": "You can run the test file directly, or use test discovery as the project grows."
+      },
+      "code": "python -m unittest test_math.py\n\n# Discover tests in the current project:\npython -m unittest discover",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "يشغّل الاختبارات الموجودة في test_math.py.",
+            "en": "Runs tests found in test_math.py."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "يبحث عن ملفات الاختبار ويتعرف عليها حسب قواعد التسمية والتنظيم.",
+            "en": "Discovers test files according to naming and organization conventions."
+          }
+        },
+        {
+          "lines": "ملاحظة",
+          "text": {
+            "ar": "غالبًا بنسمي ملفات الاختبار test_*.py ونحطها في مجلد tests.",
+            "en": "Test files are commonly named test_*.py and placed in a tests directory."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "ما تكتفيش باختبار المثال اللي في الدرس؛ جرّب الحدود والقيم الفارغة والمدخلات غير المتوقعة.",
+      "en": "Do not test only the lesson example; try boundaries, empty values, and unexpected inputs."
+    },
+    {
+      "ar": "assert مناسب لافتراضات داخلية أثناء التطوير، مش كبديل للتحقق من بيانات المستخدم.",
+      "en": "assert is suitable for internal development assumptions, not as a replacement for user-input validation."
+    },
+    {
+      "ar": "الاختبار لازم يكون مستقلًا قدر الإمكان وما يعتمدش على ترتيب تشغيل اختبار تاني.",
+      "en": "Tests should be as independent as possible and should not depend on another test’s execution order."
+    },
+    {
+      "ar": "لو الاختبار فشل، افحص هل الخطأ في الدالة ولا في النتيجة المتوقعة المكتوبة في الاختبار.",
+      "en": "When a test fails, check whether the bug is in the function or in the expected result written in the test."
+    },
+    {
+      "ar": "ما تختبرش إن الكود اشتغل فقط؛ اختبر إنه أعطى النتيجة الصحيحة للحالات المهمة.",
+      "en": "Do not test only that the code ran; test that it produced the correct result for important cases."
+    }
+  ]
+}

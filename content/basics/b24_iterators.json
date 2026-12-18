@@ -1,0 +1,253 @@
+{
+  "id": "b24_iterators",
+  "number": 24,
+  "title": {
+    "ar": "القابليات للتكرار والـ Iterators",
+    "en": "Iterables and Iterators"
+  },
+  "name": "القابليات للتكرار والـ Iterators",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "نفهم إزاي for بتتنقل بين العناصر من جوه",
+    "en": "Understand how for moves through items internally"
+  },
+  "overview": {
+    "ar": "أي كائن نقدر نمرّ على عناصره واحدًا واحدًا بنسميه iterable، زي list وtuple وstr وdict. أما iterator فهو كائن بيقدّم العنصر التالي كل مرة باستخدام next(). حلقة for بتتعامل مع الفكرة دي تلقائيًا. فهم الفرق مهم قبل التعمق في generators ومعالجة البيانات.",
+    "en": "An iterable is an object whose items can be visited one by one, such as a list, tuple, string, or dictionary. An iterator provides the next item each time through next(). A for loop handles this protocol automatically. Understanding the difference prepares you for generators and data processing."
+  },
+  "useCases": [
+    {
+      "ar": "فهم طريقة عمل for",
+      "en": "Understanding how for works"
+    },
+    {
+      "ar": "قراءة عناصر بالتتابع",
+      "en": "Reading items sequentially"
+    },
+    {
+      "ar": "التعامل مع مصادر بيانات كبيرة أو متدفقة",
+      "en": "Working with large or streaming data sources"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "Iterable مش هو Iterator",
+        "en": "An iterable is not the same as an iterator"
+      },
+      "explanation": {
+        "ar": "القائمة iterable؛ نقدر نطلب منها iterator باستخدام iter(). الـ iterator نفسه بيتقدم للأمام ومش بيرجع من البداية تلقائيًا.",
+        "en": "A list is iterable; we can request an iterator from it using iter(). The iterator advances and does not automatically restart."
+      },
+      "code": "colors = [\"red\", \"green\", \"blue\"]\niterator = iter(colors)\n\nprint(next(iterator))  # red\nprint(next(iterator))  # green\nprint(next(iterator))  # blue",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "القائمة فيها العناصر الثلاثة، ونقدر نلف عليها أكتر من مرة.",
+            "en": "The list contains three items and can be iterated over more than once."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "iter(colors) بيطلب iterator من القائمة. القائمة نفسها ما اتغيرتش.",
+            "en": "iter(colors) requests an iterator from the list. The list itself is unchanged."
+          }
+        },
+        {
+          "lines": "4-6",
+          "text": {
+            "ar": "كل next بتطلب العنصر التالي. بعد كل طلب، المؤشر الداخلي بيتحرك للأمام.",
+            "en": "Each next requests the next item. The iterator advances its internal position after each request."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "StopIteration ونهاية العناصر",
+        "en": "StopIteration and the end of iteration"
+      },
+      "explanation": {
+        "ar": "لما العناصر تخلص، next بترفع StopIteration. حلقة for بتلتقط الإشارة دي وتنهي الحلقة بشكل طبيعي.",
+        "en": "When items run out, next raises StopIteration. A for loop handles that signal and ends normally."
+      },
+      "code": "numbers = [10, 20]\nit = iter(numbers)\n\nprint(next(it))  # 10\nprint(next(it))  # 20\n# next(it)  # StopIteration\n\nfor number in numbers:\n    print(number)",
+      "notes": [
+        {
+          "lines": "2",
+          "text": {
+            "ar": "عملنا iterator جديد مستقل عن أي iterator تاني للقائمة.",
+            "en": "We created a new iterator, independent of any other iterator for the list."
+          }
+        },
+        {
+          "lines": "4-5",
+          "text": {
+            "ar": "استدعاءان ناجحان لأن عندنا عنصرين.",
+            "en": "The two calls succeed because there are two items."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "لو شغّلنا السطر، هيظهر StopIteration لأن مفيش عنصر ثالث.",
+            "en": "If run, this line raises StopIteration because there is no third item."
+          }
+        },
+        {
+          "lines": "8-9",
+          "text": {
+            "ar": "for بتنفذ نفس فكرة طلب العناصر لحد إشارة النهاية، لكن من غير ما نكتب next بأنفسنا.",
+            "en": "for follows the same process of requesting items until the end signal, without us writing next ourselves."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "ننشئ iterator بسيط",
+        "en": "Create a simple iterator"
+      },
+      "explanation": {
+        "ar": "أي iterator لازم يوفّر __iter__ و __next__. المثال التالي يوضح البروتوكول؛ غالبًا هنستخدم iterables الجاهزة بدل ما نكتب ده كل مرة.",
+        "en": "An iterator must provide __iter__ and __next__. This example demonstrates the protocol; usually we use existing iterables instead of writing this each time."
+      },
+      "code": "class CountUp:\n    def __init__(self, limit):\n        self.current = 1\n        self.limit = limit\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current > self.limit:\n            raise StopIteration\n        value = self.current\n        self.current += 1\n        return value\n\nfor item in CountUp(3):\n    print(item)",
+      "notes": [
+        {
+          "lines": "1-4",
+          "text": {
+            "ar": "بنحفظ الحالة: الرقم الحالي والحد الأقصى. كل كائن من CountUp له حالة مستقلة.",
+            "en": "We store state: the current number and the limit. Each CountUp object has independent state."
+          }
+        },
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "__iter__ بترجع iterator نفسه في المثال ده.",
+            "en": "__iter__ returns the iterator itself in this example."
+          }
+        },
+        {
+          "lines": "9-10",
+          "text": {
+            "ar": "__next__ بتحدد إيه اللي يحصل عند طلب العنصر التالي.",
+            "en": "__next__ defines what happens when the next item is requested."
+          }
+        },
+        {
+          "lines": "11-12",
+          "text": {
+            "ar": "لما نتجاوز الحد، نعلن نهاية التكرار برفع StopIteration.",
+            "en": "When we pass the limit, we signal the end by raising StopIteration."
+          }
+        },
+        {
+          "lines": "13-15",
+          "text": {
+            "ar": "نحفظ القيمة الحالية، نزود العداد، ثم نرجع القيمة القديمة. الناتج 1 ثم 2 ثم 3.",
+            "en": "We save the current value, increment the counter, then return the old value. The output is 1, then 2, then 3."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "استهلاك iterator مرة واحدة",
+        "en": "An iterator is consumed as you use it"
+      },
+      "explanation": {
+        "ar": "بعد ما نستهلك عناصر iterator، لازم ننشئ واحدًا جديدًا لو عايزين نبدأ من الأول.",
+        "en": "After consuming an iterator, create a new one if you want to start again."
+      },
+      "code": "items = [\"A\", \"B\", \"C\"]\nit = iter(items)\n\nprint(list(it))  # [\"A\", \"B\", \"C\"]\nprint(list(it))  # []\n\nit = iter(items)\nprint(list(it))  # [\"A\", \"B\", \"C\"]",
+      "notes": [
+        {
+          "lines": "4",
+          "text": {
+            "ar": "list(it) بتستهلك كل العناصر المتبقية وتحولها لقائمة.",
+            "en": "list(it) consumes all remaining items and turns them into a list."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "الـ iterator خلص، لذلك التحويل مرة ثانية يرجع قائمة فارغة.",
+            "en": "The iterator is exhausted, so converting it again returns an empty list."
+          }
+        },
+        {
+          "lines": "7-8",
+          "text": {
+            "ar": "iter(items) أنشأ iterator جديد يبدأ من أول القائمة.",
+            "en": "iter(items) creates a new iterator starting at the beginning of the list."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "التكرار على قاموس",
+        "en": "Iterating over a dictionary"
+      },
+      "explanation": {
+        "ar": "المرور المباشر على القاموس يعطي المفاتيح. نستخدم items لو محتاجين المفتاح والقيمة معًا.",
+        "en": "Iterating directly over a dictionary gives its keys. Use items when you need key-value pairs."
+      },
+      "code": "prices = {\"pen\": 5, \"book\": 30}\n\nfor key in prices:\n    print(key)\n\nfor name, price in prices.items():\n    print(name, price)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "القاموس بيربط كل مفتاح بسعر.",
+            "en": "The dictionary maps each key to a price."
+          }
+        },
+        {
+          "lines": "3-4",
+          "text": {
+            "ar": "المرور المباشر على القاموس يمر على المفاتيح.",
+            "en": "Iterating directly over a dictionary visits its keys."
+          }
+        },
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "items() بتنتج أزواجًا من المفتاح والقيمة، ونفك الزوج لمتغيرين.",
+            "en": "items() yields key-value pairs, which we unpack into two variables."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "next() بتغيّر حالة iterator؛ ما تستخدمهاش لو محتاج تحتفظ بكل العناصر من غير ما تستهلكها.",
+      "en": "next() advances an iterator; do not use it if you need to preserve all items without consuming them."
+    },
+    {
+      "ar": "القائمة iterable لكنها مش iterator؛ لذلك next(my_list) مباشرةً مش صحيح. استخدم next(iter(my_list)).",
+      "en": "A list is iterable but not an iterator, so next(my_list) is invalid. Use next(iter(my_list))."
+    },
+    {
+      "ar": "StopIteration علامة طبيعية لنهاية iterator، لكن ما تسيبهاش تطلع من دالة __next__ قبل أوانها.",
+      "en": "StopIteration is the normal end signal, but do not raise it prematurely from __next__."
+    },
+    {
+      "ar": "لو هتحتاج تمر على البيانات أكتر من مرة، احتفظ بالمجموعة الأصلية أو أنشئ iterator جديدًا.",
+      "en": "If you need multiple passes, keep the original collection or create a new iterator."
+    },
+    {
+      "ar": "ما تعدّلش نفس القائمة أثناء المرور عليها إلا لو فاهم تأثير ده؛ التعديل ممكن يسبب تخطي عناصر أو نتائج غير متوقعة.",
+      "en": "Avoid modifying a list while iterating over it unless you understand the effects; items may be skipped or results may be surprising."
+    }
+  ]
+}

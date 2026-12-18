@@ -1,0 +1,260 @@
+{
+  "id": "b25_recursion",
+  "number": 25,
+  "title": {
+    "ar": "الاستدعاء الذاتي Recursion",
+    "en": "Recursion"
+  },
+  "name": "الاستدعاء الذاتي Recursion",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "دالة بتنادي نفسها لحل مشكلة على مراحل أصغر",
+    "en": "A function calls itself to solve smaller versions of a problem"
+  },
+  "overview": {
+    "ar": "الاستدعاء الذاتي هو إن الدالة تنادي نفسها لحل نسخة أصغر من نفس المشكلة. لازم يكون عندنا حالة أساسية (base case) توقف الاستدعاءات، وخطوة تقرّبنا منها. Recursion مفيد في الأشجار وتقسيم المسائل، لكنه مش الحل الأفضل لكل تكرار، ولازم ننتبه لحد الاستدعاءات والذاكرة.",
+    "en": "Recursion is when a function calls itself to solve a smaller version of the same problem. It needs a base case that stops the calls and a step that moves toward it. Recursion is useful for trees and divide-and-conquer problems, but it is not best for every loop, and call depth and memory matter."
+  },
+  "useCases": [
+    {
+      "ar": "حل مسائل متكررة بطبيعتها",
+      "en": "Solving naturally recursive problems"
+    },
+    {
+      "ar": "التعامل مع الأشجار والمجلدات المتداخلة",
+      "en": "Working with trees and nested folders"
+    },
+    {
+      "ar": "فهم خوارزميات التقسيم",
+      "en": "Understanding divide-and-conquer algorithms"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "أول دالة recursive",
+        "en": "The first recursive function"
+      },
+      "explanation": {
+        "ar": "هنحسب مجموع الأرقام من 1 لحد n. لو n وصل للصفر، نرجع صفر ونقف.",
+        "en": "We calculate the sum from 1 through n. When n reaches zero, return zero and stop."
+      },
+      "code": "def total(n):\n    if n == 0:          # base case\n        return 0\n    return n + total(n - 1)\n\nprint(total(4))  # 10",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الدالة تستقبل رقمًا n.",
+            "en": "The function receives a number n."
+          }
+        },
+        {
+          "lines": "2-3",
+          "text": {
+            "ar": "الحالة الأساسية: عند الصفر مفيش أرقام نضيفها، فنرجع صفر من غير استدعاء جديد.",
+            "en": "Base case: at zero there are no more numbers to add, so return zero without another call."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "لو n أكبر من صفر، نجمعه مع نتيجة نفس الدالة للرقم الأصغر n - 1.",
+            "en": "If n is positive, add it to the result of the same function for the smaller number n - 1."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "total(4) تساوي 4 + 3 + 2 + 1 + 0، وبالتالي الناتج 10.",
+            "en": "total(4) equals 4 + 3 + 2 + 1 + 0, so the result is 10."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تتبع الاستدعاءات",
+        "en": "Trace the calls"
+      },
+      "explanation": {
+        "ar": "كل استدعاء ينتظر نتيجة الاستدعاء اللي بعده. بعد الوصول للحالة الأساسية، النتائج ترجع بالعكس.",
+        "en": "Each call waits for the next call to return. Once the base case is reached, results return in reverse order."
+      },
+      "code": "\ndef countdown(n):\n    if n == 0:\n        print(\"Go!\")\n        return\n    print(\"Entering:\", n)\n    countdown(n - 1)\n    print(\"Leaving:\", n)\n\ncountdown(3)",
+      "notes": [
+        {
+          "lines": "3-5",
+          "text": {
+            "ar": "لما n تساوي صفر، نطبع Go! ونرجع، وده يوقف السلسلة.",
+            "en": "When n is zero, we print Go! and return, stopping the chain."
+          }
+        },
+        {
+          "lines": "6-7",
+          "text": {
+            "ar": "الطباعة الأولى بتحصل قبل الاستدعاء التالي، لذلك نشوف Entering: 3 ثم 2 ثم 1.",
+            "en": "The first print happens before the next call, so we see Entering: 3, then 2, then 1."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "بعد رجوع الاستدعاء الداخلي، السطر ده ينفذ؛ لذلك Leaving يظهر 1 ثم 2 ثم 3.",
+            "en": "After the inner call returns, this line runs; therefore Leaving appears as 1, then 2, then 3."
+          }
+        },
+        {
+          "lines": "9",
+          "text": {
+            "ar": "بدء السلسلة باستدعاء واحد.",
+            "en": "Start the chain with one call."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "Recursion على نص",
+        "en": "Recursion on a string"
+      },
+      "explanation": {
+        "ar": "نقدر نبني نتيجة من أول حرف وباقي النص، مع حالة أساسية للنص الفارغ.",
+        "en": "We can build a result from the first character and the rest of the string, with an empty-string base case."
+      },
+      "code": "def reverse_text(text):\n    if text == \"\":\n        return \"\"\n    return reverse_text(text[1:]) + text[0]\n\nprint(reverse_text(\"cat\"))  # tac",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الدالة تستقبل النص اللي هنقلب ترتيبه.",
+            "en": "The function receives the text whose order we will reverse."
+          }
+        },
+        {
+          "lines": "2-3",
+          "text": {
+            "ar": "النص الفارغ هو الحالة الأساسية، ونتيجته نص فارغ.",
+            "en": "The empty string is the base case, and its result is an empty string."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "بنقلب باقي النص أولًا، ثم نضيف أول حرف في الآخر. مع كل استدعاء النص بيصغر بحرف.",
+            "en": "We reverse the rest first, then append the first character at the end. Each call makes the string one character shorter."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "الناتج tac. المثال للتعلم؛ في البرامج العملية استخدم text[::-1] غالبًا.",
+            "en": "The result is tac. This is for learning; in practical code, text[::-1] is usually preferable."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "حساب المضروب Factorial",
+        "en": "Calculate a factorial"
+      },
+      "explanation": {
+        "ar": "المضروب n! هو حاصل ضرب الأعداد من 1 إلى n، و0! يساوي 1.",
+        "en": "The factorial n! is the product of integers from 1 to n, and 0! equals 1."
+      },
+      "code": "def factorial(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))  # 120",
+      "notes": [
+        {
+          "lines": "2-3",
+          "text": {
+            "ar": "نرفض الأعداد السالبة لأن تعريف المضروب المعتاد هنا للأعداد الصحيحة غير السالبة.",
+            "en": "We reject negative values because the usual factorial here is defined for non-negative integers."
+          }
+        },
+        {
+          "lines": "4-5",
+          "text": {
+            "ar": "الحالة الأساسية تشمل 0 و1؛ كلاهما مضروبه 1.",
+            "en": "The base case includes 0 and 1; both have factorial 1."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "كل خطوة تضرب n في مضروب الرقم الأصغر.",
+            "en": "Each step multiplies n by the factorial of the smaller number."
+          }
+        },
+        {
+          "lines": "8",
+          "text": {
+            "ar": "5! = 5 × 4 × 3 × 2 × 1 = 120.",
+            "en": "5! = 5 × 4 × 3 × 2 × 1 = 120."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "مقارنة recursion بالحلقة",
+        "en": "Compare recursion with a loop"
+      },
+      "explanation": {
+        "ar": "نفس مجموع الأرقام ممكن يتكتب بحلقة. غالبًا الحلقة أبسط وأقل استهلاكًا لمكدس الاستدعاءات.",
+        "en": "The same sum can be written with a loop. A loop is often simpler and uses less call-stack space."
+      },
+      "code": "def total_loop(n):\n    result = 0\n    for number in range(1, n + 1):\n        result += number\n    return result\n\nprint(total_loop(4))  # 10",
+      "notes": [
+        {
+          "lines": "1-5",
+          "text": {
+            "ar": "نبدأ بمجموع صفر، ونضيف كل رقم من 1 إلى n.",
+            "en": "Start with a sum of zero and add every number from 1 through n."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "نستخدم n + 1 لأن نهاية range غير شاملة.",
+            "en": "We use n + 1 because range excludes its stop value."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "النتيجة نفسها التي حسبناها بالاستدعاء الذاتي.",
+            "en": "The result is the same as the recursive version."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "أي دالة recursive لازم يكون لها base case واضح. من غيره هتستمر لحد RecursionError.",
+      "en": "Every recursive function needs a clear base case. Without one, it continues until RecursionError."
+    },
+    {
+      "ar": "تأكد إن كل استدعاء بيقرّبك من الحالة الأساسية، وإلا ممكن تدخل في حلقة استدعاءات لا تنتهي.",
+      "en": "Make sure each call moves toward the base case, or calls may never end."
+    },
+    {
+      "ar": "عمق الاستدعاء محدود؛ ما تستخدمش recursion لمعالجة ملايين العناصر المتتابعة. الحلقة أنسب غالبًا.",
+      "en": "Call depth is limited; do not use recursion for millions of sequential items. A loop is usually better."
+    },
+    {
+      "ar": "كل استدعاء يحتفظ بحالته لحد ما يرجع، وده بيستهلك ذاكرة.",
+      "en": "Each call keeps its state until it returns, which uses memory."
+    },
+    {
+      "ar": "للمسائل اللي فيها نفس الفروع بتتكرر، ممكن نحتاج memoization أو dynamic programming بدل إعادة الحساب كل مرة.",
+      "en": "For problems with repeated subproblems, memoization or dynamic programming may be needed instead of recalculating each time."
+    }
+  ]
+}

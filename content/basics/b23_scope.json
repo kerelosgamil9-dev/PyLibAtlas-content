@@ -1,0 +1,253 @@
+{
+  "id": "b23_scope",
+  "number": 23,
+  "title": {
+    "ar": "النطاق وعمر المتغيرات",
+    "en": "Scope and variable lifetime"
+  },
+  "name": "النطاق وعمر المتغيرات",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "المتغير بيتشاف فين؟ وإمتى يفضل موجود؟",
+    "en": "Where can a variable be seen, and how long does it live?"
+  },
+  "overview": {
+    "ar": "النطاق (scope) هو المكان اللي نقدر نستخدم فيه اسم متغير. بايثون بتدور على الأسماء بترتيب معروف اسمه LEGB: Local ثم Enclosing ثم Global ثم Built-in. فهم النطاق يمنع أخطاء زي إنك تعدّل متغير عام من جوه دالة من غير ما تقصد، ويساعدك تكتب دوال واضحة ومستقلة.",
+    "en": "Scope is the region where a variable name can be used. Python looks up names using LEGB: Local, Enclosing, Global, then Built-in. Understanding scope prevents accidental changes to global variables and helps you write clear, independent functions."
+  },
+  "useCases": [
+    {
+      "ar": "تنظيم المتغيرات داخل الدوال",
+      "en": "Keeping variables local to functions"
+    },
+    {
+      "ar": "فهم global و nonlocal",
+      "en": "Understanding global and nonlocal"
+    },
+    {
+      "ar": "تجنب تعارض أسماء المتغيرات",
+      "en": "Avoiding variable-name conflicts"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "متغير محلي ومتغير عام",
+        "en": "Local and global variables"
+      },
+      "explanation": {
+        "ar": "المتغير اللي بيتعمل جوه الدالة محلي، واللي بيتعمل خارج الدوال عام على مستوى الملف.",
+        "en": "A variable created inside a function is local; one created outside functions is global to the module."
+      },
+      "code": "language = \"Arabic\"\n\ndef greet():\n    name = \"Mona\"\n    print(\"Hello\", name)\n    print(\"Language:\", language)\n\ngreet()\nprint(language)\n# print(name)  # NameError",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "language اتعمل خارج أي دالة، فده اسم عام على مستوى الملف.",
+            "en": "language is defined outside any function, so it is a module-level global name."
+          }
+        },
+        {
+          "lines": "3-5",
+          "text": {
+            "ar": "name اتعمل جوه greet، فهو محلي ومتاح أثناء تنفيذ الدالة فقط. الدالة تقدر تقرأ language لأنها مش لاقية اسم محلي بنفس الاسم.",
+            "en": "name is created inside greet, so it is local and available while the function runs. The function can read language because there is no local name with that name."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "بعد انتهاء الدالة، نقدر نستخدم language عادي لأنه عام.",
+            "en": "After the function ends, language is still available because it is global."
+          }
+        },
+        {
+          "lines": "8",
+          "text": {
+            "ar": "لو شلنا علامة التعليق، name مش هيتعرف هنا؛ لأنه خارج نطاقه المحلي.",
+            "en": "If you remove the comment marker, name is unknown here because this line is outside its local scope."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الفرق بين القراءة والتعديل",
+        "en": "Reading versus changing"
+      },
+      "explanation": {
+        "ar": "قراءة متغير عام من داخل دالة مسموحة. لكن لو هتسند له قيمة، بايثون تعتبر الاسم محليًا إلا لو أعلنت global.",
+        "en": "Reading a global name inside a function is allowed. Assigning to it makes Python treat the name as local unless you declare it global."
+      },
+      "code": "counter = 0\n\ndef add_one():\n    global counter\n    counter += 1\n\nadd_one()\nadd_one()\nprint(counter)  # 2",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "counter متغير عام قيمته صفر.",
+            "en": "counter is a global variable whose value is zero."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "global counter بتقول لبايثون إننا نقصد الاسم العام، مش متغيرًا محليًا جديدًا.",
+            "en": "global counter tells Python we mean the global name, not a new local variable."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "نزود القيمة الموجودة بواحد. من غير global، السطر ده يسبب خطأ لأننا بنحاول نقرأ اسمًا محليًا قبل إسناد قيمة له.",
+            "en": "Increase the existing value by one. Without global, this line raises an error because Python treats counter as local and it is read before assignment."
+          }
+        },
+        {
+          "lines": "6-8",
+          "text": {
+            "ar": "بعد استدعاء الدالة مرتين، القيمة بقت 2.",
+            "en": "After calling the function twice, the value becomes 2."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "النطاق المتداخل و nonlocal",
+        "en": "Enclosing scope and nonlocal"
+      },
+      "explanation": {
+        "ar": "الدالة اللي جوه دالة تقدر تقرأ متغير الدالة الخارجية. ولو محتاجة تعدّله تستخدم nonlocal.",
+        "en": "A nested function can read a variable from its enclosing function. To reassign that variable, use nonlocal."
+      },
+      "code": "def make_counter():\n    count = 0\n\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n\n    return next_value\n\ncounter = make_counter()\nprint(counter())  # 1\nprint(counter())  # 2",
+      "notes": [
+        {
+          "lines": "1-2",
+          "text": {
+            "ar": "make_counter بتنشئ متغير count داخل نطاق الدالة الخارجية.",
+            "en": "make_counter creates count in the enclosing function scope."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "next_value دالة داخلية، وبتشوف count من الدالة اللي حاويّاها.",
+            "en": "next_value is nested and can see count from its enclosing function."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "nonlocal بتسمح بتعديل أقرب متغير بالاسم ده في نطاق دالة خارجية، مش المتغير العام.",
+            "en": "nonlocal allows reassignment of the nearest binding in an enclosing function scope, not a global variable."
+          }
+        },
+        {
+          "lines": "10",
+          "text": {
+            "ar": "الدالة الخارجية بترجع الدالة الداخلية نفسها، مش نتيجة تشغيلها.",
+            "en": "The outer function returns the inner function itself, not the result of calling it."
+          }
+        },
+        {
+          "lines": "11-12",
+          "text": {
+            "ar": "كل استدعاء بيحتفظ بالقيمة السابقة ويزودها. الاحتفاظ ده جزء من فكرة closure.",
+            "en": "Each call remembers the previous value and increments it. This persistence is part of a closure."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "عداد مستقل لكل لاعب",
+        "en": "A separate counter for each player"
+      },
+      "explanation": {
+        "ar": "كل مرة ننشئ عداد جديد، بيكون له count خاص به.",
+        "en": "Every time we create a new counter, it gets its own count."
+      },
+      "code": "def make_counter():\n    value = 0\n    def increment():\n        nonlocal value\n        value += 1\n        return value\n    return increment\n\nfirst = make_counter()\nsecond = make_counter()\nprint(first(), first())  # 1 2\nprint(second())         # 1",
+      "notes": [
+        {
+          "lines": "1-6",
+          "text": {
+            "ar": "الدالة بتنشئ حالة داخلية وتعيد دالة بتتعامل مع الحالة دي.",
+            "en": "The function creates internal state and returns a function that works with that state."
+          }
+        },
+        {
+          "lines": "8-9",
+          "text": {
+            "ar": "أنشأنا عدادين منفصلين؛ كل واحد له نطاق مغلق مختلف.",
+            "en": "We created two separate counters; each has a different closure."
+          }
+        },
+        {
+          "lines": "10-11",
+          "text": {
+            "ar": "first وصل إلى 2، لكن second بدأ من 0 ووصل إلى 1.",
+            "en": "first reached 2, while second started at 0 and reached 1."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "تجنب تغيير المتغيرات العامة",
+        "en": "Avoiding global state"
+      },
+      "explanation": {
+        "ar": "نقدر نخلي الدالة تستقبل القيمة وترجع القيمة الجديدة بدل ما تغيّر متغيرًا عامًا.",
+        "en": "A function can accept a value and return the new value instead of changing a global variable."
+      },
+      "code": "def add_points(current, earned):\n    return current + earned\n\nscore = 10\nscore = add_points(score, 5)\nprint(score)  # 15",
+      "notes": [
+        {
+          "lines": "1-2",
+          "text": {
+            "ar": "الدالة تعتمد على مدخلاتها فقط وترجع نتيجة واضحة.",
+            "en": "The function depends on its inputs and returns a clear result."
+          }
+        },
+        {
+          "lines": "4-5",
+          "text": {
+            "ar": "بنحدّث score باستخدام القيمة المرجعة. ده أسهل في الاختبار والتتبع من تعديل متغير عام داخل الدالة.",
+            "en": "We update score using the returned value. This is easier to test and trace than changing a global variable inside the function."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "ما تستخدمش global لمجرد إنه أسهل؛ مرّر القيم للدوال وأرجع النتائج كلما أمكن.",
+      "en": "Do not use global just because it seems easier; pass values into functions and return results when possible."
+    },
+    {
+      "ar": "global بتخص نطاق الملف الحالي، مش معناها إن المتغير بقى متاحًا تلقائيًا في كل الملفات.",
+      "en": "global refers to the current module scope; it does not automatically make a name available in every file."
+    },
+    {
+      "ar": "nonlocal لا تنشئ متغيرًا جديدًا؛ لازم الاسم يكون موجودًا في نطاق دالة خارجية.",
+      "en": "nonlocal does not create a new variable; the name must exist in an enclosing function scope."
+    },
+    {
+      "ar": "اسم متغير محلي ممكن يخفي اسمًا عامًا بنفس الاسم، وده اسمه shadowing. اختار أسماء واضحة.",
+      "en": "A local variable can shadow a global name with the same spelling. Choose clear names."
+    },
+    {
+      "ar": "المتغير المحلي العادي عمره مرتبط بتنفيذ الدالة، لكن closure ممكن تحتفظ بقيمة من النطاق الخارجي بعد انتهاء الدالة الخارجية.",
+      "en": "An ordinary local variable is tied to a function call, but a closure can retain an enclosing value after the outer function returns."
+    }
+  ]
+}

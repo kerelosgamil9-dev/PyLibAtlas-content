@@ -1,0 +1,267 @@
+{
+  "id": "b28_context_managers",
+  "number": 28,
+  "title": {
+    "ar": "إدارة الموارد و with",
+    "en": "Context Managers and with"
+  },
+  "name": "إدارة الموارد و with",
+  "category": {
+    "ar": "أساسيات بايثون",
+    "en": "Python Basics"
+  },
+  "install": "",
+  "tagline": {
+    "ar": "نفتح ونقفل الموارد بأمان حتى لو حصل خطأ",
+    "en": "Safely acquire and release resources, even when errors occur"
+  },
+  "overview": {
+    "ar": "بعض الموارد لازم نجهزها وننظفها بعد الاستخدام، زي الملفات واتصالات قواعد البيانات والأقفال. جملة with بتستخدم context manager عشان تنفذ تجهيزًا عند الدخول وتنظيفًا مضمونًا عند الخروج. هنفهم بروتوكول __enter__ و __exit__، ونكتب context manager باستخدام contextlib.contextmanager.",
+    "en": "Some resources need setup and cleanup, such as files, database connections, and locks. The with statement uses a context manager to perform setup on entry and reliable cleanup on exit. We explore __enter__ and __exit__, then create a context manager using contextlib.contextmanager."
+  },
+  "useCases": [
+    {
+      "ar": "إدارة الملفات بأمان",
+      "en": "Managing files safely"
+    },
+    {
+      "ar": "تنظيف الموارد بعد الاستخدام",
+      "en": "Cleaning up resources after use"
+    },
+    {
+      "ar": "كتابة أدوات مؤقتة قابلة لإعادة الاستخدام",
+      "en": "Writing reusable temporary utilities"
+    }
+  ],
+  "basics": [
+    {
+      "title": {
+        "ar": "with مع الملفات",
+        "en": "Use with for files"
+      },
+      "explanation": {
+        "ar": "with بتضمن إغلاق الملف بعد الخروج من البلوك، حتى لو حصل استثناء أثناء القراءة أو الكتابة.",
+        "en": "with ensures the file is closed when leaving the block, even if an exception occurs while reading or writing."
+      },
+      "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"First line\\n\")\n    file.write(\"Second line\\n\")\n\nprint(\"The file block has ended\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "open بتفتح الملف، وwith بتبدأ سياق استخدامه. encoding=\"utf-8\" مهم للنصوص اللي فيها عربي.",
+            "en": "open opens the file and with begins its usage context. encoding=\"utf-8\" is important for text that includes Arabic."
+          }
+        },
+        {
+          "lines": "2-3",
+          "text": {
+            "ar": "بنستخدم الملف داخل البلوك فقط. المسافات البادئة بتحدد حدود البلوك.",
+            "en": "We use the file inside the block. Indentation defines the block boundaries."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "بعد الخروج من البلوك، الملف اتقفل تلقائيًا.",
+            "en": "After leaving the block, the file has been closed automatically."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "فكرة __enter__ و __exit__",
+        "en": "The __enter__ and __exit__ methods"
+      },
+      "explanation": {
+        "ar": "كائن context manager بيوفر __enter__ عند بداية with و __exit__ عند نهايتها، سواء النهاية طبيعية أو بسبب استثناء.",
+        "en": "A context manager provides __enter__ at the start of with and __exit__ at the end, whether it ends normally or because of an exception."
+      },
+      "code": "class ManagedMessage:\n    def __enter__(self):\n        print(\"Entering\")\n        return self\n\n    def __exit__(self, exc_type, exc_value, traceback):\n        print(\"Leaving\")\n        return False\n\nwith ManagedMessage() as manager:\n    print(\"Inside the block\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "عرفنا كلاس يمثل موردًا أو سياقًا نديره.",
+            "en": "We define a class representing a resource or managed context."
+          }
+        },
+        {
+          "lines": "2-4",
+          "text": {
+            "ar": "__enter__ تعمل عند الدخول، والقيمة المرجعة منها تُسند إلى manager بعد as.",
+            "en": "__enter__ runs on entry, and its returned value is assigned to manager after as."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "__exit__ تعمل عند الخروج، وتستقبل معلومات الاستثناء لو حصل.",
+            "en": "__exit__ runs on exit and receives exception information if one occurred."
+          }
+        },
+        {
+          "lines": "8",
+          "text": {
+            "ar": "False معناها لا نبتلع الاستثناء؛ لو حصل خطأ هيكمل ظهوره بعد التنظيف.",
+            "en": "False means do not suppress the exception; if an error occurs, it continues after cleanup."
+          }
+        },
+        {
+          "lines": "10-11",
+          "text": {
+            "ar": "هتشوف Entering ثم Inside the block ثم Leaving.",
+            "en": "You will see Entering, then Inside the block, then Leaving."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "contextmanager من contextlib",
+        "en": "Use contextmanager from contextlib"
+      },
+      "explanation": {
+        "ar": "نقدر نكتب context manager كدالة generator: الكود قبل yield عند الدخول، والكود بعده عند الخروج.",
+        "en": "We can write a context manager as a generator function: code before yield runs on entry, and code after it runs on exit."
+      },
+      "code": "from contextlib import contextmanager\n\n@contextmanager\ndef open_section(name):\n    print(\"Start:\", name)\n    try:\n        yield\n    finally:\n        print(\"End:\", name)\n\nwith open_section(\"Report\"):\n    print(\"Working...\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "contextmanager أداة لتحويل generator إلى context manager.",
+            "en": "contextmanager converts a generator into a context manager."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "الدالة هتشتغل عند استخدام with.",
+            "en": "The function runs when used with."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "كود ما قبل yield ينفذ عند الدخول.",
+            "en": "Code before yield runs on entry."
+          }
+        },
+        {
+          "lines": "5-8",
+          "text": {
+            "ar": "try/finally يضمن تنفيذ التنظيف بعد انتهاء البلوك، حتى لو حدث استثناء.",
+            "en": "try/finally ensures cleanup runs after the block, even if an exception occurs."
+          }
+        },
+        {
+          "lines": "10-11",
+          "text": {
+            "ar": "الكود داخل with يقع بين Start وEnd.",
+            "en": "The with block runs between Start and End."
+          }
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": {
+        "ar": "توقيت بسيط باستخدام context manager",
+        "en": "A simple timing context manager"
+      },
+      "explanation": {
+        "ar": "نقدر نقيس مدة بلوك كامل بدل قياس دالة واحدة فقط.",
+        "en": "We can measure an entire block instead of timing only one function."
+      },
+      "code": "from contextlib import contextmanager\nfrom time import perf_counter\n\n@contextmanager\ndef measure():\n    start = perf_counter()\n    try:\n        yield\n    finally:\n        elapsed = perf_counter() - start\n        print(\"Seconds:\", elapsed)\n\nwith measure():\n    total = sum(range(100_000))",
+      "notes": [
+        {
+          "lines": "2",
+          "text": {
+            "ar": "perf_counter ساعة عالية الدقة لقياس الفترات الزمنية.",
+            "en": "perf_counter is a high-resolution clock for measuring durations."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "نحفظ وقت البداية قبل دخول جسم with.",
+            "en": "We save the start time before the with body runs."
+          }
+        },
+        {
+          "lines": "9-10",
+          "text": {
+            "ar": "بعد انتهاء البلوك نحسب الفرق ونطبعه.",
+            "en": "After the block ends, we calculate and print the elapsed time."
+          }
+        },
+        {
+          "lines": "12-13",
+          "text": {
+            "ar": "العملية اللي عايزين نقيسها بتتنفذ داخل with.",
+            "en": "The operation we want to measure runs inside with."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "أكثر من مورد في with",
+        "en": "Manage multiple resources"
+      },
+      "explanation": {
+        "ar": "تقدر تفتح أكتر من مورد في نفس جملة with، وكل مورد بيتنظف تلقائيًا.",
+        "en": "You can open more than one resource in a single with statement, and each is cleaned up automatically."
+      },
+      "code": "with open(\"input.txt\", encoding=\"utf-8\") as source, \\\n     open(\"output.txt\", \"w\", encoding=\"utf-8\") as target:\n    for line in source:\n        target.write(line.upper())",
+      "notes": [
+        {
+          "lines": "1-2",
+          "text": {
+            "ar": "فتحنا ملف قراءة وملف كتابة في سياق واحد. الشرطة المائلة تسمح باستكمال الجملة على سطر جديد.",
+            "en": "We opened a file for reading and another for writing in one context. The backslash continues the statement onto another line."
+          }
+        },
+        {
+          "lines": "3-4",
+          "text": {
+            "ar": "بنقرأ كل سطر ونكتب نسخة بالحروف الكبيرة في الملف الآخر.",
+            "en": "We read each line and write an uppercase version to the other file."
+          }
+        },
+        {
+          "lines": "1-4",
+          "text": {
+            "ar": "عند الخروج من with، الملفان بيتقفلا حتى لو حصل استثناء.",
+            "en": "When leaving with, both files are closed even if an exception occurs."
+          }
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "ar": "ما تستخدمش open من غير ما تضمن إغلاق الملف؛ with هو الاختيار المعتاد.",
+      "en": "Do not use open without ensuring the file is closed; with is the usual choice."
+    },
+    {
+      "ar": "__exit__ لازم ما ترجعش True إلا لو تقصد صراحةً ابتلاع الاستثناء.",
+      "en": "__exit__ should not return True unless you intentionally want to suppress the exception."
+    },
+    {
+      "ar": "finally مكان مناسب للتنظيف لأنه ينفذ حتى لو حصل خطأ داخل السياق.",
+      "en": "finally is suitable for cleanup because it runs even if an error occurs inside the context."
+    },
+    {
+      "ar": "yield في contextmanager لازم يحصل مرة واحدة بالضبط في الاستخدام المعتاد: نقطة التسليم بين الدخول والخروج.",
+      "en": "In a typical contextmanager, yield should happen exactly once: it separates entry from exit."
+    },
+    {
+      "ar": "ما تخلّيش كود التنظيف نفسه يفشل من غير معالجة؛ وإلا ممكن يخفي الخطأ الأصلي.",
+      "en": "Avoid letting cleanup code fail without handling it, or it may hide the original error."
+    }
+  ]
+}
