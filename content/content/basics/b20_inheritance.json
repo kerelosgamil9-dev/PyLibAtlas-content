@@ -1,0 +1,251 @@
+{
+ "id": "b20_inheritance",
+ "number": 20,
+ "title": {
+  "ar": "الوراثة",
+  "en": "Inheritance"
+ },
+ "name": "الوراثة",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "كلاس بيرث من كلاس تاني ويضيف عليه",
+  "en": "A class inheriting from another and adding to it"
+ },
+ "overview": {
+  "ar": "الوراثة معناها إن كلاس جديد ياخد كل خصائص وحركات كلاس قديم، ويقدر يغيّرها أو يضيف عليها. زي الابن بيرث من أبوه ويضيف مواهبه. كده منكررش الكود. و super() بتنادي على الأب.",
+  "en": "Inheritance means a new class takes all the properties and moves of an old class, and can change them or add to them. Like a son inheriting from his father and adding his own talents. This way we do not repeat code. And super() calls the parent."
+ },
+ "useCases": [
+  {
+   "ar": "تجنب تكرار الكود",
+   "en": "Avoiding repeated code"
+  },
+  {
+   "ar": "أنواع من نفس الأصل",
+   "en": "Kinds from the same origin"
+  },
+  {
+   "ar": "برامج كبيرة منظمة",
+   "en": "Big organized programs"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "كلاس ابن",
+    "en": "A child class"
+   },
+   "explanation": {
+    "ar": "(Animal) بين قوسين.",
+    "en": "(Animal) in brackets."
+   },
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        print(self.name, \"makes a sound\")\n\nclass Cat(Animal):\n    def speak(self):\n        print(self.name, \"says Meow\")\n\nAnimal(\"Thing\").speak()\nCat(\"Tom\").speak()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قالب Animal (الأب).",
+      "en": "The mold Animal (the parent)."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "بيحفظ الاسم.",
+      "en": "It stores the name."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "حركة speak العامة: بتطبع الاسم makes a sound.",
+      "en": "The general move speak: it prints the name makes a sound."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "class Cat(Animal) معناها «Cat ابن Animal»: بياخد كل اللي في Animal.",
+      "en": "class Cat(Animal) means “Cat is a child of Animal”: it takes everything in Animal."
+     }
+    },
+    {
+     "lines": "9-10",
+     "text": {
+      "ar": "Cat بيعمل speak بتاعته هو (بيغيّر اللي ورثه): says Meow. اسمها override يعني تغطية.",
+      "en": "Cat makes its own speak (changing what it inherited): says Meow. This is called override."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "Animal(\"Thing\").speak() بتطبع Thing makes a sound.",
+      "en": "Animal(\"Thing\").speak() prints Thing makes a sound."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "Cat(\"Tom\") ورث __init__ من الأب، و speak بتاعته: Tom says Meow.",
+      "en": "Cat(\"Tom\") inherited __init__ from the parent, and its own speak: Tom says Meow."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "super() و isinstance",
+    "en": "super() and isinstance"
+   },
+   "explanation": {
+    "ar": "super بتنادي الأب.",
+    "en": "super calls the parent."
+   },
+   "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, grade):\n        super().__init__(name)\n        self.grade = grade\n\ns = Student(\"Sara\", 90)\nprint(s.name, s.grade)\nprint(isinstance(s, Person))",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "كلاس Person بيحفظ الاسم.",
+      "en": "The class Person stores the name."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "Student ابن Person.",
+      "en": "Student is a child of Person."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "Student عنده __init__ خاص بيه بياخد اسم ودرجة.",
+      "en": "Student has its own __init__ taking a name and a grade."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "super().__init__(name) بتنادي __init__ بتاعة الأب عشان يحفظ الاسم، فمنكررش الكود.",
+      "en": "super().__init__(name) calls the parent's __init__ to store the name, so we do not repeat code."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "وبنحفظ الدرجة اللي خاصة بالطالب.",
+      "en": "And we store the grade that belongs to the student."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "نعمل طالبة Sara بدرجة 90.",
+      "en": "Make a student Sara with grade 90."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "بنطبع Sara 90: الاسم جه من الأب والدرجة من الابن.",
+      "en": "We print Sara 90: the name came from the parent and the grade from the child."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "isinstance بتسأل: الطالب ده كمان Person؟ True لأن الابن هو نوع من الأب.",
+      "en": "isinstance asks: is this student also a Person? True because the child is a kind of the parent."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أشكال ومساحات",
+    "en": "Shapes and areas"
+   },
+   "explanation": {
+    "ar": "كل شكل بيحسب مساحته بطريقته.",
+    "en": "Each shape computes its area its own way."
+   },
+   "code": "class Shape:\n    def area(self):\n        return 0\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\nclass Rectangle(Shape):\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\nfor shape in [Square(3), Rectangle(2, 5)]:\n    print(shape.area())",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "كلاس Shape الأب فيه حركة area بترجّع 0 (مش معروف).",
+      "en": "The parent class Shape has a move area returning 0 (unknown)."
+     }
+    },
+    {
+     "lines": "5-7",
+     "text": {
+      "ar": "Square بيرث من Shape، وبيحفظ طول الضلع.",
+      "en": "Square inherits from Shape and stores the side length."
+     }
+    },
+    {
+     "lines": "9-10",
+     "text": {
+      "ar": "ويغيّر area: مساحة المربع الضلع × الضلع.",
+      "en": "And changes area: the square's area is side times side."
+     }
+    },
+    {
+     "lines": "12-15",
+     "text": {
+      "ar": "Rectangle بيحفظ العرض والارتفاع.",
+      "en": "Rectangle stores the width and height."
+     }
+    },
+    {
+     "lines": "17-18",
+     "text": {
+      "ar": "وarea بتاعته: العرض × الارتفاع.",
+      "en": "And its area: width times height."
+     }
+    },
+    {
+     "lines": "20",
+     "text": {
+      "ar": "بنلف على قايمة فيها مربع ومستطيل.",
+      "en": "We loop over a list holding a square and a rectangle."
+     }
+    },
+    {
+     "lines": "21",
+     "text": {
+      "ar": "نفس السطر shape.area() بيشتغل صح لكل شكل: 9 ثم 10. ده جمال الوراثة.",
+      "en": "The same line shape.area() works right for each shape: 9 then 10. This is the beauty of inheritance."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لو الابن عنده __init__ لازم تنادي super().__init__() عشان بيانات الأب.",
+   "en": "If the child has __init__ you must call super().__init__() for the parent's data."
+  },
+  {
+   "ar": "ما تستخدمش الوراثة إلا لو الابن «هو نوع من» الأب (قطة هي حيوان).",
+   "en": "Use inheritance only if the child “is a kind of” the parent (a cat is an animal)."
+  },
+  {
+   "ar": "الابن بيورث كل حاجة، حتى اللي مش محتاجها.",
+   "en": "The child inherits everything, even what it does not need."
+  },
+  {
+   "ar": "لو عايز تعرف الأب استخدم Cat.__mro__ أو isinstance.",
+   "en": "To know the parent use Cat.__mro__ or isinstance."
+  }
+ ]
+}

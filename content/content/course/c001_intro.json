@@ -1,0 +1,178 @@
+{
+ "id": "c001_intro",
+ "number": 1,
+ "title": {
+  "ar": "المقدمة: إيه هي بايثون؟",
+  "en": "Introduction: what is Python?"
+ },
+ "name": "المقدمة: إيه هي بايثون؟",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "إزاي الكمبيوتر بيفهم كودك، وإيه اللي بيميّز بايثون",
+  "en": "How the computer understands your code and what makes Python different"
+ },
+ "overview": {
+  "ar": "",
+  "en": ""
+ },
+ "useCases": [],
+ "basics": [],
+ "examples": [],
+ "pitfalls": [],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "الكمبيوتر بيفهم لغة واحدة بس",
+    "en": "The computer understands only one language"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الكمبيوتر جهاز غبي جداً بس سريع جداً: بيفهم أرقام (0 و1) بس. ولغات البرمجة هي «مترجم» بينك وبينه: انت بتكتب أوامر قريبة من كلامك، والترجمة بتحوّلها لحاجة يفهمها الجهاز. وبايثون من أسهل اللغات دي لأن كلامها قريب من الإنجليزي.",
+    "en": "The computer is a very dumb but very fast machine: it understands only numbers (0 and 1). Programming languages are a “translator” between you and it: you write commands close to your own words and the translation turns them into something the device understands. And Python is one of the easiest of these because its words are close to English."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "مميزات بايثون التقنية",
+    "en": "Python's technical traits"
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "لغة عالية المستوى",
+      "en": "A high-level language"
+     },
+     {
+      "ar": "يعني بعيدة عن تفاصيل الجهاز: مش محتاج تفكر في الذاكرة والمعالج، بتركّز في الفكرة.",
+      "en": "Meaning far from the device's details: you do not think about memory and the processor; you focus on the idea."
+     }
+    ],
+    [
+     {
+      "ar": "مُفسَّرة (Interpreted)",
+      "en": "Interpreted"
+     },
+     {
+      "ar": "البرنامج بيتنفذ سطر ورا سطر بواسطة «مفسّر» (interpreter). تجرّب وتشوف النتيجة فوراً من غير خطوة تجميع طويلة.",
+      "en": "The program runs line after line by an “interpreter”. You try and see the result at once without a long compile step."
+     }
+    ],
+    [
+     {
+      "ar": "ديناميكية الأنواع",
+      "en": "Dynamically typed"
+     },
+     {
+      "ar": "ما بتقولش لبايثون نوع المتغير مسبقاً، هي بتفهمه من القيمة اللي حطّيتها.",
+      "en": "You do not tell Python a variable's type beforehand; it understands it from the value you put."
+     }
+    ],
+    [
+     {
+      "ar": "متعددة الأساليب",
+      "en": "Multi-paradigm"
+     },
+     {
+      "ar": "تقدر تكتب بأسلوب الأوامر العادية، أو بالدوال، أو بالكائنات (OOP). وهنتعلم الاتنين.",
+      "en": "You can write with plain commands, functions or objects (OOP). We learn all of them."
+     }
+    ],
+    [
+     {
+      "ar": "مفتوحة المصدر وعابرة للأنظمة",
+      "en": "Open source and cross-platform"
+     },
+     {
+      "ar": "مجانية وبتشتغل على ويندوز وماك ولينكس.",
+      "en": "Free and runs on Windows, Mac and Linux."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "إزاي بتتنفذ برامج بايثون؟",
+    "en": "How do Python programs run?"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "ar": "بتكتب كودك في ملف امتداده .py.",
+     "en": "You write your code in a file ending in .py."
+    },
+    {
+     "ar": "بتشغّل الملف، فالمفسّر (الـ interpreter) بيقراه.",
+     "en": "You run the file, and the interpreter reads it."
+    },
+    {
+     "ar": "بيحوّله لتعليمات وسيطة (bytecode) يفهمها الجهاز الافتراضي لبايثون.",
+     "en": "It turns it into intermediate instructions (bytecode) that Python's virtual machine understands."
+    },
+    {
+     "ar": "بيتنفذ البرنامج، وتشوف النتيجة على الشاشة.",
+     "en": "The program runs and you see the result on the screen."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "الإصدارات",
+    "en": "Versions"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "الإصدار الحالي هو Python 3 (3.12 وما بعده).",
+     "en": "The current version is Python 3 (3.12 and later)."
+    },
+    {
+     "ar": "Python 2 انتهى دعمه رسمياً سنة 2020، فمتتعلمش بيه.",
+     "en": "Python 2 officially ended in 2020, so do not learn with it."
+    },
+    {
+     "ar": "كود Python 2 القديم ممكن مايشتغلش في 3، زي أمر print.",
+     "en": "Old Python 2 code may not run in 3, like the print command."
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "مهم تعرفه",
+    "en": "Good to know"
+   },
+   "text": {
+    "ar": "ترتيب الكورس ده متّبع فهرس كورس «Mastering Python» لأسامة الزيرو (Elzero Web School). الشرح هنا مكتوب بأسلوب التطبيق ومش نسخة من الكورس، والتطبيق مستقل ومش تابع ليه. ننصحك تتفرج على فيديوهاته الأصلية كمان.",
+    "en": "The order of this course follows the outline of the course “Mastering Python” by Osama Elzero (Elzero Web School). The explanation here is written in the app's own style and is not a copy of the course, and the app is independent and not affiliated with him. We advise you to also watch his original videos."
+   }
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "عايز تعرف ليه تتعلم بايثون؟",
+    "en": "Want to know why learn Python?"
+   },
+   "text": {
+    "ar": "افتح قسم «أساسيات بايثون» ← الدرس 0 «ليه بايثون؟»: فيه المميزات والاستخدامات ومقارنة باللغات التانية.",
+    "en": "Open the “Python Basics” section ← lesson 0 “Why Python?”: it has the strengths, the uses and a comparison with other languages."
+   }
+  }
+ ]
+}

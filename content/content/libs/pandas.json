@@ -1,0 +1,204 @@
+{
+ "id": "pandas",
+ "name": "pandas",
+ "category": {
+  "ar": "علوم البيانات",
+  "en": "Data science"
+ },
+ "install": "pip install pandas",
+ "tagline": {
+  "ar": "جداول بيانات قوية: افلتر ورتّب وجمّع بسطر واحد",
+  "en": "Powerful data tables: filter, sort and group in one line"
+ },
+ "overview": {
+  "ar": "pandas أشهر مكتبة لتحليل البيانات. بتشتغل بجدول اسمه DataFrame شبه شيت Excel، وتقدر تقرا ملفات CSV وExcel وتفلتر وتجمّع وتنضّف وتحفظ النتيجة.",
+  "en": "pandas is the best-known data analysis library. It works with a table called a DataFrame, like an Excel sheet; it reads CSV and Excel files and filters, groups, cleans and saves results."
+ },
+ "useCases": [
+  {
+   "ar": "تحليل ملفات Excel وCSV",
+   "en": "Analyzing Excel and CSV files"
+  },
+  {
+   "ar": "تنضيف بيانات ناقصة",
+   "en": "Cleaning missing data"
+  },
+  {
+   "ar": "حساب إحصائيات وتجميعها",
+   "en": "Computing and grouping statistics"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "إنشاء جدول والفلترة",
+    "en": "Create a table and filter"
+   },
+   "explanation": {
+    "ar": "pandas زي ورقة Excel: جدول فيه أعمدة وصفوف، وبنسأله أسئلة بسطر واحد.",
+    "en": "pandas is like an Excel sheet: a table with columns and rows, and we ask it questions in one line."
+   },
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ali\", \"Sara\", \"Omar\"], \"age\": [25, 30, 22], \"city\": [\"Cairo\", \"Giza\", \"Cairo\"]})\nprint(df)\nprint(df[\"age\"].mean())\nprint(df[df[\"age\"] > 23])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "pd بتحمّل pandas وبنسمّيها pd. لازم pip install pandas.",
+      "en": "import pandas as pd loads pandas and names it pd. Needs pip install pandas."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "DataFrame هو الجدول. بنبنيه من قاموس: كل مفتاح اسم عمود وقيمته قايمة بقيم العمود. هنا 3 أعمدة و3 صفوف.",
+      "en": "DataFrame is the table. We build it from a dictionary: each key is a column name and its value a list of the column's values. Here 3 columns and 3 rows."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print(df) بيطبع الجدول، ومعاه أرقام الصفوف (0 و1 و2) على الجنب.",
+      "en": "print(df) prints the table with the row numbers (0, 1, 2) on the side."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "df[\"age\"] بتجيب عمود السن، و mean بتحسب متوسطه: (25+30+22)/3 = 25.67.",
+      "en": "df[\"age\"] gets the age column and mean computes its average: (25+30+22)/3 = 25.67."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "df[\"age\"] > 23 بتسأل كل صف «أكبر من 23؟» وdf[ ... ] بتختار اللي جوابه أيوه: Ali (25) و Sara (30). Omar (22) بيتشال.",
+      "en": "df[\"age\"] > 23 asks each row “older than 23?” and df[ ... ] picks those saying yes: Ali (25) and Sara (30). Omar (22) is dropped."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "التجميع والترتيب والحفظ",
+    "en": "Group, sort and save"
+   },
+   "explanation": {
+    "ar": "نضيف عمود جديد، ونجمّع حسب المدينة، ونرتّب، ونحفظ في ملف.",
+    "en": "Add a new column, group by city, sort, and save to a file."
+   },
+   "code": "import pandas as pd\ndf = pd.DataFrame({\"city\": [\"Cairo\", \"Giza\", \"Cairo\"], \"age\": [25, 30, 22]})\ndf[\"age_next_year\"] = df[\"age\"] + 1\nprint(df.groupby(\"city\")[\"age\"].mean())\nprint(df.sort_values(\"age\", ascending=False).head(2))\ndf.to_csv(\"out.csv\", index=False)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح pandas.",
+      "en": "Open pandas."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "جدول صغير فيه مدينة وسن.",
+      "en": "A small table with a city and an age."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "عمود جديد: كل سن زائد 1، من غير حلقة.",
+      "en": "A new column: every age plus 1, with no loop."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "groupby بتفرز الصفوف في مجموعات حسب المدينة، و mean بتحسب متوسط السن لكل مجموعة: Cairo 23.5 و Giza 30.",
+      "en": "groupby sorts the rows into groups by city, and mean computes the average age of each group: Cairo 23.5 and Giza 30."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "sort_values بترتّب، ascending=False معناها من الأكبر سناً، و head(2) بتاخد أول صفين.",
+      "en": "sort_values sorts, ascending=False means from the oldest, and head(2) takes the first two rows."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "to_csv بتحفظ الجدول في ملف CSV. index=False معناها «ما تكتبش أرقام الصفوف».",
+      "en": "to_csv saves the table in a CSV file. index=False means “do not write the row numbers”."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "تنضيف بيانات ناقصة",
+    "en": "Cleaning missing data"
+   },
+   "explanation": {
+    "ar": "لو في خانة فاضية في الجدول، بنملاها بالمتوسط ونجمع الأسعار.",
+    "en": "If a cell is empty in the table we fill it with the average and add the prices."
+   },
+   "code": "import pandas as pd\n\ndf = pd.DataFrame({\"product\": [\"pen\", \"book\", \"bag\"], \"price\": [5, None, 40]})\ndf[\"price\"] = df[\"price\"].fillna(df[\"price\"].mean())\nprint(df)\nprint(df[\"price\"].sum())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح pandas.",
+      "en": "Open pandas."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "جدول منتجات وأسعار، وسعر الكتاب None يعني ناقص (pandas بتحوّله NaN).",
+      "en": "A table of products and prices, and the book's price None means missing (pandas turns it into NaN)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "fillna بتملا الناقص بقيمة، هنا المتوسط (5 و40 = 22.5) لأن المتوسط بيتجاهل الناقص. بنكتب الناتج في نفس العمود.",
+      "en": "fillna fills the missing with a value, here the average (5 and 40 = 22.5) because the average ignores the missing. We write the result into the same column."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نطبع الجدول بعد الملء.",
+      "en": "Print the table after filling."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "sum بتجمع الأسعار: 5 + 22.5 + 40 = 67.5.",
+      "en": "sum adds the prices: 5 + 22.5 + 40 = 67.5."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "استخدم عمليات الأعمدة بدل حلقات for؛ أسرع بكتير.",
+   "en": "Use column operations instead of for loops; much faster."
+  },
+  {
+   "ar": "تعديل جزء من جدول ممكن يدّي تحذير؛ استخدم .copy() و .loc.",
+   "en": "Changing part of a table may warn; use .copy() and .loc."
+  },
+  {
+   "ar": "read_csv مع العربي: حدد encoding=\"utf-8\".",
+   "en": "read_csv with Arabic: set encoding=\"utf-8\"."
+  },
+  {
+   "ar": "pandas تقيلة على الموبايل؛ استخدمها على الحاسوب.",
+   "en": "pandas is heavy on mobile; use it on a computer."
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "id": "b16_errors",
+ "number": 16,
+ "title": {
+  "ar": "التعامل مع الأخطاء",
+  "en": "Handling errors"
+ },
+ "name": "التعامل مع الأخطاء",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "try / except عشان البرنامج ما يقعش",
+  "en": "try / except so the program does not crash"
+ },
+ "overview": {
+  "ar": "الأخطاء بتحصل مع كل المبرمجين: مستخدم يكتب حروف مكان رقم، أو ملف مش موجود. بدل ما البرنامج يقف، بنقول له «جرّب (try)، ولو حصل الخطأ ده (except) اعمل كده». وكمان else وfinally وraise.",
+  "en": "Errors happen to every programmer: a user types letters instead of a number, or a file is missing. Instead of the program stopping we tell it “try, and if this error happens (except) do this”. Also else, finally and raise."
+ },
+ "useCases": [
+  {
+   "ar": "إدخال المستخدم",
+   "en": "User input"
+  },
+  {
+   "ar": "قراءة ملفات واتصال بالإنترنت",
+   "en": "Reading files and internet connections"
+  },
+  {
+   "ar": "برامج ما بتقعش",
+   "en": "Programs that do not crash"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "try و except",
+    "en": "try and except"
+   },
+   "explanation": {
+    "ar": "نمسك الخطأ.",
+    "en": "Catch the error."
+   },
+   "code": "try:\n    number = int(\"abc\")\nexcept ValueError:\n    print(\"That is not a number\")\nprint(\"Program continues\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "try معناها «جرّب». زي ما تقول للكمبيوتر: جرّب اللي تحت ولو حصلت مشكلة ما توقعش.",
+      "en": "try means “try”. Like telling the computer: try what is below and if a problem happens do not fall."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "int(\"abc\") مستحيل لأن abc مش رقم، فبيحصل خطأ اسمه ValueError.",
+      "en": "int(\"abc\") is impossible because abc is not a number, so an error named ValueError happens."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "except ValueError معناها «لو حصل الخطأ ده بالذات».",
+      "en": "except ValueError means “if exactly this error happens”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نطبع رسالة لطيفة بدل ما البرنامج يقع.",
+      "en": "We print a friendly message instead of the program crashing."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "البرنامج كمّل بعد الخطأ: Program continues.",
+      "en": "The program continued after the error: Program continues."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "else و finally",
+    "en": "else and finally"
+   },
+   "explanation": {
+    "ar": "else لو مفيش خطأ، و finally دايماً.",
+    "en": "else if no error, and finally always."
+   },
+   "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nelse:\n    print(\"No error\")\nfinally:\n    print(\"Always runs\")",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "بنجرب القسمة على صفر، وهي بتعمل ZeroDivisionError.",
+      "en": "We try dividing by zero, which raises ZeroDivisionError."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "بنمسك الخطأ ونطبع رسالة.",
+      "en": "We catch the error and print a message."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "else بتشتغل بس لو ما حصلش أي خطأ (هنا حصل فلا).",
+      "en": "else runs only if no error happened (here it did, so no)."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "finally بتشتغل دايماً، حصل خطأ ولا لأ. بنستخدمها للتنضيف زي قفل ملف.",
+      "en": "finally always runs, error or not. We use it for cleaning like closing a file."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نعمل الخطأ بنفسنا raise",
+    "en": "Raise the error ourselves"
+   },
+   "explanation": {
+    "ar": "نرفض القيمة الغلط.",
+    "en": "Reject the wrong value."
+   },
+   "code": "def set_age(age):\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    return age\n\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print(\"Error:\", e)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "دالة بتاخد سن.",
+      "en": "A function taking an age."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "لو السن سالب...",
+      "en": "If the age is negative..."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "raise معناها «اعمل خطأ بإيدك». بنعمل ValueError ومعاه رسالة نشرح بيها.",
+      "en": "raise means “raise an error by hand”. We raise ValueError with a message to explain."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "لو السن سليم نرجّعه.",
+      "en": "If the age is fine we return it."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "بنجرّب نديها -5 فتعمل الخطأ.",
+      "en": "We try giving it -5 so it raises the error."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "as e بتحط رسالة الخطأ في e ونطبعها: Error: Age cannot be negative.",
+      "en": "as e puts the error message in e and we print it: Error: Age cannot be negative."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قسمة آمنة",
+    "en": "A safe division"
+   },
+   "explanation": {
+    "ar": "None بدل الانهيار.",
+    "en": "None instead of crashing."
+   },
+   "code": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_divide(10, 2))\nprint(safe_divide(1, 0))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "دالة بتاخد رقمين.",
+      "en": "A function taking two numbers."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "نجرب القسمة ونرجّع الناتج.",
+      "en": "We try the division and return the result."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "لو القسمة على صفر نرجّع None (يعني «مفيش ناتج»).",
+      "en": "If dividing by zero we return None (meaning “no result”)."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "safe_divide(10, 2) بتطبع 5.0.",
+      "en": "safe_divide(10, 2) prints 5.0."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "safe_divide(1, 0) بتطبع None من غير ما البرنامج يقع.",
+      "en": "safe_divide(1, 0) prints None without the program crashing."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "ما تكتبش except لوحدها من غير نوع الخطأ، لأنها بتخبّي كل المشاكل.",
+   "en": "Do not write a bare except without the error type, because it hides every problem."
+  },
+  {
+   "ar": "حط في try أقل كود ممكن، بس اللي ممكن يغلط.",
+   "en": "Put as little code as possible in try, only what may fail."
+  },
+  {
+   "ar": "اقرا رسالة الخطأ: فيها نوع الخطأ والسطر.",
+   "en": "Read the error message: it holds the error type and the line."
+  },
+  {
+   "ar": "أخطاء الكتابة (SyntaxError) بتظهر قبل التشغيل ومش بتتمسك بـ try.",
+   "en": "Writing errors (SyntaxError) appear before running and are not caught by try."
+  }
+ ]
+}

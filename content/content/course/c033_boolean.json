@@ -1,0 +1,215 @@
+{
+ "id": "c033_boolean",
+ "number": 33,
+ "title": {
+  "ar": "القيم المنطقية (Boolean)",
+  "en": "Booleans"
+ },
+ "name": "القيم المنطقية (Boolean)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "True وFalse، وإيه اللي بيتحسب صح وإيه غلط",
+  "en": "True and False, and what counts as true or false"
+ },
+ "overview": {
+  "ar": "القيمة المنطقية (bool) ليها قيمتين بس: True (صح) وFalse (غلط). بتطلع من المقارنات. وفي بايثون أي قيمة ليها وجه منطقي: الفاضي والصفر و None بيتحسبوا False، وأي حاجة فيها محتوى بتتحسب True.",
+  "en": "A boolean has only two values: True and False. It comes from comparisons. And in Python every value has a logical face: empty things, zero and None count as False, and anything with content counts as True."
+ },
+ "useCases": [
+  {
+   "ar": "القرارات في البرنامج",
+   "en": "Decisions in the program"
+  },
+  {
+   "ar": "فحص وجود بيانات",
+   "en": "Checking that data exists"
+  },
+  {
+   "ar": "نتايج المقارنات",
+   "en": "Comparison results"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "القيمتين",
+    "en": "The two values"
+   },
+   "explanation": {
+    "ar": "بحرف كبير.",
+    "en": "With a capital letter."
+   },
+   "code": "print(True, False)\nprint(type(True))\nprint(5 > 3)\nprint(5 == 3)\nprint(True + True)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "True وFalse بحرف كبير في أولهم وبدون تنصيص.",
+      "en": "True and False with a capital first letter and no quotes."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نوعهم <class 'bool'>.",
+      "en": "Their type is <class 'bool'>."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "المقارنة بترجّع bool: 5 > 3 True.",
+      "en": "A comparison returns a bool: 5 > 3 is True."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "5 == 3 False.",
+      "en": "5 == 3 is False."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "في الحساب True بتتحسب 1: True + True = 2.",
+      "en": "In calculation True counts as 1: True + True = 2."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "إيه صح وإيه غلط؟",
+    "en": "What is true and what is false?"
+   },
+   "explanation": {
+    "ar": "bool() بتقولنا.",
+    "en": "bool() tells us."
+   },
+   "code": "print(bool(0))\nprint(bool(1))\nprint(bool(\"\"))\nprint(bool(\"hi\"))\nprint(bool([]))\nprint(bool([0]))\nprint(bool(None))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الصفر False.",
+      "en": "Zero is False."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "أي رقم غير صفر True.",
+      "en": "Any non-zero number is True."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نص فاضي False.",
+      "en": "Empty text is False."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نص فيه كلام True.",
+      "en": "Text with words is True."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "قايمة فاضية False.",
+      "en": "An empty list is False."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "قايمة فيها حاجة (حتى لو صفر) True.",
+      "en": "A list holding something (even a zero) is True."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "None False.",
+      "en": "None is False."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "فخ المسافة والصفر",
+    "en": "The space and zero trap"
+   },
+   "explanation": {
+    "ar": "النص مش الرقم.",
+    "en": "Text is not a number."
+   },
+   "code": "print(bool(\" \"))\nprint(bool(\"0\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نص فيه مسافة واحدة مش فاضي: True.",
+      "en": "Text with one space is not empty: True."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "النص \"0\" فيه حرف فهو True، مش زي الرقم 0.",
+      "en": "The text \"0\" has a character so it is True, unlike the number 0."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نتايج مقارنة",
+    "en": "Comparison results"
+   },
+   "explanation": {
+    "ar": "print بتطبع الاتنين.",
+    "en": "print prints both."
+   },
+   "code": "print(10 > 5, 10 < 5)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "10 > 5 هي True و10 < 5 هي False: True False.",
+      "en": "10 > 5 is True and 10 < 5 is False: True False."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "true بحرف صغير مش بتشتغل: لازم True.",
+   "en": "true in small letters does not work: it must be True."
+  },
+  {
+   "ar": "bool(\"False\") بتدّي True لأن النص فيه كلام.",
+   "en": "bool(\"False\") gives True because the text has words."
+  },
+  {
+   "ar": "الفاضي والصفر و None هم الـ False، وغير كده True.",
+   "en": "Empty, zero and None are False; everything else is True."
+  },
+  {
+   "ar": "True + True بتساوي 2.",
+   "en": "True + True equals 2."
+  }
+ ]
+}

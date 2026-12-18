@@ -1,0 +1,221 @@
+{
+ "id": "c012_slicing",
+ "number": 12,
+ "title": {
+  "ar": "الفهرسة والقص في النصوص",
+  "en": "String indexing and slicing"
+ },
+ "name": "الفهرسة والقص في النصوص",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نوصل لأي حرف أو جزء من الكلمة",
+  "en": "Reach any letter or part of a word"
+ },
+ "overview": {
+  "ar": "كل حرف في النص له رقم (فهرس) بيبدأ من صفر. بنوصل لحرف بالقوسين المربعين [ ]، ونقص جزء بـ [من:إلى:خطوة]. الفهرس السالب بيعدّ من الآخر. وبايثون بتسامحك في القص لو طلعت برة الحدود.",
+  "en": "Every letter in a text has a number (index) starting from zero. We reach a letter with square brackets [ ] and cut a part with [from:to:step]. A negative index counts from the end. And Python forgives slicing if you go outside the bounds."
+ },
+ "useCases": [
+  {
+   "ar": "أخد أول وآخر حرف",
+   "en": "Taking the first and last letter"
+  },
+  {
+   "ar": "عكس النص",
+   "en": "Reversing text"
+  },
+  {
+   "ar": "قص جزء من الكلام",
+   "en": "Cutting a part of the words"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "حرف واحد بالفهرس",
+    "en": "One letter by index"
+   },
+   "explanation": {
+    "ar": "العدّ من صفر.",
+    "en": "Counting from zero."
+   },
+   "code": "print(\"Python\"[0])\nprint(\"Python\"[3])\nprint(\"Python\"[-1])\nprint(\"Python\"[-3])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "[0] أول حرف: P. الأرقام: P=0 y=1 t=2 h=3 o=4 n=5.",
+      "en": "[0] is the first letter: P. The numbers: P=0 y=1 t=2 h=3 o=4 n=5."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[3] الحرف رقم 3: h.",
+      "en": "[3] is letter number 3: h."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[-1] آخر حرف: n. السالب بيعدّ من الآخر.",
+      "en": "[-1] is the last letter: n. The negative counts from the end."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "[-3] التالت من الآخر: h.",
+      "en": "[-3] is the third from the end: h."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "القص [من:إلى:خطوة]",
+    "en": "Slicing [from:to:step]"
+   },
+   "explanation": {
+    "ar": "النهاية مش داخلة.",
+    "en": "The end is not included."
+   },
+   "code": "print(\"Python\"[0:2])\nprint(\"Python\"[2:])\nprint(\"Python\"[:4])\nprint(\"Python\"[1:5:2])\nprint(\"Python\"[::-1])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "[0:2] من 0 لقبل 2: Py. (الرقم الأخير مش داخل).",
+      "en": "[0:2] from 0 to before 2: Py. (the last number is not included)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[2:] من 2 لحد الآخر: thon.",
+      "en": "[2:] from 2 to the end: thon."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[:4] من الأول لقبل 4: Pyth.",
+      "en": "[:4] from the start to before 4: Pyth."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "[1:5:2] من 1 لقبل 5 بخطوة 2: الحرف 1 (y) والحرف 3 (h): yh.",
+      "en": "[1:5:2] from 1 to before 5 with step 2: letter 1 (y) and letter 3 (h): yh."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "[::-1] خطوة سالبة بتمشي عكس: nohtyP. دي أشهر حيلة لعكس النص.",
+      "en": "[::-1] a negative step goes backward: nohtyP. This is the most famous trick to reverse text."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "بره الحدود",
+    "en": "Outside the bounds"
+   },
+   "explanation": {
+    "ar": "القص بيسامح.",
+    "en": "Slicing forgives."
+   },
+   "code": "print(\"Python\"[2:100])\nprint(\"Python\"[10:])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "النهاية 100 أكبر من الطول، فبايثون بتقص لحد الآخر من غير خطأ: thon.",
+      "en": "The end 100 is bigger than the length, so Python cuts to the end with no error: thon."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "البداية 10 برة الحدود فالنتيجة نص فاضي (هيطبع سطر فاضي). لاحظ إن الفهرس المفرد برة الحدود بيعمل خطأ، لكن القص لأ.",
+      "en": "The start 10 is outside the bounds so the result is empty text (it prints an empty line). Note a single index outside the bounds raises an error, but slicing does not."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أول وآخر حرف",
+    "en": "First and last letter"
+   },
+   "explanation": {
+    "ar": "نلزقهم.",
+    "en": "Glue them."
+   },
+   "code": "print(\"Python\"[0] + \"Python\"[-1])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بناخد أول حرف P وآخر حرف n ونلزقهم بـ +: Pn.",
+      "en": "We take the first letter P and the last n and glue them with +: Pn."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "كلمة متماثلة؟",
+    "en": "A palindrome?"
+   },
+   "explanation": {
+    "ar": "الكلمة بتتقرا زي ما هي بالعكس.",
+    "en": "The word reads the same backward."
+   },
+   "code": "print(\"level\" == \"level\"[::-1])\nprint(\"hello\" == \"hello\"[::-1])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "level معكوسة هي level نفسها، فالمقارنة True.",
+      "en": "level reversed is level itself, so the comparison is True."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "hello معكوسة olleh مختلفة: False.",
+      "en": "hello reversed is olleh which differs: False."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "الفهرس المفرد برة الحدود بيعمل IndexError، لكن القص لأ.",
+   "en": "A single index outside the bounds raises IndexError, but slicing does not."
+  },
+  {
+   "ar": "نهاية القص مش داخلة: [0:2] بتدّي حرفين مش تلاتة.",
+   "en": "The slice end is not included: [0:2] gives two letters, not three."
+  },
+  {
+   "ar": "الفهرس بيبدأ من صفر مش من واحد.",
+   "en": "The index starts from zero, not one."
+  },
+  {
+   "ar": "النص ما بيتغيّرش بالقص، بترجع نسخة جديدة.",
+   "en": "The text does not change by slicing; a new copy is returned."
+  }
+ ]
+}

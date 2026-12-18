@@ -1,0 +1,180 @@
+{
+ "id": "c017_format_old",
+ "number": 17,
+ "title": {
+  "ar": "تنسيق النصوص: الطريقة القديمة (%)",
+  "en": "String formatting: the old way (%)"
+ },
+ "name": "تنسيق النصوص: الطريقة القديمة (%)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نحط قيم جوه الجملة بعلامة %",
+  "en": "Put values inside a sentence with the % sign"
+ },
+ "overview": {
+  "ar": "الطريقة القديمة في تنسيق النصوص بتستخدم علامة %: بنكتب أماكن فاضية جوه الجملة (%s للنص و%d للرقم الصحيح و%f للرقم بكسور) وبعدها % والقيم. لسه موجودة في كود كتير قديم، فمهم تفهمها حتى لو هتستخدم الطرق الأحدث.",
+  "en": "The old way of formatting uses the % sign: we write empty places inside the sentence (%s for text, %d for a whole number and %f for a fraction number) then % and the values. It still exists in a lot of old code, so it is important to understand even if you will use newer ways."
+ },
+ "useCases": [
+  {
+   "ar": "قراءة كود قديم",
+   "en": "Reading old code"
+  },
+  {
+   "ar": "طباعة أرقام بعدد خانات",
+   "en": "Printing numbers with set places"
+  },
+  {
+   "ar": "كتابة رسايل جاهزة",
+   "en": "Writing ready messages"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأماكن الفاضية",
+    "en": "The empty places"
+   },
+   "explanation": {
+    "ar": "%s و%d و%f.",
+    "en": "%s, %d and %f."
+   },
+   "code": "print(\"Hello %s\" % \"Ali\")\nprint(\"I am %d years old\" % 20)\nprint(\"Price: %f\" % 9.5)\nprint(\"Price: %.2f\" % 9.5)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "%s مكان لنص، والقيمة بعد علامة % : Hello Ali.",
+      "en": "%s is a place for text, and the value comes after the % sign: Hello Ali."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "%d مكان لرقم صحيح: I am 20 years old.",
+      "en": "%d is a place for a whole number: I am 20 years old."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "%f مكان لرقم بكسور، وبيكتب 6 أرقام بعد الفاصلة: 9.500000.",
+      "en": "%f is a place for a fraction number and writes 6 digits after the point: 9.500000."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "%.2f معناها «اكتب رقمين بس بعد الفاصلة»: 9.50.",
+      "en": "%.2f means “write only two digits after the point”: 9.50."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أكتر من قيمة وعدد الخانات",
+    "en": "More than one value and place count"
+   },
+   "explanation": {
+    "ar": "القيم بين أقواس.",
+    "en": "The values in brackets."
+   },
+   "code": "print(\"%s is %d years old\" % (\"Sara\", 22))\nprint(\"Number: %5d|\" % 42)\nprint(\"Number: %-5d|\" % 42)\nprint(\"%d%% done\" % 100)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "لو في أكتر من قيمة بنحطهم بين أقواس بالترتيب (دي اسمها tuple، وهنتعلمها في الدرس 24): Sara is 22 years old.",
+      "en": "If there is more than one value we put them in brackets in order (this is a tuple, we learn it in lesson 24): Sara is 22 years old."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "%5d بتحجز 5 خانات للرقم وتحطه على اليمين: \"   42\".",
+      "en": "%5d reserves 5 places for the number and puts it on the right: \"   42\"."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "%-5d بتحطه على الشمال: \"42   \".",
+      "en": "%-5d puts it on the left: \"42   \"."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "%% جوه جملة التنسيق بتكتب علامة % نفسها، فالسطر بيطبع: 100% done. (العلامة %% بتشتغل كده بس مع علامة % اللي بعد الجملة).",
+      "en": "%% inside a formatting sentence writes the % sign itself, so the line prints: 100% done. (The %% sign works like this only with the % operator after the sentence)."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "سطر فاتورة",
+    "en": "An invoice line"
+   },
+   "explanation": {
+    "ar": "اسم وسعر.",
+    "en": "A name and a price."
+   },
+   "code": "print(\"%s costs %.2f\" % (\"Book\", 12.5))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "%s للاسم و%.2f للسعر برقمين بعد الفاصلة: Book costs 12.50.",
+      "en": "%s for the name and %.2f for the price with two digits after the point: Book costs 12.50."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نسبة مئوية",
+    "en": "A percentage"
+   },
+   "explanation": {
+    "ar": "%% للعلامة.",
+    "en": "%% for the sign."
+   },
+   "code": "print(\"Progress: %d%%\" % 75)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "%d للرقم 75 وبعده %% بتكتب علامة %: Progress: 75%.",
+      "en": "%d for the number 75 then %% writes the % sign: Progress: 75%."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "لو عدد القيم غلط بيطلع TypeError.",
+   "en": "If the count of values is wrong a TypeError appears."
+  },
+  {
+   "ar": "%d مع نص بتعمل خطأ، و%s بتقبل أي حاجة.",
+   "en": "%d with text raises an error, and %s accepts anything."
+  },
+  {
+   "ar": "لو عايز علامة % حقيقية اكتب %%.",
+   "en": "If you want a real % sign write %%."
+  },
+  {
+   "ar": "الطريقة دي قديمة، الأحدث هي f-string.",
+   "en": "This way is old; the newer one is the f-string."
+  }
+ ]
+}

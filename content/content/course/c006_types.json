@@ -1,0 +1,207 @@
+{
+ "id": "c006_types",
+ "number": 6,
+ "title": {
+  "ar": "نظرة على أنواع البيانات",
+  "en": "Some data types overview"
+ },
+ "name": "نظرة على أنواع البيانات",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "الأنواع الأساسية كلها في مكان واحد",
+  "en": "All the basic types in one place"
+ },
+ "overview": {
+  "ar": "بايثون فيها أنواع بيانات مدمجة نقسمها لمجموعات: أرقام (int, float, complex)، ونصوص (str)، وصح/غلط (bool)، ومجموعات (list, tuple, set, dict)، وقيمة «مفيش» (None). هنا بنشوف نظرة عامة، وكل نوع هناخد له درس مفصّل.",
+  "en": "Python has built-in data types that we group: numbers (int, float, complex), text (str), true/false (bool), collections (list, tuple, set, dict) and the “nothing” value (None). Here we see an overview, and each type gets a detailed lesson."
+ },
+ "useCases": [
+  {
+   "ar": "اختيار النوع المناسب",
+   "en": "Choosing the right type"
+  },
+  {
+   "ar": "معرفة اللي ممكن تعمله بالبيانات",
+   "en": "Knowing what you can do with data"
+  },
+  {
+   "ar": "تجنب أخطاء الأنواع",
+   "en": "Avoiding type errors"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأرقام",
+    "en": "Numbers"
+   },
+   "explanation": {
+    "ar": "ثلاث أنواع من الأرقام.",
+    "en": "Three kinds of numbers."
+   },
+   "code": "print(type(5))\nprint(type(5.5))\nprint(type(2 + 3j))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "5 رقم صحيح: int.",
+      "en": "5 is a whole number: int."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "5.5 رقم بكسور: float.",
+      "en": "5.5 is a fraction number: float."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "2 + 3j رقم مركّب: complex، بيستخدمه الرياضيين والمهندسين، والحرف j هو الجزء التخيلي.",
+      "en": "2 + 3j is a complex number: complex, used by mathematicians and engineers, and the letter j is the imaginary part."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نصوص وصح/غلط ومفيش",
+    "en": "Text, true/false and nothing"
+   },
+   "explanation": {
+    "ar": "str وbool وNoneType.",
+    "en": "str, bool and NoneType."
+   },
+   "code": "print(type(\"Hi\"))\nprint(type(True))\nprint(type(None))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "كلام بين تنصيص: str.",
+      "en": "Words between quotes: str."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "True: bool.",
+      "en": "True: bool."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "None معناها «مفيش قيمة»، ونوعها NoneType.",
+      "en": "None means “no value” and its type is NoneType."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "هل ده من نوع كذا؟",
+    "en": "Is this of kind X?"
+   },
+   "explanation": {
+    "ar": "isinstance بتسأل.",
+    "en": "isinstance asks."
+   },
+   "code": "print(isinstance(5, int))\nprint(isinstance(\"a\", str))\nprint(isinstance(5, str))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "isinstance(5, int) بتسأل «5 من نوع int؟» الجواب True.",
+      "en": "isinstance(5, int) asks “is 5 of type int?” The answer is True."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "\"a\" من نوع str: True.",
+      "en": "\"a\" is of type str: True."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "5 مش str: False.",
+      "en": "5 is not a str: False."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جدول الأنواع",
+    "en": "A table of types"
+   },
+   "explanation": {
+    "ar": "نطبع نوع كل قيمة.",
+    "en": "Print the type of each value."
+   },
+   "code": "print(type(1), type(1.0), type(\"1\"), type(True), type(None))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "السطر ده بيطبع أنواع خمس قيم جنب بعض: int و float و str و bool و NoneType. لاحظ إن 1 و1.0 و\"1\" مختلفين في النوع.",
+      "en": "This line prints the types of five values side by side: int, float, str, bool and NoneType. Notice 1, 1.0 and \"1\" differ in type."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الصح والغلط ناتج مقارنة",
+    "en": "True/false is a comparison result"
+   },
+   "explanation": {
+    "ar": "المقارنة بتدّي bool.",
+    "en": "A comparison gives a bool."
+   },
+   "code": "print(5 > 3)\nprint(type(5 > 3))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "5 > 3 سؤال: «5 أكبر من 3؟» الجواب True.",
+      "en": "5 > 3 is a question: “is 5 bigger than 3?” The answer is True."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نوع الجواب bool.",
+      "en": "The answer's type is bool."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "1 و1.0 و\"1\" التلاتة مختلفين في النوع.",
+   "en": "1, 1.0 and \"1\" are three different types."
+  },
+  {
+   "ar": "True بتتصرف كأنها 1 في الحسابات: True + 1 بتساوي 2.",
+   "en": "True behaves like 1 in calculations: True + 1 equals 2."
+  },
+  {
+   "ar": "None مش صفر ومش كلام فاضي.",
+   "en": "None is not zero and not empty text."
+  },
+  {
+   "ar": "اسم النوع بيتكتب بحروف صغيرة: int مش Int.",
+   "en": "A type name is written in small letters: int not Int."
+  }
+ ]
+}

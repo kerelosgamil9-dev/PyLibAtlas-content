@@ -1,0 +1,194 @@
+{
+ "id": "c009_escape",
+ "number": 9,
+ "title": {
+  "ar": "حروف الهروب",
+  "en": "Escape sequences"
+ },
+ "name": "حروف الهروب",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "رموز بتكتبها بـ \\ عشان تعمل حاجات خاصة جوه الكلام",
+  "en": "Symbols written with \\ to do special things inside text"
+ },
+ "overview": {
+  "ar": "حرف الهروب (Escape Sequence) رمز بيبدأ بالشرطة المايلة \\ وبيعمل حاجة خاصة جوه الكلام: نزول سطر \\n، مسافة كبيرة \\t، تنصيص جوه تنصيص، أو كتابة الشرطة نفسها. وفي طريقة تلغي كل الهروب: الـ raw string.",
+  "en": "An escape sequence is a symbol starting with the backslash \\ that does something special inside text: a new line \\n, a big space \\t, a quote inside quotes or writing the backslash itself. And there is a way to cancel all escapes: the raw string."
+ },
+ "useCases": [
+  {
+   "ar": "أسطر جديدة وجداول بالمسافات",
+   "en": "New lines and tables with spaces"
+  },
+  {
+   "ar": "كتابة مسارات الملفات",
+   "en": "Writing file paths"
+  },
+  {
+   "ar": "تنصيص جوه تنصيص",
+   "en": "Quotes inside quotes"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أشهر الحروف",
+    "en": "The most common ones"
+   },
+   "explanation": {
+    "ar": "\\n و\\t و\\\" و\\' و\\\\",
+    "en": "\\n, \\t, \\\", \\' and \\\\"
+   },
+   "code": "print(\"Line one\\nLine two\")\nprint(\"Name:\\tAli\")\nprint(\"She said \\\"Hi\\\"\")\nprint('It\\'s fine')\nprint(\"Backslash: \\\\\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "\\n معناها «انزل سطر جديد»، فيطلع Line one في سطر و Line two في اللي تحته.",
+      "en": "\\n means “go to a new line”, so Line one comes on one line and Line two on the next."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "\\t معناها «مسافة كبيرة» (Tab)، فيطلع Name: وبعدها مسافة كبيرة وبعدها Ali.",
+      "en": "\\t means “a big space” (Tab), so Name: appears then a big space then Ali."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "\\\" بتكتب علامة تنصيص مزدوجة جوه كلام مفتوح بتنصيص مزدوج: She said \"Hi\".",
+      "en": "\\\" writes a double quote inside text opened with double quotes: She said \"Hi\"."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "\\' بتكتب علامة تنصيص مفردة جوه كلام مفتوح بتنصيص مفرد: It's fine.",
+      "en": "\\' writes a single quote inside text opened with single quotes: It's fine."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "\\\\ بتكتب الشرطة المايلة نفسها: Backslash: \\.",
+      "en": "\\\\ writes the backslash itself: Backslash: \\."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الـ raw string",
+    "en": "The raw string"
+   },
+   "explanation": {
+    "ar": "حرف r قبل التنصيص.",
+    "en": "The letter r before the quote."
+   },
+   "code": "print(r\"C:\\new\\table\")\nprint(\"C:\\\\new\\\\table\")\nprint(\"Tab\\there\", \"New\\nline\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "حرف r قبل التنصيص بيخلّي بايثون تطبع الكلام زي ما هو من غير ما تفسّر \\n و\\t. مفيد جداً لمسارات ويندوز: C:\\new\\table.",
+      "en": "The letter r before the quote makes Python print the text as it is without interpreting \\n and \\t. Very useful for Windows paths: C:\\new\\table."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "من غير r لازم نكتب كل شرطة مرتين \\\\ عشان تتطبع شرطة واحدة: C:\\new\\table.",
+      "en": "Without r we must write each backslash twice \\\\ to print one: C:\\new\\table."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "هنا الاتنين بيشتغلوا: \\t بتعمل مسافة كبيرة و\\n بتنزل سطر.",
+      "en": "Here both work: \\t makes a big space and \\n goes down a line."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "جدول بسيط",
+    "en": "A simple table"
+   },
+   "explanation": {
+    "ar": "\\t بتظبط الأعمدة.",
+    "en": "\\t aligns the columns."
+   },
+   "code": "print(\"Name\\tAge\")\nprint(\"Ali\\t20\")\nprint(\"Sara\\t22\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "عنوانين الأعمدة بينهم مسافة كبيرة.",
+      "en": "The column titles with a big space between."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "صف Ali بنفس الطريقة.",
+      "en": "The Ali row the same way."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "صف Sara. النتيجة شكل جدول مرتب.",
+      "en": "The Sara row. The result looks like a tidy table."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "مسار ملف",
+    "en": "A file path"
+   },
+   "explanation": {
+    "ar": "raw string بتختصر.",
+    "en": "A raw string shortens."
+   },
+   "code": "print(r\"D:\\projects\\python\\app.py\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنكتب مسار ويندوز كامل بحرف r عشان ما نحتاجش نضاعف الشرطات. هيطبع: D:\\projects\\python\\app.py.",
+      "en": "We write a full Windows path with the letter r so we do not need to double the backslashes. It prints: D:\\projects\\python\\app.py."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "نسيان تضاعف \\ في مسار ويندوز بيعمل نتايج غريبة، لأن \\n و\\t بيتفسّروا.",
+   "en": "Forgetting to double \\ in a Windows path gives strange results because \\n and \\t get interpreted."
+  },
+  {
+   "ar": "الـ raw string ما ينفعش ينتهي بشرطة مايلة واحدة.",
+   "en": "A raw string cannot end with a single backslash."
+  },
+  {
+   "ar": "لو الكلام فيه ' و\" الاتنين، استخدم ثلاث تنصيصات أو الهروب.",
+   "en": "If the text has both ' and \" use triple quotes or escapes."
+  },
+  {
+   "ar": "\\n في الإدخال من المستخدم مش بيتفسّر لوحده.",
+   "en": "\\n in the user's input is not interpreted by itself."
+  }
+ ]
+}

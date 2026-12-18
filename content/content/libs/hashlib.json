@@ -1,0 +1,221 @@
+{
+ "id": "hashlib",
+ "name": "hashlib",
+ "category": {
+  "ar": "أمان",
+  "en": "Security"
+ },
+ "install": "# built-in, no installation needed\nimport hashlib",
+ "tagline": {
+  "ar": "بصمة فريدة للكلام والملفات (تأكد إنها ما اتغيّرتش)",
+  "en": "A unique fingerprint for text and files (check they did not change)"
+ },
+ "overview": {
+  "ar": "hashlib بتاخد أي كلام أو ملف وتطلّع له «بصمة» طويلة. نفس الكلام دايماً نفس البصمة، وأي تغيير صغير بيغيّر البصمة كلها، وما نقدرش نرجّع الكلام من البصمة.",
+  "en": "hashlib takes any text or file and makes a long “fingerprint”. The same text always gives the same fingerprint, any tiny change changes the whole fingerprint, and we cannot recover the text from it."
+ },
+ "useCases": [
+  {
+   "ar": "التأكد إن ملف محمّل سليم",
+   "en": "Checking a downloaded file is intact"
+  },
+  {
+   "ar": "مقارنة ملفين من غير فتحهم",
+   "en": "Comparing two files without opening them"
+  },
+  {
+   "ar": "بصمة للبيانات",
+   "en": "A fingerprint for data"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "بصمة كلمة",
+    "en": "A word's fingerprint"
+   },
+   "explanation": {
+    "ar": "sha256 بتعمل بصمة من 64 حرف.",
+    "en": "sha256 makes a fingerprint of 64 characters."
+   },
+   "code": "import hashlib\ntext = \"hello\"\nh = hashlib.sha256(text.encode(\"utf-8\")).hexdigest()\nprint(h)\nprint(len(h))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق hashlib.",
+      "en": "We open the hashlib box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "text كلمة hello.",
+      "en": "text is the word hello."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "encode بتحوّل الكلام لبايتات (الأرقام اللي الكمبيوتر بيفهمها) لأن hashlib مش بتاخد كلام مباشرة. sha256 بتعمل البصمة، و hexdigest بتكتبها بحروف وأرقام مفهومة.",
+      "en": "encode turns the words into bytes (numbers the computer understands) because hashlib does not take words directly. sha256 makes the fingerprint and hexdigest writes it in readable letters and digits."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع البصمة: 2cf24dba5fb0a30e... نفس الكلمة هتدّي نفس البصمة في أي جهاز.",
+      "en": "We print the fingerprint: 2cf24dba5fb0a30e... The same word gives the same fingerprint on any device."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "طول البصمة 64 حرف دايماً مهما كان الكلام كبير أو صغير.",
+      "en": "The fingerprint's length is always 64 characters, however big or small the words."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "البصمة بتتغيّر مع أي حرف",
+    "en": "The fingerprint changes with any letter"
+   },
+   "explanation": {
+    "ar": "b\"abc\" معناها بايتات جاهزة.",
+    "en": "b\"abc\" means ready bytes."
+   },
+   "code": "import hashlib\na = hashlib.sha256(b\"abc\").hexdigest()\nb = hashlib.sha256(b\"abc\").hexdigest()\nc = hashlib.sha256(b\"abd\").hexdigest()\nprint(a == b, a == c)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح hashlib.",
+      "en": "Open hashlib."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "حرف b قبل التنصيص معناه «بايتات» فمش محتاجين encode. بصمة abc.",
+      "en": "The letter b before the quote means “bytes”, so we do not need encode. The fingerprint of abc."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بصمة abc تاني.",
+      "en": "The fingerprint of abc again."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بصمة abd: غيّرنا حرف واحد بس (c بقت d).",
+      "en": "The fingerprint of abd: we changed only one letter (c became d)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "a == b هتدّي True لأنهم نفس الكلام، و a == c هتدّي False لأن البصمة اتغيّرت كلها.",
+      "en": "a == b gives True because they are the same words, and a == c gives False because the whole fingerprint changed."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "بصمة ملف",
+    "en": "A file's fingerprint"
+   },
+   "explanation": {
+    "ar": "نقرا الملف على أجزاء عشان الملفات الكبيرة.",
+    "en": "We read the file in parts for big files."
+   },
+   "code": "import hashlib\n\nwith open(\"sample.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hello\")\n\ndef file_hash(path):\n    h = hashlib.sha256()\n    with open(path, \"rb\") as f:\n        for chunk in iter(lambda: f.read(8192), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\nprint(file_hash(\"sample.txt\")[:16])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح hashlib.",
+      "en": "Open hashlib."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "بنعمل ملف sample.txt ونكتب فيه كلمة hello عشان نجرّب عليه.",
+      "en": "We make a file sample.txt and write the word hello in it to try on."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "حركة file_hash بتاخد عنوان ملف وترجّع بصمته.",
+      "en": "The move file_hash takes a file address and returns its fingerprint."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "h آلة البصمة، لسه فاضية. بنغذّيها بالأجزاء بعد كده.",
+      "en": "h is the fingerprint machine, still empty. We feed it parts afterwards."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نفتح الملف بـ \"rb\" يعني نقرا بايتات.",
+      "en": "Open the file with \"rb\" meaning read bytes."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "بنقرا الملف 8192 بايت في المرة (chunk). iter(...) بتكرر القراءة لحد ما الجزء يبقى فاضي b\"\" يعني خلص الملف. ده بيخلّي الملفات الكبيرة ما تملاش الذاكرة.",
+      "en": "We read the file 8192 bytes at a time (a chunk). iter(...) repeats reading until the part is empty b\"\" meaning the file ended. This keeps big files from filling memory."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "update بتغذّي الآلة بالجزء ده.",
+      "en": "update feeds the machine this part."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "hexdigest بتطلّع البصمة النهائية.",
+      "en": "hexdigest gives out the final fingerprint."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "نطبع أول 16 حرف من البصمة: [:16] معناها «أول 16». هتطلع 2cf24dba5fb0a30e.",
+      "en": "We print the first 16 characters of the fingerprint: [:16] means “the first 16”. It prints 2cf24dba5fb0a30e."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "البصمة مش تشفير: ما تقدرش ترجّع منها الكلام.",
+   "en": "A fingerprint is not encryption: you cannot get the text back."
+  },
+  {
+   "ar": "لكلمات السر استخدم أدوات متخصصة زي bcrypt مش sha256 لوحدها.",
+   "en": "For passwords use specialized tools like bcrypt, not sha256 alone."
+  },
+  {
+   "ar": "md5 و sha1 قديمين وضعيفين، استخدم sha256.",
+   "en": "md5 and sha1 are old and weak; use sha256."
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "id": "c007_variables1",
+ "number": 7,
+ "title": {
+  "ar": "المتغيرات (1)",
+  "en": "Variables (part 1)"
+ },
+ "name": "المتغيرات (1)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "علب بنخزّن فيها القيم",
+  "en": "Boxes where we store values"
+ },
+ "overview": {
+  "ar": "المتغير (Variable) اسم بنحطه على قيمة عشان نستخدمها بعد كده. بنعمله بعلامة = (إسناد). تقدر تغيّر القيمة في أي وقت، وبايثون بتفهم النوع من القيمة (ديناميكية). وفي قواعد لتسمية المتغيرات.",
+  "en": "A variable is a name we put on a value so we can use it later. We make it with the = sign (assignment). You can change the value any time, and Python understands the type from the value (dynamic). And there are rules to name variables."
+ },
+ "useCases": [
+  {
+   "ar": "حفظ نتيجة حساب",
+   "en": "Saving a result of a calculation"
+  },
+  {
+   "ar": "تخزين بيانات المستخدم",
+   "en": "Storing user data"
+  },
+  {
+   "ar": "تسمية القيم بأسماء واضحة",
+   "en": "Naming values clearly"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل متغيرات",
+    "en": "Make variables"
+   },
+   "explanation": {
+    "ar": "اسم = قيمة",
+    "en": "name = value"
+   },
+   "code": "name = \"Ali\"\nage = 20\nprint(name)\nprint(age)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "name علبة حطينا فيها الكلمة Ali. علامة = معناها «حطّ جوه».",
+      "en": "name is a box where we put the word Ali. The = sign means “put inside”."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "age علبة فيها الرقم 20.",
+      "en": "age is a box holding the number 20."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print(name) بتفتح العلبة وتعرض اللي جواها: Ali.",
+      "en": "print(name) opens the box and shows what is inside: Ali."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بتعرض 20.",
+      "en": "It shows 20."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نغيّر القيمة والنوع",
+    "en": "Change the value and the type"
+   },
+   "explanation": {
+    "ar": "نفس الاسم، قيمة جديدة.",
+    "en": "The same name, a new value."
+   },
+   "code": "x = 10\nprint(x)\nx = \"ten\"\nprint(x)\nprint(type(x))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "x فيها الرقم 10.",
+      "en": "x holds the number 10."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبع 10.",
+      "en": "We print 10."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نحط في x كلام \"ten\": القيمة القديمة اتمسحت، والنوع اتغيّر كمان. بايثون ما بتمنعش.",
+      "en": "We put the words \"ten\" in x: the old value is gone and the type changed too. Python does not stop it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع ten.",
+      "en": "We print ten."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "النوع بقى <class 'str'>.",
+      "en": "The type is now <class 'str'>."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "قواعد الأسماء",
+    "en": "Naming rules"
+   },
+   "explanation": {
+    "ar": "حروف وأرقام وشرطة سفلية.",
+    "en": "Letters, digits and underscore."
+   },
+   "code": "first_name = \"Ali\"\n_private = 1\nname2 = \"Sara\"\nprint(first_name, _private, name2)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "first_name اسم مكوّن من كلمتين بينهم _ (الأسلوب المعتاد في بايثون اسمه snake_case).",
+      "en": "first_name is a name of two words with _ between (the usual Python style called snake_case)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الاسم ممكن يبدأ بـ _ ، وبنستخدمه عادةً لحاجة داخلية.",
+      "en": "A name can start with _, usually used for something internal."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "name2 فيه رقم في الآخر وده مسموح، بس مينفعش يبدأ برقم.",
+      "en": "name2 has a digit at the end and that is allowed, but it cannot start with a digit."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع التلاتة: Ali 1 Sara.",
+      "en": "We print the three: Ali 1 Sara."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "حساب إجمالي",
+    "en": "Computing a total"
+   },
+   "explanation": {
+    "ar": "نستخدم المتغيرات في الحساب.",
+    "en": "Use variables in calculation."
+   },
+   "code": "price = 100\ntax = 14\ntotal = price + tax\nprint(total)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "السعر 100.",
+      "en": "The price is 100."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الضريبة 14.",
+      "en": "The tax is 14."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "total هو ناتج جمع العلبتين: 114.",
+      "en": "total is the sum of the two boxes: 114."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع 114.",
+      "en": "We print 114."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نزوّد على المتغير",
+    "en": "Add to the variable"
+   },
+   "explanation": {
+    "ar": "نفس العلبة بقيمة جديدة.",
+    "en": "The same box with a new value."
+   },
+   "code": "score = 0\nscore = score + 10\nscore = score + 5\nprint(score)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "النقاط تبدأ من صفر.",
+      "en": "The score starts at zero."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنحسب score + 10 الأول (0+10) وبعدين نحط الناتج في نفس العلبة: 10.",
+      "en": "We compute score + 10 first (0+10) then put the result in the same box: 10."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نزوّد 5: 15.",
+      "en": "Add 5: 15."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع 15.",
+      "en": "We print 15."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "بايثون بتفرّق بين الحروف الكبيرة والصغيرة: Name غير name.",
+   "en": "Python tells capital from small letters: Name is not name."
+  },
+  {
+   "ar": "الاسم مينفعش يبدأ برقم ولا يحتوي مسافات أو شرطة -.",
+   "en": "A name cannot start with a digit or contain spaces or a dash -."
+  },
+  {
+   "ar": "ما تسمّيش متغير بكلمة محجوزة زي if أو for أو class.",
+   "en": "Do not name a variable with a reserved word like if, for or class."
+  },
+  {
+   "ar": "لو استخدمت متغير قبل ما تعمله هيطلع NameError.",
+   "en": "If you use a variable before making it a NameError appears."
+  }
+ ]
+}

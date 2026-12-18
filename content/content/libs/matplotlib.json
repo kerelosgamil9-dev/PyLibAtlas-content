@@ -1,0 +1,232 @@
+{
+ "id": "matplotlib",
+ "name": "matplotlib",
+ "category": {
+  "ar": "علوم البيانات",
+  "en": "Data science"
+ },
+ "install": "pip install matplotlib",
+ "tagline": {
+  "ar": "ارسم خطوط وأعمدة ودوائر من بياناتك",
+  "en": "Draw lines, bars and pies from your data"
+ },
+ "overview": {
+  "ar": "matplotlib أشهر مكتبة رسم بياني في بايثون. بتحوّل الأرقام لرسومات: خطوط وأعمدة ودوائر، وتقدر تحفظها كصور.",
+  "en": "matplotlib is Python's best-known plotting library. It turns numbers into pictures: lines, bars and pies, and you can save them as images."
+ },
+ "useCases": [
+  {
+   "ar": "رسم نتائج وبيانات",
+   "en": "Plotting results and data"
+  },
+  {
+   "ar": "تقارير ببيانات مرئية",
+   "en": "Reports with visual data"
+  },
+  {
+   "ar": "فهم شكل البيانات بسرعة",
+   "en": "Understanding the shape of data fast"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "رسم خط",
+    "en": "A line chart"
+   },
+   "explanation": {
+    "ar": "matplotlib زي ورقة رسم: بنقولها النقط فين، وهي بتوصّلهم وترسم لك.",
+    "en": "matplotlib is like a drawing paper: we tell it where the dots are and it joins them and draws for you."
+   },
+   "code": "import matplotlib.pyplot as plt\nx = [1, 2, 3, 4]\ny = [10, 20, 15, 30]\nplt.plot(x, y)\nplt.title(\"Sales\")\nplt.show()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "plt بتحمّل أداة الرسم وبنسمّيها plt (اسم الكل). لازم pip install matplotlib.",
+      "en": "import matplotlib.pyplot as plt loads the drawing tool and names it plt (everyone's name). Needs pip install matplotlib."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "x أرقام الخط الأفقي: 1 و2 و3 و4.",
+      "en": "x are the numbers on the horizontal line: 1, 2, 3, 4."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "y أرقام الخط الرأسي، لازم نفس عددهم.",
+      "en": "y are the numbers on the vertical line, the same count."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "plot بتوصّل النقط (1,10) و(2,20) و(3,15) و(4,30) بخط. لسه ما ظهرش.",
+      "en": "plot joins the dots (1,10), (2,20), (3,15), (4,30) with a line. Not shown yet."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "title بتكتب اسم الرسمة فوقها.",
+      "en": "title writes the drawing's name on top."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "show بتفتح نافذة تعرض الرسمة، وبتوقف البرنامج لحد ما تقفلها.",
+      "en": "show opens a window showing the drawing, and pauses the program until you close it."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أعمدة وحفظ كصورة",
+    "en": "Bars and saving as an image"
+   },
+   "explanation": {
+    "ar": "أعمدة زي مبنى مختلف الطول لكل طالب، ونسمّي المحاور، ونحفظ الرسمة صورة.",
+    "en": "Bars like buildings of different height per student, we name the axes and save the drawing as a picture."
+   },
+   "code": "import matplotlib.pyplot as plt\nnames = [\"Ali\", \"Sara\", \"Omar\"]\nscores = [80, 95, 70]\nplt.bar(names, scores, color=\"steelblue\")\nplt.xlabel(\"Student\")\nplt.ylabel(\"Score\")\nplt.savefig(\"scores.png\")\nplt.show()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح plt.",
+      "en": "Open plt."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الأسماء اللي تحت كل عمود.",
+      "en": "The names under each bar."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الدرجات: ارتفاع كل عمود.",
+      "en": "The scores: each bar's height."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "bar بترسم الأعمدة، لونها steelblue (أزرق فولاذي من أسماء الألوان الجاهزة).",
+      "en": "bar draws the bars, colored steelblue (a ready color name)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "xlabel اسم الخط الأفقي.",
+      "en": "xlabel is the horizontal line's name."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "ylabel اسم الخط الرأسي.",
+      "en": "ylabel is the vertical line's name."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "savefig بتحفظ الرسمة صورة PNG. لازم قبل show لأن بعد قفل النافذة الرسمة بتتمسح فتطلع الصورة فاضية.",
+      "en": "savefig saves the drawing as a PNG picture. It must come before show because after the window closes the drawing is wiped and the picture comes out empty."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نعرض الرسمة.",
+      "en": "Show the drawing."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "رسم دائري",
+    "en": "A pie chart"
+   },
+   "explanation": {
+    "ar": "دايرة مقسّمة بنسب استخدام لغات برمجة، زي تورتة.",
+    "en": "A circle divided by programming language use, like a cake."
+   },
+   "code": "import matplotlib.pyplot as plt\n\nlabels = [\"Python\", \"Java\", \"C++\"]\nsizes = [50, 30, 20]\nplt.pie(sizes, labels=labels, autopct=\"%1.0f%%\")\nplt.title(\"Language use\")\nplt.show()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح plt.",
+      "en": "Open plt."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "أسماء الأجزاء.",
+      "en": "The slice names."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "حجم كل جزء: 50 و30 و20 (المجموع 100 فهي نسب).",
+      "en": "The size of each slice: 50, 30, 20 (total 100 so they are percentages)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "pie بترسم التورتة. labels بتكتب الاسم على كل جزء. autopct=\"%1.0f%%\" بتكتب النسبة جواه: %1.0f رقم من غير كسور و%% بتكتب علامة % نفسها.",
+      "en": "pie draws the cake. labels writes the name on each slice. autopct=\"%1.0f%%\" writes the percentage inside: %1.0f a number with no fractions and %% writes the % sign itself."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "اسم الرسمة.",
+      "en": "The drawing's name."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نعرض.",
+      "en": "Show."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "استدعِ savefig قبل show وإلا الصورة تطلع فاضية.",
+   "en": "Call savefig before show or the image comes out empty."
+  },
+  {
+   "ar": "show بيوقف البرنامج لحد ما تقفل النافذة.",
+   "en": "show pauses the program until you close the window."
+  },
+  {
+   "ar": "العربي يحتاج خط عربي وتشكيل الحروف.",
+   "en": "Arabic needs an Arabic font and letter shaping."
+  },
+  {
+   "ar": "لما ترسم كتير استخدم plt.close() عشان الذاكرة.",
+   "en": "When plotting many charts use plt.close() to save memory."
+  }
+ ]
+}

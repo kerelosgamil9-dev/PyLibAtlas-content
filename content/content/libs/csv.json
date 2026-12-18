@@ -1,0 +1,215 @@
+{
+ "id": "csv",
+ "name": "csv",
+ "category": {
+  "ar": "ملفات بيانات",
+  "en": "Data files"
+ },
+ "install": "# built-in, no installation needed\nimport csv",
+ "tagline": {
+  "ar": "قراءة وكتابة ملفات الجداول CSV",
+  "en": "Read and write CSV table files"
+ },
+ "overview": {
+  "ar": "CSV ملف نصي بسيط شكله جدول، كل سطر صف والقيم بينها فاصلة. وحدة csv بتقراه وتكتبه صح حتى لو القيم فيها فواصل.",
+  "en": "CSV is a simple text file shaped like a table: one row per line, values split by commas. The csv module reads and writes it correctly even when values contain commas."
+ },
+ "useCases": [
+  {
+   "ar": "استيراد وتصدير بيانات Excel",
+   "en": "Importing and exporting Excel data"
+  },
+  {
+   "ar": "حفظ نتائج برنامجك",
+   "en": "Saving your program's results"
+  },
+  {
+   "ar": "قراءة بيانات جاهزة من الإنترنت",
+   "en": "Reading ready-made data from the web"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "كتابة وقراءة الصفوف",
+    "en": "Writing and reading rows"
+   },
+   "explanation": {
+    "ar": "CSV زي جدول في كراسة: كل سطر صف والقيم بينها فاصلة. هنكتب جدول وبعدين نقراه.",
+    "en": "CSV is like a table in an exercise book: each line is a row and values are split by commas. We write a table and then read it."
+   },
+   "code": "import csv\nrows = [[\"name\", \"age\"], [\"Ali\", 25], [\"Sara\", 30]]\nwith open(\"people.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    csv.writer(f).writerows(rows)\nwith open(\"people.csv\", encoding=\"utf-8\") as f:\n    for row in csv.reader(f):\n        print(row)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح csv.",
+      "en": "We open csv."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "rows قايمة فيها قوايم: كل قايمة صف. أول صف هو العناوين (name وage) والباقي بيانات.",
+      "en": "rows is a list of lists: each list is a row. The first row is the headers (name and age) and the rest is data."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "with open بتفتح الكراسة وتقفلها لوحدها. \"w\" يعني اكتب. newline=\"\" عشان ما يطلعش سطر فاضي بين الصفوف في ويندوز، و utf-8 للعربي.",
+      "en": "with open opens the book and closes it by itself. \"w\" means write. newline=\"\" so no empty line appears between rows on Windows, and utf-8 is for Arabic."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "writer(f) بتجهّز كاتب، و writerows بتكتب كل الصفوف مرة واحدة. الملف هيبقى: name,age ثم Ali,25 ثم Sara,30.",
+      "en": "writer(f) prepares a writer, and writerows writes all rows at once. The file becomes: name,age then Ali,25 then Sara,30."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنفتح الملف للقراءة (من غير \"w\" بتبقى قراءة).",
+      "en": "We open the file for reading (without \"w\" it is reading)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "reader بتقرا سطر سطر، وfor بتدّينا كل صف.",
+      "en": "reader reads line by line, and for gives us each row."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع كل صف: ['name', 'age'] ثم ['Ali', '25']... لاحظ إن 25 بقت كلام '25' مش رقم.",
+      "en": "We print each row: ['name', 'age'] then ['Ali', '25']... Notice 25 became words '25', not a number."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "القواميس بدل القوائم",
+    "en": "Dictionaries instead of lists"
+   },
+   "explanation": {
+    "ar": "بدل ما نقرا الصف كقايمة بالرقم، هنقراه كدفتر فيه أسماء الأعمدة.",
+    "en": "Instead of reading a row as a list by number, we read it as a notebook with column names."
+   },
+   "code": "import csv\nwith open(\"people.csv\", encoding=\"utf-8\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"name\"], row[\"age\"])\ndata = [{\"name\": \"Omar\", \"age\": 22}]\nwith open(\"new.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    w = csv.DictWriter(f, fieldnames=[\"name\", \"age\"])\n    w.writeheader()\n    w.writerows(data)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح csv.",
+      "en": "We open csv."
+     }
+    },
+    {
+     "lines": "2-4",
+     "text": {
+      "ar": "DictReader بتقرا أول صف كأسماء أعمدة، وبعدين كل صف بقى دفتر: {'name': 'Ali', 'age': '25'}. فنكتب row[\"name\"] بدل ما نحفظ رقم العمود.",
+      "en": "DictReader reads the first row as column names, then each row becomes a notebook: {'name': 'Ali', 'age': '25'}. So we write row[\"name\"] instead of remembering the column number."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "data قايمة فيها دفتر واحد لشخص جديد.",
+      "en": "data is a list with one notebook for a new person."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنفتح ملف جديد new.csv للكتابة.",
+      "en": "We open a new file new.csv for writing."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "DictWriter بتكتب دفاتر، و fieldnames أسماء الأعمدة بالترتيب.",
+      "en": "DictWriter writes notebooks, and fieldnames are the column names in order."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "writeheader بتكتب صف العناوين name,age.",
+      "en": "writeheader writes the header row name,age."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "writerows بتكتب كل دفتر كصف: Omar,22.",
+      "en": "writerows writes each notebook as a row: Omar,22."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "متوسط الأعمار",
+    "en": "Average age"
+   },
+   "explanation": {
+    "ar": "هنقرا عمود الأعمار ونحسب المتوسط.",
+    "en": "We read the ages column and compute the average."
+   },
+   "code": "import csv\n\nwith open(\"people.csv\", encoding=\"utf-8\") as f:\n    ages = [int(r[\"age\"]) for r in csv.DictReader(f)]\nprint(sum(ages) / len(ages))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح csv.",
+      "en": "We open csv."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "بنفتح الملف ونقرا بـ DictReader. السطر 4 بياخد عمود age من كل صف ويحوّله رقم بـ int لأن كل حاجة بتتقري ككلام. فنطلع بـ [25, 30].",
+      "en": "We open the file and read with DictReader. Line 4 takes the age column from each row and turns it into a number with int because everything is read as words. So we get [25, 30]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "sum بتجمع، len بتعدّ، والقسمة بتدّي المتوسط: (25+30)/2 = 27.5.",
+      "en": "sum adds, len counts, and the division gives the average: (25+30)/2 = 27.5."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "كل القيم بتتقرا كنصوص؛ حوّلها بـ int أو float.",
+   "en": "Every value is read as text; convert with int or float."
+  },
+  {
+   "ar": "اكتب newline=\"\" عند الكتابة وإلا هتظهر سطور فاضية.",
+   "en": "Write newline=\"\" when writing or blank lines appear."
+  },
+  {
+   "ar": "عشان Excel يفهم العربي افتح بترميز utf-8-sig.",
+   "en": "For Excel to read Arabic use the utf-8-sig encoding."
+  },
+  {
+   "ar": "لو الفاصل ; مش , مرّر delimiter=\";\".",
+   "en": "If the separator is ; not , pass delimiter=\";\"."
+  },
+  {
+   "ar": "للتحليل الكبير استخدم pandas.",
+   "en": "For large analysis use pandas."
+  }
+ ]
+}

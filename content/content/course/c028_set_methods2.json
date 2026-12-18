@@ -1,0 +1,229 @@
+{
+ "id": "c028_set_methods2",
+ "number": 28,
+ "title": {
+  "ar": "دوال الـ Set (2): الجمع والفرق",
+  "en": "Set methods (2): union and difference"
+ },
+ "name": "دوال الـ Set (2): الجمع والفرق",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "المشترك، والاتحاد، والفرق بين مجموعتين",
+  "en": "The common, the union and the difference between two sets"
+ },
+ "overview": {
+  "ar": "الـ set معمولة للمقارنة بين مجموعتين: union (الاتحاد: كل العناصر)، intersection (التقاطع: المشترك)، difference (الفرق: الموجود في الأولى بس)، symmetric_difference (اللي في واحدة بس من الاتنين). وفي علامات مختصرة: | و& و- و^.",
+  "en": "The set is made for comparing two sets: union (all items), intersection (the common), difference (in the first only), symmetric_difference (in only one of the two). And there are short signs: |, &, - and ^."
+ },
+ "useCases": [
+  {
+   "ar": "طلاب في فصلين",
+   "en": "Students in two classes"
+  },
+  {
+   "ar": "إيه الموجود في واحدة وناقص في التانية",
+   "en": "What is in one and missing in the other"
+  },
+  {
+   "ar": "دمج قوايم من غير تكرار",
+   "en": "Merging lists without repeats"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الدوال",
+    "en": "The methods"
+   },
+   "explanation": {
+    "ar": "كل دالة بترجّع set جديدة.",
+    "en": "Each method returns a new set."
+   },
+   "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(sorted(a.union(b)))\nprint(sorted(a.intersection(b)))\nprint(sorted(a.difference(b)))\nprint(sorted(a.symmetric_difference(b)))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "مجموعة a.",
+      "en": "The set a."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "مجموعة b، وبينهم 3 و4 مشتركين.",
+      "en": "The set b, and they share 3 and 4."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "union (الاتحاد): كل العناصر من الاتنين من غير تكرار: [1, 2, 3, 4, 5, 6].",
+      "en": "union: all the items of both without repeats: [1, 2, 3, 4, 5, 6]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "intersection (التقاطع): المشترك بس: [3, 4].",
+      "en": "intersection: the common only: [3, 4]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "difference (الفرق): الموجود في a ومش في b: [1, 2].",
+      "en": "difference: what is in a and not in b: [1, 2]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "symmetric_difference: الموجود في واحدة بس من الاتنين: [1, 2, 5, 6].",
+      "en": "symmetric_difference: what is in only one of the two: [1, 2, 5, 6]."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "العلامات المختصرة",
+    "en": "The short signs"
+   },
+   "explanation": {
+    "ar": "| و& و- و^",
+    "en": "|, &, - and ^"
+   },
+   "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(sorted(a | b))\nprint(sorted(a & b))\nprint(sorted(a - b))\nprint(sorted(a ^ b))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفس المجموعتين.",
+      "en": "The same two sets."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "| هي union.",
+      "en": "| is union."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "& هي intersection.",
+      "en": "& is intersection."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "- هي difference.",
+      "en": "- is difference."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "^ هي symmetric_difference. الناتج نفسه في الأربعة.",
+      "en": "^ is symmetric_difference. The results are the same as the four above."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "طلاب فصلين",
+    "en": "Students of two classes"
+   },
+   "explanation": {
+    "ar": "& مشتركين و| الكل.",
+    "en": "& the common and | all."
+   },
+   "code": "python = {\"Ali\", \"Sara\", \"Omar\"}\njs = {\"Sara\", \"Mona\"}\nprint(sorted(python & js))\nprint(sorted(python | js))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "طلاب فصل بايثون.",
+      "en": "The Python class students."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "طلاب فصل جافاسكربت.",
+      "en": "The JavaScript class students."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "اللي في الفصلين: ['Sara'].",
+      "en": "Who is in both classes: ['Sara']."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "كل الطلاب من غير تكرار: ['Ali', 'Mona', 'Omar', 'Sara'].",
+      "en": "All the students without repeats: ['Ali', 'Mona', 'Omar', 'Sara']."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "بايثون بس",
+    "en": "Python only"
+   },
+   "explanation": {
+    "ar": "الفرق.",
+    "en": "The difference."
+   },
+   "code": "python = {\"Ali\", \"Sara\", \"Omar\"}\njs = {\"Sara\", \"Mona\"}\nprint(sorted(python - js))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفس الفصلين.",
+      "en": "The same two classes."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "اللي في فصل بايثون بس: ['Ali', 'Omar'].",
+      "en": "Who is in the Python class only: ['Ali', 'Omar']."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "a - b مش زي b - a: الترتيب بيفرق.",
+   "en": "a - b is not like b - a: order matters."
+  },
+  {
+   "ar": "الدوال بترجّع set جديدة ومش بتغيّر الأصل.",
+   "en": "The methods return a new set and do not change the original."
+  },
+  {
+   "ar": "ترتيب الطباعة مش مضمون فاستخدم sorted لو عايز تشوفها مرتبة.",
+   "en": "Print order is not guaranteed so use sorted to see it arranged."
+  },
+  {
+   "ar": "| على الـ set مش زي or على القيم.",
+   "en": "| on sets is not like or on values."
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "c002_roadmap",
+ "number": 2,
+ "title": {
+  "ar": "إيه اللي محتاج أتعلمه؟",
+  "en": "What do I need to learn?"
+ },
+ "name": "إيه اللي محتاج أتعلمه؟",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "خريطة الطريق: من الصفر للمشاريع",
+  "en": "The road map: from zero to projects"
+ },
+ "overview": {
+  "ar": "",
+  "en": ""
+ },
+ "useCases": [],
+ "basics": [],
+ "examples": [],
+ "pitfalls": [],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "الصورة الكبيرة",
+    "en": "The big picture"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "بايثون كبيرة، بس مش لازم تتعلم كل حاجة مرة واحدة. الطريق المضمون: تبدأ بالأساسيات، وتبني فوقها طبقة طبقة، وتطبّق كل طبقة في مشاريع صغيرة. دي خريطة الكورس ده:",
+    "en": "Python is big, but you do not have to learn everything at once. The sure path: start with the basics, build on them layer by layer and apply each layer in small projects. This is the map of this course:"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "ar": "الأساسيات: الصيغة، التعليقات، المتغيرات، النصوص، الأرقام.",
+     "en": "The basics: syntax, comments, variables, strings, numbers."
+    },
+    {
+     "ar": "هياكل البيانات: القوائم، والـ tuple، والـ set، والقواميس.",
+     "en": "Data structures: lists, tuples, sets and dictionaries."
+    },
+    {
+     "ar": "التحكم في البرنامج: القيم المنطقية، والمقارنات، وجمل الشرط، والحلقات.",
+     "en": "Controlling the program: booleans, comparisons, conditions and loops."
+    },
+    {
+     "ar": "الدوال والأدوات الجاهزة: الدوال، والـ lambda، والدوال المدمجة، والوحدات، والتاريخ والوقت.",
+     "en": "Functions and ready tools: functions, lambda, built-in functions, modules, date and time."
+    },
+    {
+     "ar": "مفاهيم متقدمة: المكررات والمولّدات والـ decorators، والأخطاء، والـ regex، وتلميحات الأنواع.",
+     "en": "Advanced ideas: iterators, generators, decorators, errors, regex and type hints."
+    },
+    {
+     "ar": "البرمجة الكائنية OOP بكل تفاصيلها.",
+     "en": "Object-oriented programming (OOP) in all its details."
+    },
+    {
+     "ar": "قواعد البيانات باستخدام SQLite.",
+     "en": "Databases with SQLite."
+    },
+    {
+     "ar": "تطبيقات عملية: مواقع بـ Flask، وتحكم في المتصفح (Selenium)، وحسابات بـ NumPy.",
+     "en": "Practical apps: sites with Flask, browser control (Selenium) and calculations with NumPy."
+    },
+    {
+     "ar": "البيئات الافتراضية لتنظيم مشاريعك.",
+     "en": "Virtual environments to organize your projects."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "إزاي تذاكر صح؟",
+    "en": "How to study right?"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "اكتب الكود بإيدك ومتنسخش، وشغّله وغيّر فيه وشوف إيه اللي يحصل.",
+     "en": "Type the code by hand and do not copy; run it, change it and see what happens."
+    },
+    {
+     "ar": "20-30 دقيقة كل يوم أحسن من يوم واحد طويل في الأسبوع.",
+     "en": "20-30 minutes every day beats one long day a week."
+    },
+    {
+     "ar": "بعد كل درس حاول تحل مثال بنفسك من غير ما تبص على الحل.",
+     "en": "After each lesson try to solve an example yourself without looking at the solution."
+    },
+    {
+     "ar": "لما تتعلق: اقرا رسالة الخطأ، دوّر عليها، اسأل. ده جزء من الشغل.",
+     "en": "When stuck: read the error message, search it, ask. This is part of the job."
+    },
+    {
+     "ar": "ابنِ مشروع صغير كل ما تخلص مجموعة دروس.",
+     "en": "Build a small project after each group of lessons."
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "نصيحة",
+    "en": "Tip"
+   },
+   "text": {
+    "ar": "مفيش درس «صعب»، فيه درس لسه ما اتكرّرش كفاية. لو درس مش واضح اقراه تاني بعد يوم.",
+    "en": "No lesson is “hard”; there are lessons not repeated enough yet. If a lesson is unclear read it again after a day."
+   }
+  }
+ ]
+}

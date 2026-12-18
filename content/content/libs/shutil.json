@@ -1,0 +1,200 @@
+{
+ "id": "shutil",
+ "name": "shutil",
+ "category": {
+  "ar": "نظام الملفات",
+  "en": "Files & system"
+ },
+ "install": "# built-in, no installation needed\nimport shutil",
+ "tagline": {
+  "ar": "نسخ ونقل وحذف الملفات والمجلدات كلها",
+  "en": "Copy, move and delete whole files and folders"
+ },
+ "overview": {
+  "ar": "shutil زي عامل نقل أثاث: بينسخ الملفات، وينقلها، وياخد مجلد بحاله ويعمله نسخة، ويعمل ملف مضغوط.",
+  "en": "shutil is like a furniture mover: he copies files, moves them, takes a whole folder and makes a copy, and makes a compressed file."
+ },
+ "useCases": [
+  {
+   "ar": "عمل نسخة احتياطية",
+   "en": "Making a backup copy"
+  },
+  {
+   "ar": "تنظيف مجلدات مؤقتة",
+   "en": "Cleaning temporary folders"
+  },
+  {
+   "ar": "معرفة المساحة الفاضية",
+   "en": "Knowing the free space"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نسخ ونقل ملف",
+    "en": "Copy and move a file"
+   },
+   "explanation": {
+    "ar": "copy بتعمل نسخة، و move بتنقل الأصل.",
+    "en": "copy makes a copy, and move carries the original."
+   },
+   "code": "import shutil\nfrom pathlib import Path\n\nPath(\"a.txt\").write_text(\"hello\", encoding=\"utf-8\")\nshutil.copy(\"a.txt\", \"b.txt\")\nshutil.move(\"b.txt\", \"c.txt\")\nprint(Path(\"c.txt\").exists())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق shutil، العامل بتاع النقل.",
+      "en": "We open the shutil box, the mover."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب Path، أداة للتعامل مع عناوين الملفات.",
+      "en": "And bring Path, a tool for handling file addresses."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنعمل ملف a.txt ونكتب فيه كلمة hello، عشان يكون عندنا ملف نجرّب عليه.",
+      "en": "We make a file a.txt and write the word hello in it, so we have a file to try on."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "copy بتعمل نسخة من a.txt اسمها b.txt. دلوقتي عندنا ملفين.",
+      "en": "copy makes a copy of a.txt named b.txt. Now we have two files."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "move بتنقل b.txt وتغيّر اسمه c.txt. b.txt ما بقاش موجود.",
+      "en": "move carries b.txt and renames it c.txt. b.txt does not exist anymore."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "exists بتسأل: c.txt موجود؟ الجواب True.",
+      "en": "exists asks: is c.txt there? The answer is True."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "مجلدات كاملة والمساحة",
+    "en": "Whole folders and the space"
+   },
+   "explanation": {
+    "ar": "copytree و rmtree بيتعاملوا مع المجلد بكل اللي جواه.",
+    "en": "copytree and rmtree handle the folder with everything inside."
+   },
+   "code": "import shutil\nfrom pathlib import Path\n\nPath(\"box\").mkdir(exist_ok=True)\nPath(\"box/x.txt\").write_text(\"x\", encoding=\"utf-8\")\nshutil.copytree(\"box\", \"box_copy\", dirs_exist_ok=True)\nshutil.rmtree(\"box_copy\")\nprint(shutil.disk_usage(\".\").total > 0)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح shutil.",
+      "en": "Open shutil."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب Path.",
+      "en": "And bring Path."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نعمل مجلد اسمه box (لو موجود مفيش مشكلة).",
+      "en": "Make a folder named box (no problem if it exists)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نعمل جواه ملف x.txt.",
+      "en": "Make a file x.txt inside it."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "copytree بتنسخ المجلد box كله بما فيه لمجلد جديد box_copy. dirs_exist_ok=True معناها «لو المجلد الجديد موجود ما تزعلش».",
+      "en": "copytree copies the whole box folder with its contents to a new folder box_copy. dirs_exist_ok=True means “if the new folder exists do not get upset”."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "rmtree بتمسح box_copy بكل اللي جواه. انتبه: بتمسح نهائي من غير سلة محذوفات!",
+      "en": "rmtree deletes box_copy with everything inside. Careful: it deletes for good, with no recycle bin!"
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "disk_usage(\".\") بتقولك مساحة القرص (الكلية والمستخدمة والفاضية). .total أول رقم، وبنسأل هل أكبر من صفر؟ True.",
+      "en": "disk_usage(\".\") tells the disk's space (total, used and free). .total is the first number, and we ask whether it is greater than zero? True."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نسخة احتياطية مضغوطة",
+    "en": "A compressed backup"
+   },
+   "explanation": {
+    "ar": "make_archive بتعمل ملف zip من مجلد.",
+    "en": "make_archive makes a zip file from a folder."
+   },
+   "code": "import shutil\n\nshutil.make_archive(\"backup\", \"zip\", \"box\")\nprint(\"Backup ready: backup.zip\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح shutil.",
+      "en": "Open shutil."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "make_archive بتاخد 3 حاجات: اسم الملف الجديد backup، ونوعه \"zip\"، والمجلد اللي هنضغطه \"box\". بتعمل backup.zip فيه كل اللي جوه box.",
+      "en": "make_archive takes 3 things: the new file's name backup, its kind \"zip\", and the folder to compress \"box\". It makes backup.zip holding everything inside box."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع رسالة إن النسخة جاهزة.",
+      "en": "We print a message that the backup is ready."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "rmtree بتمسح من غير رجوع، اتأكد من المسار قبل ما تشغّلها.",
+   "en": "rmtree deletes with no return; check the path before running it."
+  },
+  {
+   "ar": "copy لو الملف الهدف موجود بتكتب فوقه من غير سؤال.",
+   "en": "copy writes over the target file if it exists, without asking."
+  },
+  {
+   "ar": "copytree من غير dirs_exist_ok بتزعل لو المجلد الجديد موجود.",
+   "en": "copytree without dirs_exist_ok gets upset if the new folder exists."
+  }
+ ]
+}

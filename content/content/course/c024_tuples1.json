@@ -1,0 +1,257 @@
+{
+ "id": "c024_tuples1",
+ "number": 24,
+ "title": {
+  "ar": "الـ Tuple (1)",
+  "en": "Tuples (1)"
+ },
+ "name": "الـ Tuple (1)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "قايمة مقفولة ما بتتغيّرش",
+  "en": "A locked list that does not change"
+ },
+ "overview": {
+  "ar": "الـ tuple زي القايمة بس بأقواس عادية ( ) وما بتتغيّرش بعد ما تتعمل (immutable). بنستخدمها للبيانات الثابتة زي إحداثيات أو تاريخ. وبنقدر نوصل لعناصرها بالفهرس ونقصها زي القايمة.",
+  "en": "A tuple is like a list but with normal brackets ( ) and it cannot change once made (immutable). We use it for fixed data like coordinates or a date. We can reach its items by index and slice it like a list."
+ },
+ "useCases": [
+  {
+   "ar": "إحداثيات",
+   "en": "Coordinates"
+  },
+  {
+   "ar": "بيانات ثابتة",
+   "en": "Fixed data"
+  },
+  {
+   "ar": "إرجاع أكتر من قيمة من دالة",
+   "en": "Returning more than one value from a function"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل tuple ونوصل لعناصره",
+    "en": "Make a tuple and reach its items"
+   },
+   "explanation": {
+    "ar": "زي القايمة بالظبط في القراءة.",
+    "en": "Just like a list for reading."
+   },
+   "code": "point = (3, 4)\nprint(point[0])\nprint(point[-1])\nprint(len(point))\nprint((1, 2) + (3,))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "point فيها قيمتين بين ( ).",
+      "en": "point holds two values between ( )."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[0] أول عنصر: 3.",
+      "en": "[0] the first item: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[-1] آخر عنصر: 4.",
+      "en": "[-1] the last item: 4."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "len بتعدّ: 2.",
+      "en": "len counts: 2."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "+ بتلزق tuple مع tuple وتعمل واحد جديد: (1, 2, 3). لاحظ (3,) بفاصلة.",
+      "en": "+ glues a tuple to a tuple making a new one: (1, 2, 3). Notice (3,) with a comma."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الفاصلة هي السر",
+    "en": "The comma is the secret"
+   },
+   "explanation": {
+    "ar": "(5) مش tuple.",
+    "en": "(5) is not a tuple."
+   },
+   "code": "single = (5,)\nprint(type(single))\nnot_tuple = (5)\nprint(type(not_tuple))\npacked = 1, 2, 3\nprint(packed)\nx, y, z = packed\nprint(x + y + z)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "(5,) فيها فاصلة بعد 5 فهي tuple بعنصر واحد.",
+      "en": "(5,) has a comma after 5 so it is a tuple with one item."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "<class 'tuple'>.",
+      "en": "<class 'tuple'>."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "(5) من غير فاصلة مجرد أقواس حوالين رقم.",
+      "en": "(5) without a comma is just brackets around a number."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "<class 'int'>.",
+      "en": "<class 'int'>."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الفاصلة لوحدها بتعمل tuple حتى من غير أقواس: 1, 2, 3.",
+      "en": "The comma alone makes a tuple even without brackets: 1, 2, 3."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "(1, 2, 3).",
+      "en": "(1, 2, 3)."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "فك الـ tuple في 3 متغيرات.",
+      "en": "Unpack the tuple into 3 variables."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "1 + 2 + 3 = 6.",
+      "en": "1 + 2 + 3 = 6."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "موقع البيت",
+    "en": "The home's location"
+   },
+   "explanation": {
+    "ar": "فك إحداثيات.",
+    "en": "Unpack coordinates."
+   },
+   "code": "home = (30.04, 31.23)\nlat, lon = home\nprint(lat)\nprint(lon)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "tuple فيها خط العرض وخط الطول.",
+      "en": "A tuple holding the latitude and longitude."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنفكها في متغيرين.",
+      "en": "We unpack it into two variables."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بيطبع 30.04.",
+      "en": "It prints 30.04."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع 31.23.",
+      "en": "It prints 31.23."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نغيّر بالحيلة",
+    "en": "Change by a trick"
+   },
+   "explanation": {
+    "ar": "نحوّل لقايمة ونرجع.",
+    "en": "Turn it into a list and back."
+   },
+   "code": "t = (1, 2, 3)\nl = list(t)\nl.append(4)\nprint(tuple(l))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "tuple مش بتتغيّر.",
+      "en": "A tuple does not change."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "list بتحوّلها لقايمة (بتتغيّر).",
+      "en": "list turns it into a list (which can change)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نضيف 4 للقايمة.",
+      "en": "We add 4 to the list."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "tuple بتحوّلها tuple تاني: (1, 2, 3, 4).",
+      "en": "tuple turns it back into a tuple: (1, 2, 3, 4)."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "(5) مش tuple، لازم (5,).",
+   "en": "(5) is not a tuple, it must be (5,)."
+  },
+  {
+   "ar": "مينفعش تغيّر عنصر: t[0] = 1 بتعمل TypeError.",
+   "en": "You cannot change an item: t[0] = 1 raises TypeError."
+  },
+  {
+   "ar": "الـ tuple أسرع وأخف من القايمة.",
+   "en": "A tuple is faster and lighter than a list."
+  },
+  {
+   "ar": "tuple فيها قايمة: القايمة اللي جواها لسه تقدر تتغيّر.",
+   "en": "A tuple holding a list: the list inside can still change."
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "c011_strings",
+ "number": 11,
+ "title": {
+  "ar": "النصوص (Strings)",
+  "en": "Strings"
+ },
+ "name": "النصوص (Strings)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "أنواع التنصيص، النص على أكتر من سطر، والبحث جواه",
+  "en": "Quote kinds, multi-line text and searching inside it"
+ },
+ "overview": {
+  "ar": "النص (String) هو أي كلام بين تنصيص مفرد أو مزدوج أو ثلاثي. النص في بايثون سلسلة من الحروف، وما بيتغيّرش من جوه (immutable). نقدر نعدّ حروفه ونسأل هل جواه كلمة ونقارنه بغيره.",
+  "en": "A string is any text between single, double or triple quotes. A string in Python is a sequence of characters and cannot change from inside (immutable). We can count its letters, ask if a word is inside and compare it with others."
+ },
+ "useCases": [
+  {
+   "ar": "أسماء ورسايل",
+   "en": "Names and messages"
+  },
+  {
+   "ar": "البحث في الكلام",
+   "en": "Searching in text"
+  },
+  {
+   "ar": "مقارنة نصوص",
+   "en": "Comparing texts"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أنواع التنصيص",
+    "en": "Kinds of quotes"
+   },
+   "explanation": {
+    "ar": "مفرد ومزدوج.",
+    "en": "Single and double."
+   },
+   "code": "print('single quotes')\nprint(\"double quotes\")\nprint(\"It's easy\")\nprint('She said \"ok\"')",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "تنصيص مفرد.",
+      "en": "Single quotes."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "تنصيص مزدوج. الاتنين نفس الشيء.",
+      "en": "Double quotes. Both are the same."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "لو الكلام فيه ' استخدم تنصيص مزدوج برة عشان ما نحتاجش هروب: It's easy.",
+      "en": "If the text has ' use double quotes outside so we need no escape: It's easy."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ولو الكلام فيه \" استخدم تنصيص مفرد برة: She said \"ok\".",
+      "en": "And if the text has \" use single quotes outside: She said \"ok\"."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نص على أكتر من سطر",
+    "en": "Text over more than one line"
+   },
+   "explanation": {
+    "ar": "ثلاث علامات تنصيص.",
+    "en": "Three quotes."
+   },
+   "code": "print(\"\"\"Line 1\nLine 2\nLine 3\"\"\")\nprint('''Another\nblock''')",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "ثلاث تنصيصات مزدوجة \"\"\" بتسمح بنص على أسطر كتير، وبيتطبع بنفس شكل الكتابة: Line 1 ثم Line 2 ثم Line 3.",
+      "en": "Three double quotes \"\"\" allow text over many lines, printed in the same shape as written: Line 1 then Line 2 then Line 3."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "نفس الفكرة بثلاث تنصيصات مفردة: Another ثم block.",
+      "en": "The same idea with three single quotes: Another then block."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "عدّ وبحث ومقارنة",
+    "en": "Count, search and compare"
+   },
+   "explanation": {
+    "ar": "len وin والمقارنة.",
+    "en": "len, in and comparison."
+   },
+   "code": "print(len(\"Python\"))\nprint(\"Py\" in \"Python\")\nprint(\"py\" in \"Python\")\nprint(\"a\" < \"b\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "len بتعدّ الحروف: 6.",
+      "en": "len counts the letters: 6."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "in بتسأل هل Py موجودة جوه Python؟ True.",
+      "en": "in asks is Py inside Python? True."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "py بحروف صغيرة مش موجودة (الحروف الكبيرة غير الصغيرة): False.",
+      "en": "py in small letters is not there (capital differs from small): False."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "المقارنة بتتم بترتيب الحروف في الأبجدية: a قبل b فالنتيجة True.",
+      "en": "Comparison goes by the alphabet order: a is before b so the result is True."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "عدد حروف جملة",
+    "en": "Letters in a sentence"
+   },
+   "explanation": {
+    "ar": "المسافات بتتحسب.",
+    "en": "Spaces count."
+   },
+   "code": "print(len(\"I love Python\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الجملة فيها 13 حرف بالمسافتين: I (1) + مسافة (1) + love (4) + مسافة (1) + Python (6) = 13.",
+      "en": "The sentence has 13 characters including the two spaces: I (1) + space (1) + love (4) + space (1) + Python (6) = 13."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "هل النصين زي بعض؟",
+    "en": "Are the two texts the same?"
+   },
+   "explanation": {
+    "ar": "== بتقارن الحروف بالظبط.",
+    "en": "== compares exactly."
+   },
+   "code": "print(\"apple\" == \"apple\")\nprint(\"Apple\" == \"apple\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفس الكلام بالظبط: True.",
+      "en": "Exactly the same text: True."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "A كبيرة غير a صغيرة: False.",
+      "en": "Capital A differs from small a: False."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "النص ما بيتغيّرش من جوه: \"abc\"[0] = \"z\" بتعمل خطأ.",
+   "en": "Text does not change from inside: \"abc\"[0] = \"z\" raises an error."
+  },
+  {
+   "ar": "التنصيص لازم يتقفل بنفس النوع اللي اتفتح بيه.",
+   "en": "A quote must close with the same kind it opened with."
+  },
+  {
+   "ar": "بايثون بتعدّ الحروف العربي زي الإنجليزي: len(\"سلام\") = 4.",
+   "en": "Python counts Arabic letters like English: len(\"سلام\") = 4."
+  },
+  {
+   "ar": "المقارنة حساسة للحروف الكبيرة والصغيرة.",
+   "en": "Comparison is case-sensitive."
+  }
+ ]
+}

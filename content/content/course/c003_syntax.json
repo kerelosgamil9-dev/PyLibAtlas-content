@@ -1,0 +1,227 @@
+{
+ "id": "c003_syntax",
+ "number": 3,
+ "title": {
+  "ar": "الصيغة وأول تطبيق",
+  "en": "Syntax and your first app"
+ },
+ "name": "الصيغة وأول تطبيق",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "قواعد كتابة بايثون، وأول سطر نشغّله",
+  "en": "Python's writing rules and the first line we run"
+ },
+ "overview": {
+  "ar": "الصيغة (Syntax) هي قواعد كتابة بايثون، زي قواعد الإملاء في أي لغة. أهم 3 قواعد: كل أمر في سطر، والمسافات في أول السطر ليها معنى، والحروف الكبيرة غير الصغيرة. لو كسرت قاعدة بايثون هتزعل وتقولك SyntaxError.",
+  "en": "Syntax is Python's writing rules, like spelling rules in any language. The 3 most important rules: each command on a line, spaces at the start of a line have meaning, and capital letters differ from small ones. If you break a rule Python gets upset and says SyntaxError."
+ },
+ "useCases": [
+  {
+   "ar": "أي برنامج بتكتبه",
+   "en": "Any program you write"
+  },
+  {
+   "ar": "فهم رسايل الأخطاء",
+   "en": "Understanding error messages"
+  },
+  {
+   "ar": "كتابة كود نضيف ومنظم",
+   "en": "Writing clean organized code"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول تطبيق",
+    "en": "The first app"
+   },
+   "explanation": {
+    "ar": "أبسط برنامج في الدنيا.",
+    "en": "The simplest program in the world."
+   },
+   "code": "print(\"Hello, Python!\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "print معناها «اعرض على الشاشة». الأقواس ( ) جواها اللي هيتعرض، والكلام بين تنصيص \" \". احفظ السطر ده في ملف اسمه app.py وشغّله بالأمر python app.py، هيطبع: Hello, Python!",
+      "en": "print means “show on the screen”. The brackets ( ) hold what will be shown, and the words are between quotes \" \". Save this line in a file named app.py and run it with the command python app.py; it prints: Hello, Python!"
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "من فوق لتحت",
+    "en": "From top to bottom"
+   },
+   "explanation": {
+    "ar": "بايثون بتقرا السطور بالترتيب.",
+    "en": "Python reads the lines in order."
+   },
+   "code": "print(\"Step 1\")\nprint(\"Step 2\")\nprint(\"Step 3\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "أول سطر بيتنفذ: Step 1.",
+      "en": "The first line runs: Step 1."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "وبعده التاني: Step 2.",
+      "en": "Then the second: Step 2."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "وآخر واحد: Step 3. الترتيب هو ترتيب الكتابة بالظبط.",
+      "en": "And the last: Step 3. The order is exactly the writing order."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "المسافات في أول السطر",
+    "en": "Spaces at the start of a line"
+   },
+   "explanation": {
+    "ar": "indentation معناها «المسافة البادئة».",
+    "en": "indentation means the “starting space”."
+   },
+   "code": "if True:\n    print(\"Inside the if\")\nprint(\"Outside the if\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "if معناها «لو»، و True معناها «صح»، فالشرط صح دايماً. والنقطتين : معناها «اللي تحت تابع لي». هنتعلم الشرط بالتفصيل بعدين.",
+      "en": "if means “if” and True means “true”, so the condition is always true. The colon : means “what is below belongs to me”. We learn conditions in detail later."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "السطر ده فيه 4 مسافات في أوله، يعني هو تابع للـ if، وبيتنفذ لأن الشرط صح. المسافات دي هي اللي بتحدد الكتلة في بايثون.",
+      "en": "This line has 4 spaces at its start, meaning it belongs to the if and runs because the condition is true. These spaces are what define the block in Python."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "من غير مسافات: ده برة الـ if، فبيتنفذ دايماً.",
+      "en": "With no spaces: this is outside the if, so it always runs."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الحروف الكبيرة والصغيرة",
+    "en": "Capital and small letters"
+   },
+   "explanation": {
+    "ar": "print مش Print.",
+    "en": "print is not Print."
+   },
+   "code": "print(\"Case matters\")\n# Print(\"Case matters\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "print بحروف صغيرة هي اللي بتشتغل.",
+      "en": "print in small letters is the one that works."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "السطر ده معمول تعليق (#) فمش بيتنفذ. لو شلنا # هيطلع خطأ NameError لأن بايثون ما تعرفش كلمة Print بحرف كبير.",
+      "en": "This line is a comment (#) so it does not run. If we remove # a NameError appears because Python does not know the word Print with a capital letter."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "ثلاث رسايل",
+    "en": "Three messages"
+   },
+   "explanation": {
+    "ar": "ثلاث أوامر ورا بعض.",
+    "en": "Three commands one after another."
+   },
+   "code": "print(\"Start\")\nprint(\"Middle\")\nprint(\"End\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نبدأ.",
+      "en": "We start."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نكمّل.",
+      "en": "We continue."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "وننهي. النتيجة 3 سطور بنفس الترتيب.",
+      "en": "And we end. The result is 3 lines in the same order."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أمرين في سطر واحد",
+    "en": "Two commands in one line"
+   },
+   "explanation": {
+    "ar": "الفاصلة المنقوطة ;",
+    "en": "The semicolon ;"
+   },
+   "code": "print(\"One\"); print(\"Two\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الفاصلة المنقوطة ; بتسمح بأكتر من أمر في سطر: بيطبع One ثم Two. شغّالة بس مش مستحسنة لأنها بتقلل الوضوح، فخلي كل أمر في سطر.",
+      "en": "The semicolon ; allows more than one command in a line: it prints One then Two. It works but is not recommended because it lowers clarity, so keep each command on its own line."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "Print أو PRINT مش بتشتغل: لازم print بحروف صغيرة.",
+   "en": "Print or PRINT do not work: it must be print in small letters."
+  },
+  {
+   "ar": "IndentationError لو حطيت مسافات في أول سطر من غير داعي.",
+   "en": "IndentationError if you put spaces at the start of a line for no reason."
+  },
+  {
+   "ar": "ما تخلطش Tab ومسافات في نفس الملف، استخدم 4 مسافات دايماً.",
+   "en": "Do not mix Tab and spaces in the same file; always use 4 spaces."
+  },
+  {
+   "ar": "لازم تقفل علامات التنصيص والأقواس.",
+   "en": "You must close quotes and brackets."
+  }
+ ]
+}

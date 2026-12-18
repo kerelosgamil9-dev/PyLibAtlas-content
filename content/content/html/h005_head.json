@@ -1,0 +1,420 @@
+{
+ "id": "h005_head",
+ "number": 5,
+ "title": {
+  "ar": "عناصر head والبيانات الوصفية (Metadata)",
+  "en": "Head elements and metadata"
+ },
+ "name": "عناصر head والبيانات الوصفية (Metadata)",
+ "category": {
+  "ar": "كورس HTML | 1. الانطلاقة",
+  "en": "HTML Course | 1. Getting started"
+ },
+ "install": "",
+ "lang": "html",
+ "tagline": {
+  "ar": "إزاي تضبط إعدادات الصفحة ونتائج البحث والموبايل من جوه head",
+  "en": "Configure encoding, mobile viewport, SEO tags, and assets inside head"
+ },
+ "overview": {
+  "ar": "قسم <head> هو غرفة التحكم الخلفية للصفحة: لا يُعرض كفقرات داخل <body>، لكنه يحدد ترميز الحروف (UTF-8)، وطريقة عرض الصفحة على الموبايل (viewport)، وعنوان التبويب، ووصف محركات البحث، والرابط الأساسي (canonical)، والأيقونة، وملفات التنسيق والسكربتات.",
+  "en": "<head> is the page's control room: not rendered as body text, yet it governs UTF-8 encoding, mobile viewport scaling, tab title, SEO descriptions, canonical URLs, icons, stylesheets, and scripts."
+ },
+ "useCases": [
+  {
+   "ar": "ضبط العرض المتجاوب على الموبايل ومنع مشاكل الحروف العربية",
+   "en": "Enable responsive mobile rendering and prevent Arabic encoding glitches"
+  },
+  {
+   "ar": "تحسين ظهور الصفحة في نتائج البحث والمشاركة الاجتماعية",
+   "en": "Improve search snippets and social link previews"
+  },
+  {
+   "ar": "ربط ملفات CSS والأيقونات والخطوط وتأجيل السكربتات بأمان",
+   "en": "Link CSS, icons, and fonts, and defer scripts safely"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأساسيات الثلاثة التي لا تُهمل",
+    "en": "The three essential head tags"
+   },
+   "explanation": {
+    "ar": "أي صفحة حديثة تحتاج أولًا: ترميز UTF-8، وضبط viewport للموبايل، وعنوان واضح في <title>.",
+    "en": "Every modern page needs UTF-8 charset, a mobile viewport meta tag, and a clear <title>."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>دليل HTML — الدرس الخامس</title>\n</head>",
+   "notes": [
+    {
+     "lines": "2",
+     "text": {
+      "ar": "يُفضّل وضعه مبكرًا في <head> لكي يفهم المتصفح ترميز النص فورًا.",
+      "en": "Place early in <head> so text decoding starts immediately."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "يربط عرض الصفحة بعرض الجهاز ويمنع التصغير الوهمي على الهواتف.",
+      "en": "Matches layout width to device width and avoids mobile zoom-out."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "يظهر في تبويب المتصفح ونتائج البحث وسجل الزيارات.",
+      "en": "Shown in browser tabs, search results, and history."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "الوصف والرابط الأساسي والأيقونة",
+    "en": "Description, canonical URL, and icon"
+   },
+   "explanation": {
+    "ar": "هذه العناصر تساعد محركات البحث على اختيار الرابط المرجعي وفهم ملخص الصفحة وعرض أيقونة الموقع.",
+    "en": "These tags help search engines pick the preferred URL, summarize the page, and show the site icon."
+   },
+   "code": "<head>\n  <meta name=\"description\" content=\"شرح عملي ومفصل لعناصر head والبيانات الوصفية في HTML.\">\n  <link rel=\"canonical\" href=\"https://example.com/html/head\">\n  <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">\n</head>",
+   "notes": [
+    {
+     "lines": "2",
+     "text": {
+      "ar": "وصف مختصر للصفحة؛ قد تستخدمه محركات البحث أو تستبدله حسب الاستعلام.",
+      "en": "Concise summary; search engines may use or adapt it per query."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "يحدّد النسخة المرجعية لتجنب تشتت الروابط المكررة.",
+      "en": "Declares the preferred URL to consolidate duplicate variants."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "أيقونة الموقع في التبويب والقوائم.",
+      "en": "Site icon for tabs and bookmarks."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "ربط CSS وJavaScript بدون تعطيل الرسم",
+    "en": "Linking CSS and JS without blocking render"
+   },
+   "explanation": {
+    "ar": "اربط ملفات CSS في <head>، واستخدم defer مع سكربتات JS الخارجية حتى لا يتأخر بناء الصفحة.",
+    "en": "Link CSS in <head> and use defer on external JS scripts so document parsing is not blocked."
+   },
+   "code": "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"app.js\" defer></script>\n</head>",
+   "notes": [
+    {
+     "lines": "2",
+     "text": {
+      "ar": "يحمّل ملف التنسيق قبل عرض المحتوى لتقليل وميض التنسيق غير المكتمل.",
+      "en": "Loads stylesheets to reduce unstyled content flashes."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "defer يحمّل السكربت في الخلفية ويشغّله بعد اكتمال تحليل HTML وبالترتيب.",
+      "en": "defer downloads in parallel and executes after HTML parsing in order."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "رأس صفحة احترافي متكامل (عربي + SEO + Open Graph)",
+    "en": "Complete production head (Arabic + SEO + Open Graph)"
+   },
+   "explanation": {
+    "ar": "مثال عملي يجمع الأساسيات والروابط المرجعية وبطاقات المشاركة الاجتماعية وملف التنسيق مع تأجيل سكربت JS.",
+    "en": "Practical example combining core metadata, canonical URL, Open Graph tags, stylesheet, and deferred JS."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>أطلس المكتبات — درس head</title>\n  <meta name=\"description\" content=\"شرح مفصل ومبسط لعناصر head والبيانات الوصفية في HTML.\">\n  <link rel=\"canonical\" href=\"https://example.com/html/h005-head\">\n  <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\">\n  <meta property=\"og:title\" content=\"أطلس المكتبات — درس head\">\n  <meta property=\"og:description\" content=\"افهم الترميز والـ viewport والروابط والسكربتات في head.\">\n  <meta property=\"og:type\" content=\"website\">\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <script src=\"app.js\" defer></script>\n</head>",
+   "notes": [
+    {
+     "lines": "2-4",
+     "text": {
+      "ar": "الترميز والـ viewport والعنوان في مقدمة <head>.",
+      "en": "Charset, viewport, and title at the top of <head>."
+     }
+    },
+    {
+     "lines": "5-7",
+     "text": {
+      "ar": "الوصف والرابط المرجعي والأيقونة.",
+      "en": "Description, canonical link, and favicon."
+     }
+    },
+    {
+     "lines": "8-10",
+     "text": {
+      "ar": "بطاقات Open Graph لتحسين شكل المعاينة على الشبكات الاجتماعية.",
+      "en": "Open Graph tags for social share previews."
+     }
+    },
+    {
+     "lines": "11-12",
+     "text": {
+      "ar": "ربط CSS ثم تحميل JS بـ defer للحفاظ على سرعة الرسم.",
+      "en": "Stylesheet followed by deferred JS for smooth rendering."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "النتيجة: صفحة جاهزة للموبايل والبحث والمشاركة بدون تعطيل غير مبرر.",
+      "en": "Result: mobile-ready, search-friendly, shareable page without blocking scripts."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "مقارنة: تحميل السكربتات (عادي vs defer vs async)",
+    "en": "Comparison: script loading (blocking vs defer vs async)"
+   },
+   "explanation": {
+    "ar": "اختيار طريقة تحميل السكربت في <head> يفرق بين صفحة سريعة ومستقرة أو صفحة تتأخر وتكسر عناصر DOM.",
+    "en": "Choosing script loading in <head> separates fast, predictable pages from blocked parses or DOM timing bugs."
+   },
+   "code": "<!-- يتطلب انتظار أو DOMContentLoaded -->\n<script src=\"blocking.js\"></script>\n\n<!-- يحمّل بالتوازي وينفّذ بعد تحليل HTML بالترتيب -->\n<script src=\"app.js\" defer></script>\n\n<!-- يحمّل بالتوازي وينفّذ فورًا عند الجاهزية (بدون ضمان ترتيب) -->\n<script src=\"analytics.js\" async></script>",
+   "notes": [
+    {
+     "lines": "2",
+     "text": {
+      "ar": "السكربت العادي يوقف تحليل HTML حتى يكتمل تحميله وتنفيذه.",
+      "en": "Plain script blocks HTML parsing until downloaded and executed."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "defer الأنسب لسكربتات الواجهة التي تعتمد على عناصر الصفحة والترتيب.",
+      "en": "defer fits UI scripts that rely on DOM elements and execution order."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "async يناسب سكربتات مستقلة لا تعتمد على ترتيب بقية الملفات.",
+      "en": "async fits independent scripts that do not depend on order."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "وضع <meta charset='UTF-8'> بعد عناوين أو نصوص طويلة فتظهر رموز مشوهة مؤقتًا.",
+   "en": "Placing UTF-8 late in <head> can cause temporary garbled characters."
+  },
+  {
+   "ar": "استخدام user-scalable=no أو maximum-scale=1 في viewport مما يضر بإمكانية الوصول.",
+   "en": "Disabling zoom in viewport harms accessibility for low-vision users."
+  },
+  {
+   "ar": "نسيان defer على سكربت يلمس عناصر <body> قبل اكتمال بنائها.",
+   "en": "Omitting defer on DOM scripts can run them before elements exist."
+  },
+  {
+   "ar": "وضع وسم <title> مكرر أو غامض أو إغلاق <head> قبل أوانه.",
+   "en": "Duplicate/vague <title> or closing <head> prematurely."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "1) جدول مرجعي لأهم عناصر head",
+    "en": "1) Reference table of key head elements"
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "العنصر",
+     "en": "Element"
+    },
+    {
+     "ar": "الوظيفة",
+     "en": "Role"
+    },
+    {
+     "ar": "ملاحظة عملية",
+     "en": "Practical note"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "<meta charset=\"UTF-8\">",
+      "en": "<meta charset=\"UTF-8\">"
+     },
+     {
+      "ar": "ترميز الأحرف",
+      "en": "Character encoding"
+     },
+     {
+      "ar": "الأفضل أن يكون في أول <head>",
+      "en": "Best placed near top of <head>"
+     }
+    ],
+    [
+     {
+      "ar": "<meta name=\"viewport\">",
+      "en": "<meta name=\"viewport\">"
+     },
+     {
+      "ar": "مقياس العرض للموبايل",
+      "en": "Mobile viewport"
+     },
+     {
+      "ar": "تجنب تعطيل التكبير للمستخدم",
+      "en": "Avoid disabling user zoom"
+     }
+    ],
+    [
+     {
+      "ar": "<title>",
+      "en": "<title>"
+     },
+     {
+      "ar": "عنوان الصفحة",
+      "en": "Page title"
+     },
+     {
+      "ar": "اجعله واضحًا ومختلفًا لكل صفحة",
+      "en": "Keep clear and unique per page"
+     }
+    ],
+    [
+     {
+      "ar": "<meta name=\"description\">",
+      "en": "<meta name=\"description\">"
+     },
+     {
+      "ar": "ملخص البحث",
+      "en": "Search summary"
+     },
+     {
+      "ar": "إرشادي وليس إلزاميًا للعرض",
+      "en": "Advisory; engines may rewrite"
+     }
+    ],
+    [
+     {
+      "ar": "<link rel=\"canonical\">",
+      "en": "<link rel=\"canonical\">"
+     },
+     {
+      "ar": "الرابط الأساسي",
+      "en": "Canonical link"
+     },
+     {
+      "ar": "يقلل تشتت النسخ المكررة",
+      "en": "Consolidates duplicate URLs"
+     }
+    ],
+    [
+     {
+      "ar": "<link rel=\"stylesheet\">",
+      "en": "<link rel=\"stylesheet\">"
+     },
+     {
+      "ar": "ملف CSS",
+      "en": "Stylesheet"
+     },
+     {
+      "ar": "يضبط شكل العناصر",
+      "en": "Controls visual styling"
+     }
+    ],
+    [
+     {
+      "ar": "<script defer>",
+      "en": "<script defer>"
+     },
+     {
+      "ar": "سكربت خارجي",
+      "en": "External script"
+     },
+     {
+      "ar": "يحفظ الترتيب بعد تحليل HTML",
+      "en": "Preserves order after parse"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "2) عناصر المشاركة الاجتماعية (Open Graph)",
+    "en": "2) Social sharing tags (Open Graph)"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "وسوم og:title وog:description وog:image تتحكم في شكل المعاينة عند مشاركة الرابط على تطبيقات التواصل.",
+    "en": "og:title, og:description, and og:image control link preview cards on social apps."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "3) الترتيب العملي الموصى به داخل head",
+    "en": "3) Practical ordering inside head"
+   }
+  },
+  {
+   "type": "steps",
+   "title": {
+    "ar": "من الأهم للأقل إلحاحًا",
+    "en": "Priority order"
+   },
+   "items": [
+    {
+     "ar": "ضع charset وviewport أولًا ثم <title>.",
+     "en": "Place charset and viewport first, then <title>."
+    },
+    {
+     "ar": "أضف description وcanonical والأيقونات ووسوم Open Graph.",
+     "en": "Add description, canonical, icons, and Open Graph tags."
+    },
+    {
+     "ar": "اربط ملفات CSS الأساسية ثم سكربتات <script defer>.",
+     "en": "Link core CSS stylesheets, then <script defer> files."
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "ملخص الخمس دروس الأولى",
+    "en": "Recap of the first 5 lessons"
+   },
+   "text": {
+    "ar": "كده h001 حتى h005 بقوا كاملين ومرتبين: الفكرة، الأدوات، هيكل الصفحة، العناصر والسمات، وعناصر head.",
+    "en": "h001 through h005 are now complete: concepts, tools, document skeleton, elements/attributes, and head."
+   }
+  }
+ ]
+}

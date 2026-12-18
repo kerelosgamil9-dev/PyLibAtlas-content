@@ -1,0 +1,208 @@
+{
+ "id": "logging",
+ "name": "logging",
+ "category": {
+  "ar": "أدوات مطوّرين",
+  "en": "Developer tools"
+ },
+ "install": "# built-in, no installation needed\nimport logging",
+ "tagline": {
+  "ar": "سجل أحداث برنامجك بدل print",
+  "en": "Record your program's events instead of print"
+ },
+ "overview": {
+  "ar": "logging بتخليك تسجّل رسائل بمستويات (معلومة، تحذير، خطأ) وتحفظها في ملف أو تعرضها. أحسن من print لأنك تتحكم في اللي يظهر وتعرف الوقت.",
+  "en": "logging lets you record messages with levels (info, warning, error) and save them to a file or show them. It beats print because you control what shows and you get timestamps."
+ },
+ "useCases": [
+  {
+   "ar": "تتبع أخطاء البرنامج بعد النشر",
+   "en": "Tracing program errors after release"
+  },
+  {
+   "ar": "حفظ سجل لكل ما حصل",
+   "en": "Keeping a record of everything that happened"
+  },
+  {
+   "ar": "إخفاء رسائل التجربة وقت التشغيل",
+   "en": "Hiding debug messages in production"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "المستويات",
+    "en": "Levels"
+   },
+   "explanation": {
+    "ar": "logging زي كراسة يوميات للبرنامج: بيكتب فيها اللي حصل، ومعاه درجة الخطورة: عادي، انتبه، مشكلة.",
+    "en": "logging is like a diary for the program: it writes what happened along with how serious it is: normal, careful, problem."
+   },
+   "code": "import logging\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")\nlogging.debug(\"hidden\")\nlogging.info(\"App started\")\nlogging.warning(\"Disk almost full\")\nlogging.error(\"Cannot open file\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق logging، دفتر اليوميات.",
+      "en": "We open the logging box, the diary."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "basicConfig بتظبط الدفتر مرة واحدة. level=INFO معناها «اكتب من درجة معلومة وأخطر». format شكل السطر: %(asctime)s الوقت، %(levelname)s اسم الدرجة، %(message)s الكلام.",
+      "en": "basicConfig sets up the diary once. level=INFO means “write from the info level and more serious”. format is the line shape: %(asctime)s the time, %(levelname)s the level name, %(message)s the words."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "debug رسالة للمبرمج بس (أقل درجة). ما هتظهرش لأن الدفتر مظبوط على INFO وهي أقل منها.",
+      "en": "debug is a message for the programmer only (the lowest level). It will not show because the diary is set to INFO and it is below it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "info معلومة عادية زي «التطبيق بدأ». بتظهر.",
+      "en": "info is normal information like “the app started”. It shows."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "warning تحذير «انتبه!»: حاجة غريبة بس البرنامج كمّل، زي إن المساحة قربت تخلص.",
+      "en": "warning is a “be careful!”: something odd but the program carried on, like the space almost finished."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "error مشكلة: حاجة فشلت. الترتيب من الأخف للأخطر: DEBUG ثم INFO ثم WARNING ثم ERROR ثم CRITICAL.",
+      "en": "error is a problem: something failed. The order from lightest to most serious: DEBUG, INFO, WARNING, ERROR, CRITICAL."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الحفظ في ملف وتسجيل الأخطاء",
+    "en": "Saving to a file and logging errors"
+   },
+   "explanation": {
+    "ar": "نكتب اليوميات في ملف، ولما يحصل خطأ نسجّله بكل تفاصيله زي تقرير مفصّل.",
+    "en": "We write the diary into a file, and when an error happens we record it in full detail like a detailed report."
+   },
+   "code": "import logging\nlogging.basicConfig(filename=\"app.log\", level=logging.INFO, encoding=\"utf-8\")\nlog = logging.getLogger(\"myapp\")\ntry:\n    1 / 0\nexcept ZeroDivisionError:\n    log.exception(\"Math failed\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح logging.",
+      "en": "Open logging."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "filename=\"app.log\" يعني اكتب في ملف مش على الشاشة. utf-8 للعربي.",
+      "en": "filename=\"app.log\" means write into a file, not on the screen. utf-8 is for Arabic."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "getLogger(\"myapp\") بتجيب «كاتب» اسمه myapp عشان نعرف الرسالة جاية من أنهي جزء.",
+      "en": "getLogger(\"myapp\") brings a “writer” named myapp so we know which part a message comes from."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "try معناها «جرّب». 1 / 0 قسمة على صفر ممنوعة فبتعمل ZeroDivisionError.",
+      "en": "try means “try”. 1 / 0 is a division by zero, which is forbidden, so it raises ZeroDivisionError."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "except بتمسك الخطأ ده، و log.exception بتكتب الرسالة ومعاها قصة الخطأ كاملة في الملف، عشان تعرف المشكلة فين.",
+      "en": "except catches that error, and log.exception writes the message with the whole story of the error in the file, so you know where the problem is."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "دالة قسمة بسجل",
+    "en": "A division function with logs"
+   },
+   "explanation": {
+    "ar": "حركة قسمة بتكتب يوميات: لو القسمة على صفر تحذّر، ولو عادية تكتب معلومة.",
+    "en": "A division move that writes diary notes: warn on division by zero, write info when normal."
+   },
+   "code": "import logging\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s: %(message)s\")\n\ndef divide(a, b):\n    if b == 0:\n        logging.warning(\"Division by zero, returning None\")\n        return None\n    logging.info(\"Dividing %s by %s\", a, b)\n    return a / b\n\ndivide(10, 2)\ndivide(1, 0)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح logging ونظبطه يعرض INFO وأخطر بشكل: الدرجة ثم الكلام.",
+      "en": "Open logging and set it to show INFO and above as: level then words."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنعلّمه حركة divide بتاخد رقمين a و b.",
+      "en": "We teach it a move divide taking two numbers a and b."
+     }
+    },
+    {
+     "lines": "5-7",
+     "text": {
+      "ar": "لو b بصفر: نكتب تحذير ونرجّع None (يعني «مفيش»)، بدل ما البرنامج يقع.",
+      "en": "If b is zero: write a warning and return None (meaning “nothing”), instead of the program falling."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "غير كده: نكتب معلومة بـ %s (أماكن بتتملا بالقيم بعد الفاصلة)، ونرجّع ناتج القسمة. %s أحسن من f في اليوميات لأن الكلام ما بيتبنيش إلا لو الدرجة شغّالة.",
+      "en": "Otherwise: write info with %s (places filled by the values after the comma) and return the division result. %s is better than f in logs because the words are only built if the level is on."
+     }
+    },
+    {
+     "lines": "11-12",
+     "text": {
+      "ar": "نجرب حالتين. هيطلع: INFO: Dividing 10 by 2 ثم WARNING: Division by zero, returning None.",
+      "en": "We try two cases. It prints: INFO: Dividing 10 by 2 then WARNING: Division by zero, returning None."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "print بيختفي في الإنتاج، و logging تتحكم فيه.",
+   "en": "print is hard to control in production; logging you can control."
+  },
+  {
+   "ar": "basicConfig بتشتغل أول مرة بس.",
+   "en": "basicConfig only works the first time."
+  },
+  {
+   "ar": "استخدم %s في الرسالة بدل f-string.",
+   "en": "Use %s in the message instead of an f-string."
+  },
+  {
+   "ar": "المستوى الافتراضي WARNING فمعلوماتك مش هتظهر لو ما ضبطتش.",
+   "en": "The default level is WARNING, so info will not show unless you set it."
+  },
+  {
+   "ar": "ما تسجّلش كلمات سر.",
+   "en": "Never log passwords."
+  }
+ ]
+}

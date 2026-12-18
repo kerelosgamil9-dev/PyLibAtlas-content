@@ -1,0 +1,239 @@
+{
+ "id": "datetime",
+ "name": "datetime",
+ "category": {
+  "ar": "وقت وتاريخ",
+  "en": "Date & time"
+ },
+ "install": "# built-in, no installation needed\nimport datetime",
+ "tagline": {
+  "ar": "التعامل مع التواريخ والأوقات وحساب الفروق بينها",
+  "en": "Work with dates, times and the gaps between them"
+ },
+ "overview": {
+  "ar": "datetime بتخليك تعرف الوقت دلوقتي، وتكتب التاريخ بأي شكل، وتجمع وتطرح أيام وساعات، وتحسب الفرق بين تاريخين.",
+  "en": "datetime lets you get the current time, write dates in any format, add or subtract days and hours, and find the gap between two dates."
+ },
+ "useCases": [
+  {
+   "ar": "تسجيل وقت الأحداث",
+   "en": "Logging when things happen"
+  },
+  {
+   "ar": "حساب العمر وعدد الأيام",
+   "en": "Computing age and day counts"
+  },
+  {
+   "ar": "تذكيرات ومواعيد",
+   "en": "Reminders and deadlines"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الوقت دلوقتي وتنسيقه",
+    "en": "Now and formatting"
+   },
+   "explanation": {
+    "ar": "datetime زي ساعة وتقويم: بتقولك الوقت والتاريخ.",
+    "en": "datetime is like a clock and a calendar: it tells you the time and the date."
+   },
+   "code": "from datetime import datetime, date\nnow = datetime.now()\nprint(now)\ntoday = date.today()\nprint(today.year, today.month, today.day)\nprint(now.strftime(\"%Y-%m-%d %H:%M\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب أداتين: datetime (تاريخ ووقت) و date (تاريخ بس).",
+      "en": "We bring two tools: datetime (date and time) and date (date only)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "now() بتسأل الساعة «كام دلوقتي؟» والجواب بيتحط في صندوق now.",
+      "en": "now() asks the clock “what time is it now?” and the answer goes into a box named now."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبعه: 2026-12-07 14:35:20 (سنة-شهر-يوم ساعة:دقيقة:ثانية).",
+      "en": "We print it: 2026-12-07 14:35:20 (year-month-day hour:minute:second)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "date.today() بتسأل التقويم «النهارده كام؟» من غير ساعة.",
+      "en": "date.today() asks the calendar “what is today?” without a clock."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنطلّع السنة والشهر واليوم أرقام لوحدها: 2026 12 7.",
+      "en": "We pull the year, month and day out as separate numbers: 2026 12 7."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "strftime بتكتب الوقت بالشكل اللي نحبه: %Y السنة، %m الشهر، %d اليوم، %H الساعة، %M الدقيقة. فيطلع 2026-12-07 14:35. خد بالك: %m شهر و %M دقيقة.",
+      "en": "strftime writes the time in the shape we like: %Y year, %m month, %d day, %H hour, %M minute. It gives 2026-12-07 14:35. Careful: %m is month and %M is minute."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "الجمع والطرح والفروق",
+    "en": "Adding, subtracting and gaps"
+   },
+   "explanation": {
+    "ar": "هنقدر نروح لقدام ولورا في الزمن زي آلة الزمن! ونحسب كام يوم بين تاريخين.",
+    "en": "We can travel forward and backward in time like a time machine! And count how many days lie between two dates."
+   },
+   "code": "from datetime import datetime, timedelta\nd = datetime(2025, 1, 31)\nprint(d + timedelta(days=7))\nprint(d - timedelta(hours=5))\nother = datetime(2025, 3, 1)\nprint((other - d).days)\nd2 = datetime.strptime(\"2025-06-15\", \"%Y-%m-%d\")\nprint(d2.weekday())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "timedelta هي «مدة»: زي 7 أيام أو 5 ساعات.",
+      "en": "timedelta is a “time span”: like 7 days or 5 hours."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنعمل تاريخ بإيدينا: 31 يناير 2025.",
+      "en": "We make a date by hand: 31 January 2025."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنضيف 7 أيام: 7 فبراير. لاحظ إنها عدّت على آخر الشهر لوحدها.",
+      "en": "We add 7 days: 7 February. Notice it crossed the month end by itself."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطرح 5 ساعات فنرجع لـ 30 يناير الساعة 7 مساءً.",
+      "en": "We subtract 5 hours and go back to 30 January at 7 pm."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "تاريخ تاني: أول مارس 2025.",
+      "en": "Another date: 1 March 2025."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطرح التاريخين فيطلع الفرق، و.days بتاخد عدد الأيام: 29.",
+      "en": "We subtract the two dates to get the gap, and .days takes the number of days: 29."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "strptime بتقرا كلام وتحوّله لتاريخ. لازم نقولها شكل الكلام: \"%Y-%m-%d\" يعني سنة-شهر-يوم.",
+      "en": "strptime reads words and turns them into a date. We must tell it the shape of the words: \"%Y-%m-%d\" means year-month-day."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "weekday() بتقول رقم اليوم: الإثنين 0 والثلاثاء 1 ... الأحد 6. 15 يونيو 2025 كان أحد فالناتج 6.",
+      "en": "weekday() tells the day number: Monday 0, Tuesday 1 ... Sunday 6. 15 June 2025 was a Sunday so the result is 6."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "حاسبة العمر",
+    "en": "Age calculator"
+   },
+   "explanation": {
+    "ar": "هنحسب عمر شخص. الحيلة: لو عيد ميلاده لسه ما جاش السنة دي نطرح سنة.",
+    "en": "We compute a person's age. The trick: if his birthday has not come this year yet we subtract a year."
+   },
+   "code": "from datetime import date\n\ndef age(birth):\n    today = date.today()\n    years = today.year - birth.year\n    if (today.month, today.day) < (birth.month, birth.day):\n        years -= 1\n    return years\n\nprint(age(date(2000, 5, 20)))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب date.",
+      "en": "We bring date."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "حركة age بتاخد تاريخ الميلاد birth.",
+      "en": "The move age takes the birth date birth."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "تاريخ النهارده.",
+      "en": "Today's date."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "years صندوق فيه فرق السنين: سنة النهارده ناقص سنة الميلاد.",
+      "en": "years is a box holding the difference in years: today's year minus the birth year."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "بنقارن (شهر، يوم) النهارده بـ (شهر، يوم) الميلاد. لو النهارده لسه قبل عيد ميلاده يبقى لسه ما كمّلش السنة، فنطرح 1 بـ years -= 1.",
+      "en": "We compare today's (month, day) with the birthday's (month, day). If today is still before his birthday he has not completed the year, so we subtract 1 with years -= 1."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنرجّع العمر.",
+      "en": "We return the age."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "بنجرب بميلاد 20 مايو 2000. الناتج بيتغيّر مع تاريخ النهارده.",
+      "en": "We try a birth of 20 May 2000. The result changes with today's date."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "%m شهر و%M دقيقة، الحروف الصغيرة والكبيرة مختلفة في التنسيق.",
+   "en": "In formats %m is month and %M is minute; case matters."
+  },
+  {
+   "ar": "strptime لازم الشكل يطابق النص بالظبط وإلا ValueError.",
+   "en": "strptime needs the format to match the text exactly or it raises ValueError."
+  },
+  {
+   "ar": "datetime.now() بدون منطقة زمنية؛ للتطبيقات الدولية استخدم zoneinfo.",
+   "en": "datetime.now() has no time zone; for international apps use zoneinfo."
+  },
+  {
+   "ar": "الشهور من 1 لـ 12 والأيام (weekday) من 0 لـ 6.",
+   "en": "Months go 1-12 and weekday goes 0-6."
+  }
+ ]
+}

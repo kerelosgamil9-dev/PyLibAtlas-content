@@ -1,0 +1,328 @@
+{
+ "id": "b22_project",
+ "number": 22,
+ "title": {
+  "ar": "مشروع: لعبة تخمين الرقم",
+  "en": "Project: the number guessing game"
+ },
+ "name": "مشروع: لعبة تخمين الرقم",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نجمّع كل اللي اتعلمناه في لعبة كاملة",
+  "en": "Put everything we learned together in a full game"
+ },
+ "overview": {
+  "ar": "دلوقتي هنبني لعبة كاملة بنستخدم فيها: المكتبات، والمتغيرات، والمدخلات، والشروط، والحلقات، ومعالجة الأخطاء. الكمبيوتر بيختار رقم سري، وانت بتخمّن، وهو بيقولك «اطلع لفوق» أو «انزل لتحت». هنبنيها على 3 مراحل من الأبسط للأكمل.",
+  "en": "Now we build a full game using: libraries, variables, input, conditions, loops and error handling. The computer picks a secret number, you guess, and it tells you “go up” or “go down”. We build it in 3 stages from simplest to most complete."
+ },
+ "useCases": [
+  {
+   "ar": "تطبيق كل الدروس مع بعض",
+   "en": "Applying all lessons together"
+  },
+  {
+   "ar": "أساس لألعاب أكبر",
+   "en": "The base for bigger games"
+  },
+  {
+   "ar": "ثقة إنك تقدر تبني حاجة بنفسك",
+   "en": "Confidence that you can build something yourself"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "المرحلة 1: تخمين واحد",
+    "en": "Stage 1: a single guess"
+   },
+   "explanation": {
+    "ar": "بنفتح مكتبة random ونسأل مرة.",
+    "en": "Open the random library and ask once."
+   },
+   "code": "import random\n\nsecret = random.randint(1, 10)\nguess = int(input(\"Guess 1-10: \"))\nif guess == secret:\n    print(\"You win!\")\nelse:\n    print(\"Wrong, it was\", secret)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نجيب مكتبة random عشان الحظ.",
+      "en": "Bring the random library for luck."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الكمبيوتر يختار رقم سري من 1 لـ10.",
+      "en": "The computer picks a secret number from 1 to 10."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نسأل اللاعب ونحوّل جوابه لرقم صحيح.",
+      "en": "Ask the player and turn his answer into a whole number."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "لو التخمين يساوي السري...",
+      "en": "If the guess equals the secret..."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "...يكسب!",
+      "en": "...he wins!"
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "وإلا...",
+      "en": "Otherwise..."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "...نقوله الرقم كان إيه.",
+      "en": "...we tell him what the number was."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "المرحلة 2: نكرر لحد ما يصيب",
+    "en": "Stage 2: repeat until he gets it"
+   },
+   "explanation": {
+    "ar": "while True ومعاها break.",
+    "en": "while True with break."
+   },
+   "code": "import random\n\nsecret = random.randint(1, 10)\ntries = 0\nwhile True:\n    guess = int(input(\"Guess 1-10: \"))\n    tries += 1\n    if guess == secret:\n        print(f\"You win in {tries} tries!\")\n        break\n    elif guess < secret:\n        print(\"Higher\")\n    else:\n        print(\"Lower\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نجيب random.",
+      "en": "Bring random."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الرقم السري.",
+      "en": "The secret number."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "عدّاد المحاولات.",
+      "en": "The tries counter."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "حلقة بتكرر للأبد.",
+      "en": "A loop repeating forever."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نسأل اللاعب كل لفة.",
+      "en": "Ask the player every turn."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نزوّد المحاولات.",
+      "en": "Add to the tries."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "لو صح...",
+      "en": "If correct..."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "نقوله كسب في كام محاولة...",
+      "en": "We tell him he won in how many tries..."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "...ونكسر الحلقة.",
+      "en": "...and break the loop."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "ولو تخمينه أصغر من السري...",
+      "en": "And if his guess is smaller than the secret..."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "...نقوله Higher (اطلع لفوق).",
+      "en": "...we tell him Higher (go up)."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "وإلا...",
+      "en": "Otherwise..."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "...نقوله Lower (انزل لتحت).",
+      "en": "...we tell him Lower (go down)."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "المرحلة 3: 3 محاولات بس ومعالجة الأخطاء",
+    "en": "Stage 3: only 3 attempts and error handling"
+   },
+   "explanation": {
+    "ar": "for مع else وtry مع except.",
+    "en": "for with else and try with except."
+   },
+   "code": "import random\n\nsecret = random.randint(1, 10)\nfor attempt in range(1, 4):\n    try:\n        guess = int(input(f\"Attempt {attempt}/3: \"))\n    except ValueError:\n        print(\"Numbers only!\")\n        continue\n    if guess == secret:\n        print(\"You win!\")\n        break\nelse:\n    print(\"Game over, it was\", secret)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نجيب random.",
+      "en": "Bring random."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الرقم السري.",
+      "en": "The secret number."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "for بتدّينا 3 محاولات: 1 و2 و3.",
+      "en": "for gives us 3 attempts: 1, 2 and 3."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "try: بنجرب اللي بعده.",
+      "en": "try: we test what follows."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نسأل ونحوّل لرقم، وf-string بتكتب رقم المحاولة.",
+      "en": "Ask and convert to a number, and the f-string writes the attempt number."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "لو كتب حروف بيحصل ValueError فنمسكه.",
+      "en": "If he typed letters a ValueError happens so we catch it."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نقوله Numbers only!",
+      "en": "We tell him Numbers only!"
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "continue بتقفز للمحاولة اللي بعدها.",
+      "en": "continue skips to the next attempt."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "لو التخمين صح...",
+      "en": "If the guess is right..."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "...يكسب...",
+      "en": "...he wins..."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "...ونكسر الحلقة.",
+      "en": "...and break the loop."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "else بتاعة for بتشتغل بس لو الحلقة خلصت من غير break، يعني استنفد المحاولات.",
+      "en": "The for's else runs only if the loop finished without break, meaning he used up his attempts."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "نقوله Game over والرقم السري.",
+      "en": "We tell him Game over and the secret number."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "خمّن شوية الأول: ابدأ بالمرحلة 1 وبعدين زوّد.",
+   "en": "Build step by step: start with stage 1 and then add."
+  },
+  {
+   "ar": "جرّب تغيّر المدى لـ 1 لـ100 وزوّد المحاولات.",
+   "en": "Try changing the range to 1 to 100 and increase the attempts."
+  },
+  {
+   "ar": "ضيف عدّاد نقاط واحفظه في ملف بدرس الملفات.",
+   "en": "Add a score counter and save it in a file using the files lesson."
+  },
+  {
+   "ar": "لو علقت ارجع للدرس اللي بيشرح الجزء ده.",
+   "en": "If you get stuck go back to the lesson that explains that part."
+  }
+ ]
+}
