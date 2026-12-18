@@ -1,0 +1,120 @@
+{
+  "id": "c095_advanced",
+  "number": 95,
+  "title": {
+    "ar": "Enum والثوابت ذات المعنى",
+    "en": "Enums and meaningful constants"
+  },
+  "name": "Enum والثوابت ذات المعنى",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة.",
+    "en": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة."
+  },
+  "overview": {
+    "ar": "Enum يعرّف مجموعة أعضاء مسماة. يساعد على تجنب النصوص السحرية المتكررة ويجعل الحالات الممكنة واضحة. يمكن استخدام IntEnum عند الحاجة للتوافق مع أعداد صحيحة.",
+    "en": "Enum يعرّف مجموعة أعضاء مسماة. يساعد على تجنب النصوص السحرية المتكررة ويجعل الحالات الممكنة واضحة. يمكن استخدام IntEnum عند الحاجة للتوافق مع أعداد صحيحة."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة. Enum يعرّف مجموعة أعضاء مسماة. يساعد على تجنب النصوص السحرية المتكررة ويجعل الحالات الممكنة واضحة. يمكن استخدام IntEnum عند الحاجة للتوافق مع أعداد صحيحة.",
+        "en": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة. Enum يعرّف مجموعة أعضاء مسماة. يساعد على تجنب النصوص السحرية المتكررة ويجعل الحالات الممكنة واضحة. يمكن استخدام IntEnum عند الحاجة للتوافق مع أعداد صحيحة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "auto ينشئ قيماً مميزة. المقارنة بين أعضاء Enum تكون غالباً باستخدام is.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "from enum import Enum, auto\n\nclass OrderStatus(Enum):\n    NEW = auto()\n    PAID = auto()\n    SHIPPED = auto()\n\nstatus = OrderStatus.PAID\nif status is OrderStatus.PAID:\n    print(\"Ready to ship\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "auto ينشئ قيماً مميزة. المقارنة بين أعضاء Enum تكون غالباً باستخدام is.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-10",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تعتمد على القيمة الرقمية التي يولدها auto كمعرّف دائم في قاعدة بيانات. خزّن قيمة مستقرة صريحة عند الحاجة.",
+        "en": "Common pitfalls: لا تعتمد على القيمة الرقمية التي يولدها auto كمعرّف دائم في قاعدة بيانات. خزّن قيمة مستقرة صريحة عند الحاجة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ Enum لحالات مهمة، واكتب دالة تنتقل بين الحالات المسموح بها.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

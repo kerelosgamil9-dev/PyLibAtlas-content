@@ -1,0 +1,120 @@
+{
+  "id": "c074_lesson",
+  "number": 74,
+  "title": {
+    "ar": "HTTP وREST ومفاهيم API",
+    "en": "HTTP, REST and API concepts"
+  },
+  "name": "HTTP وREST ومفاهيم API",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم request وresponse وmethods وstatus codes.",
+    "en": "افهم request وresponse وmethods وstatus codes."
+  },
+  "overview": {
+    "ar": "الطلب يحتوي method وURL وheaders وربما body. الاستجابة تحتوي status وheaders وbody. GET للقراءة، POST للإنشاء، PATCH للتعديل، DELETE للحذف.",
+    "en": "الطلب يحتوي method وURL وheaders وربما body. الاستجابة تحتوي status وheaders وbody. GET للقراءة، POST للإنشاء، PATCH للتعديل، DELETE للحذف."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم request وresponse وmethods وstatus codes. الطلب يحتوي method وURL وheaders وربما body. الاستجابة تحتوي status وheaders وbody. GET للقراءة، POST للإنشاء، PATCH للتعديل، DELETE للحذف.",
+        "en": "افهم request وresponse وmethods وstatus codes. الطلب يحتوي method وURL وheaders وربما body. الاستجابة تحتوي status وheaders وbody. GET للقراءة، POST للإنشاء، PATCH للتعديل، DELETE للحذف."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "المسار يحدد المورد، والـ method تحدد العملية، و200 تعني نجاح الطلب.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "GET /api/books/42 HTTP/1.1\nHost: example.com\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "المسار يحدد المورد، والـ method تحدد العملية، و200 تعني نجاح الطلب.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-6",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "401 مصادقة، 403 صلاحية، 404 غير موجود، 500 خطأ خادم. لا تضع أسراراً في URL.",
+        "en": "Avoid these mistakes: 401 مصادقة، 403 صلاحية، 404 غير موجود، 500 خطأ خادم. لا تضع أسراراً في URL."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "صمم endpoints لإدارة الكتب وحدد method وstatus لكل عملية.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

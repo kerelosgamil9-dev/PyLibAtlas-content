@@ -1,0 +1,120 @@
+{
+  "id": "c062_lesson",
+  "number": 62,
+  "title": {
+    "ar": "super وMRO",
+    "en": "super and method resolution order"
+  },
+  "name": "super وMRO",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "استخدم super لتوسيع سلوك الكلاس الأب.",
+    "en": "استخدم super لتوسيع سلوك الكلاس الأب."
+  },
+  "overview": {
+    "ar": "super يتبع ترتيب MRO، وفي الوراثة المتعددة لا يعني دائماً الأب المباشر. افحص Class.mro() عند الحاجة.",
+    "en": "super يتبع ترتيب MRO، وفي الوراثة المتعددة لا يعني دائماً الأب المباشر. افحص Class.mro() عند الحاجة."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "استخدم super لتوسيع سلوك الكلاس الأب. super يتبع ترتيب MRO، وفي الوراثة المتعددة لا يعني دائماً الأب المباشر. افحص Class.mro() عند الحاجة.",
+        "en": "استخدم super لتوسيع سلوك الكلاس الأب. super يتبع ترتيب MRO، وفي الوراثة المتعددة لا يعني دائماً الأب المباشر. افحص Class.mro() عند الحاجة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "Employee يعيد استخدام تهيئة الاسم ثم يضيف الوظيفة.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "class Person:\n    def __init__(self, name): self.name = name\nclass Employee(Person):\n    def __init__(self, name, job):\n        super().__init__(name)\n        self.job = job\ne = Employee(\"Salma\", \"Dev\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "Employee يعيد استخدام تهيئة الاسم ثم يضيف الوظيفة.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تستدعِ الأب يدوياً في وراثة متعددة دون فهم MRO. اجعل تواقيع التهيئة متوافقة.",
+        "en": "Avoid these mistakes: لا تستدعِ الأب يدوياً في وراثة متعددة دون فهم MRO. اجعل تواقيع التهيئة متوافقة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ Manager يرث Employee ويضيف القسم.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

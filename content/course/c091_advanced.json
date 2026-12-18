@@ -1,0 +1,120 @@
+{
+  "id": "c091_advanced",
+  "number": 91,
+  "title": {
+    "ar": "heapq وbisect للبحث والترتيب",
+    "en": "heapq and bisect"
+  },
+  "name": "heapq وbisect للبحث والترتيب",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة.",
+    "en": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة."
+  },
+  "overview": {
+    "ar": "heapq يوفر min-heap بحيث يكون أصغر عنصر في المقدمة. bisect يجد موضع الإدراج في قائمة مرتبة باستخدام بحث ثنائي. هذه الأدوات مفيدة لقوائم الأولوية والبحث المتكرر.",
+    "en": "heapq يوفر min-heap بحيث يكون أصغر عنصر في المقدمة. bisect يجد موضع الإدراج في قائمة مرتبة باستخدام بحث ثنائي. هذه الأدوات مفيدة لقوائم الأولوية والبحث المتكرر."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة. heapq يوفر min-heap بحيث يكون أصغر عنصر في المقدمة. bisect يجد موضع الإدراج في قائمة مرتبة باستخدام بحث ثنائي. هذه الأدوات مفيدة لقوائم الأولوية والبحث المتكرر.",
+        "en": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة. heapq يوفر min-heap بحيث يكون أصغر عنصر في المقدمة. bisect يجد موضع الإدراج في قائمة مرتبة باستخدام بحث ثنائي. هذه الأدوات مفيدة لقوائم الأولوية والبحث المتكرر."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "heapify يحول القائمة إلى heap، وheappop يزيل أصغر قيمة. bisect يحدد مكان 30 للحفاظ على الترتيب.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "import heapq\nimport bisect\n\nvalues = [8, 3, 6, 1]\nheapq.heapify(values)\nprint(heapq.heappop(values))\n\nsorted_values = [10, 20, 40]\nposition = bisect.bisect_left(sorted_values, 30)\nsorted_values.insert(position, 30)\nprint(sorted_values)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "heapify يحول القائمة إلى heap، وheappop يزيل أصغر قيمة. bisect يحدد مكان 30 للحفاظ على الترتيب.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-11",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "heap ليست قائمة مرتبة بالكامل. إدراج عنصر في list باستخدام bisect ما زال يتطلب تحريك عناصر وقد يكون O(n).",
+        "en": "Common pitfalls: heap ليست قائمة مرتبة بالكامل. إدراج عنصر في list باستخدام bisect ما زال يتطلب تحريك عناصر وقد يكون O(n)."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ طابور أولوية للمهام، وأدرج درجات في قائمة مرتبة باستخدام bisect.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

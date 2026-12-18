@@ -1,236 +1,484 @@
 {
- "id": "c034_bool_ops",
- "number": 34,
- "title": {
-  "ar": "العوامل المنطقية",
-  "en": "Boolean operators"
- },
- "name": "العوامل المنطقية",
- "category": {
-  "ar": "كورس بايثون الشامل",
-  "en": "Complete Python Course"
- },
- "install": "",
- "tagline": {
-  "ar": "and وor وnot: نركّب أسئلة",
-  "en": "and, or and not: combine questions"
- },
- "overview": {
-  "ar": "and معناها «و»: الاتنين لازم يبقوا صح. or معناها «أو»: يكفي واحد. not بتقلب الجواب. ونقدر نركّب أكتر من سؤال في سطر. وفي سلوك لطيف: and وor بترجّع القيمة نفسها مش True أو False بس.",
-  "en": "and means “and”: both must be true. or means “or”: one is enough. not flips the answer. And we can combine more than one question in a line. And there is a nice behavior: and and or return the value itself, not only True or False."
- },
- "useCases": [
-  {
-   "ar": "فحص أكتر من شرط",
-   "en": "Checking more than one condition"
+  "id": "c034_bool_ops",
+  "number": 34,
+  "title": {
+    "ar": "العوامل المنطقية",
+    "en": "Boolean operators"
   },
-  {
-   "ar": "قيمة بديلة لو الفاضي",
-   "en": "A fallback value for empty"
+  "name": "العوامل المنطقية",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
   },
-  {
-   "ar": "نطاق الأرقام",
-   "en": "Number ranges"
-  }
- ],
- "basics": [
-  {
-   "title": {
-    "ar": "الأساسيات",
-    "en": "The basics"
-   },
-   "explanation": {
-    "ar": "جدول الحقيقة.",
-    "en": "The truth table."
-   },
-   "code": "print(True and True)\nprint(True and False)\nprint(True or False)\nprint(False or False)\nprint(not True)\nprint(not False)",
-   "notes": [
+  "install": "",
+  "tagline": {
+    "ar": "and وor وnot: نركّب أسئلة",
+    "en": "and, or and not: combine questions"
+  },
+  "overview": {
+    "ar": "and معناها «و»: الاتنين لازم يبقوا صح. or معناها «أو»: يكفي واحد. not بتقلب الجواب. ونقدر نركّب أكتر من سؤال في سطر. وفي سلوك لطيف: and وor بترجّع القيمة نفسها مش True أو False بس.",
+    "en": "and means “and”: both must be true. or means “or”: one is enough. not flips the answer. And we can combine more than one question in a line. And there is a nice behavior: and and or return the value itself, not only True or False."
+  },
+  "useCases": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "and: لازم الاتنين صح، فالنتيجة True.",
-      "en": "and: both must be true, so the result is True."
-     }
+      "ar": "فحص أكتر من شرط",
+      "en": "Checking more than one condition"
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "and مع False: النتيجة False.",
-      "en": "and with False: the result is False."
-     }
+      "ar": "قيمة بديلة لو الفاضي",
+      "en": "A fallback value for empty"
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "or: يكفي واحد صح، فالنتيجة True.",
-      "en": "or: one true is enough, so the result is True."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "or بالاتنين False: False.",
-      "en": "or with both False: False."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "not True بتقلبها: False.",
-      "en": "not True flips it: False."
-     }
-    },
-    {
-     "lines": "6",
-     "text": {
-      "ar": "not False: True.",
-      "en": "not False: True."
-     }
+      "ar": "نطاق الأرقام",
+      "en": "Number ranges"
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "تركيب وقيم",
-    "en": "Combining and values"
-   },
-   "explanation": {
-    "ar": "and وor بيرجّعوا القيمة.",
-    "en": "and and or return the value."
-   },
-   "code": "age = 20\nprint(age > 18 and age < 30)\nprint(age < 10 or age > 60)\nprint(not age == 20)\nprint(0 or \"default\")\nprint(\"\" and \"x\")\nprint(\"a\" and \"b\")",
-   "notes": [
+  ],
+  "basics": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "السن 20.",
-      "en": "The age is 20."
-     }
+      "title": {
+        "ar": "الأساسيات",
+        "en": "The basics"
+      },
+      "explanation": {
+        "ar": "جدول الحقيقة.",
+        "en": "The truth table."
+      },
+      "code": "print(True and True)\nprint(True and False)\nprint(True or False)\nprint(False or False)\nprint(not True)\nprint(not False)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "and: لازم الاتنين صح، فالنتيجة True.",
+            "en": "and: both must be true, so the result is True."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "and مع False: النتيجة False.",
+            "en": "and with False: the result is False."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "or: يكفي واحد صح، فالنتيجة True.",
+            "en": "or: one true is enough, so the result is True."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "or بالاتنين False: False.",
+            "en": "or with both False: False."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "not True بتقلبها: False.",
+            "en": "not True flips it: False."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "not False: True.",
+            "en": "not False: True."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "أكبر من 18 وأصغر من 30: True.",
-      "en": "Bigger than 18 and smaller than 30: True."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "أصغر من 10 أو أكبر من 60: False.",
-      "en": "Smaller than 10 or bigger than 60: False."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "not بتقلب «السن 20»: False.",
-      "en": "not flips “age is 20”: False."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "or بترجّع أول قيمة صح: الصفر False فبترجّع \"default\".",
-      "en": "or returns the first true value: zero is False so it returns \"default\"."
-     }
-    },
-    {
-     "lines": "6",
-     "text": {
-      "ar": "and بترجّع أول قيمة غلط: النص الفاضي False فبترجّعه (سطر فاضي).",
-      "en": "and returns the first false value: the empty text is False so it returns it (an empty line)."
-     }
-    },
-    {
-     "lines": "7",
-     "text": {
-      "ar": "لو الاتنين صح and بترجّع التانية: b.",
-      "en": "If both are true and returns the second: b."
-     }
+      "title": {
+        "ar": "تركيب وقيم",
+        "en": "Combining and values"
+      },
+      "explanation": {
+        "ar": "and وor بيرجّعوا القيمة.",
+        "en": "and and or return the value."
+      },
+      "code": "age = 20\nprint(age > 18 and age < 30)\nprint(age < 10 or age > 60)\nprint(not age == 20)\nprint(0 or \"default\")\nprint(\"\" and \"x\")\nprint(\"a\" and \"b\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "السن 20.",
+            "en": "The age is 20."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "أكبر من 18 وأصغر من 30: True.",
+            "en": "Bigger than 18 and smaller than 30: True."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "أصغر من 10 أو أكبر من 60: False.",
+            "en": "Smaller than 10 or bigger than 60: False."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "not بتقلب «السن 20»: False.",
+            "en": "not flips “age is 20”: False."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "or بترجّع أول قيمة صح: الصفر False فبترجّع \"default\".",
+            "en": "or returns the first true value: zero is False so it returns \"default\"."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "and بترجّع أول قيمة غلط: النص الفاضي False فبترجّعه (سطر فاضي).",
+            "en": "and returns the first false value: the empty text is False so it returns it (an empty line)."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "لو الاتنين صح and بترجّع التانية: b.",
+            "en": "If both are true and returns the second: b."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "بطاقة أو فلوس",
-    "en": "Card or cash"
-   },
-   "explanation": {
-    "ar": "or يكفي واحد.",
-    "en": "or: one is enough."
-   },
-   "code": "has_card = True\nhas_cash = False\nprint(has_card or has_cash)",
-   "notes": [
+  ],
+  "examples": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "معاه بطاقة.",
-      "en": "He has a card."
-     }
+      "title": {
+        "ar": "بطاقة أو فلوس",
+        "en": "Card or cash"
+      },
+      "explanation": {
+        "ar": "or يكفي واحد.",
+        "en": "or: one is enough."
+      },
+      "code": "has_card = True\nhas_cash = False\nprint(has_card or has_cash)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "معاه بطاقة.",
+            "en": "He has a card."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "مفيش فلوس.",
+            "en": "He has no cash."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "بطاقة أو فلوس: True فيقدر يدفع.",
+            "en": "Card or cash: True so he can pay."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "مفيش فلوس.",
-      "en": "He has no cash."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "بطاقة أو فلوس: True فيقدر يدفع.",
-      "en": "Card or cash: True so he can pay."
-     }
+      "title": {
+        "ar": "بين رقمين",
+        "en": "Between two numbers"
+      },
+      "explanation": {
+        "ar": "مقارنة متسلسلة.",
+        "en": "Chained comparison."
+      },
+      "code": "n = 15\nprint(10 <= n <= 20)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الرقم 15.",
+            "en": "The number 15."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بايثون بتسمح تكتب 10 <= n <= 20 زي الرياضة: True.",
+            "en": "Python lets you write 10 <= n <= 20 like math: True."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "بين رقمين",
-    "en": "Between two numbers"
-   },
-   "explanation": {
-    "ar": "مقارنة متسلسلة.",
-    "en": "Chained comparison."
-   },
-   "code": "n = 15\nprint(10 <= n <= 20)",
-   "notes": [
+  ],
+  "pitfalls": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "الرقم 15.",
-      "en": "The number 15."
-     }
+      "ar": "and وor وnot كلمات مش علامات && و||.",
+      "en": "and, or and not are words, not the signs && and ||."
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "بايثون بتسمح تكتب 10 <= n <= 20 زي الرياضة: True.",
-      "en": "Python lets you write 10 <= n <= 20 like math: True."
-     }
+      "ar": "not age == 20 معناها not (age == 20).",
+      "en": "not age == 20 means not (age == 20)."
+    },
+    {
+      "ar": "استخدم أقواس لما تركّب أكتر من شرط.",
+      "en": "Use brackets when you combine more than one condition."
+    },
+    {
+      "ar": "and وor بيقفوا بدري: لو النتيجة معروفة ما بيكمّلوش.",
+      "en": "and and or stop early: if the result is known they do not continue."
     }
-   ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "and وor وnot كلمات مش علامات && و||.",
-   "en": "and, or and not are words, not the signs && and ||."
-  },
-  {
-   "ar": "not age == 20 معناها not (age == 20).",
-   "en": "not age == 20 means not (age == 20)."
-  },
-  {
-   "ar": "استخدم أقواس لما تركّب أكتر من شرط.",
-   "en": "Use brackets when you combine more than one condition."
-  },
-  {
-   "ar": "and وor بيقفوا بدري: لو النتيجة معروفة ما بيكمّلوش.",
-   "en": "and and or stop early: if the result is known they do not continue."
-  }
- ]
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "قبل ما نبدأ",
+        "en": "Before we begin"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "and معناها «و»: الاتنين لازم يبقوا صح. or معناها «أو»: يكفي واحد. not بتقلب الجواب. ونقدر نركّب أكتر من سؤال في سطر. وفي سلوك لطيف: and وor بترجّع القيمة نفسها مش True أو False بس.",
+        "en": "and means “and”: both must be true. or means “or”: one is enough. not flips the answer. And we can combine more than one question in a line. And there is a nice behavior: and and or return the value itself, not only True or False."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "شرح الفكرة خطوة بخطوة",
+        "en": "Step-by-step explanation"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الأساسيات",
+        "en": "The basics"
+      },
+      "text": {
+        "ar": "جدول الحقيقة.",
+        "en": "The truth table."
+      },
+      "code": "print(True and True)\nprint(True and False)\nprint(True or False)\nprint(False or False)\nprint(not True)\nprint(not False)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "and: لازم الاتنين صح، فالنتيجة True.",
+            "en": "and: both must be true, so the result is True."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "and مع False: النتيجة False.",
+            "en": "and with False: the result is False."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "or: يكفي واحد صح، فالنتيجة True.",
+            "en": "or: one true is enough, so the result is True."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "or بالاتنين False: False.",
+            "en": "or with both False: False."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "not True بتقلبها: False.",
+            "en": "not True flips it: False."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "not False: True.",
+            "en": "not False: True."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "تركيب وقيم",
+        "en": "Combining and values"
+      },
+      "text": {
+        "ar": "and وor بيرجّعوا القيمة.",
+        "en": "and and or return the value."
+      },
+      "code": "age = 20\nprint(age > 18 and age < 30)\nprint(age < 10 or age > 60)\nprint(not age == 20)\nprint(0 or \"default\")\nprint(\"\" and \"x\")\nprint(\"a\" and \"b\")",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "السن 20.",
+            "en": "The age is 20."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "أكبر من 18 وأصغر من 30: True.",
+            "en": "Bigger than 18 and smaller than 30: True."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "أصغر من 10 أو أكبر من 60: False.",
+            "en": "Smaller than 10 or bigger than 60: False."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "not بتقلب «السن 20»: False.",
+            "en": "not flips “age is 20”: False."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "or بترجّع أول قيمة صح: الصفر False فبترجّع \"default\".",
+            "en": "or returns the first true value: zero is False so it returns \"default\"."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "and بترجّع أول قيمة غلط: النص الفاضي False فبترجّعه (سطر فاضي).",
+            "en": "and returns the first false value: the empty text is False so it returns it (an empty line)."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "لو الاتنين صح and بترجّع التانية: b.",
+            "en": "If both are true and returns the second: b."
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "أمثلة تطبيقية",
+        "en": "Practical examples"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "بطاقة أو فلوس",
+        "en": "Card or cash"
+      },
+      "text": {
+        "ar": "or يكفي واحد.",
+        "en": "or: one is enough."
+      },
+      "code": "has_card = True\nhas_cash = False\nprint(has_card or has_cash)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "معاه بطاقة.",
+            "en": "He has a card."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "مفيش فلوس.",
+            "en": "He has no cash."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "بطاقة أو فلوس: True فيقدر يدفع.",
+            "en": "Card or cash: True so he can pay."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "بين رقمين",
+        "en": "Between two numbers"
+      },
+      "text": {
+        "ar": "مقارنة متسلسلة.",
+        "en": "Chained comparison."
+      },
+      "code": "n = 15\nprint(10 <= n <= 20)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الرقم 15.",
+            "en": "The number 15."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بايثون بتسمح تكتب 10 <= n <= 20 زي الرياضة: True.",
+            "en": "Python lets you write 10 <= n <= 20 like math: True."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء ونصائح",
+        "en": "Pitfalls and tips"
+      },
+      "items": [
+        {
+          "ar": "and وor وnot كلمات مش علامات && و||.",
+          "en": "and, or and not are words, not the signs && and ||."
+        },
+        {
+          "ar": "not age == 20 معناها not (age == 20).",
+          "en": "not age == 20 means not (age == 20)."
+        },
+        {
+          "ar": "استخدم أقواس لما تركّب أكتر من شرط.",
+          "en": "Use brackets when you combine more than one condition."
+        },
+        {
+          "ar": "and وor بيقفوا بدري: لو النتيجة معروفة ما بيكمّلوش.",
+          "en": "and and or stop early: if the result is known they do not continue."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تدريب قبل الانتقال",
+        "en": "Practice before moving on"
+      },
+      "text": {
+        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
+        "en": "Write your own example and change values to test your understanding."
+      }
+    }
+  ]
 }

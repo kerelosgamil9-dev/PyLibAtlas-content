@@ -1,0 +1,120 @@
+{
+  "id": "c080_lesson",
+  "number": 80,
+  "title": {
+    "ar": "Threading وmultiprocessing",
+    "en": "Threads and processes"
+  },
+  "name": "Threading وmultiprocessing",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً.",
+    "en": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً."
+  },
+  "overview": {
+    "ar": "threading يناسب غالباً I/O-bound، وmultiprocessing يناسب CPU-bound في CPython. مشاركة الذاكرة تحتاج مزامنة، والعمليات لها كلفة إنشاء.",
+    "en": "threading يناسب غالباً I/O-bound، وmultiprocessing يناسب CPU-bound في CPython. مشاركة الذاكرة تحتاج مزامنة، والعمليات لها كلفة إنشاء."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً. threading يناسب غالباً I/O-bound، وmultiprocessing يناسب CPU-bound في CPython. مشاركة الذاكرة تحتاج مزامنة، والعمليات لها كلفة إنشاء.",
+        "en": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً. threading يناسب غالباً I/O-bound، وmultiprocessing يناسب CPU-bound في CPython. مشاركة الذاكرة تحتاج مزامنة، والعمليات لها كلفة إنشاء."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "المهام تنتظر بشكل متداخل وتعيد النتائج بترتيب المدخلات.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "from concurrent.futures import ThreadPoolExecutor\nimport time\ndef task(n):\n    time.sleep(1)\n    return n * 2\nwith ThreadPoolExecutor(max_workers=4) as pool:\n    print(list(pool.map(task, range(8))))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "المهام تنتظر بشكل متداخل وتعيد النتائج بترتيب المدخلات.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "التزامن لا يضمن السرعة. لا تشارك الحالة بين threads بلا locks عند الحاجة.",
+        "en": "Avoid these mistakes: التزامن لا يضمن السرعة. لا تشارك الحالة بين threads بلا locks عند الحاجة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "قارن تنفيذ مهام انتظار بالتتابع وبالتوازي.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "c060_lesson",
+  "number": 60,
+  "title": {
+    "ar": "التغليف وproperties",
+    "en": "Encapsulation and properties"
+  },
+  "name": "التغليف وproperties",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة.",
+    "en": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة."
+  },
+  "overview": {
+    "ar": "الشرطة _ إشارة اصطلاحية للخاصية الداخلية، وليست خصوصية صارمة. property تسمح بالتحقق عند القراءة أو الكتابة.",
+    "en": "الشرطة _ إشارة اصطلاحية للخاصية الداخلية، وليست خصوصية صارمة. property تسمح بالتحقق عند القراءة أو الكتابة."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة. الشرطة _ إشارة اصطلاحية للخاصية الداخلية، وليست خصوصية صارمة. property تسمح بالتحقق عند القراءة أو الكتابة.",
+        "en": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة. الشرطة _ إشارة اصطلاحية للخاصية الداخلية، وليست خصوصية صارمة. property تسمح بالتحقق عند القراءة أو الكتابة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "setter تمنع قيمة أقل من الصفر المطلق وتخزن القيمة الصحيحة.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "class Temperature:\n    def __init__(self, value): self.celsius = value\n    @property\n    def celsius(self): return self._celsius\n    @celsius.setter\n    def celsius(self, value):\n        if value < -273.15: raise ValueError(\"Below absolute zero\")\n        self._celsius = value",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "setter تمنع قيمة أقل من الصفر المطلق وتخزن القيمة الصحيحة.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-8",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تنشئ getters/setters بلا حاجة. name mangling ليس وسيلة أمنية لإخفاء البيانات.",
+        "en": "Avoid these mistakes: لا تنشئ getters/setters بلا حاجة. name mangling ليس وسيلة أمنية لإخفاء البيانات."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ Rectangle يتحقق من الأبعاد ويحسب المساحة عبر property.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

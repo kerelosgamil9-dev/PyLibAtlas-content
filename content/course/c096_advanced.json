@@ -1,0 +1,120 @@
+{
+  "id": "c096_advanced",
+  "number": 96,
+  "title": {
+    "ar": "الأنواع العامة Generics وtyping",
+    "en": "Generics and typing tools"
+  },
+  "name": "الأنواع العامة Generics وtyping",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام.",
+    "en": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام."
+  },
+  "overview": {
+    "ar": "Generics تسمح بوصف نوع يحتفظ بنوع داخلي مثل list[T]. TypeVar يمثل نوعاً عاماً، وCallable يصف دالة، وTypedDict يصف قاموساً بمفاتيح محددة. أدوات الفحص الثابت تساعد على اكتشاف أخطاء قبل التشغيل.",
+    "en": "Generics تسمح بوصف نوع يحتفظ بنوع داخلي مثل list[T]. TypeVar يمثل نوعاً عاماً، وCallable يصف دالة، وTypedDict يصف قاموساً بمفاتيح محددة. أدوات الفحص الثابت تساعد على اكتشاف أخطاء قبل التشغيل."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام. Generics تسمح بوصف نوع يحتفظ بنوع داخلي مثل list[T]. TypeVar يمثل نوعاً عاماً، وCallable يصف دالة، وTypedDict يصف قاموساً بمفاتيح محددة. أدوات الفحص الثابت تساعد على اكتشاف أخطاء قبل التشغيل.",
+        "en": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام. Generics تسمح بوصف نوع يحتفظ بنوع داخلي مثل list[T]. TypeVar يمثل نوعاً عاماً، وCallable يصف دالة، وTypedDict يصف قاموساً بمفاتيح محددة. أدوات الفحص الثابت تساعد على اكتشاف أخطاء قبل التشغيل."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "الدالة تحافظ على نوع العنصر: قائمة أعداد تعيد عدداً، وقائمة نصوص تعيد نصاً وفق التحليل الثابت.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "from typing import TypeVar\nT = TypeVar(\"T\")\n\ndef first(items: list[T]) -> T:\n    if not items:\n        raise ValueError(\"empty list\")\n    return items[0]\n\nprint(first([10, 20]))\nprint(first([\"a\", \"b\"]))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "الدالة تحافظ على نوع العنصر: قائمة أعداد تعيد عدداً، وقائمة نصوص تعيد نصاً وفق التحليل الثابت.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-10",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "Type hints لا تتحقق من القيم أثناء التشغيل تلقائياً. لا تفرط في التعقيد النوعي إذا كان التوقيع البسيط يكفي.",
+        "en": "Common pitfalls: Type hints لا تتحقق من القيم أثناء التشغيل تلقائياً. لا تفرط في التعقيد النوعي إذا كان التوقيع البسيط يكفي."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أضف TypeVar لدالة تعيد آخر عنصر من قائمة، ثم افحصها بمحلل أنواع.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

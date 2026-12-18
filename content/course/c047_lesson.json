@@ -1,0 +1,120 @@
+{
+  "id": "c047_lesson",
+  "number": 47,
+  "title": {
+    "ar": "النطاق المحلي والعام وقاعدة LEGB",
+    "en": "Scope and LEGB"
+  },
+  "name": "النطاق المحلي والعام وقاعدة LEGB",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء.",
+    "en": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء."
+  },
+  "overview": {
+    "ar": "البحث عن الاسم يتبع Local ثم Enclosing ثم Global ثم Built-in. المتغير المحلي داخل الدالة. قلّل تعديل المتغيرات العامة، ومرّر القيم وأعد النتائج بدلاً منها.",
+    "en": "البحث عن الاسم يتبع Local ثم Enclosing ثم Global ثم Built-in. المتغير المحلي داخل الدالة. قلّل تعديل المتغيرات العامة، ومرّر القيم وأعد النتائج بدلاً منها."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء. البحث عن الاسم يتبع Local ثم Enclosing ثم Global ثم Built-in. المتغير المحلي داخل الدالة. قلّل تعديل المتغيرات العامة، ومرّر القيم وأعد النتائج بدلاً منها.",
+        "en": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء. البحث عن الاسم يتبع Local ثم Enclosing ثم Global ثم Built-in. المتغير المحلي داخل الدالة. قلّل تعديل المتغيرات العامة، ومرّر القيم وأعد النتائج بدلاً منها."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "tax محلي، وtax_rate من النطاق العام. الدالة تقرأ القيمة العامة ولا تغيّرها.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "tax_rate = 0.14\ndef total(price):\n    tax = price * tax_rate\n    return price + tax\nprint(total(1000))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "tax محلي، وtax_rate من النطاق العام. الدالة تقرأ القيمة العامة ولا تغيّرها.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-5",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "global وnonlocal موجودان لكن الإفراط فيهما يجعل تتبع الحالة صعباً. لا تفترض أن المتغير المحلي مرئي خارج الدالة.",
+        "en": "Avoid these mistakes: global وnonlocal موجودان لكن الإفراط فيهما يجعل تتبع الحالة صعباً. لا تفترض أن المتغير المحلي مرئي خارج الدالة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "اكتب دالة تعيد خارج القسمة والباقي دون استخدام متغيرات عامة.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

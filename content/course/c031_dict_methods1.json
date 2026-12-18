@@ -1,222 +1,456 @@
 {
- "id": "c031_dict_methods1",
- "number": 31,
- "title": {
-  "ar": "دوال القواميس (1)",
-  "en": "Dictionary methods (1)"
- },
- "name": "دوال القواميس (1)",
- "category": {
-  "ar": "كورس بايثون الشامل",
-  "en": "Complete Python Course"
- },
- "install": "",
- "tagline": {
-  "ar": "keys وvalues وitems وget وupdate",
-  "en": "keys, values, items, get and update"
- },
- "overview": {
-  "ar": "دوال بتتعامل مع محتوى القاموس: keys بتجيب المفاتيح، values بتجيب القيم، items بتجيب الاتنين مع بعض، get بتجيب قيمة بأمان، update بتدمج قاموس تاني. (القايمة علبة هنتعامل معاها أكتر؛ دلوقتي بنحوّل بـ list عشان نشوف).",
-  "en": "Methods handling the dictionary's content: keys gets the keys, values gets the values, items gets both together, get gets a value safely and update merges another dictionary. (We wrap in list to see them)."
- },
- "useCases": [
-  {
-   "ar": "قراءة محتوى القاموس",
-   "en": "Reading a dictionary's content"
+  "id": "c031_dict_methods1",
+  "number": 31,
+  "title": {
+    "ar": "دوال القواميس (1)",
+    "en": "Dictionary methods (1)"
   },
-  {
-   "ar": "دمج إعدادات",
-   "en": "Merging settings"
+  "name": "دوال القواميس (1)",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
   },
-  {
-   "ar": "حسابات على القيم",
-   "en": "Calculations on values"
-  }
- ],
- "basics": [
-  {
-   "title": {
-    "ar": "keys وvalues وitems",
-    "en": "keys, values and items"
-   },
-   "explanation": {
-    "ar": "list بتخليها نشوفها.",
-    "en": "list lets us see them."
-   },
-   "code": "d = {\"a\": 1, \"b\": 2}\nprint(list(d.keys()))\nprint(list(d.values()))\nprint(list(d.items()))",
-   "notes": [
+  "install": "",
+  "tagline": {
+    "ar": "keys وvalues وitems وget وupdate",
+    "en": "keys, values, items, get and update"
+  },
+  "overview": {
+    "ar": "دوال بتتعامل مع محتوى القاموس: keys بتجيب المفاتيح، values بتجيب القيم، items بتجيب الاتنين مع بعض، get بتجيب قيمة بأمان، update بتدمج قاموس تاني. (القايمة علبة هنتعامل معاها أكتر؛ دلوقتي بنحوّل بـ list عشان نشوف).",
+    "en": "Methods handling the dictionary's content: keys gets the keys, values gets the values, items gets both together, get gets a value safely and update merges another dictionary. (We wrap in list to see them)."
+  },
+  "useCases": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "قاموس فيه مدخلين.",
-      "en": "A dictionary with two entries."
-     }
+      "ar": "قراءة محتوى القاموس",
+      "en": "Reading a dictionary's content"
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "keys بتجيب كل المفاتيح: ['a', 'b'].",
-      "en": "keys gets all the keys: ['a', 'b']."
-     }
+      "ar": "دمج إعدادات",
+      "en": "Merging settings"
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "values بتجيب كل القيم: [1, 2].",
-      "en": "values gets all the values: [1, 2]."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "items بتجيب كل مدخل كزوج (مفتاح، قيمة): [('a', 1), ('b', 2)].",
-      "en": "items gets each entry as a pair (key, value): [('a', 1), ('b', 2)]."
-     }
+      "ar": "حسابات على القيم",
+      "en": "Calculations on values"
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "update وget",
-    "en": "update and get"
-   },
-   "explanation": {
-    "ar": "update بتغيّر وبتضيف.",
-    "en": "update changes and adds."
-   },
-   "code": "d = {\"a\": 1}\nd.update({\"b\": 2, \"a\": 100})\nprint(d)\nprint(d.get(\"z\"))\nprint(d.get(\"z\", 0))",
-   "notes": [
+  ],
+  "basics": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "قاموس فيه مدخل واحد.",
-      "en": "A dictionary with one entry."
-     }
+      "title": {
+        "ar": "keys وvalues وitems",
+        "en": "keys, values and items"
+      },
+      "explanation": {
+        "ar": "list بتخليها نشوفها.",
+        "en": "list lets us see them."
+      },
+      "code": "d = {\"a\": 1, \"b\": 2}\nprint(list(d.keys()))\nprint(list(d.values()))\nprint(list(d.items()))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخلين.",
+            "en": "A dictionary with two entries."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "keys بتجيب كل المفاتيح: ['a', 'b'].",
+            "en": "keys gets all the keys: ['a', 'b']."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "values بتجيب كل القيم: [1, 2].",
+            "en": "values gets all the values: [1, 2]."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "items بتجيب كل مدخل كزوج (مفتاح، قيمة): [('a', 1), ('b', 2)].",
+            "en": "items gets each entry as a pair (key, value): [('a', 1), ('b', 2)]."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "update بتدمج قاموس تاني: بتضيف b وبتغيّر a لـ 100.",
-      "en": "update merges another dictionary: it adds b and changes a to 100."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "{'a': 100, 'b': 2}.",
-      "en": "{'a': 100, 'b': 2}."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "get لمفتاح مش موجود بترجّع None.",
-      "en": "get for a missing key returns None."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "ولو قلنا قيمة تانية بترجّعها: 0.",
-      "en": "And if we give a second value it returns it: 0."
-     }
+      "title": {
+        "ar": "update وget",
+        "en": "update and get"
+      },
+      "explanation": {
+        "ar": "update بتغيّر وبتضيف.",
+        "en": "update changes and adds."
+      },
+      "code": "d = {\"a\": 1}\nd.update({\"b\": 2, \"a\": 100})\nprint(d)\nprint(d.get(\"z\"))\nprint(d.get(\"z\", 0))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخل واحد.",
+            "en": "A dictionary with one entry."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "update بتدمج قاموس تاني: بتضيف b وبتغيّر a لـ 100.",
+            "en": "update merges another dictionary: it adds b and changes a to 100."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "{'a': 100, 'b': 2}.",
+            "en": "{'a': 100, 'b': 2}."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "get لمفتاح مش موجود بترجّع None.",
+            "en": "get for a missing key returns None."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "ولو قلنا قيمة تانية بترجّعها: 0.",
+            "en": "And if we give a second value it returns it: 0."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "مجموع الدرجات",
-    "en": "Total of the grades"
-   },
-   "explanation": {
-    "ar": "values مع sum.",
-    "en": "values with sum."
-   },
-   "code": "scores = {\"Ali\": 80, \"Sara\": 90}\nprint(sum(scores.values()))\nprint(max(scores.values()))",
-   "notes": [
+  ],
+  "examples": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "درجات طالبين.",
-      "en": "Grades of two students."
-     }
+      "title": {
+        "ar": "مجموع الدرجات",
+        "en": "Total of the grades"
+      },
+      "explanation": {
+        "ar": "values مع sum.",
+        "en": "values with sum."
+      },
+      "code": "scores = {\"Ali\": 80, \"Sara\": 90}\nprint(sum(scores.values()))\nprint(max(scores.values()))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "درجات طالبين.",
+            "en": "Grades of two students."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "values بتجيب الدرجات و sum بتجمعها: 170.",
+            "en": "values gets the grades and sum adds them: 170."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "max أعلى درجة: 90.",
+            "en": "max the highest grade: 90."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "values بتجيب الدرجات و sum بتجمعها: 170.",
-      "en": "values gets the grades and sum adds them: 170."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "max أعلى درجة: 90.",
-      "en": "max the highest grade: 90."
-     }
+      "title": {
+        "ar": "نظبط إعدادات",
+        "en": "Setting up settings"
+      },
+      "explanation": {
+        "ar": "الإعدادات الجديدة بتكسب.",
+        "en": "The new settings win."
+      },
+      "code": "defaults = {\"theme\": \"light\", \"lang\": \"en\"}\ncustom = {\"lang\": \"ar\"}\ndefaults.update(custom)\nprint(defaults)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "إعدادات جاهزة.",
+            "en": "Ready settings."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "إعداد المستخدم.",
+            "en": "The user's setting."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "update بتحط اللي عند المستخدم فوق الجاهز.",
+            "en": "update puts the user's over the ready ones."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "{'theme': 'light', 'lang': 'ar'}.",
+            "en": "{'theme': 'light', 'lang': 'ar'}."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "نظبط إعدادات",
-    "en": "Setting up settings"
-   },
-   "explanation": {
-    "ar": "الإعدادات الجديدة بتكسب.",
-    "en": "The new settings win."
-   },
-   "code": "defaults = {\"theme\": \"light\", \"lang\": \"en\"}\ncustom = {\"lang\": \"ar\"}\ndefaults.update(custom)\nprint(defaults)",
-   "notes": [
+  ],
+  "pitfalls": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "إعدادات جاهزة.",
-      "en": "Ready settings."
-     }
+      "ar": "keys وvalues وitems بترجّع «عرض» مش قايمة، حوّلها بـ list لو عايز.",
+      "en": "keys, values and items return a “view” not a list; turn them into a list with list if you want."
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "إعداد المستخدم.",
-      "en": "The user's setting."
-     }
+      "ar": "update بتكتب فوق القيم الموجودة.",
+      "en": "update writes over the existing values."
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "update بتحط اللي عند المستخدم فوق الجاهز.",
-      "en": "update puts the user's over the ready ones."
-     }
+      "ar": "get بترجّع None لو من غير قيمة تانية.",
+      "en": "get returns None if no second value."
     },
     {
-     "lines": "4",
-     "text": {
-      "ar": "{'theme': 'light', 'lang': 'ar'}.",
-      "en": "{'theme': 'light', 'lang': 'ar'}."
-     }
+      "ar": "لو غيّرت القاموس وانت بتلف عليه ممكن يطلع خطأ.",
+      "en": "If you change the dictionary while looping over it an error may appear."
     }
-   ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "keys وvalues وitems بترجّع «عرض» مش قايمة، حوّلها بـ list لو عايز.",
-   "en": "keys, values and items return a “view” not a list; turn them into a list with list if you want."
-  },
-  {
-   "ar": "update بتكتب فوق القيم الموجودة.",
-   "en": "update writes over the existing values."
-  },
-  {
-   "ar": "get بترجّع None لو من غير قيمة تانية.",
-   "en": "get returns None if no second value."
-  },
-  {
-   "ar": "لو غيّرت القاموس وانت بتلف عليه ممكن يطلع خطأ.",
-   "en": "If you change the dictionary while looping over it an error may appear."
-  }
- ]
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "قبل ما نبدأ",
+        "en": "Before we begin"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "دوال بتتعامل مع محتوى القاموس: keys بتجيب المفاتيح، values بتجيب القيم، items بتجيب الاتنين مع بعض، get بتجيب قيمة بأمان، update بتدمج قاموس تاني. (القايمة علبة هنتعامل معاها أكتر؛ دلوقتي بنحوّل بـ list عشان نشوف).",
+        "en": "Methods handling the dictionary's content: keys gets the keys, values gets the values, items gets both together, get gets a value safely and update merges another dictionary. (We wrap in list to see them)."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "شرح الفكرة خطوة بخطوة",
+        "en": "Step-by-step explanation"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "keys وvalues وitems",
+        "en": "keys, values and items"
+      },
+      "text": {
+        "ar": "list بتخليها نشوفها.",
+        "en": "list lets us see them."
+      },
+      "code": "d = {\"a\": 1, \"b\": 2}\nprint(list(d.keys()))\nprint(list(d.values()))\nprint(list(d.items()))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخلين.",
+            "en": "A dictionary with two entries."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "keys بتجيب كل المفاتيح: ['a', 'b'].",
+            "en": "keys gets all the keys: ['a', 'b']."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "values بتجيب كل القيم: [1, 2].",
+            "en": "values gets all the values: [1, 2]."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "items بتجيب كل مدخل كزوج (مفتاح، قيمة): [('a', 1), ('b', 2)].",
+            "en": "items gets each entry as a pair (key, value): [('a', 1), ('b', 2)]."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "update وget",
+        "en": "update and get"
+      },
+      "text": {
+        "ar": "update بتغيّر وبتضيف.",
+        "en": "update changes and adds."
+      },
+      "code": "d = {\"a\": 1}\nd.update({\"b\": 2, \"a\": 100})\nprint(d)\nprint(d.get(\"z\"))\nprint(d.get(\"z\", 0))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخل واحد.",
+            "en": "A dictionary with one entry."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "update بتدمج قاموس تاني: بتضيف b وبتغيّر a لـ 100.",
+            "en": "update merges another dictionary: it adds b and changes a to 100."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "{'a': 100, 'b': 2}.",
+            "en": "{'a': 100, 'b': 2}."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "get لمفتاح مش موجود بترجّع None.",
+            "en": "get for a missing key returns None."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "ولو قلنا قيمة تانية بترجّعها: 0.",
+            "en": "And if we give a second value it returns it: 0."
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "أمثلة تطبيقية",
+        "en": "Practical examples"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "مجموع الدرجات",
+        "en": "Total of the grades"
+      },
+      "text": {
+        "ar": "values مع sum.",
+        "en": "values with sum."
+      },
+      "code": "scores = {\"Ali\": 80, \"Sara\": 90}\nprint(sum(scores.values()))\nprint(max(scores.values()))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "درجات طالبين.",
+            "en": "Grades of two students."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "values بتجيب الدرجات و sum بتجمعها: 170.",
+            "en": "values gets the grades and sum adds them: 170."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "max أعلى درجة: 90.",
+            "en": "max the highest grade: 90."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "نظبط إعدادات",
+        "en": "Setting up settings"
+      },
+      "text": {
+        "ar": "الإعدادات الجديدة بتكسب.",
+        "en": "The new settings win."
+      },
+      "code": "defaults = {\"theme\": \"light\", \"lang\": \"en\"}\ncustom = {\"lang\": \"ar\"}\ndefaults.update(custom)\nprint(defaults)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "إعدادات جاهزة.",
+            "en": "Ready settings."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "إعداد المستخدم.",
+            "en": "The user's setting."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "update بتحط اللي عند المستخدم فوق الجاهز.",
+            "en": "update puts the user's over the ready ones."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "{'theme': 'light', 'lang': 'ar'}.",
+            "en": "{'theme': 'light', 'lang': 'ar'}."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء ونصائح",
+        "en": "Pitfalls and tips"
+      },
+      "items": [
+        {
+          "ar": "keys وvalues وitems بترجّع «عرض» مش قايمة، حوّلها بـ list لو عايز.",
+          "en": "keys, values and items return a “view” not a list; turn them into a list with list if you want."
+        },
+        {
+          "ar": "update بتكتب فوق القيم الموجودة.",
+          "en": "update writes over the existing values."
+        },
+        {
+          "ar": "get بترجّع None لو من غير قيمة تانية.",
+          "en": "get returns None if no second value."
+        },
+        {
+          "ar": "لو غيّرت القاموس وانت بتلف عليه ممكن يطلع خطأ.",
+          "en": "If you change the dictionary while looping over it an error may appear."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تدريب قبل الانتقال",
+        "en": "Practice before moving on"
+      },
+      "text": {
+        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
+        "en": "Write your own example and change values to test your understanding."
+      }
+    }
+  ]
 }

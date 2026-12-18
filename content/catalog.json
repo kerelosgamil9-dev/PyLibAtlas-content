@@ -1,609 +1,6 @@
 {
-  "version": 6,
+  "version": 21,
   "tracks": [
-    {
-      "id": "basics",
-      "name": {
-        "ar": "أساسيات بايثون",
-        "en": "Python Basics"
-      },
-      "items": [
-        {
-          "id": "b00_why",
-          "number": 0,
-          "title": {
-            "ar": "ليه بايثون؟",
-            "en": "Why Python?"
-          },
-          "tagline": {
-            "ar": "مميزاتها، واستخداماتها، وإيه اللي يخليها مختلفة عن باقي اللغات",
-            "en": "Its strengths, its uses and what makes it different from other languages"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 16,
-          "rev": 2
-        },
-        {
-          "id": "b01_install",
-          "number": 1,
-          "title": {
-            "ar": "تثبيت بايثون وتجهيز جهازك",
-            "en": "Installing Python and preparing your device"
-          },
-          "tagline": {
-            "ar": "نثبّت بايثون، ونتأكد إنها اشتغلت، ونختار أداة نكتب بيها",
-            "en": "Install Python, check it works and choose a tool to write with"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 10,
-          "rev": 2
-        },
-        {
-          "id": "b02_print",
-          "number": 2,
-          "title": {
-            "ar": "الطباعة print والتعليقات",
-            "en": "print and comments"
-          },
-          "tagline": {
-            "ar": "نتحكم في شكل الكلام اللي بيظهر",
-            "en": "Control how the words appear"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 2
-        },
-        {
-          "id": "b03_variables",
-          "number": 3,
-          "title": {
-            "ar": "المتغيرات",
-            "en": "Variables"
-          },
-          "tagline": {
-            "ar": "علب بنحط فيها القيم ونستخدمها بعد كده",
-            "en": "Boxes where we keep values and use them later"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b04_types",
-          "number": 4,
-          "title": {
-            "ar": "أنواع البيانات",
-            "en": "Data types"
-          },
-          "tagline": {
-            "ar": "رقم صحيح، رقم بكسور، كلام، وصح/غلط",
-            "en": "Whole number, decimal, words and true/false"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b05_numbers",
-          "number": 5,
-          "title": {
-            "ar": "الأرقام والعمليات الحسابية",
-            "en": "Numbers and arithmetic"
-          },
-          "tagline": {
-            "ar": "جمع وطرح وضرب وقسمة وباقي وأُس",
-            "en": "Add, subtract, multiply, divide, remainder and power"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 8,
-          "rev": 0
-        },
-        {
-          "id": "b06_strings",
-          "number": 6,
-          "title": {
-            "ar": "النصوص (Strings)",
-            "en": "Strings (text)"
-          },
-          "tagline": {
-            "ar": "نقص الكلام ونلزقه ونغيّره ونكتب فيه متغيرات",
-            "en": "Cut, glue and change text and put variables inside it"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 9,
-          "rev": 2
-        },
-        {
-          "id": "b07_input",
-          "number": 7,
-          "title": {
-            "ar": "الإدخال input وتحويل الأنواع",
-            "en": "input and converting types"
-          },
-          "tagline": {
-            "ar": "نخلّي البرنامج يسأل المستخدم ويستنى إجابته",
-            "en": "Let the program ask the user and wait for the answer"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 6,
-          "rev": 0
-        },
-        {
-          "id": "b08_if",
-          "number": 8,
-          "title": {
-            "ar": "الشروط if / elif / else",
-            "en": "Conditions if / elif / else"
-          },
-          "tagline": {
-            "ar": "نخلّي البرنامج يقرر بنفسه",
-            "en": "Let the program decide by itself"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 9,
-          "rev": 0
-        },
-        {
-          "id": "b09_while",
-          "number": 9,
-          "title": {
-            "ar": "حلقة while",
-            "en": "The while loop"
-          },
-          "tagline": {
-            "ar": "نكرر الشغل طالما الشرط صح",
-            "en": "Repeat work while the condition is true"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b10_for",
-          "number": 10,
-          "title": {
-            "ar": "حلقة for و range",
-            "en": "The for loop and range"
-          },
-          "tagline": {
-            "ar": "نلف على عناصر أو نكرر عدد معين من المرات",
-            "en": "Go over items or repeat a certain number of times"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 2
-        },
-        {
-          "id": "b11_lists",
-          "number": 11,
-          "title": {
-            "ar": "القوائم (Lists)",
-            "en": "Lists"
-          },
-          "tagline": {
-            "ar": "علبة فيها حاجات كتير مرتبة",
-            "en": "A box holding many ordered things"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b12_tuples_sets",
-          "number": 12,
-          "title": {
-            "ar": "الـ Tuple والـ Set",
-            "en": "Tuples and Sets"
-          },
-          "tagline": {
-            "ar": "صندوق متقفل، ومجموعة من غير تكرار",
-            "en": "A locked box, and a collection with no repeats"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 6,
-          "rev": 0
-        },
-        {
-          "id": "b13_dicts",
-          "number": 13,
-          "title": {
-            "ar": "القواميس (Dictionaries)",
-            "en": "Dictionaries"
-          },
-          "tagline": {
-            "ar": "دفتر فيه اسم (مفتاح) وقيمة",
-            "en": "A notebook with a name (key) and a value"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b14_functions",
-          "number": 14,
-          "title": {
-            "ar": "الدوال (Functions)",
-            "en": "Functions"
-          },
-          "tagline": {
-            "ar": "وصفة نكتبها مرة ونشغّلها كتير",
-            "en": "A recipe we write once and run many times"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 8,
-          "rev": 0
-        },
-        {
-          "id": "b15_functions_adv",
-          "number": 15,
-          "title": {
-            "ar": "دوال متقدمة",
-            "en": "More about functions"
-          },
-          "tagline": {
-            "ar": "قيم افتراضية، عدد مفتوح من المدخلات، lambda، والنطاق",
-            "en": "Default values, open number of inputs, lambda and scope"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 8,
-          "rev": 0
-        },
-        {
-          "id": "b16_errors",
-          "number": 16,
-          "title": {
-            "ar": "التعامل مع الأخطاء",
-            "en": "Handling errors"
-          },
-          "tagline": {
-            "ar": "try / except عشان البرنامج ما يقعش",
-            "en": "try / except so the program does not crash"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 8,
-          "rev": 0
-        },
-        {
-          "id": "b17_files",
-          "number": 17,
-          "title": {
-            "ar": "قراءة وكتابة الملفات",
-            "en": "Reading and writing files"
-          },
-          "tagline": {
-            "ar": "نحفظ بيانات البرنامج ونقراها بعد كده",
-            "en": "Save the program's data and read it later"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b18_modules",
-          "number": 18,
-          "title": {
-            "ar": "الوحدات والمكتبات",
-            "en": "Modules and libraries"
-          },
-          "tagline": {
-            "ar": "نستخدم كود ناس تانية ونقسّم كودنا",
-            "en": "Use other people's code and split our own"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b19_classes",
-          "number": 19,
-          "title": {
-            "ar": "الكلاسات والكائنات (OOP)",
-            "en": "Classes and objects (OOP)"
-          },
-          "tagline": {
-            "ar": "قالب بنعمل منه حاجات كتير زي كلب أو حساب بنك",
-            "en": "A mold we make many things from, like a dog or a bank account"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 9,
-          "rev": 0
-        },
-        {
-          "id": "b20_inheritance",
-          "number": 20,
-          "title": {
-            "ar": "الوراثة",
-            "en": "Inheritance"
-          },
-          "tagline": {
-            "ar": "كلاس بيرث من كلاس تاني ويضيف عليه",
-            "en": "A class inheriting from another and adding to it"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 8,
-          "rev": 0
-        },
-        {
-          "id": "b21_comprehensions",
-          "number": 21,
-          "title": {
-            "ar": "القوائم الذكية والمولّدات",
-            "en": "Comprehensions and generators"
-          },
-          "tagline": {
-            "ar": "نبني قايمة أو قاموس في سطر واحد",
-            "en": "Build a list or dictionary in one line"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 7,
-          "rev": 0
-        },
-        {
-          "id": "b22_project",
-          "number": 22,
-          "title": {
-            "ar": "مشروع: لعبة تخمين الرقم",
-            "en": "Project: the number guessing game"
-          },
-          "tagline": {
-            "ar": "نجمّع كل اللي اتعلمناه في لعبة كاملة",
-            "en": "Put everything we learned together in a full game"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 9,
-          "rev": 0
-        },
-        {
-          "id": "b23_scope",
-          "number": 23,
-          "title": {
-            "ar": "النطاق وعمر المتغيرات",
-            "en": "Scope and variable lifetime"
-          },
-          "tagline": {
-            "ar": "المتغير بيتشاف فين؟ وإمتى يفضل موجود؟",
-            "en": "Where can a variable be seen, and how long does it live?"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b24_iterators",
-          "number": 24,
-          "title": {
-            "ar": "القابليات للتكرار والـ Iterators",
-            "en": "Iterables and Iterators"
-          },
-          "tagline": {
-            "ar": "نفهم إزاي for بتتنقل بين العناصر من جوه",
-            "en": "Understand how for moves through items internally"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b25_recursion",
-          "number": 25,
-          "title": {
-            "ar": "الاستدعاء الذاتي Recursion",
-            "en": "Recursion"
-          },
-          "tagline": {
-            "ar": "دالة بتنادي نفسها لحل مشكلة على مراحل أصغر",
-            "en": "A function calls itself to solve smaller versions of a problem"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 11,
-          "rev": 1
-        },
-        {
-          "id": "b26_oop_more",
-          "number": 26,
-          "title": {
-            "ar": "تفاصيل أعمق في الكلاسات",
-            "en": "More about Classes"
-          },
-          "tagline": {
-            "ar": "الخصائص والدوال الخاصة بالكلاس والكائن",
-            "en": "Attributes and methods belonging to classes and objects"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b27_decorators",
-          "number": 27,
-          "title": {
-            "ar": "الـ Decorators",
-            "en": "Decorators"
-          },
-          "tagline": {
-            "ar": "نضيف سلوك لدالة من غير ما نغيّر جسمها",
-            "en": "Add behavior to a function without changing its body"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 13,
-          "rev": 1
-        },
-        {
-          "id": "b28_context_managers",
-          "number": 28,
-          "title": {
-            "ar": "إدارة الموارد و with",
-            "en": "Context Managers and with"
-          },
-          "tagline": {
-            "ar": "نفتح ونقفل الموارد بأمان حتى لو حصل خطأ",
-            "en": "Safely acquire and release resources, even when errors occur"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b29_type_hints",
-          "number": 29,
-          "title": {
-            "ar": "التلميحات النوعية Type Hints",
-            "en": "Type Hints"
-          },
-          "tagline": {
-            "ar": "نكتب نوع المدخلات والنتائج عشان الكود يبقى أوضح",
-            "en": "Annotate inputs and outputs to make code clearer"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b30_packages_env",
-          "number": 30,
-          "title": {
-            "ar": "pip والبيئات الافتراضية والحزم",
-            "en": "pip, Virtual Environments and Packages"
-          },
-          "tagline": {
-            "ar": "نثبت مكتبات المشاريع من غير ما نخرب بيئة مشاريع تانية",
-            "en": "Install project libraries without affecting other projects"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 12,
-          "rev": 1
-        },
-        {
-          "id": "b31_testing_debugging",
-          "number": 31,
-          "title": {
-            "ar": "تصحيح الأخطاء واختبار البرامج",
-            "en": "Debugging and Testing"
-          },
-          "tagline": {
-            "ar": "ما نكتفيش إن الكود يشتغل مرة؛ نتأكد إنه صحيح",
-            "en": "Do not just make code run once; verify that it is correct"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 15,
-          "rev": 1
-        },
-        {
-          "id": "b32_project_task_manager",
-          "number": 32,
-          "title": {
-            "ar": "المشروع الختامي: مدير مهام من الطرفية",
-            "en": "Final Project: Command-Line Task Manager"
-          },
-          "tagline": {
-            "ar": "نبني برنامجًا صغيرًا يحفظ المهام ويقرأها بعد إعادة التشغيل",
-            "en": "Build a small program that saves tasks and reloads them after restarting"
-          },
-          "category": {
-            "ar": "أساسيات بايثون",
-            "en": "Python Basics"
-          },
-          "sizeKb": 20,
-          "rev": 1
-        }
-      ]
-    },
     {
       "id": "course",
       "name": {
@@ -626,8 +23,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 6,
+          "rev": 4
         },
         {
           "id": "c002_roadmap",
@@ -645,7 +42,7 @@
             "en": "Complete Python Course"
           },
           "sizeKb": 5,
-          "rev": 0
+          "rev": 4
         },
         {
           "id": "c003_syntax",
@@ -662,8 +59,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 8,
-          "rev": 0
+          "sizeKb": 14,
+          "rev": 4
         },
         {
           "id": "c004_comments",
@@ -680,8 +77,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 13,
+          "rev": 4
         },
         {
           "id": "c005_data",
@@ -698,8 +95,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c006_types",
@@ -716,8 +113,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c007_variables1",
@@ -734,8 +131,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 13,
+          "rev": 4
         },
         {
           "id": "c008_variables2",
@@ -752,8 +149,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 8,
-          "rev": 0
+          "sizeKb": 14,
+          "rev": 4
         },
         {
           "id": "c009_escape",
@@ -770,8 +167,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c010_concat",
@@ -788,8 +185,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c011_strings",
@@ -806,8 +203,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c012_slicing",
@@ -824,8 +221,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c013_str_methods1",
@@ -842,8 +239,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 8,
-          "rev": 0
+          "sizeKb": 14,
+          "rev": 4
         },
         {
           "id": "c014_str_methods2",
@@ -860,8 +257,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c015_str_methods3",
@@ -878,8 +275,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c016_str_methods4",
@@ -896,8 +293,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c017_format_old",
@@ -914,8 +311,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c018_format_new",
@@ -932,8 +329,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 13,
+          "rev": 4
         },
         {
           "id": "c019_numbers",
@@ -950,8 +347,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 13,
+          "rev": 4
         },
         {
           "id": "c020_arithmetic",
@@ -968,8 +365,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c021_lists",
@@ -986,8 +383,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c022_list_methods1",
@@ -1004,8 +401,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c023_list_methods2",
@@ -1022,8 +419,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c024_tuples1",
@@ -1040,8 +437,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c025_tuples2",
@@ -1058,8 +455,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 0
+          "sizeKb": 9,
+          "rev": 4
         },
         {
           "id": "c026_set",
@@ -1076,8 +473,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c027_set_methods1",
@@ -1094,8 +491,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c028_set_methods2",
@@ -1112,8 +509,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c029_set_methods3",
@@ -1130,8 +527,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c030_dict",
@@ -1148,8 +545,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 8,
-          "rev": 0
+          "sizeKb": 14,
+          "rev": 4
         },
         {
           "id": "c031_dict_methods1",
@@ -1166,8 +563,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c032_dict_methods2",
@@ -1184,8 +581,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c033_boolean",
@@ -1202,8 +599,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 0
+          "sizeKb": 9,
+          "rev": 4
         },
         {
           "id": "c034_bool_ops",
@@ -1220,8 +617,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 11,
+          "rev": 4
         },
         {
           "id": "c035_assign_ops",
@@ -1238,8 +635,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c036_compare_ops",
@@ -1256,8 +653,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
+          "sizeKb": 10,
+          "rev": 4
         },
         {
           "id": "c037_conversion",
@@ -1274,8 +671,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c038_input",
@@ -1292,8 +689,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 0
+          "sizeKb": 9,
+          "rev": 4
         },
         {
           "id": "c039_email_slice",
@@ -1310,8 +707,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 7,
-          "rev": 0
+          "sizeKb": 12,
+          "rev": 4
         },
         {
           "id": "c040_age_details",
@@ -1328,577 +725,1088 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 0
-        }
-      ]
-    },
-    {
-      "id": "libs",
-      "name": {
-        "ar": "مكتبات بايثون",
-        "en": "Python Libraries"
-      },
-      "items": [
-        {
-          "id": "random",
-          "title": {
-            "ar": "random",
-            "en": "random"
-          },
-          "tagline": {
-            "ar": "أرقام واختيارات عشوائية للألعاب والاختبارات",
-            "en": "Random numbers and choices for games and testing"
-          },
-          "category": {
-            "ar": "مدمجة مع بايثون",
-            "en": "Built-in"
-          },
-          "sizeKb": 18
+          "sizeKb": 11,
+          "rev": 4
         },
         {
-          "id": "string",
+          "id": "c041_lesson",
+          "number": 41,
           "title": {
-            "ar": "string",
-            "en": "string"
+            "ar": "الشروط المتقدمة وتداخل القرارات",
+            "en": "Advanced conditionals"
           },
           "tagline": {
-            "ar": "ثوابت الحروف والأرقام وقوالب النصوص",
-            "en": "Character constants and text templates"
+            "ar": "رتّب القرارات واكتب شروطاً دقيقة قابلة للقراءة.",
+            "en": "رتّب القرارات واكتب شروطاً دقيقة قابلة للقراءة."
           },
           "category": {
-            "ar": "مدمجة مع بايثون",
-            "en": "Built-in"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 13
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "math",
+          "id": "c042_lesson",
+          "number": 42,
           "title": {
-            "ar": "math",
-            "en": "math"
+            "ar": "الحلقات والتحكم في مسارها",
+            "en": "Loops, break and continue"
           },
           "tagline": {
-            "ar": "جذور وأسس وزوايا وثوابت رياضية جاهزة",
-            "en": "Roots, powers, angles and math constants"
+            "ar": "استخدم for وwhile وbreak وcontinue باختيار واعٍ.",
+            "en": "استخدم for وwhile وbreak وcontinue باختيار واعٍ."
           },
           "category": {
-            "ar": "رياضيات",
-            "en": "Math"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "statistics",
+          "id": "c043_lesson",
+          "number": 43,
           "title": {
-            "ar": "statistics",
-            "en": "statistics"
+            "ar": "enumerate وzip والحلقات المتداخلة",
+            "en": "enumerate, zip and nested loops"
           },
           "tagline": {
-            "ar": "المتوسط والوسيط والأكثر تكراراً بسطر واحد",
-            "en": "Average, middle and most common value in one line"
+            "ar": "اربط القيم بمؤشراتها وادمج مجموعات في مرور واحد.",
+            "en": "اربط القيم بمؤشراتها وادمج مجموعات في مرور واحد."
           },
           "category": {
-            "ar": "رياضيات",
-            "en": "Math"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "datetime",
+          "id": "c044_lesson",
+          "number": 44,
           "title": {
-            "ar": "datetime",
-            "en": "datetime"
+            "ar": "الدوال وتصميمها الصحيح",
+            "en": "Functions and design"
           },
           "tagline": {
-            "ar": "التعامل مع التواريخ والأوقات وحساب الفروق بينها",
-            "en": "Work with dates, times and the gaps between them"
+            "ar": "حوّل البرنامج إلى وحدات صغيرة قابلة للاختبار وإعادة الاستخدام.",
+            "en": "حوّل البرنامج إلى وحدات صغيرة قابلة للاختبار وإعادة الاستخدام."
           },
           "category": {
-            "ar": "وقت وتاريخ",
-            "en": "Date & time"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "time",
+          "id": "c045_lesson",
+          "number": 45,
           "title": {
-            "ar": "time",
-            "en": "time"
+            "ar": "المعاملات والوسائط والقيم الافتراضية",
+            "en": "Parameters, arguments and defaults"
           },
           "tagline": {
-            "ar": "ساعة إيقاف وانتظار وقياس سرعة الكود",
-            "en": "A stopwatch, waiting and measuring code speed"
+            "ar": "استخدم الوسائط الموضعية والمسمّاة والقيم الافتراضية.",
+            "en": "استخدم الوسائط الموضعية والمسمّاة والقيم الافتراضية."
           },
           "category": {
-            "ar": "وقت وتاريخ",
-            "en": "Date & time"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "json",
+          "id": "c046_lesson",
+          "number": 46,
           "title": {
-            "ar": "json",
-            "en": "json"
+            "ar": "*args و**kwargs وفك الحزم",
+            "en": "Variadic arguments and unpacking"
           },
           "tagline": {
-            "ar": "قراءة وكتابة بيانات JSON وتبادلها مع الويب",
-            "en": "Read, write and exchange JSON data"
+            "ar": "استقبل عدداً متغيراً من الوسائط وفك القوائم والقواميس.",
+            "en": "استقبل عدداً متغيراً من الوسائط وفك القوائم والقواميس."
           },
           "category": {
-            "ar": "مدمجة مع بايثون",
-            "en": "Built-in"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 15
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "re",
+          "id": "c047_lesson",
+          "number": 47,
           "title": {
-            "ar": "re",
-            "en": "re"
+            "ar": "النطاق المحلي والعام وقاعدة LEGB",
+            "en": "Scope and LEGB"
           },
           "tagline": {
-            "ar": "البحث والاستبدال في النصوص بالأنماط (Regex)",
-            "en": "Search and replace in text with patterns (regex)"
+            "ar": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء.",
+            "en": "افهم أين تعيش المتغيرات وكيف تبحث بايثون عن الأسماء."
           },
           "category": {
-            "ar": "نصوص",
-            "en": "Text"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "collections",
+          "id": "c048_lesson",
+          "number": 48,
           "title": {
-            "ar": "collections",
-            "en": "collections"
+            "ar": "lambda والفرز باستخدام key",
+            "en": "Lambda and sorting"
           },
           "tagline": {
-            "ar": "Counter وdefaultdict وdeque: أدوات جاهزة للعدّ والتجميع",
-            "en": "Counter, defaultdict and deque: ready tools for counting and grouping"
+            "ar": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال.",
+            "en": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال."
           },
           "category": {
-            "ar": "هياكل بيانات",
-            "en": "Data structures"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "itertools",
+          "id": "c049_lesson",
+          "number": 49,
           "title": {
-            "ar": "itertools",
-            "en": "itertools"
+            "ar": "التوثيق وType Hints",
+            "en": "Docstrings and type hints"
           },
           "tagline": {
-            "ar": "تركيبات وترتيبات وتكرارات جاهزة بكود قصير",
-            "en": "Combinations, orderings and loops in very short code"
+            "ar": "اجعل الدوال واضحة للمطور وأدوات الفحص.",
+            "en": "اجعل الدوال واضحة للمطور وأدوات الفحص."
           },
           "category": {
-            "ar": "أدوات تكرار",
-            "en": "Iteration tools"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "dataclasses",
+          "id": "c050_lesson",
+          "number": 50,
           "title": {
-            "ar": "dataclasses",
-            "en": "dataclasses"
+            "ar": "الموديولات وimport",
+            "en": "Modules and imports"
           },
           "tagline": {
-            "ar": "كلاسات بيانات جاهزة بسطرين بدل صفحة كود",
-            "en": "Ready data classes in two lines instead of a page of code"
+            "ar": "قسّم الكود على ملفات قابلة لإعادة الاستخدام.",
+            "en": "قسّم الكود على ملفات قابلة لإعادة الاستخدام."
           },
           "category": {
-            "ar": "هياكل بيانات",
-            "en": "Data structures"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "os",
+          "id": "c051_lesson",
+          "number": 51,
           "title": {
-            "ar": "os",
-            "en": "os"
+            "ar": "الحزم وبنية المشروع",
+            "en": "Packages and project structure"
           },
           "tagline": {
-            "ar": "التعامل مع المجلدات والملفات ومتغيرات النظام",
-            "en": "Work with folders, files and system variables"
+            "ar": "اجمع الوحدات المرتبطة في حزم واضحة.",
+            "en": "اجمع الوحدات المرتبطة في حزم واضحة."
           },
           "category": {
-            "ar": "نظام الملفات",
-            "en": "Files & system"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "sys",
+          "id": "c052_lesson",
+          "number": 52,
           "title": {
-            "ar": "sys",
-            "en": "sys"
+            "ar": "الاستثناءات ومعالجتها",
+            "en": "Exceptions and error handling"
           },
           "tagline": {
-            "ar": "معلومات بايثون والجهاز، وقراءة اللي بنكتبه مع الأمر",
-            "en": "Python and device info, and reading what we type with the command"
+            "ar": "عالج الأخطاء المتوقعة دون إخفاء أخطاء البرمجة.",
+            "en": "عالج الأخطاء المتوقعة دون إخفاء أخطاء البرمجة."
           },
           "category": {
-            "ar": "نظام",
-            "en": "System"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 6
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "pathlib",
+          "id": "c053_lesson",
+          "number": 53,
           "title": {
-            "ar": "pathlib",
-            "en": "pathlib"
+            "ar": "إنشاء استثناءات مخصصة وraise",
+            "en": "Custom exceptions and raise"
           },
           "tagline": {
-            "ar": "مسارات الملفات ككائنات سهلة: اقرا واكتب وابحث",
-            "en": "File paths as easy objects: read, write and search"
+            "ar": "عبّر عن أخطاء المجال برسائل واضحة.",
+            "en": "عبّر عن أخطاء المجال برسائل واضحة."
           },
           "category": {
-            "ar": "نظام الملفات",
-            "en": "Files & system"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "shutil",
+          "id": "c054_lesson",
+          "number": 54,
           "title": {
-            "ar": "shutil",
-            "en": "shutil"
+            "ar": "قراءة Traceback وتصحيح الأخطاء",
+            "en": "Debugging and tracebacks"
           },
           "tagline": {
-            "ar": "نسخ ونقل وحذف الملفات والمجلدات كلها",
-            "en": "Copy, move and delete whole files and folders"
+            "ar": "اقرأ الخطأ وحدد السبب بدل التخمين.",
+            "en": "اقرأ الخطأ وحدد السبب بدل التخمين."
           },
           "category": {
-            "ar": "نظام الملفات",
-            "en": "Files & system"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "zipfile",
+          "id": "c055_lesson",
+          "number": 55,
           "title": {
-            "ar": "zipfile",
-            "en": "zipfile"
+            "ar": "الملفات وwith وPathlib",
+            "en": "Files, with and pathlib"
           },
           "tagline": {
-            "ar": "إنشاء وقراءة واستخراج ملفات zip",
-            "en": "Create, read and extract zip files"
+            "ar": "اقرأ واكتب الملفات مع إدارة الموارد والمسارات.",
+            "en": "اقرأ واكتب الملفات مع إدارة الموارد والمسارات."
           },
           "category": {
-            "ar": "ملفات بيانات",
-            "en": "Data files"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "csv",
+          "id": "c056_lesson",
+          "number": 56,
           "title": {
-            "ar": "csv",
-            "en": "csv"
+            "ar": "CSV وقراءة الجداول",
+            "en": "CSV data files"
           },
           "tagline": {
-            "ar": "قراءة وكتابة ملفات الجداول CSV",
-            "en": "Read and write CSV table files"
+            "ar": "اقرأ ملفات الجداول واكتبها باستخدام مكتبة csv.",
+            "en": "اقرأ ملفات الجداول واكتبها باستخدام مكتبة csv."
           },
           "category": {
-            "ar": "ملفات بيانات",
-            "en": "Data files"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "sqlite3",
+          "id": "c057_lesson",
+          "number": 57,
           "title": {
-            "ar": "sqlite3",
-            "en": "sqlite3"
+            "ar": "JSON والتسلسل Serialization",
+            "en": "JSON serialization"
           },
           "tagline": {
-            "ar": "قاعدة بيانات كاملة في ملف واحد بدون سيرفر",
-            "en": "A full database in one file, no server"
+            "ar": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات.",
+            "en": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات."
           },
           "category": {
-            "ar": "قواعد بيانات",
-            "en": "Databases"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "hashlib",
+          "id": "c058_lesson",
+          "number": 58,
           "title": {
-            "ar": "hashlib",
-            "en": "hashlib"
+            "ar": "التواريخ والمناطق الزمنية",
+            "en": "Dates and time zones"
           },
           "tagline": {
-            "ar": "بصمة فريدة للكلام والملفات (تأكد إنها ما اتغيّرتش)",
-            "en": "A unique fingerprint for text and files (check they did not change)"
+            "ar": "تعامل مع الوقت بدقة باستخدام datetime وtimezone.",
+            "en": "تعامل مع الوقت بدقة باستخدام datetime وtimezone."
           },
           "category": {
-            "ar": "أمان",
-            "en": "Security"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "logging",
+          "id": "c059_lesson",
+          "number": 59,
           "title": {
-            "ar": "logging",
-            "en": "logging"
+            "ar": "OOP: الكلاسات والكائنات",
+            "en": "OOP classes and objects"
           },
           "tagline": {
-            "ar": "سجل أحداث برنامجك بدل print",
-            "en": "Record your program's events instead of print"
+            "ar": "اجمع البيانات والسلوك في كائنات لها مسؤوليات واضحة.",
+            "en": "اجمع البيانات والسلوك في كائنات لها مسؤوليات واضحة."
           },
           "category": {
-            "ar": "أدوات مطوّرين",
-            "en": "Developer tools"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "argparse",
+          "id": "c060_lesson",
+          "number": 60,
           "title": {
-            "ar": "argparse",
-            "en": "argparse"
+            "ar": "التغليف وproperties",
+            "en": "Encapsulation and properties"
           },
           "tagline": {
-            "ar": "خلي برنامجك يقبل خيارات من سطر الأوامر",
-            "en": "Let your program accept options from the command line"
+            "ar": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة.",
+            "en": "احمِ حالة الكائن وامنح المستخدم واجهة استخدام آمنة."
           },
           "category": {
-            "ar": "أدوات مطوّرين",
-            "en": "Developer tools"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "unittest",
+          "id": "c061_lesson",
+          "number": 61,
           "title": {
-            "ar": "unittest",
-            "en": "unittest"
+            "ar": "الوراثة وتعدد الأشكال",
+            "en": "Inheritance and polymorphism"
           },
           "tagline": {
-            "ar": "اختبارات تلقائية تتأكد إن كودك شغال صح",
-            "en": "Automatic tests that make sure your code works right"
+            "ar": "شارك السلوك عندما تكون علاقة النوع الفرعي منطقية.",
+            "en": "شارك السلوك عندما تكون علاقة النوع الفرعي منطقية."
           },
           "category": {
-            "ar": "اختبار الكود",
-            "en": "Testing code"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 10
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "threading",
+          "id": "c062_lesson",
+          "number": 62,
           "title": {
-            "ar": "threading",
-            "en": "threading"
+            "ar": "super وMRO",
+            "en": "super and method resolution order"
           },
           "tagline": {
-            "ar": "شغّل أكتر من مهمة في نفس الوقت",
-            "en": "Run more than one task at the same time"
+            "ar": "استخدم super لتوسيع سلوك الكلاس الأب.",
+            "en": "استخدم super لتوسيع سلوك الكلاس الأب."
           },
           "category": {
-            "ar": "تشغيل متوازي",
-            "en": "Concurrency"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 4,
+          "rev": 4
         },
         {
-          "id": "tkinter",
+          "id": "c063_lesson",
+          "number": 63,
           "title": {
-            "ar": "tkinter",
-            "en": "tkinter"
+            "ar": "Composition وstaticmethod وclassmethod",
+            "en": "Composition and method types"
           },
           "tagline": {
-            "ar": "بناء نوافذ وأزرار لبرامج سطح المكتب",
-            "en": "Build windows and buttons for desktop apps"
+            "ar": "استخدم التركيب والطرق الخاصة في مواضعها الصحيحة.",
+            "en": "استخدم التركيب والطرق الخاصة في مواضعها الصحيحة."
           },
           "category": {
-            "ar": "واجهات رسومية للحاسوب",
-            "en": "Desktop GUI"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 16
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "turtle",
+          "id": "c064_lesson",
+          "number": 64,
           "title": {
-            "ar": "turtle",
-            "en": "turtle"
+            "ar": "Magic Methods وdataclasses",
+            "en": "Magic methods and dataclasses"
           },
           "tagline": {
-            "ar": "ارسم أشكال بسلحفاة بتمشي وتلف على الشاشة",
-            "en": "Draw shapes with a turtle that walks and turns on screen"
+            "ar": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر.",
+            "en": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر."
           },
           "category": {
-            "ar": "رسوم للمبتدئين",
-            "en": "Beginner graphics"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "kivy",
+          "id": "c065_lesson",
+          "number": 65,
           "title": {
-            "ar": "Kivy",
-            "en": "Kivy"
+            "ar": "ABC وواجهات Protocol",
+            "en": "Abstract base classes and protocols"
           },
           "tagline": {
-            "ar": "تطبيقات تعمل على أندرويد وiOS والحاسوب بكود واحد",
-            "en": "One codebase for Android, iOS and desktop apps"
+            "ar": "حدد عقداً مشتركاً للأنواع التي تنفذ سلوكاً واحداً.",
+            "en": "حدد عقداً مشتركاً للأنواع التي تنفذ سلوكاً واحداً."
           },
           "category": {
-            "ar": "واجهات للموبايل واللمس",
-            "en": "Mobile & touch UI"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 17
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "pygame",
+          "id": "c066_lesson",
+          "number": 66,
           "title": {
-            "ar": "pygame",
-            "en": "pygame"
+            "ar": "Iterables وIterators",
+            "en": "Iterables and iterators"
           },
           "tagline": {
-            "ar": "صناعة ألعاب ثنائية الأبعاد برسوم وصوت وتحكم",
-            "en": "Make 2D games with graphics, sound and controls"
+            "ar": "افهم كيف تعمل for وnext خلف الكواليس.",
+            "en": "افهم كيف تعمل for وnext خلف الكواليس."
           },
           "category": {
-            "ar": "ألعاب ورسوميات",
-            "en": "Games & graphics"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 21
+          "sizeKb": 4,
+          "rev": 4
         },
         {
-          "id": "numpy",
+          "id": "c067_lesson",
+          "number": 67,
           "title": {
-            "ar": "NumPy",
-            "en": "NumPy"
+            "ar": "Generators وyield",
+            "en": "Generators and yield"
           },
           "tagline": {
-            "ar": "مصفوفات وحسابات رقمية سريعة، أساس علوم البيانات",
-            "en": "Fast arrays and numeric math, the base of data science"
+            "ar": "ولّد البيانات عند الطلب بدلاً من تحميلها كلها في الذاكرة.",
+            "en": "ولّد البيانات عند الطلب بدلاً من تحميلها كلها في الذاكرة."
           },
           "category": {
-            "ar": "علوم البيانات",
-            "en": "Data science"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 4,
+          "rev": 4
         },
         {
-          "id": "pandas",
+          "id": "c068_lesson",
+          "number": 68,
           "title": {
-            "ar": "pandas",
-            "en": "pandas"
+            "ar": "Comprehensions وitertools",
+            "en": "Comprehensions and itertools"
           },
           "tagline": {
-            "ar": "جداول بيانات قوية: افلتر ورتّب وجمّع بسطر واحد",
-            "en": "Powerful data tables: filter, sort and group in one line"
+            "ar": "حوّل البيانات بكفاءة وبصياغة مقروءة.",
+            "en": "حوّل البيانات بكفاءة وبصياغة مقروءة."
           },
           "category": {
-            "ar": "علوم البيانات",
-            "en": "Data science"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 4,
+          "rev": 4
         },
         {
-          "id": "openpyxl",
+          "id": "c069_lesson",
+          "number": 69,
           "title": {
-            "ar": "openpyxl",
-            "en": "openpyxl"
+            "ar": "Decorators وfunctools",
+            "en": "Decorators and functools"
           },
           "tagline": {
-            "ar": "اقرا واكتب ملفات Excel بالمعادلات والتنسيق",
-            "en": "Read and write Excel files with formulas and formatting"
+            "ar": "أضف سلوكاً للدوال باستخدام التغليف.",
+            "en": "أضف سلوكاً للدوال باستخدام التغليف."
           },
           "category": {
-            "ar": "ملفات بيانات",
-            "en": "Data files"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 9
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "matplotlib",
+          "id": "c070_lesson",
+          "number": 70,
           "title": {
-            "ar": "matplotlib",
-            "en": "matplotlib"
+            "ar": "Regex والتعامل مع النصوص المتقدمة",
+            "en": "Regular expressions"
           },
           "tagline": {
-            "ar": "ارسم خطوط وأعمدة ودوائر من بياناتك",
-            "en": "Draw lines, bars and pies from your data"
+            "ar": "ابحث عن أنماط النصوص باستخدام re.",
+            "en": "ابحث عن أنماط النصوص باستخدام re."
           },
           "category": {
-            "ar": "علوم البيانات",
-            "en": "Data science"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 7
+          "sizeKb": 4,
+          "rev": 4
         },
         {
-          "id": "pillow",
+          "id": "c071_lesson",
+          "number": 71,
           "title": {
-            "ar": "Pillow",
-            "en": "Pillow"
+            "ar": "venv وpip وإدارة الاعتماديات",
+            "en": "Virtual environments and pip"
           },
           "tagline": {
-            "ar": "فتح الصور وتصغيرها وتعديلها وحفظها",
-            "en": "Open, resize, edit and save images"
+            "ar": "اعزل حزم كل مشروع وثبّت إصدارات قابلة لإعادة الإنتاج.",
+            "en": "اعزل حزم كل مشروع وثبّت إصدارات قابلة لإعادة الإنتاج."
           },
           "category": {
-            "ar": "صور",
-            "en": "Images"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "requests",
+          "id": "c072_lesson",
+          "number": 72,
           "title": {
-            "ar": "requests",
-            "en": "requests"
+            "ar": "unittest وpytest",
+            "en": "Testing with unittest and pytest"
           },
           "tagline": {
-            "ar": "إرسال طلبات HTTP وجلب بيانات الويب بسهولة",
-            "en": "Send HTTP requests and fetch web data easily"
+            "ar": "اختبر السلوك تلقائياً بدل الاعتماد على التجربة اليدوية.",
+            "en": "اختبر السلوك تلقائياً بدل الاعتماد على التجربة اليدوية."
           },
           "category": {
-            "ar": "الويب والشبكات",
-            "en": "Web & networking"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 11
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "beautifulsoup4",
+          "id": "c073_lesson",
+          "number": 73,
           "title": {
-            "ar": "BeautifulSoup",
-            "en": "BeautifulSoup"
+            "ar": "Logging والتصميم القابل للاختبار",
+            "en": "Logging and testable design"
           },
           "tagline": {
-            "ar": "استخرج بيانات من صفحات HTML",
-            "en": "Pull data out of HTML pages"
+            "ar": "استبدل print بالتسجيل وافصل المنطق عن الإدخال والإخراج.",
+            "en": "استبدل print بالتسجيل وافصل المنطق عن الإدخال والإخراج."
           },
           "category": {
-            "ar": "الويب",
-            "en": "Web"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 5,
+          "rev": 4
         },
         {
-          "id": "flask",
+          "id": "c074_lesson",
+          "number": 74,
           "title": {
-            "ar": "Flask",
-            "en": "Flask"
+            "ar": "HTTP وREST ومفاهيم API",
+            "en": "HTTP, REST and API concepts"
           },
           "tagline": {
-            "ar": "ابني موقع أو API بسيط بكود قليل",
-            "en": "Build a website or simple API with little code"
+            "ar": "افهم request وresponse وmethods وstatus codes.",
+            "en": "افهم request وresponse وmethods وstatus codes."
           },
           "category": {
-            "ar": "الويب",
-            "en": "Web"
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
           },
-          "sizeKb": 8
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c075_lesson",
+          "number": 75,
+          "title": {
+            "ar": "استهلاك API باستخدام requests",
+            "en": "Calling APIs with requests"
+          },
+          "tagline": {
+            "ar": "اجلب بيانات من خدمة ويب وتعامل مع الشبكة والأخطاء.",
+            "en": "اجلب بيانات من خدمة ويب وتعامل مع الشبكة والأخطاء."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c076_lesson",
+          "number": 76,
+          "title": {
+            "ar": "POST وheaders وBearer tokens",
+            "en": "POST, headers and authentication"
+          },
+          "tagline": {
+            "ar": "أرسل بيانات واحمِ مفاتيح API.",
+            "en": "أرسل بيانات واحمِ مفاتيح API."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c077_lesson",
+          "number": 77,
+          "title": {
+            "ar": "بناء REST API باستخدام Flask",
+            "en": "Building REST APIs with Flask"
+          },
+          "tagline": {
+            "ar": "أنشئ خادماً يستقبل الطلبات ويعيد JSON.",
+            "en": "أنشئ خادماً يستقبل الطلبات ويعيد JSON."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c078_lesson",
+          "number": 78,
+          "title": {
+            "ar": "SQL ومفاهيم قواعد البيانات",
+            "en": "SQL and database design"
+          },
+          "tagline": {
+            "ar": "صمم الجداول والعلاقات والمفاتيح.",
+            "en": "صمم الجداول والعلاقات والمفاتيح."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c079_lesson",
+          "number": 79,
+          "title": {
+            "ar": "SQLite وsqlite3 وعمليات CRUD",
+            "en": "SQLite and CRUD with Python"
+          },
+          "tagline": {
+            "ar": "أنشئ قاعدة ملفية ونفذ الإضافة والقراءة والتحديث والحذف.",
+            "en": "أنشئ قاعدة ملفية ونفذ الإضافة والقراءة والتحديث والحذف."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c080_lesson",
+          "number": 80,
+          "title": {
+            "ar": "Threading وmultiprocessing",
+            "en": "Threads and processes"
+          },
+          "tagline": {
+            "ar": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً.",
+            "en": "اختر التزامن حسب كون المهمة انتظاراً أو حساباً كثيفاً."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c081_lesson",
+          "number": 81,
+          "title": {
+            "ar": "asyncio وasync وawait",
+            "en": "Asyncio and async/await"
+          },
+          "tagline": {
+            "ar": "نفّذ مهام I/O كثيرة الانتظار دون حجز مسار التنفيذ.",
+            "en": "نفّذ مهام I/O كثيرة الانتظار دون حجز مسار التنفيذ."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c082_lesson",
+          "number": 82,
+          "title": {
+            "ar": "الأمان وحماية البيانات",
+            "en": "Python security essentials"
+          },
+          "tagline": {
+            "ar": "احمِ المدخلات والأسرار وقواعد البيانات والملفات.",
+            "en": "احمِ المدخلات والأسرار وقواعد البيانات والملفات."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c083_lesson",
+          "number": 83,
+          "title": {
+            "ar": "الأداء وprofiling",
+            "en": "Performance and profiling"
+          },
+          "tagline": {
+            "ar": "قِس قبل التحسين واستخدم الخوارزمية المناسبة.",
+            "en": "قِس قبل التحسين واستخدم الخوارزمية المناسبة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c084_lesson",
+          "number": 84,
+          "title": {
+            "ar": "بناء مشروع وحزمة قابلة للتثبيت",
+            "en": "Project structure and packaging"
+          },
+          "tagline": {
+            "ar": "جهّز مشروعاً منظماً يمكن اختباره وتثبيته وتوزيعه.",
+            "en": "جهّز مشروعاً منظماً يمكن اختباره وتثبيته وتوزيعه."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c085_lesson",
+          "number": 85,
+          "title": {
+            "ar": "مشروع نهائي: مدير مهام وعميل API",
+            "en": "Capstone: task manager and API client"
+          },
+          "tagline": {
+            "ar": "اجمع الدوال والملفات وJSON وSQLite وAPI والاختبارات في مشروع واحد.",
+            "en": "اجمع الدوال والملفات وJSON وSQLite وAPI والاختبارات في مشروع واحد."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c086_lesson",
+          "number": 86,
+          "title": {
+            "ar": "ماذا بعد إتقان بايثون؟",
+            "en": "What comes after Python"
+          },
+          "tagline": {
+            "ar": "حوّل معرفتك إلى تخصص ومشاريع قابلة للعرض.",
+            "en": "حوّل معرفتك إلى تخصص ومشاريع قابلة للعرض."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c087_advanced",
+          "number": 87,
+          "title": {
+            "ar": "مديرو السياق وcontextlib",
+            "en": "Context managers and contextlib"
+          },
+          "tagline": {
+            "ar": "افهم with وأنشئ مدير سياق لتنظيف الموارد.",
+            "en": "افهم with وأنشئ مدير سياق لتنظيف الموارد."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 4,
+          "rev": 4
+        },
+        {
+          "id": "c088_advanced",
+          "number": 88,
+          "title": {
+            "ar": "النسخ السطحي والعميق والهوية",
+            "en": "Shallow copy, deep copy and identity"
+          },
+          "tagline": {
+            "ar": "افهم الفرق بين نسخ الحاوية ونسخ العناصر المتداخلة.",
+            "en": "افهم الفرق بين نسخ الحاوية ونسخ العناصر المتداخلة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c089_advanced",
+          "number": 89,
+          "title": {
+            "ar": "البايتات والترميز وUnicode",
+            "en": "Bytes, encodings and Unicode"
+          },
+          "tagline": {
+            "ar": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة.",
+            "en": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c090_advanced",
+          "number": 90,
+          "title": {
+            "ar": "collections: Counter وdefaultdict وdeque",
+            "en": "Collections: Counter, defaultdict and deque"
+          },
+          "tagline": {
+            "ar": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح.",
+            "en": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c091_advanced",
+          "number": 91,
+          "title": {
+            "ar": "heapq وbisect للبحث والترتيب",
+            "en": "heapq and bisect"
+          },
+          "tagline": {
+            "ar": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة.",
+            "en": "تعامل مع أصغر/أكبر عنصر وإدراج القيم في قائمة مرتبة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c092_advanced",
+          "number": 92,
+          "title": {
+            "ar": "argparse وبناء برامج CLI",
+            "en": "Command-line interfaces with argparse"
+          },
+          "tagline": {
+            "ar": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة.",
+            "en": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c093_advanced",
+          "number": 93,
+          "title": {
+            "ar": "تشغيل أوامر النظام باستخدام subprocess",
+            "en": "Running system commands with subprocess"
+          },
+          "tagline": {
+            "ar": "شغّل برامج خارجية وتعامل مع نتائجها بأمان.",
+            "en": "شغّل برامج خارجية وتعامل مع نتائجها بأمان."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c094_advanced",
+          "number": 94,
+          "title": {
+            "ar": "متغيرات البيئة وإعدادات التطبيق",
+            "en": "Environment variables and app configuration"
+          },
+          "tagline": {
+            "ar": "افصل الإعدادات والأسرار عن كود البرنامج.",
+            "en": "افصل الإعدادات والأسرار عن كود البرنامج."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c095_advanced",
+          "number": 95,
+          "title": {
+            "ar": "Enum والثوابت ذات المعنى",
+            "en": "Enums and meaningful constants"
+          },
+          "tagline": {
+            "ar": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة.",
+            "en": "مثّل مجموعة اختيارات ثابتة بأسماء واضحة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c096_advanced",
+          "number": 96,
+          "title": {
+            "ar": "الأنواع العامة Generics وtyping",
+            "en": "Generics and typing tools"
+          },
+          "tagline": {
+            "ar": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام.",
+            "en": "اكتب تلميحات أنواع تعبر عن دوال وحاويات قابلة لإعادة الاستخدام."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c097_advanced",
+          "number": 97,
+          "title": {
+            "ar": "Descriptors وفهم الوصول للخصائص",
+            "en": "Descriptors and attribute access"
+          },
+          "tagline": {
+            "ar": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص.",
+            "en": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c098_advanced",
+          "number": 98,
+          "title": {
+            "ar": "Metaclasses ولماذا نادراً نحتاجها",
+            "en": "Metaclasses and class creation"
+          },
+          "tagline": {
+            "ar": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة.",
+            "en": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c099_advanced",
+          "number": 99,
+          "title": {
+            "ar": "الوثائق وREADME ومساعدة help",
+            "en": "Documentation, README and help"
+          },
+          "tagline": {
+            "ar": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه.",
+            "en": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
+        },
+        {
+          "id": "c100_advanced",
+          "number": 100,
+          "title": {
+            "ar": "مشروع API متكامل: الاختبارات والتوثيق",
+            "en": "Complete API project: tests and docs"
+          },
+          "tagline": {
+            "ar": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل.",
+            "en": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل."
+          },
+          "category": {
+            "ar": "كورس بايثون الشامل",
+            "en": "Complete Python Course"
+          },
+          "sizeKb": 5,
+          "rev": 4
         }
       ]
     }

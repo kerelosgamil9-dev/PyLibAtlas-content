@@ -1,0 +1,120 @@
+{
+  "id": "c098_advanced",
+  "number": 98,
+  "title": {
+    "ar": "Metaclasses ولماذا نادراً نحتاجها",
+    "en": "Metaclasses and class creation"
+  },
+  "name": "Metaclasses ولماذا نادراً نحتاجها",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة.",
+    "en": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة."
+  },
+  "overview": {
+    "ar": "الكلاس نفسه كائن، وtype هي metaclass الافتراضية التي تنشئ الكلاسات. metaclass تستطيع تخصيص عملية إنشاء الكلاس، لكنها أداة متقدمة جداً وغالباً decorators أو __init_subclass__ أبسط.",
+    "en": "الكلاس نفسه كائن، وtype هي metaclass الافتراضية التي تنشئ الكلاسات. metaclass تستطيع تخصيص عملية إنشاء الكلاس، لكنها أداة متقدمة جداً وغالباً decorators أو __init_subclass__ أبسط."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة. الكلاس نفسه كائن، وtype هي metaclass الافتراضية التي تنشئ الكلاسات. metaclass تستطيع تخصيص عملية إنشاء الكلاس، لكنها أداة متقدمة جداً وغالباً decorators أو __init_subclass__ أبسط.",
+        "en": "افهم كيف تُنشأ الكلاسات ومتى تكون metaclass مناسبة. الكلاس نفسه كائن، وtype هي metaclass الافتراضية التي تنشئ الكلاسات. metaclass تستطيع تخصيص عملية إنشاء الكلاس، لكنها أداة متقدمة جداً وغالباً decorators أو __init_subclass__ أبسط."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "__init_subclass__ ينفذ عند إنشاء subclass ويسجل اسمه. هذا يحقق حالة شائعة دون كتابة metaclass كاملة.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "class RegistryBase:\n    registry = []\n    def __init_subclass__(cls, **kwargs):\n        super().__init_subclass__(**kwargs)\n        RegistryBase.registry.append(cls.__name__)\n\nclass JsonStore(RegistryBase):\n    pass\n\nprint(RegistryBase.registry)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "__init_subclass__ ينفذ عند إنشاء subclass ويسجل اسمه. هذا يحقق حالة شائعة دون كتابة metaclass كاملة.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-10",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تستخدم metaclass لمجرد أنها متقدمة. قد تجعل الكود صعب القراءة والتصحيح، واستخدمها فقط عند وجود احتياج معماري واضح.",
+        "en": "Common pitfalls: لا تستخدم metaclass لمجرد أنها متقدمة. قد تجعل الكود صعب القراءة والتصحيح، واستخدمها فقط عند وجود احتياج معماري واضح."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "ابنِ registry بسيطاً عبر __init_subclass__ ثم اشرح لماذا لا تحتاج metaclass هنا.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

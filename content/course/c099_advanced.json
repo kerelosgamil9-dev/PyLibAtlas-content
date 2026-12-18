@@ -1,0 +1,120 @@
+{
+  "id": "c099_advanced",
+  "number": 99,
+  "title": {
+    "ar": "الوثائق وREADME ومساعدة help",
+    "en": "Documentation, README and help"
+  },
+  "name": "الوثائق وREADME ومساعدة help",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه.",
+    "en": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه."
+  },
+  "overview": {
+    "ar": "README يشرح المشكلة والتثبيت والتشغيل ومثال الاستخدام. docstrings توثق الوحدات والكلاسات والدوال. help وpydoc تعرض التوثيق المدمج. وثّق الافتراضات والأخطاء المتوقعة.",
+    "en": "README يشرح المشكلة والتثبيت والتشغيل ومثال الاستخدام. docstrings توثق الوحدات والكلاسات والدوال. help وpydoc تعرض التوثيق المدمج. وثّق الافتراضات والأخطاء المتوقعة."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه. README يشرح المشكلة والتثبيت والتشغيل ومثال الاستخدام. docstrings توثق الوحدات والكلاسات والدوال. help وpydoc تعرض التوثيق المدمج. وثّق الافتراضات والأخطاء المتوقعة.",
+        "en": "اكتب توثيقاً يساعد شخصاً جديداً على تشغيل مشروعك وفهمه. README يشرح المشكلة والتثبيت والتشغيل ومثال الاستخدام. docstrings توثق الوحدات والكلاسات والدوال. help وpydoc تعرض التوثيق المدمج. وثّق الافتراضات والأخطاء المتوقعة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "التوثيق يشرح الوحدة والمدخل والاستثناء والناتج. اسم الدالة وحده لا يكفي لمعرفة الوحدات أو القيود.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "def convert_km_to_miles(km: float) -> float:\n    \"\"\"Convert a non-negative distance from kilometers to miles.\n\n    Raises:\n        ValueError: If km is negative.\n    \"\"\"\n    if km < 0:\n        raise ValueError(\"km must be non-negative\")\n    return km * 0.621371",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "التوثيق يشرح الوحدة والمدخل والاستثناء والناتج. اسم الدالة وحده لا يكفي لمعرفة الوحدات أو القيود.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-9",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا توثق سلوكاً لا يطابق التنفيذ. حدّث README عندما تتغير طريقة التثبيت أو التشغيل.",
+        "en": "Common pitfalls: لا توثق سلوكاً لا يطابق التنفيذ. حدّث README عندما تتغير طريقة التثبيت أو التشغيل."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "اكتب README لمشروعك يتضمن التثبيت ومثالاً وشرحاً لتشغيل الاختبارات.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

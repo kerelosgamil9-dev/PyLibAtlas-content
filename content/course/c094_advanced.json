@@ -1,0 +1,120 @@
+{
+  "id": "c094_advanced",
+  "number": 94,
+  "title": {
+    "ar": "متغيرات البيئة وإعدادات التطبيق",
+    "en": "Environment variables and app configuration"
+  },
+  "name": "متغيرات البيئة وإعدادات التطبيق",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افصل الإعدادات والأسرار عن كود البرنامج.",
+    "en": "افصل الإعدادات والأسرار عن كود البرنامج."
+  },
+  "overview": {
+    "ar": "os.environ يوفر متغيرات البيئة. يمكن وضع إعدادات محلية في ملف .env باستخدام أداة خارجية، لكن لا ترفع الملف الذي يحتوي أسراراً. تحقق من القيم عند بدء التطبيق.",
+    "en": "os.environ يوفر متغيرات البيئة. يمكن وضع إعدادات محلية في ملف .env باستخدام أداة خارجية، لكن لا ترفع الملف الذي يحتوي أسراراً. تحقق من القيم عند بدء التطبيق."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افصل الإعدادات والأسرار عن كود البرنامج. os.environ يوفر متغيرات البيئة. يمكن وضع إعدادات محلية في ملف .env باستخدام أداة خارجية، لكن لا ترفع الملف الذي يحتوي أسراراً. تحقق من القيم عند بدء التطبيق.",
+        "en": "افصل الإعدادات والأسرار عن كود البرنامج. os.environ يوفر متغيرات البيئة. يمكن وضع إعدادات محلية في ملف .env باستخدام أداة خارجية، لكن لا ترفع الملف الذي يحتوي أسراراً. تحقق من القيم عند بدء التطبيق."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "نستخدم قيمة افتراضية للوضع والمنفذ، ثم نتحقق من المجال قبل تشغيل التطبيق.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "import os\n\nmode = os.getenv(\"APP_MODE\", \"development\")\nport = int(os.getenv(\"APP_PORT\", \"8000\"))\nif not 1 <= port <= 65535:\n    raise ValueError(\"Invalid port\")\nprint(mode, port)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "نستخدم قيمة افتراضية للوضع والمنفذ، ثم نتحقق من المجال قبل تشغيل التطبيق.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تخزن مفاتيح API أو كلمات المرور في Git. متغيرات البيئة نصوص؛ حوّلها إلى النوع المطلوب وتحقق منها.",
+        "en": "Common pitfalls: لا تخزن مفاتيح API أو كلمات المرور في Git. متغيرات البيئة نصوص؛ حوّلها إلى النوع المطلوب وتحقق منها."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "صمم إعدادات لتطبيق فيها APP_MODE وDATABASE_URL وPORT دون كتابة أسرار داخل الكود.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

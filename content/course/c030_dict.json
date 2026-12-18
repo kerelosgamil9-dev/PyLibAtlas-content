@@ -1,270 +1,553 @@
 {
- "id": "c030_dict",
- "number": 30,
- "title": {
-  "ar": "القواميس (Dictionary)",
-  "en": "Dictionaries"
- },
- "name": "القواميس (Dictionary)",
- "category": {
-  "ar": "كورس بايثون الشامل",
-  "en": "Complete Python Course"
- },
- "install": "",
- "tagline": {
-  "ar": "دفتر فيه اسم (مفتاح) وقيمة",
-  "en": "A notebook with a name (key) and a value"
- },
- "overview": {
-  "ar": "القاموس (dict) بيخزّن بيانات على شكل مفتاح: قيمة بين { }. بنوصل للقيمة بالمفتاح مش بالرقم، زي دفتر التليفونات: تدوّر بالاسم فتلاقي الرقم. المفتاح لازم يكون ثابت وما يتكررش، والقيمة أي حاجة (حتى قاموس تاني).",
-  "en": "A dictionary (dict) stores data as key: value between { }. We reach the value by the key, not by a number, like a phone book: look by the name and find the number. The key must be fixed and not repeat, and the value can be anything (even another dictionary)."
- },
- "useCases": [
-  {
-   "ar": "بيانات شخص أو منتج",
-   "en": "A person's or product's data"
+  "id": "c030_dict",
+  "number": 30,
+  "title": {
+    "ar": "القواميس (Dictionary)",
+    "en": "Dictionaries"
   },
-  {
-   "ar": "إعدادات التطبيق",
-   "en": "App settings"
+  "name": "القواميس (Dictionary)",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
   },
-  {
-   "ar": "بيانات متداخلة زي JSON",
-   "en": "Nested data like JSON"
-  }
- ],
- "basics": [
-  {
-   "title": {
-    "ar": "نقرا من القاموس",
-    "en": "Read from a dictionary"
-   },
-   "explanation": {
-    "ar": "[ ] أو get.",
-    "en": "[ ] or get."
-   },
-   "code": "user = {\"name\": \"Ali\", \"age\": 20}\nprint(user[\"name\"])\nprint(user.get(\"age\"))\nprint(user.get(\"city\", \"unknown\"))\nprint(len(user))",
-   "notes": [
+  "install": "",
+  "tagline": {
+    "ar": "دفتر فيه اسم (مفتاح) وقيمة",
+    "en": "A notebook with a name (key) and a value"
+  },
+  "overview": {
+    "ar": "القاموس (dict) بيخزّن بيانات على شكل مفتاح: قيمة بين { }. بنوصل للقيمة بالمفتاح مش بالرقم، زي دفتر التليفونات: تدوّر بالاسم فتلاقي الرقم. المفتاح لازم يكون ثابت وما يتكررش، والقيمة أي حاجة (حتى قاموس تاني).",
+    "en": "A dictionary (dict) stores data as key: value between { }. We reach the value by the key, not by a number, like a phone book: look by the name and find the number. The key must be fixed and not repeat, and the value can be anything (even another dictionary)."
+  },
+  "useCases": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "user قاموس: كل مدخل اسم (مفتاح) ونقطتين وقيمته، وبينهم فاصلة.",
-      "en": "user is a dictionary: each entry is a name (key), a colon and its value, with a comma between."
-     }
+      "ar": "بيانات شخص أو منتج",
+      "en": "A person's or product's data"
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "user[\"name\"] بتفتح الدفتر عند الاسم وتجيب Ali. لو المفتاح مش موجود بتعمل KeyError.",
-      "en": "user[\"name\"] opens the notebook at the name and gets Ali. If the key is missing a KeyError appears."
-     }
+      "ar": "إعدادات التطبيق",
+      "en": "App settings"
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "get بتجيب القيمة وما بتزعلش لو مش موجودة (بترجّع None): 20.",
-      "en": "get gets the value and does not get upset if missing (returns None): 20."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "get مع قيمة تانية بتدّيها لو المفتاح مش موجود: unknown.",
-      "en": "get with a second value gives it if the key is missing: unknown."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "len بتعدّ المدخلات: 2.",
-      "en": "len counts the entries: 2."
-     }
+      "ar": "بيانات متداخلة زي JSON",
+      "en": "Nested data like JSON"
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "نضيف ونغيّر ونحذف",
-    "en": "Add, change and delete"
-   },
-   "explanation": {
-    "ar": "نفس الصيغة للإضافة والتغيير.",
-    "en": "The same form for adding and changing."
-   },
-   "code": "user = {\"name\": \"Ali\"}\nuser[\"age\"] = 20\nuser[\"name\"] = \"Sara\"\nprint(user)\ndel user[\"age\"]\nprint(user)\nprint(\"name\" in user)",
-   "notes": [
+  ],
+  "basics": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "قاموس فيه مدخل واحد.",
-      "en": "A dictionary with one entry."
-     }
+      "title": {
+        "ar": "نقرا من القاموس",
+        "en": "Read from a dictionary"
+      },
+      "explanation": {
+        "ar": "[ ] أو get.",
+        "en": "[ ] or get."
+      },
+      "code": "user = {\"name\": \"Ali\", \"age\": 20}\nprint(user[\"name\"])\nprint(user.get(\"age\"))\nprint(user.get(\"city\", \"unknown\"))\nprint(len(user))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "user قاموس: كل مدخل اسم (مفتاح) ونقطتين وقيمته، وبينهم فاصلة.",
+            "en": "user is a dictionary: each entry is a name (key), a colon and its value, with a comma between."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "user[\"name\"] بتفتح الدفتر عند الاسم وتجيب Ali. لو المفتاح مش موجود بتعمل KeyError.",
+            "en": "user[\"name\"] opens the notebook at the name and gets Ali. If the key is missing a KeyError appears."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "get بتجيب القيمة وما بتزعلش لو مش موجودة (بترجّع None): 20.",
+            "en": "get gets the value and does not get upset if missing (returns None): 20."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "get مع قيمة تانية بتدّيها لو المفتاح مش موجود: unknown.",
+            "en": "get with a second value gives it if the key is missing: unknown."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "len بتعدّ المدخلات: 2.",
+            "en": "len counts the entries: 2."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "مفتاح جديد age: بيتضاف.",
-      "en": "A new key age: it gets added."
-     }
+      "title": {
+        "ar": "نضيف ونغيّر ونحذف",
+        "en": "Add, change and delete"
+      },
+      "explanation": {
+        "ar": "نفس الصيغة للإضافة والتغيير.",
+        "en": "The same form for adding and changing."
+      },
+      "code": "user = {\"name\": \"Ali\"}\nuser[\"age\"] = 20\nuser[\"name\"] = \"Sara\"\nprint(user)\ndel user[\"age\"]\nprint(user)\nprint(\"name\" in user)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخل واحد.",
+            "en": "A dictionary with one entry."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "مفتاح جديد age: بيتضاف.",
+            "en": "A new key age: it gets added."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "مفتاح موجود name: قيمته بتتغيّر لـ Sara.",
+            "en": "An existing key name: its value changes to Sara."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "{'name': 'Sara', 'age': 20}.",
+            "en": "{'name': 'Sara', 'age': 20}."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "del بتمسح مدخل age.",
+            "en": "del deletes the entry age."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "{'name': 'Sara'}.",
+            "en": "{'name': 'Sara'}."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "in بتسأل عن المفتاح (مش القيمة): True.",
+            "en": "in asks about the key (not the value): True."
+          }
+        }
+      ]
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "مفتاح موجود name: قيمته بتتغيّر لـ Sara.",
-      "en": "An existing key name: its value changes to Sara."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "{'name': 'Sara', 'age': 20}.",
-      "en": "{'name': 'Sara', 'age': 20}."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "del بتمسح مدخل age.",
-      "en": "del deletes the entry age."
-     }
-    },
-    {
-     "lines": "6",
-     "text": {
-      "ar": "{'name': 'Sara'}.",
-      "en": "{'name': 'Sara'}."
-     }
-    },
-    {
-     "lines": "7",
-     "text": {
-      "ar": "in بتسأل عن المفتاح (مش القيمة): True.",
-      "en": "in asks about the key (not the value): True."
-     }
+      "title": {
+        "ar": "قاموس جوه قاموس",
+        "en": "A dictionary inside a dictionary"
+      },
+      "explanation": {
+        "ar": "زي ملف JSON.",
+        "en": "Like a JSON file."
+      },
+      "code": "data = {\"user\": {\"name\": \"Ali\", \"langs\": [\"python\", \"js\"]}, 1: \"one\"}\nprint(data[\"user\"][\"name\"])\nprint(data[\"user\"][\"langs\"][0])\nprint(data[1])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "القيمة ممكن تكون قاموس تاني أو قايمة. والمفتاح ممكن يكون رقم زي 1.",
+            "en": "A value can be another dictionary or a list. And a key can be a number like 1."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "ندخل خطوة خطوة: data[\"user\"] بتجيب القاموس اللي جوه، و[\"name\"] بتجيب الاسم: Ali.",
+            "en": "We go in step by step: data[\"user\"] gets the inner dictionary and [\"name\"] gets the name: Ali."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "[\"langs\"] بتجيب القايمة و[0] أول عنصر: python.",
+            "en": "[\"langs\"] gets the list and [0] the first item: python."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "المفتاح الرقم 1 بيجيب القيمة: one.",
+            "en": "The number key 1 gets the value: one."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "قاموس جوه قاموس",
-    "en": "A dictionary inside a dictionary"
-   },
-   "explanation": {
-    "ar": "زي ملف JSON.",
-    "en": "Like a JSON file."
-   },
-   "code": "data = {\"user\": {\"name\": \"Ali\", \"langs\": [\"python\", \"js\"]}, 1: \"one\"}\nprint(data[\"user\"][\"name\"])\nprint(data[\"user\"][\"langs\"][0])\nprint(data[1])",
-   "notes": [
+  ],
+  "examples": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "القيمة ممكن تكون قاموس تاني أو قايمة. والمفتاح ممكن يكون رقم زي 1.",
-      "en": "A value can be another dictionary or a list. And a key can be a number like 1."
-     }
+      "title": {
+        "ar": "دفتر تليفونات",
+        "en": "A phone book"
+      },
+      "explanation": {
+        "ar": "بحث بالاسم.",
+        "en": "Search by the name."
+      },
+      "code": "phones = {\"Ali\": \"0100\", \"Sara\": \"0111\"}\nprint(phones[\"Sara\"])\nprint(\"Omar\" in phones)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "دفتر فيه اسمين وأرقامهم (الأرقام نصوص).",
+            "en": "A book with two names and their numbers (the numbers are text)."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بندوّر بالاسم Sara: 0111.",
+            "en": "We look up the name Sara: 0111."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "هل Omar موجود؟ False.",
+            "en": "Is Omar there? False."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "ندخل خطوة خطوة: data[\"user\"] بتجيب القاموس اللي جوه، و[\"name\"] بتجيب الاسم: Ali.",
-      "en": "We go in step by step: data[\"user\"] gets the inner dictionary and [\"name\"] gets the name: Ali."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "[\"langs\"] بتجيب القايمة و[0] أول عنصر: python.",
-      "en": "[\"langs\"] gets the list and [0] the first item: python."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "المفتاح الرقم 1 بيجيب القيمة: one.",
-      "en": "The number key 1 gets the value: one."
-     }
+      "title": {
+        "ar": "نجمع أسعار",
+        "en": "Add prices"
+      },
+      "explanation": {
+        "ar": "نجيب القيم بالمفاتيح.",
+        "en": "Get values by keys."
+      },
+      "code": "prices = {\"pen\": 5, \"book\": 40}\nprint(prices[\"pen\"] + prices[\"book\"])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس أسعار.",
+            "en": "A dictionary of prices."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بنجيب سعرين ونجمعهم: 45.",
+            "en": "We get two prices and add them: 45."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "دفتر تليفونات",
-    "en": "A phone book"
-   },
-   "explanation": {
-    "ar": "بحث بالاسم.",
-    "en": "Search by the name."
-   },
-   "code": "phones = {\"Ali\": \"0100\", \"Sara\": \"0111\"}\nprint(phones[\"Sara\"])\nprint(\"Omar\" in phones)",
-   "notes": [
+  ],
+  "pitfalls": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "دفتر فيه اسمين وأرقامهم (الأرقام نصوص).",
-      "en": "A book with two names and their numbers (the numbers are text)."
-     }
+      "ar": "user[\"city\"] لمفتاح مش موجود بتعمل KeyError، استخدم get.",
+      "en": "user[\"city\"] for a missing key raises KeyError; use get."
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "بندوّر بالاسم Sara: 0111.",
-      "en": "We look up the name Sara: 0111."
-     }
+      "ar": "المفتاح لازم يكون ثابت (رقم أو نص أو tuple) مش قايمة.",
+      "en": "The key must be fixed (number, text or tuple), not a list."
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "هل Omar موجود؟ False.",
-      "en": "Is Omar there? False."
-     }
+      "ar": "لو كتبت نفس المفتاح مرتين، الأخير هو اللي بيفضل.",
+      "en": "If you write the same key twice the last one stays."
+    },
+    {
+      "ar": "in بتدوّر في المفاتيح مش القيم.",
+      "en": "in searches the keys, not the values."
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "نجمع أسعار",
-    "en": "Add prices"
-   },
-   "explanation": {
-    "ar": "نجيب القيم بالمفاتيح.",
-    "en": "Get values by keys."
-   },
-   "code": "prices = {\"pen\": 5, \"book\": 40}\nprint(prices[\"pen\"] + prices[\"book\"])",
-   "notes": [
+  ],
+  "blocks": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "قاموس أسعار.",
-      "en": "A dictionary of prices."
-     }
+      "type": "heading",
+      "title": {
+        "ar": "قبل ما نبدأ",
+        "en": "Before we begin"
+      }
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "بنجيب سعرين ونجمعهم: 45.",
-      "en": "We get two prices and add them: 45."
-     }
+      "type": "text",
+      "text": {
+        "ar": "القاموس (dict) بيخزّن بيانات على شكل مفتاح: قيمة بين { }. بنوصل للقيمة بالمفتاح مش بالرقم، زي دفتر التليفونات: تدوّر بالاسم فتلاقي الرقم. المفتاح لازم يكون ثابت وما يتكررش، والقيمة أي حاجة (حتى قاموس تاني).",
+        "en": "A dictionary (dict) stores data as key: value between { }. We reach the value by the key, not by a number, like a phone book: look by the name and find the number. The key must be fixed and not repeat, and the value can be anything (even another dictionary)."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "شرح الفكرة خطوة بخطوة",
+        "en": "Step-by-step explanation"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "نقرا من القاموس",
+        "en": "Read from a dictionary"
+      },
+      "text": {
+        "ar": "[ ] أو get.",
+        "en": "[ ] or get."
+      },
+      "code": "user = {\"name\": \"Ali\", \"age\": 20}\nprint(user[\"name\"])\nprint(user.get(\"age\"))\nprint(user.get(\"city\", \"unknown\"))\nprint(len(user))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "user قاموس: كل مدخل اسم (مفتاح) ونقطتين وقيمته، وبينهم فاصلة.",
+            "en": "user is a dictionary: each entry is a name (key), a colon and its value, with a comma between."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "user[\"name\"] بتفتح الدفتر عند الاسم وتجيب Ali. لو المفتاح مش موجود بتعمل KeyError.",
+            "en": "user[\"name\"] opens the notebook at the name and gets Ali. If the key is missing a KeyError appears."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "get بتجيب القيمة وما بتزعلش لو مش موجودة (بترجّع None): 20.",
+            "en": "get gets the value and does not get upset if missing (returns None): 20."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "get مع قيمة تانية بتدّيها لو المفتاح مش موجود: unknown.",
+            "en": "get with a second value gives it if the key is missing: unknown."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "len بتعدّ المدخلات: 2.",
+            "en": "len counts the entries: 2."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "نضيف ونغيّر ونحذف",
+        "en": "Add, change and delete"
+      },
+      "text": {
+        "ar": "نفس الصيغة للإضافة والتغيير.",
+        "en": "The same form for adding and changing."
+      },
+      "code": "user = {\"name\": \"Ali\"}\nuser[\"age\"] = 20\nuser[\"name\"] = \"Sara\"\nprint(user)\ndel user[\"age\"]\nprint(user)\nprint(\"name\" in user)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس فيه مدخل واحد.",
+            "en": "A dictionary with one entry."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "مفتاح جديد age: بيتضاف.",
+            "en": "A new key age: it gets added."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "مفتاح موجود name: قيمته بتتغيّر لـ Sara.",
+            "en": "An existing key name: its value changes to Sara."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "{'name': 'Sara', 'age': 20}.",
+            "en": "{'name': 'Sara', 'age': 20}."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "del بتمسح مدخل age.",
+            "en": "del deletes the entry age."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "{'name': 'Sara'}.",
+            "en": "{'name': 'Sara'}."
+          }
+        },
+        {
+          "lines": "7",
+          "text": {
+            "ar": "in بتسأل عن المفتاح (مش القيمة): True.",
+            "en": "in asks about the key (not the value): True."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "قاموس جوه قاموس",
+        "en": "A dictionary inside a dictionary"
+      },
+      "text": {
+        "ar": "زي ملف JSON.",
+        "en": "Like a JSON file."
+      },
+      "code": "data = {\"user\": {\"name\": \"Ali\", \"langs\": [\"python\", \"js\"]}, 1: \"one\"}\nprint(data[\"user\"][\"name\"])\nprint(data[\"user\"][\"langs\"][0])\nprint(data[1])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "القيمة ممكن تكون قاموس تاني أو قايمة. والمفتاح ممكن يكون رقم زي 1.",
+            "en": "A value can be another dictionary or a list. And a key can be a number like 1."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "ندخل خطوة خطوة: data[\"user\"] بتجيب القاموس اللي جوه، و[\"name\"] بتجيب الاسم: Ali.",
+            "en": "We go in step by step: data[\"user\"] gets the inner dictionary and [\"name\"] gets the name: Ali."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "[\"langs\"] بتجيب القايمة و[0] أول عنصر: python.",
+            "en": "[\"langs\"] gets the list and [0] the first item: python."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "المفتاح الرقم 1 بيجيب القيمة: one.",
+            "en": "The number key 1 gets the value: one."
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "أمثلة تطبيقية",
+        "en": "Practical examples"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "دفتر تليفونات",
+        "en": "A phone book"
+      },
+      "text": {
+        "ar": "بحث بالاسم.",
+        "en": "Search by the name."
+      },
+      "code": "phones = {\"Ali\": \"0100\", \"Sara\": \"0111\"}\nprint(phones[\"Sara\"])\nprint(\"Omar\" in phones)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "دفتر فيه اسمين وأرقامهم (الأرقام نصوص).",
+            "en": "A book with two names and their numbers (the numbers are text)."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بندوّر بالاسم Sara: 0111.",
+            "en": "We look up the name Sara: 0111."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "هل Omar موجود؟ False.",
+            "en": "Is Omar there? False."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "نجمع أسعار",
+        "en": "Add prices"
+      },
+      "text": {
+        "ar": "نجيب القيم بالمفاتيح.",
+        "en": "Get values by keys."
+      },
+      "code": "prices = {\"pen\": 5, \"book\": 40}\nprint(prices[\"pen\"] + prices[\"book\"])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "قاموس أسعار.",
+            "en": "A dictionary of prices."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بنجيب سعرين ونجمعهم: 45.",
+            "en": "We get two prices and add them: 45."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء ونصائح",
+        "en": "Pitfalls and tips"
+      },
+      "items": [
+        {
+          "ar": "user[\"city\"] لمفتاح مش موجود بتعمل KeyError، استخدم get.",
+          "en": "user[\"city\"] for a missing key raises KeyError; use get."
+        },
+        {
+          "ar": "المفتاح لازم يكون ثابت (رقم أو نص أو tuple) مش قايمة.",
+          "en": "The key must be fixed (number, text or tuple), not a list."
+        },
+        {
+          "ar": "لو كتبت نفس المفتاح مرتين، الأخير هو اللي بيفضل.",
+          "en": "If you write the same key twice the last one stays."
+        },
+        {
+          "ar": "in بتدوّر في المفاتيح مش القيم.",
+          "en": "in searches the keys, not the values."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تدريب قبل الانتقال",
+        "en": "Practice before moving on"
+      },
+      "text": {
+        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
+        "en": "Write your own example and change values to test your understanding."
+      }
     }
-   ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "user[\"city\"] لمفتاح مش موجود بتعمل KeyError، استخدم get.",
-   "en": "user[\"city\"] for a missing key raises KeyError; use get."
-  },
-  {
-   "ar": "المفتاح لازم يكون ثابت (رقم أو نص أو tuple) مش قايمة.",
-   "en": "The key must be fixed (number, text or tuple), not a list."
-  },
-  {
-   "ar": "لو كتبت نفس المفتاح مرتين، الأخير هو اللي بيفضل.",
-   "en": "If you write the same key twice the last one stays."
-  },
-  {
-   "ar": "in بتدوّر في المفاتيح مش القيم.",
-   "en": "in searches the keys, not the values."
-  }
- ]
+  ]
 }

@@ -1,229 +1,470 @@
 {
- "id": "c013_str_methods1",
- "number": 13,
- "title": {
-  "ar": "دوال النصوص (1): الحروف والمسافات",
-  "en": "String methods (1): letters and spaces"
- },
- "name": "دوال النصوص (1): الحروف والمسافات",
- "category": {
-  "ar": "كورس بايثون الشامل",
-  "en": "Complete Python Course"
- },
- "install": "",
- "tagline": {
-  "ar": "نكبّر ونصغّر الحروف ونشيل المسافات الزيادة",
-  "en": "Make letters big or small and remove extra spaces"
- },
- "overview": {
-  "ar": "الدالة (method) زي زرار سحري على النص: بتضغطه فيحصل تغيير. بنكتبها بنقطة بعد النص زي text.upper(). في الدرس ده بنتعلم نكبّر الحروف ونصغّرها ونشيل المسافات الزيادة. ومهم: الدوال دي مش بتغيّر النص الأصلي، بترجّع نسخة جديدة.",
-  "en": "A method is like a magic button on a text: press it and something changes. We write it with a dot after the text like text.upper(). In this lesson we learn to make letters big or small and remove extra spaces. Important: these methods do not change the original text, they return a new copy."
- },
- "useCases": [
-  {
-   "ar": "تنضيف اللي بيكتبه المستخدم",
-   "en": "Cleaning what the user types"
+  "id": "c013_str_methods1",
+  "number": 13,
+  "title": {
+    "ar": "دوال النصوص (1): الحروف والمسافات",
+    "en": "String methods (1): letters and spaces"
   },
-  {
-   "ar": "مقارنة من غير ما نهتم بالحروف الكبيرة",
-   "en": "Comparing without caring about capital letters"
+  "name": "دوال النصوص (1): الحروف والمسافات",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
   },
-  {
-   "ar": "تنسيق الأسماء",
-   "en": "Formatting names"
-  }
- ],
- "basics": [
-  {
-   "title": {
-    "ar": "الحروف الكبيرة والصغيرة",
-    "en": "Capital and small letters"
-   },
-   "explanation": {
-    "ar": "خمس أزرار للحروف.",
-    "en": "Five buttons for letters."
-   },
-   "code": "text = \"hello World\"\nprint(text.upper())\nprint(text.lower())\nprint(text.capitalize())\nprint(text.title())\nprint(text.swapcase())",
-   "notes": [
+  "install": "",
+  "tagline": {
+    "ar": "نكبّر ونصغّر الحروف ونشيل المسافات الزيادة",
+    "en": "Make letters big or small and remove extra spaces"
+  },
+  "overview": {
+    "ar": "الدالة (method) زي زرار سحري على النص: بتضغطه فيحصل تغيير. بنكتبها بنقطة بعد النص زي text.upper(). في الدرس ده بنتعلم نكبّر الحروف ونصغّرها ونشيل المسافات الزيادة. ومهم: الدوال دي مش بتغيّر النص الأصلي، بترجّع نسخة جديدة.",
+    "en": "A method is like a magic button on a text: press it and something changes. We write it with a dot after the text like text.upper(). In this lesson we learn to make letters big or small and remove extra spaces. Important: these methods do not change the original text, they return a new copy."
+  },
+  "useCases": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "علبة text فيها الكلام hello World (فيه حروف كبيرة وصغيرة مخلوطة).",
-      "en": "The box text holds the words hello World (a mix of capital and small letters)."
-     }
+      "ar": "تنضيف اللي بيكتبه المستخدم",
+      "en": "Cleaning what the user types"
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "upper زي ما تزعق: بتكبّر كل الحروف: HELLO WORLD.",
-      "en": "upper is like shouting: it makes all letters capital: HELLO WORLD."
-     }
+      "ar": "مقارنة من غير ما نهتم بالحروف الكبيرة",
+      "en": "Comparing without caring about capital letters"
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "lower زي ما تهمس: بتصغّر كل الحروف: hello world.",
-      "en": "lower is like whispering: it makes all letters small: hello world."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "capitalize بتكبّر أول حرف في الجملة بس وتصغّر الباقي: Hello world.",
-      "en": "capitalize makes only the first letter of the sentence capital and the rest small: Hello world."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "title بتكبّر أول حرف في كل كلمة: Hello World.",
-      "en": "title makes the first letter of every word capital: Hello World."
-     }
-    },
-    {
-     "lines": "6",
-     "text": {
-      "ar": "swapcase بتقلب: الكبير يبقى صغير والصغير يبقى كبير: HELLO wORLD.",
-      "en": "swapcase flips: capital becomes small and small becomes capital: HELLO wORLD."
-     }
+      "ar": "تنسيق الأسماء",
+      "en": "Formatting names"
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "شيل المسافات الزيادة",
-    "en": "Remove extra spaces"
-   },
-   "explanation": {
-    "ar": "strip بتنضّف الأطراف.",
-    "en": "strip cleans the edges."
-   },
-   "code": "text = \"   hello   \"\nprint(\"[\" + text.strip() + \"]\")\nprint(\"[\" + text.lstrip() + \"]\")\nprint(\"[\" + text.rstrip() + \"]\")\nprint(\"--hi--\".strip(\"-\"))",
-   "notes": [
+  ],
+  "basics": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "كلمة hello وحواليها 3 مسافات من كل ناحية.",
-      "en": "The word hello with 3 spaces around it on each side."
-     }
+      "title": {
+        "ar": "الحروف الكبيرة والصغيرة",
+        "en": "Capital and small letters"
+      },
+      "explanation": {
+        "ar": "خمس أزرار للحروف.",
+        "en": "Five buttons for letters."
+      },
+      "code": "text = \"hello World\"\nprint(text.upper())\nprint(text.lower())\nprint(text.capitalize())\nprint(text.title())\nprint(text.swapcase())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "علبة text فيها الكلام hello World (فيه حروف كبيرة وصغيرة مخلوطة).",
+            "en": "The box text holds the words hello World (a mix of capital and small letters)."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "upper زي ما تزعق: بتكبّر كل الحروف: HELLO WORLD.",
+            "en": "upper is like shouting: it makes all letters capital: HELLO WORLD."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "lower زي ما تهمس: بتصغّر كل الحروف: hello world.",
+            "en": "lower is like whispering: it makes all letters small: hello world."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "capitalize بتكبّر أول حرف في الجملة بس وتصغّر الباقي: Hello world.",
+            "en": "capitalize makes only the first letter of the sentence capital and the rest small: Hello world."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "title بتكبّر أول حرف في كل كلمة: Hello World.",
+            "en": "title makes the first letter of every word capital: Hello World."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "swapcase بتقلب: الكبير يبقى صغير والصغير يبقى كبير: HELLO wORLD.",
+            "en": "swapcase flips: capital becomes small and small becomes capital: HELLO wORLD."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "strip بتشيل المسافات من الناحيتين. حطينا القوسين [ ] عشان نشوف حدود الكلام: [hello].",
-      "en": "strip removes the spaces from both sides. We put the brackets [ ] to see the text's edges: [hello]."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "lstrip (الـ l من left) بتشيل من الشمال بس: [hello   ].",
-      "en": "lstrip (the l from left) removes from the left only: [hello   ]."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "rstrip (الـ r من right) بتشيل من اليمين بس: [   hello].",
-      "en": "rstrip (the r from right) removes from the right only: [   hello]."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "ممكن نقول لـ strip تشيل حرف تاني غير المسافة: بتشيل الشرطات من الأطراف: hi.",
-      "en": "We can tell strip to remove a character other than space: it removes the dashes from the edges: hi."
-     }
+      "title": {
+        "ar": "شيل المسافات الزيادة",
+        "en": "Remove extra spaces"
+      },
+      "explanation": {
+        "ar": "strip بتنضّف الأطراف.",
+        "en": "strip cleans the edges."
+      },
+      "code": "text = \"   hello   \"\nprint(\"[\" + text.strip() + \"]\")\nprint(\"[\" + text.lstrip() + \"]\")\nprint(\"[\" + text.rstrip() + \"]\")\nprint(\"--hi--\".strip(\"-\"))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "كلمة hello وحواليها 3 مسافات من كل ناحية.",
+            "en": "The word hello with 3 spaces around it on each side."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "strip بتشيل المسافات من الناحيتين. حطينا القوسين [ ] عشان نشوف حدود الكلام: [hello].",
+            "en": "strip removes the spaces from both sides. We put the brackets [ ] to see the text's edges: [hello]."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "lstrip (الـ l من left) بتشيل من الشمال بس: [hello   ].",
+            "en": "lstrip (the l from left) removes from the left only: [hello   ]."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "rstrip (الـ r من right) بتشيل من اليمين بس: [   hello].",
+            "en": "rstrip (the r from right) removes from the right only: [   hello]."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "ممكن نقول لـ strip تشيل حرف تاني غير المسافة: بتشيل الشرطات من الأطراف: hi.",
+            "en": "We can tell strip to remove a character other than space: it removes the dashes from the edges: hi."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "ننضّف اسم",
-    "en": "Clean a name"
-   },
-   "explanation": {
-    "ar": "نركّب زرارين.",
-    "en": "Chain two buttons."
-   },
-   "code": "name = \"  aLi hAssan  \"\nclean = name.strip().title()\nprint(clean)",
-   "notes": [
+  ],
+  "examples": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "اسم مكتوب بشكل مخلبط وفيه مسافات زيادة.",
-      "en": "A name written messily with extra spaces."
-     }
+      "title": {
+        "ar": "ننضّف اسم",
+        "en": "Clean a name"
+      },
+      "explanation": {
+        "ar": "نركّب زرارين.",
+        "en": "Chain two buttons."
+      },
+      "code": "name = \"  aLi hAssan  \"\nclean = name.strip().title()\nprint(clean)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "اسم مكتوب بشكل مخلبط وفيه مسافات زيادة.",
+            "en": "A name written messily with extra spaces."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "strip بتشيل المسافات، وبعدها title بتظبّط الحروف. ركّبنا زرارين ورا بعض في سطر.",
+            "en": "strip removes the spaces and then title fixes the letters. We chained two buttons one after another in a line."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "بيطبع: Ali Hassan.",
+            "en": "It prints: Ali Hassan."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "strip بتشيل المسافات، وبعدها title بتظبّط الحروف. ركّبنا زرارين ورا بعض في سطر.",
-      "en": "strip removes the spaces and then title fixes the letters. We chained two buttons one after another in a line."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "بيطبع: Ali Hassan.",
-      "en": "It prints: Ali Hassan."
-     }
+      "title": {
+        "ar": "مقارنة من غير ما يفرق الحرف الكبير",
+        "en": "Compare ignoring capital letters"
+      },
+      "explanation": {
+        "ar": "lower على الاتنين.",
+        "en": "lower on both."
+      },
+      "code": "a = \"Python\"\nb = \"pYTHON\"\nprint(a.lower() == b.lower())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "كلمة بحروف عادية.",
+            "en": "A word in normal letters."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "نفس الكلمة بحروف مقلوبة.",
+            "en": "The same word in mixed letters."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "نصغّر الاتنين الأول وبعدين نقارن، فبيطلع True. من غير lower كانت هتطلع False.",
+            "en": "We make both small first and then compare, so it gives True. Without lower it would be False."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "مقارنة من غير ما يفرق الحرف الكبير",
-    "en": "Compare ignoring capital letters"
-   },
-   "explanation": {
-    "ar": "lower على الاتنين.",
-    "en": "lower on both."
-   },
-   "code": "a = \"Python\"\nb = \"pYTHON\"\nprint(a.lower() == b.lower())",
-   "notes": [
+  ],
+  "pitfalls": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "كلمة بحروف عادية.",
-      "en": "A word in normal letters."
-     }
+      "ar": "upper مش بتغيّر المتغير الأصلي، لازم تحط الناتج في علبة: text = text.upper().",
+      "en": "upper does not change the original variable; you must put the result in a box: text = text.upper()."
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "نفس الكلمة بحروف مقلوبة.",
-      "en": "The same word in mixed letters."
-     }
+      "ar": "strip بتشيل من الأطراف بس، مش من وسط الكلام.",
+      "en": "strip removes from the edges only, not from the middle of the text."
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "نصغّر الاتنين الأول وبعدين نقارن، فبيطلع True. من غير lower كانت هتطلع False.",
-      "en": "We make both small first and then compare, so it gives True. Without lower it would be False."
-     }
+      "ar": "title ممكن تغلط مع الاختصارات والأسماء اللي فيها ' زي it's.",
+      "en": "title may go wrong with abbreviations and names containing ' like it's."
+    },
+    {
+      "ar": "لازم الأقواس بعد اسم الدالة: text.upper() مش text.upper.",
+      "en": "The brackets after the method name are required: text.upper() not text.upper."
     }
-   ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "upper مش بتغيّر المتغير الأصلي، لازم تحط الناتج في علبة: text = text.upper().",
-   "en": "upper does not change the original variable; you must put the result in a box: text = text.upper()."
-  },
-  {
-   "ar": "strip بتشيل من الأطراف بس، مش من وسط الكلام.",
-   "en": "strip removes from the edges only, not from the middle of the text."
-  },
-  {
-   "ar": "title ممكن تغلط مع الاختصارات والأسماء اللي فيها ' زي it's.",
-   "en": "title may go wrong with abbreviations and names containing ' like it's."
-  },
-  {
-   "ar": "لازم الأقواس بعد اسم الدالة: text.upper() مش text.upper.",
-   "en": "The brackets after the method name are required: text.upper() not text.upper."
-  }
- ]
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "قبل ما نبدأ",
+        "en": "Before we begin"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "الدالة (method) زي زرار سحري على النص: بتضغطه فيحصل تغيير. بنكتبها بنقطة بعد النص زي text.upper(). في الدرس ده بنتعلم نكبّر الحروف ونصغّرها ونشيل المسافات الزيادة. ومهم: الدوال دي مش بتغيّر النص الأصلي، بترجّع نسخة جديدة.",
+        "en": "A method is like a magic button on a text: press it and something changes. We write it with a dot after the text like text.upper(). In this lesson we learn to make letters big or small and remove extra spaces. Important: these methods do not change the original text, they return a new copy."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "شرح الفكرة خطوة بخطوة",
+        "en": "Step-by-step explanation"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الحروف الكبيرة والصغيرة",
+        "en": "Capital and small letters"
+      },
+      "text": {
+        "ar": "خمس أزرار للحروف.",
+        "en": "Five buttons for letters."
+      },
+      "code": "text = \"hello World\"\nprint(text.upper())\nprint(text.lower())\nprint(text.capitalize())\nprint(text.title())\nprint(text.swapcase())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "علبة text فيها الكلام hello World (فيه حروف كبيرة وصغيرة مخلوطة).",
+            "en": "The box text holds the words hello World (a mix of capital and small letters)."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "upper زي ما تزعق: بتكبّر كل الحروف: HELLO WORLD.",
+            "en": "upper is like shouting: it makes all letters capital: HELLO WORLD."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "lower زي ما تهمس: بتصغّر كل الحروف: hello world.",
+            "en": "lower is like whispering: it makes all letters small: hello world."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "capitalize بتكبّر أول حرف في الجملة بس وتصغّر الباقي: Hello world.",
+            "en": "capitalize makes only the first letter of the sentence capital and the rest small: Hello world."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "title بتكبّر أول حرف في كل كلمة: Hello World.",
+            "en": "title makes the first letter of every word capital: Hello World."
+          }
+        },
+        {
+          "lines": "6",
+          "text": {
+            "ar": "swapcase بتقلب: الكبير يبقى صغير والصغير يبقى كبير: HELLO wORLD.",
+            "en": "swapcase flips: capital becomes small and small becomes capital: HELLO wORLD."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "شيل المسافات الزيادة",
+        "en": "Remove extra spaces"
+      },
+      "text": {
+        "ar": "strip بتنضّف الأطراف.",
+        "en": "strip cleans the edges."
+      },
+      "code": "text = \"   hello   \"\nprint(\"[\" + text.strip() + \"]\")\nprint(\"[\" + text.lstrip() + \"]\")\nprint(\"[\" + text.rstrip() + \"]\")\nprint(\"--hi--\".strip(\"-\"))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "كلمة hello وحواليها 3 مسافات من كل ناحية.",
+            "en": "The word hello with 3 spaces around it on each side."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "strip بتشيل المسافات من الناحيتين. حطينا القوسين [ ] عشان نشوف حدود الكلام: [hello].",
+            "en": "strip removes the spaces from both sides. We put the brackets [ ] to see the text's edges: [hello]."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "lstrip (الـ l من left) بتشيل من الشمال بس: [hello   ].",
+            "en": "lstrip (the l from left) removes from the left only: [hello   ]."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "rstrip (الـ r من right) بتشيل من اليمين بس: [   hello].",
+            "en": "rstrip (the r from right) removes from the right only: [   hello]."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "ممكن نقول لـ strip تشيل حرف تاني غير المسافة: بتشيل الشرطات من الأطراف: hi.",
+            "en": "We can tell strip to remove a character other than space: it removes the dashes from the edges: hi."
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "أمثلة تطبيقية",
+        "en": "Practical examples"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "ننضّف اسم",
+        "en": "Clean a name"
+      },
+      "text": {
+        "ar": "نركّب زرارين.",
+        "en": "Chain two buttons."
+      },
+      "code": "name = \"  aLi hAssan  \"\nclean = name.strip().title()\nprint(clean)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "اسم مكتوب بشكل مخلبط وفيه مسافات زيادة.",
+            "en": "A name written messily with extra spaces."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "strip بتشيل المسافات، وبعدها title بتظبّط الحروف. ركّبنا زرارين ورا بعض في سطر.",
+            "en": "strip removes the spaces and then title fixes the letters. We chained two buttons one after another in a line."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "بيطبع: Ali Hassan.",
+            "en": "It prints: Ali Hassan."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "مقارنة من غير ما يفرق الحرف الكبير",
+        "en": "Compare ignoring capital letters"
+      },
+      "text": {
+        "ar": "lower على الاتنين.",
+        "en": "lower on both."
+      },
+      "code": "a = \"Python\"\nb = \"pYTHON\"\nprint(a.lower() == b.lower())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "كلمة بحروف عادية.",
+            "en": "A word in normal letters."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "نفس الكلمة بحروف مقلوبة.",
+            "en": "The same word in mixed letters."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "نصغّر الاتنين الأول وبعدين نقارن، فبيطلع True. من غير lower كانت هتطلع False.",
+            "en": "We make both small first and then compare, so it gives True. Without lower it would be False."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء ونصائح",
+        "en": "Pitfalls and tips"
+      },
+      "items": [
+        {
+          "ar": "upper مش بتغيّر المتغير الأصلي، لازم تحط الناتج في علبة: text = text.upper().",
+          "en": "upper does not change the original variable; you must put the result in a box: text = text.upper()."
+        },
+        {
+          "ar": "strip بتشيل من الأطراف بس، مش من وسط الكلام.",
+          "en": "strip removes from the edges only, not from the middle of the text."
+        },
+        {
+          "ar": "title ممكن تغلط مع الاختصارات والأسماء اللي فيها ' زي it's.",
+          "en": "title may go wrong with abbreviations and names containing ' like it's."
+        },
+        {
+          "ar": "لازم الأقواس بعد اسم الدالة: text.upper() مش text.upper.",
+          "en": "The brackets after the method name are required: text.upper() not text.upper."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تدريب قبل الانتقال",
+        "en": "Practice before moving on"
+      },
+      "text": {
+        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
+        "en": "Write your own example and change values to test your understanding."
+      }
+    }
+  ]
 }

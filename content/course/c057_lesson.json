@@ -1,0 +1,120 @@
+{
+  "id": "c057_lesson",
+  "number": 57,
+  "title": {
+    "ar": "JSON والتسلسل Serialization",
+    "en": "JSON serialization"
+  },
+  "name": "JSON والتسلسل Serialization",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات.",
+    "en": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات."
+  },
+  "overview": {
+    "ar": "json.dumps يحول كائن Python إلى نص، وloads يحول النص إلى كائن. مع الملفات استخدم dump وload. ensure_ascii=False يحافظ على العربية بشكل مقروء.",
+    "en": "json.dumps يحول كائن Python إلى نص، وloads يحول النص إلى كائن. مع الملفات استخدم dump وload. ensure_ascii=False يحافظ على العربية بشكل مقروء."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات. json.dumps يحول كائن Python إلى نص، وloads يحول النص إلى كائن. مع الملفات استخدم dump وload. ensure_ascii=False يحافظ على العربية بشكل مقروء.",
+        "en": "حوّل القواميس والقوائم إلى صيغة تبادل بين التطبيقات. json.dumps يحول كائن Python إلى نص، وloads يحول النص إلى كائن. مع الملفات استخدم dump وload. ensure_ascii=False يحافظ على العربية بشكل مقروء."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "dumps ينتج النص، وloads يعيد القاموس والقائمة والقيم المنطقية.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "import json\nprofile = {\"name\":\"نور\", \"active\":True, \"scores\":[90,95]}\ntext = json.dumps(profile, ensure_ascii=False, indent=2)\nrestored = json.loads(text)\nprint(restored[\"scores\"])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "dumps ينتج النص، وloads يعيد القاموس والقائمة والقيم المنطقية.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-5",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تحفظ الأسرار كنص مكشوف. تحقق من بنية JSON القادم من مصدر خارجي، ولا تفترض أن كل حقل موجود.",
+        "en": "Avoid these mistakes: لا تحفظ الأسرار كنص مكشوف. تحقق من بنية JSON القادم من مصدر خارجي، ولا تفترض أن كل حقل موجود."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "احفظ قائمة مهام في JSON، ثم اقرأها وأضف مهمة جديدة.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

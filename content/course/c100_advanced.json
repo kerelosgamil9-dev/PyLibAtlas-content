@@ -1,0 +1,120 @@
+{
+  "id": "c100_advanced",
+  "number": 100,
+  "title": {
+    "ar": "مشروع API متكامل: الاختبارات والتوثيق",
+    "en": "Complete API project: tests and docs"
+  },
+  "name": "مشروع API متكامل: الاختبارات والتوثيق",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل.",
+    "en": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل."
+  },
+  "overview": {
+    "ar": "المشروع النهائي يمر بمراحل: تصميم الموارد، إنشاء قاعدة البيانات، كتابة endpoints، التحقق من المدخلات، إضافة الاختبارات، ثم التوثيق. افصل طبقة HTTP عن طبقة البيانات.",
+    "en": "المشروع النهائي يمر بمراحل: تصميم الموارد، إنشاء قاعدة البيانات، كتابة endpoints، التحقق من المدخلات، إضافة الاختبارات، ثم التوثيق. افصل طبقة HTTP عن طبقة البيانات."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل. المشروع النهائي يمر بمراحل: تصميم الموارد، إنشاء قاعدة البيانات، كتابة endpoints، التحقق من المدخلات، إضافة الاختبارات، ثم التوثيق. افصل طبقة HTTP عن طبقة البيانات.",
+        "en": "اجمع Flask وSQLite والتحقق والاختبارات في مشروع قابل للتشغيل. المشروع النهائي يمر بمراحل: تصميم الموارد، إنشاء قاعدة البيانات، كتابة endpoints، التحقق من المدخلات، إضافة الاختبارات، ثم التوثيق. افصل طبقة HTTP عن طبقة البيانات."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "القائمة تحدد السلوك المتوقع قبل كتابة الكود. كل endpoint يحتاج اختبار نجاح واختبار حالة خطأ مناسبة.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "# Example project checklist\n- GET /books returns a list\n- POST /books validates title and author\n- GET /books/<id> returns 404 when missing\n- PATCH updates only allowed fields\n- DELETE removes a book\n- Tests cover success and failure",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "القائمة تحدد السلوك المتوقع قبل كتابة الكود. كل endpoint يحتاج اختبار نجاح واختبار حالة خطأ مناسبة.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تنشر API بلا مصادقة إذا كانت البيانات خاصة. لا تستخدم خادم التطوير في الإنتاج، ولا تترك قاعدة البيانات مكشوفة.",
+        "en": "Common pitfalls: لا تنشر API بلا مصادقة إذا كانت البيانات خاصة. لا تستخدم خادم التطوير في الإنتاج، ولا تترك قاعدة البيانات مكشوفة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "نفّذ كل endpoint واكتب اختبارين على الأقل له، ثم اكتب تعليمات تشغيل واضحة.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

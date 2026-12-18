@@ -1,0 +1,120 @@
+{
+  "id": "c064_lesson",
+  "number": 64,
+  "title": {
+    "ar": "Magic Methods وdataclasses",
+    "en": "Magic methods and dataclasses"
+  },
+  "name": "Magic Methods وdataclasses",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر.",
+    "en": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر."
+  },
+  "overview": {
+    "ar": "__str__ للعرض، __repr__ للفحص، __len__ للطول، و__eq__ للمقارنة. @dataclass تولّد طرقاً شائعة، وfield(default_factory=...) ينشئ قيمة مستقلة لكل كائن.",
+    "en": "__str__ للعرض، __repr__ للفحص، __len__ للطول، و__eq__ للمقارنة. @dataclass تولّد طرقاً شائعة، وfield(default_factory=...) ينشئ قيمة مستقلة لكل كائن."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر. __str__ للعرض، __repr__ للفحص، __len__ للطول، و__eq__ للمقارنة. @dataclass تولّد طرقاً شائعة، وfield(default_factory=...) ينشئ قيمة مستقلة لكل كائن.",
+        "en": "اجعل الكائنات تتكامل مع أدوات بايثون وقلل الكود المتكرر. __str__ للعرض، __repr__ للفحص، __len__ للطول، و__eq__ للمقارنة. @dataclass تولّد طرقاً شائعة، وfield(default_factory=...) ينشئ قيمة مستقلة لكل كائن."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "dataclass تنشئ __init__ وrepr افتراضياً، وdefault_factory تمنع مشاركة القائمة بين النسخ.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "from dataclasses import dataclass, field\n@dataclass\nclass Course:\n    title: str\n    lessons: list[str] = field(default_factory=list)\n    def add(self, name): self.lessons.append(name)\nc = Course(\"Python\")\nc.add(\"OOP\")\nprint(c)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "dataclass تنشئ __init__ وrepr افتراضياً، وdefault_factory تمنع مشاركة القائمة بين النسخ.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-9",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "frozen لا يجعل الكائنات الداخلية ثابتة بعمق. لا تستخدم mutable default مباشرة.",
+        "en": "Avoid these mistakes: frozen لا يجعل الكائنات الداخلية ثابتة بعمق. لا تستخدم mutable default مباشرة."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "حوّل Student إلى dataclass وأضف قائمة درجات مستقلة.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

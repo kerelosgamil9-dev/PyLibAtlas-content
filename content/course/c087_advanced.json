@@ -1,0 +1,120 @@
+{
+  "id": "c087_advanced",
+  "number": 87,
+  "title": {
+    "ar": "مديرو السياق وcontextlib",
+    "en": "Context managers and contextlib"
+  },
+  "name": "مديرو السياق وcontextlib",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم with وأنشئ مدير سياق لتنظيف الموارد.",
+    "en": "افهم with وأنشئ مدير سياق لتنظيف الموارد."
+  },
+  "overview": {
+    "ar": "مدير السياق ينفذ __enter__ عند الدخول و__exit__ عند الخروج، حتى لو حدث استثناء. contextlib يوفر contextmanager لتحويل generator إلى مدير سياق.",
+    "en": "مدير السياق ينفذ __enter__ عند الدخول و__exit__ عند الخروج، حتى لو حدث استثناء. contextlib يوفر contextmanager لتحويل generator إلى مدير سياق."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم with وأنشئ مدير سياق لتنظيف الموارد. مدير السياق ينفذ __enter__ عند الدخول و__exit__ عند الخروج، حتى لو حدث استثناء. contextlib يوفر contextmanager لتحويل generator إلى مدير سياق.",
+        "en": "افهم with وأنشئ مدير سياق لتنظيف الموارد. مدير السياق ينفذ __enter__ عند الدخول و__exit__ عند الخروج، حتى لو حدث استثناء. contextlib يوفر contextmanager لتحويل generator إلى مدير سياق."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "yield يحدد الجزء الذي يعمل داخل with، وfinally يضمن التنظيف.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "from contextlib import contextmanager\n\n@contextmanager\ndef opened_message():\n    print(\"Enter\")\n    try:\n        yield \"resource\"\n    finally:\n        print(\"Cleanup\")\n\nwith opened_message() as value:\n    print(value)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "yield يحدد الجزء الذي يعمل داخل with، وfinally يضمن التنظيف.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-12",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تنس تنظيف الموارد في finally. لا تبتلع الاستثناء داخل __exit__ إلا إذا كان ذلك مقصوداً.",
+        "en": "Common pitfalls: لا تنس تنظيف الموارد في finally. لا تبتلع الاستثناء داخل __exit__ إلا إذا كان ذلك مقصوداً."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ مدير سياق يقيس زمن تنفيذ كتلة ويطبع المدة حتى عند وقوع خطأ.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

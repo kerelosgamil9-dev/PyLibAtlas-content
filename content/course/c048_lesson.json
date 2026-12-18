@@ -1,0 +1,120 @@
+{
+  "id": "c048_lesson",
+  "number": 48,
+  "title": {
+    "ar": "lambda والفرز باستخدام key",
+    "en": "Lambda and sorting"
+  },
+  "name": "lambda والفرز باستخدام key",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال.",
+    "en": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال."
+  },
+  "overview": {
+    "ar": "lambda تنشئ دالة من تعبير واحد. sorted تعيد قائمة جديدة، وlist.sort تعدّل الأصل. الوسيط key يحدد قيمة المقارنة.",
+    "en": "lambda تنشئ دالة من تعبير واحد. sorted تعيد قائمة جديدة، وlist.sort تعدّل الأصل. الوسيط key يحدد قيمة المقارنة."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال. lambda تنشئ دالة من تعبير واحد. sorted تعيد قائمة جديدة، وlist.sort تعدّل الأصل. الوسيط key يحدد قيمة المقارنة.",
+        "en": "رتّب البيانات حسب مفاتيح بسيطة واستخدم lambda باعتدال. lambda تنشئ دالة من تعبير واحد. sorted تعيد قائمة جديدة، وlist.sort تعدّل الأصل. الوسيط key يحدد قيمة المقارنة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "نرتب حسب العمر ثم الاسم عند التعادل باستخدام tuple كمفتاح مركب.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "people = [{\"name\":\"Mona\",\"age\":20},{\"name\":\"Ali\",\"age\":18}]\nordered = sorted(people, key=lambda p: (p[\"age\"], p[\"name\"]))\nprint(ordered)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "نرتب حسب العمر ثم الاسم عند التعادل باستخدام tuple كمفتاح مركب.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-3",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تكتب lambda معقدة. sorted لا تعدّل القائمة الأصلية بينما sort تعيد None.",
+        "en": "Avoid these mistakes: لا تكتب lambda معقدة. sorted لا تعدّل القائمة الأصلية بينما sort تعيد None."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "رتّب منتجات حسب السعر ثم الاسم مع الحفاظ على القائمة الأصلية.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

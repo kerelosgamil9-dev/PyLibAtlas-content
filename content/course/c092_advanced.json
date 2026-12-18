@@ -1,0 +1,120 @@
+{
+  "id": "c092_advanced",
+  "number": 92,
+  "title": {
+    "ar": "argparse وبناء برامج CLI",
+    "en": "Command-line interfaces with argparse"
+  },
+  "name": "argparse وبناء برامج CLI",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة.",
+    "en": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة."
+  },
+  "overview": {
+    "ar": "argparse من المكتبة القياسية لتحليل معاملات سطر الأوامر، وتوليد help تلقائياً، والتحقق من أنواع بعض الخيارات. هذا أفضل من تحليل sys.argv يدوياً في البرامج المتوسطة.",
+    "en": "argparse من المكتبة القياسية لتحليل معاملات سطر الأوامر، وتوليد help تلقائياً، والتحقق من أنواع بعض الخيارات. هذا أفضل من تحليل sys.argv يدوياً في البرامج المتوسطة."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة. argparse من المكتبة القياسية لتحليل معاملات سطر الأوامر، وتوليد help تلقائياً، والتحقق من أنواع بعض الخيارات. هذا أفضل من تحليل sys.argv يدوياً في البرامج المتوسطة.",
+        "en": "أنشئ أوامر طرفية تقبل خيارات ومدخلات منظمة. argparse من المكتبة القياسية لتحليل معاملات سطر الأوامر، وتوليد help تلقائياً، والتحقق من أنواع بعض الخيارات. هذا أفضل من تحليل sys.argv يدوياً في البرامج المتوسطة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "filename وسيط إجباري، و--top خيار اختياري يتحول إلى int وتكون قيمته الافتراضية 10.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "import argparse\n\nparser = argparse.ArgumentParser(description=\"Count words\")\nparser.add_argument(\"filename\")\nparser.add_argument(\"--top\", type=int, default=10)\nargs = parser.parse_args()\nprint(args.filename, args.top)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "filename وسيط إجباري، و--top خيار اختياري يتحول إلى int وتكون قيمته الافتراضية 10.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "تحقق من وجود الملف وصلاحياته بعد تحليل الوسائط. لا تخلط مسؤولية تحليل الخيارات مع منطق العمل.",
+        "en": "Common pitfalls: تحقق من وجود الملف وصلاحياته بعد تحليل الوسائط. لا تخلط مسؤولية تحليل الخيارات مع منطق العمل."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "أنشئ CLI لمدير مهام يقبل add وlist و--done باستخدام subparsers.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

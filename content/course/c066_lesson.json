@@ -1,0 +1,120 @@
+{
+  "id": "c066_lesson",
+  "number": 66,
+  "title": {
+    "ar": "Iterables وIterators",
+    "en": "Iterables and iterators"
+  },
+  "name": "Iterables وIterators",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم كيف تعمل for وnext خلف الكواليس.",
+    "en": "افهم كيف تعمل for وnext خلف الكواليس."
+  },
+  "overview": {
+    "ar": "iterable يمكن تمريره إلى iter. iterator يحتفظ بحالته ويعطي العنصر التالي عبر next. عند النهاية يظهر StopIteration.",
+    "en": "iterable يمكن تمريره إلى iter. iterator يحتفظ بحالته ويعطي العنصر التالي عبر next. عند النهاية يظهر StopIteration."
+  },
+  "install": "",
+  "useCases": [],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة ببساطة",
+        "en": "The core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم كيف تعمل for وnext خلف الكواليس. iterable يمكن تمريره إلى iter. iterator يحتفظ بحالته ويعطي العنصر التالي عبر next. عند النهاية يظهر StopIteration.",
+        "en": "افهم كيف تعمل for وnext خلف الكواليس. iterable يمكن تمريره إلى iter. iterator يحتفظ بحالته ويعطي العنصر التالي عبر next. عند النهاية يظهر StopIteration."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي وشرح التنفيذ",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "كل next يستهلك عنصراً. القائمة يمكن إعادة المرور عليها، لكن iterator نفسه يستهلك مرة واحدة.",
+        "en": "Trace the code carefully, predict its output, then run it with different values."
+      },
+      "code": "values = [10, 20, 30]\nit = iter(values)\nprint(next(it))\nprint(next(it))\nprint(next(it))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "كل next يستهلك عنصراً. القائمة يمكن إعادة المرور عليها، لكن iterator نفسه يستهلك مرة واحدة.",
+            "en": "The first lines establish the input and the example state."
+          }
+        },
+        {
+          "lines": "2-5",
+          "text": {
+            "ar": "اتبع التنفيذ سطراً بسطر، وسجّل كيف تتغير القيم وما النتيجة التي تعود بها العملية.",
+            "en": "Trace execution line by line and record how values change and what each operation returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "استخدم next(it, default) عند الحاجة لقيمة افتراضية. لا تفترض أن iterator يعيد نفسه للبداية.",
+        "en": "Avoid these mistakes: استخدم next(it, default) عند الحاجة لقيمة افتراضية. لا تفترض أن iterator يعيد نفسه للبداية."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تطبيق بنفسك",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "اكتب حلقة تقرأ iterator حتى ينتهي باستخدام next.",
+          "en": "Complete the exercise using the concepts in this lesson."
+        },
+        {
+          "ar": "اختبر حالة عادية وحالة حدية ومدخلاً غير صالح، ولا تكتفِ بتجربة واحدة.",
+          "en": "Test a normal case, a boundary case, and invalid input."
+        },
+        {
+          "ar": "اشرح لشخص آخر لماذا اخترت هذا الحل وما حدوده.",
+          "en": "Explain why you chose this solution and what its limitations are."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تأكد أنك فهمت",
+        "en": "Check your understanding"
+      },
+      "text": {
+        "ar": "لو قدرت تكتب مثالاً مختلفاً من الصفر وتتوقع ناتجه وتشرح سبب أي خطأ، انتقل للدرس التالي.",
+        "en": "Rewrite a different example from scratch, predict its output, and explain any error before moving on."
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "c089_advanced",
+  "number": 89,
+  "title": {
+    "ar": "البايتات والترميز وUnicode",
+    "en": "Bytes, encodings and Unicode"
+  },
+  "name": "البايتات والترميز وUnicode",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة.",
+    "en": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة."
+  },
+  "overview": {
+    "ar": "str نص Unicode، وbytes تسلسل بايتات. encode يحول النص إلى بايتات بترميز مثل UTF-8، وdecode يعيد النص. لا تفترض أن كل البيانات القادمة من الشبكة نص.",
+    "en": "str نص Unicode، وbytes تسلسل بايتات. encode يحول النص إلى بايتات بترميز مثل UTF-8، وdecode يعيد النص. لا تفترض أن كل البيانات القادمة من الشبكة نص."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة. str نص Unicode، وbytes تسلسل بايتات. encode يحول النص إلى بايتات بترميز مثل UTF-8، وdecode يعيد النص. لا تفترض أن كل البيانات القادمة من الشبكة نص.",
+        "en": "تعامل مع البيانات الثنائية والترميز عند قراءة الملفات والشبكة. str نص Unicode، وbytes تسلسل بايتات. encode يحول النص إلى بايتات بترميز مثل UTF-8، وdecode يعيد النص. لا تفترض أن كل البيانات القادمة من الشبكة نص."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "نحوّل النص إلى bytes ثم نعيده باستخدام الترميز نفسه. اختلاف الترميز أو البيانات غير الصحيحة قد يسبب UnicodeDecodeError.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "message = \"مرحبا Python\"\ndata = message.encode(\"utf-8\")\nrestored = data.decode(\"utf-8\")\nprint(data)\nprint(restored)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "نحوّل النص إلى bytes ثم نعيده باستخدام الترميز نفسه. اختلاف الترميز أو البيانات غير الصحيحة قد يسبب UnicodeDecodeError.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-5",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تستخدم ترميزاً عشوائياً ولا تتجاهل أخطاء decode بصمت؛ قد تفقد بيانات.",
+        "en": "Common pitfalls: لا تستخدم ترميزاً عشوائياً ولا تتجاهل أخطاء decode بصمت؛ قد تفقد بيانات."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "اقرأ ملفاً ثنائياً وافحص أول 16 بايت، ثم حوّل نصاً عربياً إلى UTF-8.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

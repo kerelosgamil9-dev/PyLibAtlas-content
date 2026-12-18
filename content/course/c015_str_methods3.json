@@ -1,201 +1,414 @@
 {
- "id": "c015_str_methods3",
- "number": 15,
- "title": {
-  "ar": "دوال النصوص (3): القص واللزق",
-  "en": "String methods (3): cut and glue"
- },
- "name": "دوال النصوص (3): القص واللزق",
- "category": {
-  "ar": "كورس بايثون الشامل",
-  "en": "Complete Python Course"
- },
- "install": "",
- "tagline": {
-  "ar": "نقص الجملة كلمات ونلزقها تاني",
-  "en": "Cut a sentence into words and glue it back"
- },
- "overview": {
-  "ar": "split بتقص النص عند فاصل وتطلّع القطع في قايمة، و join بتعمل العكس: بتلزق القطع بفاصل بينهم. وفي أدوات تانية زي splitlines و partition. (القايمة علبة فيها حاجات كتير، وهنتعلمها بالتفصيل في الدرس 21).",
-  "en": "split cuts the text at a separator and gives the pieces in a list, and join does the opposite: it glues pieces with a separator between. And there are other tools like splitlines and partition. (A list is a box holding many things; we learn it in detail in lesson 21)."
- },
- "useCases": [
-  {
-   "ar": "تقسيم جملة لكلمات",
-   "en": "Splitting a sentence into words"
+  "id": "c015_str_methods3",
+  "number": 15,
+  "title": {
+    "ar": "دوال النصوص (3): القص واللزق",
+    "en": "String methods (3): cut and glue"
   },
-  {
-   "ar": "قراءة بيانات مفصولة بفواصل",
-   "en": "Reading comma-separated data"
+  "name": "دوال النصوص (3): القص واللزق",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
   },
-  {
-   "ar": "بناء جملة من كلمات",
-   "en": "Building a sentence from words"
-  }
- ],
- "basics": [
-  {
-   "title": {
-    "ar": "split",
-    "en": "split"
-   },
-   "explanation": {
-    "ar": "القص عند فاصل.",
-    "en": "Cutting at a separator."
-   },
-   "code": "text = \"a-b-c-d\"\nprint(text.split(\"-\"))\nprint(text.split(\"-\", 2))\nprint(text.rsplit(\"-\", 1))\nprint(\"one two  three\".split())",
-   "notes": [
+  "install": "",
+  "tagline": {
+    "ar": "نقص الجملة كلمات ونلزقها تاني",
+    "en": "Cut a sentence into words and glue it back"
+  },
+  "overview": {
+    "ar": "split بتقص النص عند فاصل وتطلّع القطع في قايمة، و join بتعمل العكس: بتلزق القطع بفاصل بينهم. وفي أدوات تانية زي splitlines و partition. (القايمة علبة فيها حاجات كتير، وهنتعلمها بالتفصيل في الدرس 21).",
+    "en": "split cuts the text at a separator and gives the pieces in a list, and join does the opposite: it glues pieces with a separator between. And there are other tools like splitlines and partition. (A list is a box holding many things; we learn it in detail in lesson 21)."
+  },
+  "useCases": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "نص فيه حروف بينها شرطات.",
-      "en": "A text with letters and dashes between."
-     }
+      "ar": "تقسيم جملة لكلمات",
+      "en": "Splitting a sentence into words"
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "split(\"-\") بتقص عند كل شرطة وتطلّع قايمة: ['a', 'b', 'c', 'd'].",
-      "en": "split(\"-\") cuts at every dash and gives a list: ['a', 'b', 'c', 'd']."
-     }
+      "ar": "قراءة بيانات مفصولة بفواصل",
+      "en": "Reading comma-separated data"
     },
     {
-     "lines": "3",
-     "text": {
-      "ar": "الرقم 2 معناه «اقص مرتين بس»: ['a', 'b', 'c-d'].",
-      "en": "The number 2 means “cut only twice”: ['a', 'b', 'c-d']."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "rsplit بتقص من الآخر: ['a-b-c', 'd'].",
-      "en": "rsplit cuts from the end: ['a-b-c', 'd']."
-     }
-    },
-    {
-     "lines": "5",
-     "text": {
-      "ar": "split من غير فاصل بتقص عند أي مسافات (حتى لو مسافتين): ['one', 'two', 'three'].",
-      "en": "split with no separator cuts at any spaces (even two): ['one', 'two', 'three']."
-     }
+      "ar": "بناء جملة من كلمات",
+      "en": "Building a sentence from words"
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "join وsplitlines وpartition",
-    "en": "join, splitlines and partition"
-   },
-   "explanation": {
-    "ar": "أدوات تانية.",
-    "en": "Other tools."
-   },
-   "code": "print(\"line1\\nline2\".splitlines())\nprint(\" \".join([\"I\", \"love\", \"Python\"]))\nprint(\"a=b\".partition(\"=\"))",
-   "notes": [
+  ],
+  "basics": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "splitlines بتقص عند كل نزول سطر \\n: ['line1', 'line2'].",
-      "en": "splitlines cuts at every new line \\n: ['line1', 'line2']."
-     }
+      "title": {
+        "ar": "split",
+        "en": "split"
+      },
+      "explanation": {
+        "ar": "القص عند فاصل.",
+        "en": "Cutting at a separator."
+      },
+      "code": "text = \"a-b-c-d\"\nprint(text.split(\"-\"))\nprint(text.split(\"-\", 2))\nprint(text.rsplit(\"-\", 1))\nprint(\"one two  three\".split())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "نص فيه حروف بينها شرطات.",
+            "en": "A text with letters and dashes between."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "split(\"-\") بتقص عند كل شرطة وتطلّع قايمة: ['a', 'b', 'c', 'd'].",
+            "en": "split(\"-\") cuts at every dash and gives a list: ['a', 'b', 'c', 'd']."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "الرقم 2 معناه «اقص مرتين بس»: ['a', 'b', 'c-d'].",
+            "en": "The number 2 means “cut only twice”: ['a', 'b', 'c-d']."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "rsplit بتقص من الآخر: ['a-b-c', 'd'].",
+            "en": "rsplit cuts from the end: ['a-b-c', 'd']."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "split من غير فاصل بتقص عند أي مسافات (حتى لو مسافتين): ['one', 'two', 'three'].",
+            "en": "split with no separator cuts at any spaces (even two): ['one', 'two', 'three']."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "join بتلزق: النص اللي قبل النقطة (مسافة) هو اللي هيتحط بين الكلمات: I love Python.",
-      "en": "join glues: the text before the dot (a space) is what goes between the words: I love Python."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "partition بتقسم عند أول فاصل لتلات حتت: قبل وفاصل وبعد: ('a', '=', 'b').",
-      "en": "partition splits at the first separator into three parts: before, separator and after: ('a', '=', 'b')."
-     }
+      "title": {
+        "ar": "join وsplitlines وpartition",
+        "en": "join, splitlines and partition"
+      },
+      "explanation": {
+        "ar": "أدوات تانية.",
+        "en": "Other tools."
+      },
+      "code": "print(\"line1\\nline2\".splitlines())\nprint(\" \".join([\"I\", \"love\", \"Python\"]))\nprint(\"a=b\".partition(\"=\"))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "splitlines بتقص عند كل نزول سطر \\n: ['line1', 'line2'].",
+            "en": "splitlines cuts at every new line \\n: ['line1', 'line2']."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "join بتلزق: النص اللي قبل النقطة (مسافة) هو اللي هيتحط بين الكلمات: I love Python.",
+            "en": "join glues: the text before the dot (a space) is what goes between the words: I love Python."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "partition بتقسم عند أول فاصل لتلات حتت: قبل وفاصل وبعد: ('a', '=', 'b').",
+            "en": "partition splits at the first separator into three parts: before, separator and after: ('a', '=', 'b')."
+          }
+        }
+      ]
     }
-   ]
-  }
- ],
- "examples": [
-  {
-   "title": {
-    "ar": "نعدّ كلمات جملة",
-    "en": "Count a sentence's words"
-   },
-   "explanation": {
-    "ar": "split وlen.",
-    "en": "split and len."
-   },
-   "code": "sentence = \"I love learning Python\"\nwords = sentence.split()\nprint(len(words))\nprint(words[-1])",
-   "notes": [
+  ],
+  "examples": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "جملة من 4 كلمات.",
-      "en": "A sentence of 4 words."
-     }
+      "title": {
+        "ar": "نعدّ كلمات جملة",
+        "en": "Count a sentence's words"
+      },
+      "explanation": {
+        "ar": "split وlen.",
+        "en": "split and len."
+      },
+      "code": "sentence = \"I love learning Python\"\nwords = sentence.split()\nprint(len(words))\nprint(words[-1])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "جملة من 4 كلمات.",
+            "en": "A sentence of 4 words."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بنقصها كلمات في قايمة words.",
+            "en": "We cut it into words in a list words."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "len بتعدّ القطع: 4.",
+            "en": "len counts the pieces: 4."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "words[-1] آخر كلمة: Python.",
+            "en": "words[-1] is the last word: Python."
+          }
+        }
+      ]
     },
     {
-     "lines": "2",
-     "text": {
-      "ar": "بنقصها كلمات في قايمة words.",
-      "en": "We cut it into words in a list words."
-     }
-    },
-    {
-     "lines": "3",
-     "text": {
-      "ar": "len بتعدّ القطع: 4.",
-      "en": "len counts the pieces: 4."
-     }
-    },
-    {
-     "lines": "4",
-     "text": {
-      "ar": "words[-1] آخر كلمة: Python.",
-      "en": "words[-1] is the last word: Python."
-     }
+      "title": {
+        "ar": "سطر CSV",
+        "en": "A CSV line"
+      },
+      "explanation": {
+        "ar": "join بفاصلة.",
+        "en": "join with a comma."
+      },
+      "code": "print(\",\".join([\"Ali\", \"20\", \"Cairo\"]))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "بنلزق ثلاث كلمات بفاصلة بينهم فيطلع سطر زي اللي في ملفات CSV: Ali,20,Cairo.",
+            "en": "We glue three words with a comma between and get a line like the ones in CSV files: Ali,20,Cairo."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "title": {
-    "ar": "سطر CSV",
-    "en": "A CSV line"
-   },
-   "explanation": {
-    "ar": "join بفاصلة.",
-    "en": "join with a comma."
-   },
-   "code": "print(\",\".join([\"Ali\", \"20\", \"Cairo\"]))",
-   "notes": [
+  ],
+  "pitfalls": [
     {
-     "lines": "1",
-     "text": {
-      "ar": "بنلزق ثلاث كلمات بفاصلة بينهم فيطلع سطر زي اللي في ملفات CSV: Ali,20,Cairo.",
-      "en": "We glue three words with a comma between and get a line like the ones in CSV files: Ali,20,Cairo."
-     }
+      "ar": "join لازم القطع كلها تكون نصوص، لو فيها رقم حوّله بـ str.",
+      "en": "join needs all pieces to be text; if one is a number convert it with str."
+    },
+    {
+      "ar": "split من غير فاصل بتتعامل مع أي عدد مسافات، لكن split(\" \") بتعمل قطع فاضية لو في مسافتين.",
+      "en": "split with no separator handles any number of spaces, but split(\" \") makes empty pieces if there are two spaces."
+    },
+    {
+      "ar": "الفاصل في join هو النص اللي قبل النقطة.",
+      "en": "The separator in join is the text before the dot."
+    },
+    {
+      "ar": "الناتج من split قايمة، مش نص.",
+      "en": "The result of split is a list, not text."
     }
-   ]
-  }
- ],
- "pitfalls": [
-  {
-   "ar": "join لازم القطع كلها تكون نصوص، لو فيها رقم حوّله بـ str.",
-   "en": "join needs all pieces to be text; if one is a number convert it with str."
-  },
-  {
-   "ar": "split من غير فاصل بتتعامل مع أي عدد مسافات، لكن split(\" \") بتعمل قطع فاضية لو في مسافتين.",
-   "en": "split with no separator handles any number of spaces, but split(\" \") makes empty pieces if there are two spaces."
-  },
-  {
-   "ar": "الفاصل في join هو النص اللي قبل النقطة.",
-   "en": "The separator in join is the text before the dot."
-  },
-  {
-   "ar": "الناتج من split قايمة، مش نص.",
-   "en": "The result of split is a list, not text."
-  }
- ]
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "قبل ما نبدأ",
+        "en": "Before we begin"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "split بتقص النص عند فاصل وتطلّع القطع في قايمة، و join بتعمل العكس: بتلزق القطع بفاصل بينهم. وفي أدوات تانية زي splitlines و partition. (القايمة علبة فيها حاجات كتير، وهنتعلمها بالتفصيل في الدرس 21).",
+        "en": "split cuts the text at a separator and gives the pieces in a list, and join does the opposite: it glues pieces with a separator between. And there are other tools like splitlines and partition. (A list is a box holding many things; we learn it in detail in lesson 21)."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "شرح الفكرة خطوة بخطوة",
+        "en": "Step-by-step explanation"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "split",
+        "en": "split"
+      },
+      "text": {
+        "ar": "القص عند فاصل.",
+        "en": "Cutting at a separator."
+      },
+      "code": "text = \"a-b-c-d\"\nprint(text.split(\"-\"))\nprint(text.split(\"-\", 2))\nprint(text.rsplit(\"-\", 1))\nprint(\"one two  three\".split())",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "نص فيه حروف بينها شرطات.",
+            "en": "A text with letters and dashes between."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "split(\"-\") بتقص عند كل شرطة وتطلّع قايمة: ['a', 'b', 'c', 'd'].",
+            "en": "split(\"-\") cuts at every dash and gives a list: ['a', 'b', 'c', 'd']."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "الرقم 2 معناه «اقص مرتين بس»: ['a', 'b', 'c-d'].",
+            "en": "The number 2 means “cut only twice”: ['a', 'b', 'c-d']."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "rsplit بتقص من الآخر: ['a-b-c', 'd'].",
+            "en": "rsplit cuts from the end: ['a-b-c', 'd']."
+          }
+        },
+        {
+          "lines": "5",
+          "text": {
+            "ar": "split من غير فاصل بتقص عند أي مسافات (حتى لو مسافتين): ['one', 'two', 'three'].",
+            "en": "split with no separator cuts at any spaces (even two): ['one', 'two', 'three']."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "join وsplitlines وpartition",
+        "en": "join, splitlines and partition"
+      },
+      "text": {
+        "ar": "أدوات تانية.",
+        "en": "Other tools."
+      },
+      "code": "print(\"line1\\nline2\".splitlines())\nprint(\" \".join([\"I\", \"love\", \"Python\"]))\nprint(\"a=b\".partition(\"=\"))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "splitlines بتقص عند كل نزول سطر \\n: ['line1', 'line2'].",
+            "en": "splitlines cuts at every new line \\n: ['line1', 'line2']."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "join بتلزق: النص اللي قبل النقطة (مسافة) هو اللي هيتحط بين الكلمات: I love Python.",
+            "en": "join glues: the text before the dot (a space) is what goes between the words: I love Python."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "partition بتقسم عند أول فاصل لتلات حتت: قبل وفاصل وبعد: ('a', '=', 'b').",
+            "en": "partition splits at the first separator into three parts: before, separator and after: ('a', '=', 'b')."
+          }
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "أمثلة تطبيقية",
+        "en": "Practical examples"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "نعدّ كلمات جملة",
+        "en": "Count a sentence's words"
+      },
+      "text": {
+        "ar": "split وlen.",
+        "en": "split and len."
+      },
+      "code": "sentence = \"I love learning Python\"\nwords = sentence.split()\nprint(len(words))\nprint(words[-1])",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "جملة من 4 كلمات.",
+            "en": "A sentence of 4 words."
+          }
+        },
+        {
+          "lines": "2",
+          "text": {
+            "ar": "بنقصها كلمات في قايمة words.",
+            "en": "We cut it into words in a list words."
+          }
+        },
+        {
+          "lines": "3",
+          "text": {
+            "ar": "len بتعدّ القطع: 4.",
+            "en": "len counts the pieces: 4."
+          }
+        },
+        {
+          "lines": "4",
+          "text": {
+            "ar": "words[-1] آخر كلمة: Python.",
+            "en": "words[-1] is the last word: Python."
+          }
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "سطر CSV",
+        "en": "A CSV line"
+      },
+      "text": {
+        "ar": "join بفاصلة.",
+        "en": "join with a comma."
+      },
+      "code": "print(\",\".join([\"Ali\", \"20\", \"Cairo\"]))",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "بنلزق ثلاث كلمات بفاصلة بينهم فيطلع سطر زي اللي في ملفات CSV: Ali,20,Cairo.",
+            "en": "We glue three words with a comma between and get a line like the ones in CSV files: Ali,20,Cairo."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء ونصائح",
+        "en": "Pitfalls and tips"
+      },
+      "items": [
+        {
+          "ar": "join لازم القطع كلها تكون نصوص، لو فيها رقم حوّله بـ str.",
+          "en": "join needs all pieces to be text; if one is a number convert it with str."
+        },
+        {
+          "ar": "split من غير فاصل بتتعامل مع أي عدد مسافات، لكن split(\" \") بتعمل قطع فاضية لو في مسافتين.",
+          "en": "split with no separator handles any number of spaces, but split(\" \") makes empty pieces if there are two spaces."
+        },
+        {
+          "ar": "الفاصل في join هو النص اللي قبل النقطة.",
+          "en": "The separator in join is the text before the dot."
+        },
+        {
+          "ar": "الناتج من split قايمة، مش نص.",
+          "en": "The result of split is a list, not text."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "تدريب قبل الانتقال",
+        "en": "Practice before moving on"
+      },
+      "text": {
+        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
+        "en": "Write your own example and change values to test your understanding."
+      }
+    }
+  ]
 }

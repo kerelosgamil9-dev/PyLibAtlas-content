@@ -1,0 +1,120 @@
+{
+  "id": "c090_advanced",
+  "number": 90,
+  "title": {
+    "ar": "collections: Counter وdefaultdict وdeque",
+    "en": "Collections: Counter, defaultdict and deque"
+  },
+  "name": "collections: Counter وdefaultdict وdeque",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح.",
+    "en": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح."
+  },
+  "overview": {
+    "ar": "Counter يعد التكرارات، defaultdict ينشئ قيمة افتراضية عند أول مفتاح، وdeque يوفر إضافة وحذفاً سريعاً من الطرفين. اختر البنية حسب العمليات المطلوبة.",
+    "en": "Counter يعد التكرارات، defaultdict ينشئ قيمة افتراضية عند أول مفتاح، وdeque يوفر إضافة وحذفاً سريعاً من الطرفين. اختر البنية حسب العمليات المطلوبة."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح. Counter يعد التكرارات، defaultdict ينشئ قيمة افتراضية عند أول مفتاح، وdeque يوفر إضافة وحذفاً سريعاً من الطرفين. اختر البنية حسب العمليات المطلوبة.",
+        "en": "استخدم حاويات متخصصة تحل مشاكل شائعة بوضوح. Counter يعد التكرارات، defaultdict ينشئ قيمة افتراضية عند أول مفتاح، وdeque يوفر إضافة وحذفاً سريعاً من الطرفين. اختر البنية حسب العمليات المطلوبة."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "Counter يحسب التكرار. defaultdict ينشئ قائمة تلقائياً للمفتاح الجديد. deque يدعم appendleft بكفاءة.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "from collections import Counter, defaultdict, deque\nwords = [\"py\", \"go\", \"py\", \"js\"]\nprint(Counter(words))\ngroups = defaultdict(list)\ngroups[\"languages\"].append(\"Python\")\nqueue = deque([1, 2])\nqueue.appendleft(0)",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "Counter يحسب التكرار. defaultdict ينشئ قائمة تلقائياً للمفتاح الجديد. deque يدعم appendleft بكفاءة.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-7",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "لا تستخدم defaultdict إذا كان مجرد الوصول إلى مفتاح غير موجود يجب أن يكون خطأ. لا تعامل deque كقائمة عادية في كل الحالات.",
+        "en": "Common pitfalls: لا تستخدم defaultdict إذا كان مجرد الوصول إلى مفتاح غير موجود يجب أن يكون خطأ. لا تعامل deque كقائمة عادية في كل الحالات."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "حلّل نصاً وعدّ الكلمات، ثم أنشئ طابور مهام باستخدام deque.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}

@@ -1,0 +1,120 @@
+{
+  "id": "c097_advanced",
+  "number": 97,
+  "title": {
+    "ar": "Descriptors وفهم الوصول للخصائص",
+    "en": "Descriptors and attribute access"
+  },
+  "name": "Descriptors وفهم الوصول للخصائص",
+  "category": {
+    "ar": "كورس بايثون الشامل",
+    "en": "Complete Python Course"
+  },
+  "tagline": {
+    "ar": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص.",
+    "en": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص."
+  },
+  "overview": {
+    "ar": "Descriptor كائن يعرّف __get__ أو __set__ أو __delete__ ويتحكم في الوصول إلى خاصية داخل كلاس آخر. property نفسها مبنية على descriptor. الموضوع متقدم ويهم من يبني أطر عمل ومكتبات.",
+    "en": "Descriptor كائن يعرّف __get__ أو __set__ أو __delete__ ويتحكم في الوصول إلى خاصية داخل كلاس آخر. property نفسها مبنية على descriptor. الموضوع متقدم ويهم من يبني أطر عمل ومكتبات."
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "title": {
+        "ar": "الفكرة الأساسية",
+        "en": "Core idea"
+      }
+    },
+    {
+      "type": "text",
+      "text": {
+        "ar": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص. Descriptor كائن يعرّف __get__ أو __set__ أو __delete__ ويتحكم في الوصول إلى خاصية داخل كلاس آخر. property نفسها مبنية على descriptor. الموضوع متقدم ويهم من يبني أطر عمل ومكتبات.",
+        "en": "افهم آلية متقدمة تتحكم في قراءة وكتابة الخصائص. Descriptor كائن يعرّف __get__ أو __set__ أو __delete__ ويتحكم في الوصول إلى خاصية داخل كلاس آخر. property نفسها مبنية على descriptor. الموضوع متقدم ويهم من يبني أطر عمل ومكتبات."
+      }
+    },
+    {
+      "type": "heading",
+      "title": {
+        "ar": "مثال عملي",
+        "en": "Worked example"
+      }
+    },
+    {
+      "type": "code",
+      "title": {
+        "ar": "الكود",
+        "en": "Code"
+      },
+      "text": {
+        "ar": "descriptor يحدد اسم التخزين عبر __set_name__، ويتحقق من القيمة عند الإسناد عبر __set__.",
+        "en": "Read the example, predict the result, and run it with changed inputs."
+      },
+      "code": "class Positive:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n    def __get__(self, instance, owner):\n        if instance is None: return self\n        return getattr(instance, self.name)\n    def __set__(self, instance, value):\n        if value <= 0: raise ValueError(\"must be positive\")\n        setattr(instance, self.name, value)\n\nclass Product:\n    price = Positive()\n    def __init__(self, price): self.price = price",
+      "notes": [
+        {
+          "lines": "1",
+          "text": {
+            "ar": "descriptor يحدد اسم التخزين عبر __set_name__، ويتحقق من القيمة عند الإسناد عبر __set__.",
+            "en": "The setup defines the objects and inputs for this example."
+          }
+        },
+        {
+          "lines": "2-13",
+          "text": {
+            "ar": "تتبّع كل سطر، وحدد كيف تتغير القيم وما الذي يعيده كل استدعاء.",
+            "en": "Trace each line and identify how values change and what each call returns."
+          }
+        }
+      ]
+    },
+    {
+      "type": "warning",
+      "title": {
+        "ar": "أخطاء شائعة",
+        "en": "Common pitfalls"
+      },
+      "text": {
+        "ar": "الـ descriptor يضيف تعقيداً؛ استخدم property في الحالات العادية. انتبه للفرق بين data وnon-data descriptors.",
+        "en": "Common pitfalls: الـ descriptor يضيف تعقيداً؛ استخدم property في الحالات العادية. انتبه للفرق بين data وnon-data descriptors."
+      }
+    },
+    {
+      "type": "steps",
+      "title": {
+        "ar": "تدريب عملي",
+        "en": "Practice"
+      },
+      "items": [
+        {
+          "ar": "طوّر descriptor يتحقق من أن quantity عدد صحيح غير سالب.",
+          "en": "Complete the exercise and run it."
+        },
+        {
+          "ar": "اختبر حالة عادية وحدية ومدخلاً غير صحيح.",
+          "en": "Test normal, boundary, and invalid cases."
+        },
+        {
+          "ar": "اشرح متى تستخدم الأداة ومتى يكون الحل الأبسط أفضل.",
+          "en": "Explain when to use the tool and when a simpler solution is better."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "title": {
+        "ar": "مراجعة الفهم",
+        "en": "Understanding check"
+      },
+      "text": {
+        "ar": "أعد كتابة المثال بنفسك، ثم اشرح حدوده ومتى لا يكون مناسباً.",
+        "en": "Rewrite the example yourself and explain its limitations and when it is not appropriate."
+      }
+    }
+  ],
+  "basics": [],
+  "examples": [],
+  "pitfalls": [],
+  "useCases": [],
+  "install": ""
+}
