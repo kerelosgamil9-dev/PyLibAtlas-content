@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 23,
   "tracks": [
     {
       "id": "course",
@@ -23,8 +23,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 6,
-          "rev": 4
+          "sizeKb": 7,
+          "rev": 6
         },
         {
           "id": "c002_roadmap",
@@ -42,7 +42,7 @@
             "en": "Complete Python Course"
           },
           "sizeKb": 5,
-          "rev": 4
+          "rev": 6
         },
         {
           "id": "c003_syntax",
@@ -59,8 +59,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 14,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c004_comments",
@@ -77,8 +77,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 13,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c005_data",
@@ -95,8 +95,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c006_types",
@@ -113,8 +113,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 14,
+          "rev": 6
         },
         {
           "id": "c007_variables1",
@@ -131,8 +131,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 13,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c008_variables2",
@@ -149,8 +149,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 14,
-          "rev": 4
+          "sizeKb": 20,
+          "rev": 6
         },
         {
           "id": "c009_escape",
@@ -167,8 +167,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c010_concat",
@@ -185,8 +185,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c011_strings",
@@ -203,8 +203,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c012_slicing",
@@ -221,8 +221,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c013_str_methods1",
@@ -239,8 +239,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 14,
-          "rev": 4
+          "sizeKb": 18,
+          "rev": 6
         },
         {
           "id": "c014_str_methods2",
@@ -257,8 +257,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c015_str_methods3",
@@ -275,8 +275,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 14,
+          "rev": 6
         },
         {
           "id": "c016_str_methods4",
@@ -293,8 +293,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c017_format_old",
@@ -311,8 +311,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c018_format_new",
@@ -329,8 +329,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 13,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c019_numbers",
@@ -347,8 +347,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 13,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c020_arithmetic",
@@ -365,8 +365,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c021_lists",
@@ -383,8 +383,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c022_list_methods1",
@@ -401,8 +401,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c023_list_methods2",
@@ -419,8 +419,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c024_tuples1",
@@ -437,8 +437,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c025_tuples2",
@@ -455,8 +455,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 9,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c026_set",
@@ -473,8 +473,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c027_set_methods1",
@@ -491,8 +491,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 17,
+          "rev": 6
         },
         {
           "id": "c028_set_methods2",
@@ -509,8 +509,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c029_set_methods3",
@@ -527,8 +527,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c030_dict",
@@ -545,8 +545,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 14,
-          "rev": 4
+          "sizeKb": 18,
+          "rev": 6
         },
         {
           "id": "c031_dict_methods1",
@@ -563,8 +563,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 14,
+          "rev": 6
         },
         {
           "id": "c032_dict_methods2",
@@ -581,8 +581,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c033_boolean",
@@ -599,8 +599,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 9,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c034_bool_ops",
@@ -617,8 +617,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c035_assign_ops",
@@ -635,8 +635,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c036_compare_ops",
@@ -653,8 +653,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 10,
-          "rev": 4
+          "sizeKb": 14,
+          "rev": 6
         },
         {
           "id": "c037_conversion",
@@ -671,8 +671,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c038_input",
@@ -689,8 +689,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 9,
-          "rev": 4
+          "sizeKb": 13,
+          "rev": 6
         },
         {
           "id": "c039_email_slice",
@@ -707,8 +707,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 12,
-          "rev": 4
+          "sizeKb": 16,
+          "rev": 6
         },
         {
           "id": "c040_age_details",
@@ -725,8 +725,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 11,
-          "rev": 4
+          "sizeKb": 15,
+          "rev": 6
         },
         {
           "id": "c041_lesson",
@@ -743,8 +743,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c042_lesson",
@@ -761,8 +761,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c043_lesson",
@@ -779,8 +779,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c044_lesson",
@@ -797,8 +797,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c045_lesson",
@@ -815,8 +815,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c046_lesson",
@@ -833,8 +833,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c047_lesson",
@@ -851,8 +851,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c048_lesson",
@@ -869,8 +869,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 23,
+          "rev": 6
         },
         {
           "id": "c049_lesson",
@@ -887,8 +887,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c050_lesson",
@@ -905,8 +905,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c051_lesson",
@@ -923,8 +923,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c052_lesson",
@@ -941,8 +941,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c053_lesson",
@@ -959,8 +959,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c054_lesson",
@@ -977,8 +977,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c055_lesson",
@@ -995,8 +995,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c056_lesson",
@@ -1013,8 +1013,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c057_lesson",
@@ -1031,8 +1031,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c058_lesson",
@@ -1049,8 +1049,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c059_lesson",
@@ -1067,8 +1067,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c060_lesson",
@@ -1085,8 +1085,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c061_lesson",
@@ -1103,8 +1103,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c062_lesson",
@@ -1121,8 +1121,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c063_lesson",
@@ -1139,8 +1139,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c064_lesson",
@@ -1157,8 +1157,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c065_lesson",
@@ -1175,8 +1175,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c066_lesson",
@@ -1193,8 +1193,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c067_lesson",
@@ -1211,8 +1211,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c068_lesson",
@@ -1229,8 +1229,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 23,
+          "rev": 6
         },
         {
           "id": "c069_lesson",
@@ -1247,8 +1247,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c070_lesson",
@@ -1265,8 +1265,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c071_lesson",
@@ -1283,8 +1283,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c072_lesson",
@@ -1301,8 +1301,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c073_lesson",
@@ -1319,8 +1319,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c074_lesson",
@@ -1337,8 +1337,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c075_lesson",
@@ -1355,8 +1355,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c076_lesson",
@@ -1373,8 +1373,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c077_lesson",
@@ -1391,8 +1391,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c078_lesson",
@@ -1409,8 +1409,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 23,
+          "rev": 6
         },
         {
           "id": "c079_lesson",
@@ -1427,8 +1427,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c080_lesson",
@@ -1445,8 +1445,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c081_lesson",
@@ -1463,8 +1463,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c082_lesson",
@@ -1481,8 +1481,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c083_lesson",
@@ -1499,8 +1499,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 24,
+          "rev": 6
         },
         {
           "id": "c084_lesson",
@@ -1517,8 +1517,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 26,
+          "rev": 6
         },
         {
           "id": "c085_lesson",
@@ -1535,8 +1535,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c086_lesson",
@@ -1553,8 +1553,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c087_advanced",
@@ -1571,8 +1571,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 4,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c088_advanced",
@@ -1589,8 +1589,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c089_advanced",
@@ -1607,8 +1607,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 25,
+          "rev": 6
         },
         {
           "id": "c090_advanced",
@@ -1625,8 +1625,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c091_advanced",
@@ -1643,8 +1643,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 29,
+          "rev": 6
         },
         {
           "id": "c092_advanced",
@@ -1661,8 +1661,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c093_advanced",
@@ -1679,8 +1679,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c094_advanced",
@@ -1697,8 +1697,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         },
         {
           "id": "c095_advanced",
@@ -1715,8 +1715,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c096_advanced",
@@ -1733,8 +1733,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 29,
+          "rev": 6
         },
         {
           "id": "c097_advanced",
@@ -1751,8 +1751,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 30,
+          "rev": 6
         },
         {
           "id": "c098_advanced",
@@ -1769,8 +1769,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c099_advanced",
@@ -1787,8 +1787,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 28,
+          "rev": 6
         },
         {
           "id": "c100_advanced",
@@ -1805,8 +1805,8 @@
             "ar": "كورس بايثون الشامل",
             "en": "Complete Python Course"
           },
-          "sizeKb": 5,
-          "rev": 4
+          "sizeKb": 27,
+          "rev": 6
         }
       ]
     }
