@@ -1,0 +1,1067 @@
+{
+ "id": "h005_head",
+ "number": 5,
+ "title": {
+  "ar": "كل اللي جوه head",
+  "en": "Everything inside head"
+ },
+ "name": "كل اللي جوه head",
+ "category": {
+  "ar": "كورس HTML | 1. الانطلاقة",
+  "en": "HTML Course | 1. Getting started"
+ },
+ "install": "",
+ "lang": "html",
+ "tagline": {
+  "ar": "العنوان، الترميز، الـ viewport، الوصف، الأيقونات، الروابط الخارجية، و base",
+  "en": "The title, encoding, viewport, description, icons, external links and base"
+ },
+ "overview": {
+  "ar": "قسم head هو «الكواليس» بتاعة الصفحة: مبيتعرضش للزائر، لكن فيه كل المعلومات اللي المتصفح ومحركات البحث وتطبيقات المشاركة بتقراها عشان تفهم صفحتك. في الدرس ده هنمشي على كل اللي ممكن يتحط جواه: عنوان الصفحة (title) وإزاي تكتب عنوان كويس، الترميز (meta charset)، الـ viewport بكل قيمه وليه ممنوع نمنع الزووم، الوصف (description) والـ robots و theme-color و color-scheme، الـ http-equiv ومعاه ليه نتجنب refresh، وسم link بكل استخداماته (CSS، أيقونة الموقع، canonical، alternate، manifest، preload، preconnect)، وسم style و script و noscript، ووسم base وخطره. وفي الآخر هنرتّب كل ده في ترتيب موصى به ونلمس موضوع Open Graph لمشاركة الصفحة.",
+  "en": "The head section is the “backstage” of the page: the visitor does not see it, but it holds all the information that the browser, search engines and sharing apps read to understand your page. In this lesson we walk through everything that can go inside it: the page title and how to write a good one, the encoding (meta charset), the viewport with all its values and why we must never block zoom, the description, robots, theme-color and color-scheme, http-equiv and why to avoid refresh, the link element in all its uses (CSS, site icon, canonical, alternate, manifest, preload, preconnect), the style, script and noscript elements, and the base element and its danger. At the end we put all of it in a recommended order and touch on Open Graph for sharing the page."
+ },
+ "useCases": [
+  {
+   "ar": "كتابة عنوان وصفحة وصف تظهر حلوة في نتايج جوجل",
+   "en": "Writing a title and description that look good in Google results"
+  },
+  {
+   "ar": "جعل الصفحة تظهر صح على الموبايل بالـ viewport",
+   "en": "Making the page show correctly on mobile with the viewport"
+  },
+  {
+   "ar": "إضافة أيقونة للموقع تظهر في التبويب والمفضلة وشاشة الموبايل",
+   "en": "Adding a site icon that shows in the tab, bookmarks and the phone home screen"
+  },
+  {
+   "ar": "ربط ملفات CSS وخطوط جوجل وتحسين سرعة تحميلها",
+   "en": "Linking CSS files and Google Fonts and speeding up their loading"
+  },
+  {
+   "ar": "منع تكرار المحتوى في جوجل بـ canonical وربط النسخ بلغات مختلفة بـ alternate",
+   "en": "Preventing duplicate content in Google with canonical and linking language versions with alternate"
+  },
+  {
+   "ar": "التحكم في ظهور الصفحة في محركات البحث بـ robots",
+   "en": "Controlling how the page appears in search engines with robots"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "إيه المسموح يتحط جوه head",
+    "en": "What is allowed inside head"
+   },
+   "explanation": {
+    "ar": "head مخصوص للمعلومات (Metadata). مفيش فيه إلا ٨ أنواع من العناصر.",
+    "en": "head is only for information (metadata). Only 8 kinds of elements may go inside it."
+   },
+   "code": "<head>\n  <title>Page title</title>\n  <meta charset=\"UTF-8\">\n  <base href=\"https://example.com/\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n  <style>body { margin: 0; }</style>\n  <script src=\"app.js\" defer></script>\n  <noscript><link rel=\"stylesheet\" href=\"no-js.css\"></noscript>\n  <template></template>\n</head>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بداية الرأس. لازم يتحط مرة واحدة بس في الصفحة.",
+      "en": "The start of the head. It must be used only once in the page."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "title: عنوان الصفحة. إجباري ومرة واحدة.",
+      "en": "title: the page title. Required, only once."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "meta: معلومات متنوعة (ترميز، وصف، viewport ...).",
+      "en": "meta: various information (encoding, description, viewport ...)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "base: العنوان الأساسي للروابط. مرة واحدة بس (له درس خاص في الآخر).",
+      "en": "base: the base address for links. At most once (it has its own step at the end)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "link: ربط ملف خارجي (CSS، أيقونة، ...).",
+      "en": "link: links an external resource (CSS, icon, ...)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "style: كود CSS مكتوب جوه الصفحة.",
+      "en": "style: CSS code written inside the page."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "script: كود JavaScript أو ربط ملف JS.",
+      "en": "script: JavaScript code or a link to a JS file."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "noscript: بديل لو الجافاسكربت مقفولة. جوه head مسموح فيه link و style و meta بس.",
+      "en": "noscript: a fallback when JavaScript is off. Inside head it may contain only link, style and meta."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "template: قالب مخفي للجافاسكربت (مقدمة بس، درس Web Components).",
+      "en": "template: a hidden template for JavaScript (a teaser only, the Web Components lesson)."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "نهاية الرأس.",
+      "en": "The end of the head."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "مفيش حاجة تظهر في الصفحة من اللي فات غير عنوان التبويب. لو كتبت h1 أو p أو div أو حتى نص عادي جوه head، المتصفح بيقفل head ويبدأ body من غير ما يقولك، وباقي الـ meta بتقع في الجسم وبتبطل تشتغل. head = معلومات بس.",
+      "en": "Nothing from the above shows in the page except the tab title. If you write an h1, p, div or even plain text inside head, the browser closes head and starts body without telling you, and the remaining meta tags fall into the body and stop working. head = information only."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "عنصر title: عنوان الصفحة",
+    "en": "The title element: the page title"
+   },
+   "explanation": {
+    "ar": "أهم عنصر في head. بيظهر في تبويب المتصفح وفي المفضلة وفي نتيجة جوجل وفي سجل التاريخ، وقارئ الشاشة بينطقه أول حاجة.",
+    "en": "The most important element in head. It shows in the browser tab, bookmarks, the Google result and history, and a screen reader reads it first."
+   },
+   "code": "<title>Nile Coffee</title>\n\n<title>Espresso Menu | Nile Coffee</title>\n\n<title>Home</title>\n\n<title>Cheap coffee best coffee coffee shop Cairo buy coffee beans online delivery</title>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "عنوان بسيط، مقبول للصفحة الرئيسية: اسم البراند.",
+      "en": "A simple title, acceptable for the home page: the brand name."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "النموذج الأمثل لصفحة داخلية: وصف الصفحة أول، وبعدها فاصل، وبعدها اسم الموقع. الأهم في الأول عشان ميتقصش.",
+      "en": "The best pattern for an inner page: the page description first, then a separator, then the site name. The important part comes first so it is not cut off."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "عنوان ضعيف: «Home» مش بيقول حاجة، وكل صفحاتك لو اتسمّت كده مش هتتفرق في جوجل أو المفضلة.",
+      "en": "A weak title: “Home” says nothing, and if all your pages are named like that they cannot be told apart in Google or bookmarks."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "عنوان محشو كلمات (Keyword stuffing): بيتقص وبيضر ترتيبك. ابعد عنه.",
+      "en": "A keyword-stuffed title: it gets cut and hurts your ranking. Avoid it."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "المتصفح بيعرض أول سطر بس لو الصفحة فيها title واحدة (الباقي هنا للمقارنة، لازم يكون واحد بس في الصفحة). القواعد: فريد لكل صفحة، يوصف المحتوى، من 50 لـ 60 حرف تقريباً (غير كده جوجل بيقصّه)، من غير وسوم جواه (نص بس)، وكل رموز زي < بتتكتب بكود خاص (درس 6).",
+      "en": "The browser uses the first one only if the page has several (the rest are here for comparison, a page must have only one). The rules: unique for each page, describes the content, about 50 to 60 characters (more gets cut by Google), no tags inside (text only), and symbols like < are written with special codes (lesson 6)."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "meta charset: ترميز الحروف",
+    "en": "meta charset: the character encoding"
+   },
+   "explanation": {
+    "ar": "بيقول للمتصفح إزاي يحوّل البايتات لحروف. الغلط فيه بيطلّع العربي رموز غريبة.",
+    "en": "It tells the browser how to turn bytes into letters. A mistake here shows Arabic as strange symbols."
+   },
+   "code": "<meta charset=\"UTF-8\">\n\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n\n<meta charset=\"windows-1256\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الشكل الحديث والوحيد اللي تكتبه: UTF-8. بيشمل العربي وكل لغات الدنيا والرموز والإيموجي.",
+      "en": "The modern and only form you write: UTF-8. It covers Arabic, all the world's languages, symbols and emoji."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الشكل القديم: نفس التأثير لكن أطول. صحيح لكن مش محتاجه.",
+      "en": "The old form: the same effect but longer. Valid but you do not need it."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "ترميزات قديمة للعربي (windows-1256, iso-8859-6): تجنبها تماماً، المواصفات بتقول استخدم UTF-8 بس.",
+      "en": "Old Arabic encodings (windows-1256, iso-8859-6): avoid them completely, the specification says use UTF-8 only."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الصفحة بتظهر عادي، بس لو الترميز غلط هتشوف حروف زي «ÙÙØ§». لازم يكون أول عنصر في head وجوه أول 1024 بايت من الملف، لأن المتصفح بيدوّر عليه بدري. وكمان لازم الملف نفسه يكون محفوظ UTF-8 (الافتراضي في VS Code). التفاصيل والإصلاح في درس 6.",
+      "en": "The page shows normally, but with a wrong encoding you see garbled letters like “ÙÙØ§”. It must be the first element in head and within the first 1024 bytes of the file, because the browser looks for it early. The file itself must also be saved as UTF-8 (the default in VS Code). Details and fixes in lesson 6."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "meta viewport: الأساس للموبايل",
+    "en": "meta viewport: the basis for mobile"
+   },
+   "explanation": {
+    "ar": "من غيرها الموبايل بيعرض الصفحة كأنها على شاشة 980 بكسل ويصغّرها فتبان صغيرة جداً.",
+    "en": "Without it a phone renders the page as if on a 980-pixel screen and shrinks it, so it looks tiny."
+   },
+   "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "meta بخاصيتين: name بيقول نوع المعلومة (viewport)، و content بيحط قيمتها. جوه content في كذا ضبط مفصولين بفاصلة.",
+      "en": "meta with two attributes: name says the kind of information (viewport), and content holds its value. Inside content there are several settings separated by commas."
+     }
+    },
+    {
+     "lines": "1",
+     "text": {
+      "ar": "width=device-width: عرض الصفحة = عرض شاشة الجهاز الحقيقي، بدل الـ 980 الوهمي.",
+      "en": "width=device-width: the page width = the real device screen width, instead of the fake 980."
+     }
+    },
+    {
+     "lines": "1",
+     "text": {
+      "ar": "initial-scale=1: أول ما الصفحة تفتح الزووم 100%.",
+      "en": "initial-scale=1: when the page opens the zoom is 100%."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "على الموبايل: الكلام بحجم مقروء والصفحة على قد الشاشة. على الكمبيوتر مفيش فرق ملحوظ. الوسم ده شرط لأي تصميم متجاوب (درس 38). استخدمه في كل صفحة.",
+      "en": "On mobile: text is readable and the page fits the screen. On desktop there is no visible difference. This tag is a prerequisite for any responsive design (lesson 38). Use it in every page."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "كل قيم الـ viewport",
+    "en": "Every viewport value"
+   },
+   "explanation": {
+    "ar": "قيم تانية ممكن تحطها في content، ومعاها التحذير المهم.",
+    "en": "Other values you may put in content, with the important warning."
+   },
+   "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"viewport\" content=\"width=600\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no, maximum-scale=1\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, interactive-widget=resizes-content\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الإعداد القياسي: كفاية في 99% من الحالات.",
+      "en": "The standard setting: enough in 99% of cases."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "width بقيمة رقم ثابت (600 بكسل): بتتجاهل الشاشة الحقيقية. نادراً مفيدة.",
+      "en": "width with a fixed number (600 pixels): ignores the real screen. Rarely useful."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "minimum-scale و maximum-scale: أقل وأعلى زووم مسموح (0.5 = نص الحجم، 5 = خمس أضعاف). لو حطيت maximum-scale لازم يكون على الأقل 2 عشان الزووم يفضل متاح.",
+      "en": "minimum-scale and maximum-scale: the lowest and highest allowed zoom (0.5 = half size, 5 = five times). If you set maximum-scale it should be at least 2 so zoom stays available."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ممنوع عملياً: user-scalable=no أو maximum-scale=1 بيمنعوا المستخدم يكبّر. ده بيضر ضعاف النظر وبيخالف معايير إمكانية الوصول (WCAG). بعض المتصفحات بتتجاهله، لكن متعتمدش على كده.",
+      "en": "Practically forbidden: user-scalable=no or maximum-scale=1 stop the user from zooming in. This harms people with low vision and breaks accessibility standards (WCAG). Some browsers ignore it, but do not rely on that."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "viewport-fit=cover: لشاشات آيفون اللي فيها notch، الصفحة تملا الشاشة كلها لحد الحواف.",
+      "en": "viewport-fit=cover: for iPhone screens with a notch, the page fills the whole screen to the edges."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "interactive-widget: بيحدد تصرف الصفحة لما كيبورد الموبايل يظهر (resizes-visual و resizes-content و overlays-content). قيمة جديدة نسبياً، راجع دعم المتصفحات.",
+      "en": "interactive-widget: sets what the page does when the phone keyboard appears (resizes-visual, resizes-content, overlays-content). A relatively new value, check browser support."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الأمثلة دي بدائل مش تُكتب كلها مع بعض (وسم واحد بس في الصفحة). الحقيقة: اكتب السطر الأول وبس، وماتمنعش الزووم أبداً.",
+      "en": "These examples are alternatives, not to be written all together (only one tag per page). The truth: write the first line only, and never block zoom."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "description و author و generator و keywords",
+    "en": "description, author, generator and keywords"
+   },
+   "explanation": {
+    "ar": "وسوم meta بتاخد اسم (name) وقيمة (content).",
+    "en": "meta tags that take a name and a content value."
+   },
+   "code": "<meta name=\"description\" content=\"Fresh specialty coffee in Cairo. Order online and get it delivered in 60 minutes.\">\n<meta name=\"author\" content=\"Sara Ahmed\">\n<meta name=\"generator\" content=\"WordPress 6.5\">\n<meta name=\"keywords\" content=\"coffee, cairo, espresso\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "description: ملخص الصفحة. جوجل بيستخدمه غالباً كنص تحت العنوان في النتايج. اكتب من 120 لـ 160 حرف تقريباً، فريد لكل صفحة، وجذاب يخلي الناس تدوس.",
+      "en": "description: a summary of the page. Google often uses it as the text under the title in results. Write about 120 to 160 characters, unique for each page and attractive so people click."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "author: اسم الكاتب. معلومة بس، مبتأثرش على شكل الصفحة.",
+      "en": "author: the writer's name. Information only, it does not affect the page look."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "generator: الأداة اللي ولّدت الصفحة. بتحطها أدوات زي WordPress و Hugo تلقائياً، وإنت متحتاجش تكتبها بإيدك.",
+      "en": "generator: the tool that produced the page. Tools like WordPress and Hugo add it automatically, you do not need to write it."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "keywords: كلمات مفتاحية. قديمة ومهملة: جوجل بيتجاهلها من سنين. مش بتضر لكن مفيش فايدة. متضيعش وقتك.",
+      "en": "keywords: keywords. Old and obsolete: Google has ignored it for years. It does no harm but no benefit. Do not waste time on it."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "مفيش حاجة تظهر في الصفحة. الفايدة في نتيجة بحث جوجل: العنوان أزرق والوصف تحته بالرمادي.",
+      "en": "Nothing shows in the page. The benefit is in the Google result: a blue title with the description under it in grey."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "robots و theme-color و color-scheme",
+    "en": "robots, theme-color and color-scheme"
+   },
+   "explanation": {
+    "ar": "meta بتتكلم مع محركات البحث ومع واجهة المتصفح.",
+    "en": "meta tags that talk to search engines and to the browser interface."
+   },
+   "code": "<meta name=\"robots\" content=\"index, follow\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<meta name=\"googlebot\" content=\"noarchive, max-snippet:150\">\n<meta name=\"theme-color\" content=\"#0f766e\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#042f2e\">\n<meta name=\"color-scheme\" content=\"light dark\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "robots: تعليمات لمحركات البحث. index (ارشف الصفحة) و follow (اتبع الروابط). ده الوضع الافتراضي حتى لو مكتبتش الوسم.",
+      "en": "robots: instructions for search engines. index (list the page) and follow (follow the links). This is the default even if you do not write the tag."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "noindex (متحطش الصفحة في النتايج) و nofollow (متتبعش روابطها). مفيدة لصفحات الإدارة أو الشكر. مش حماية: الصفحة لسه متاحة لأي حد معاه الرابط.",
+      "en": "noindex (do not show the page in results) and nofollow (do not follow its links). Useful for admin or thank-you pages. Not protection: the page is still available to anyone with the link."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "googlebot: بنفس الفكرة لكن لروبوت جوجل بس. noarchive يمنع النسخة المخزنة، و max-snippet:150 أقصى عدد حروف للمقتطف.",
+      "en": "googlebot: the same idea but for Google's robot only. noarchive blocks the cached copy, and max-snippet:150 is the maximum number of characters for the snippet."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "theme-color: لون شريط العنوان في متصفح الموبايل (كروم أندرويد غالباً). اكتب لون الهوية بتاعك.",
+      "en": "theme-color: the color of the address bar in mobile browsers (mainly Chrome on Android). Write your brand color."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نفس الوسم بلون تاني للوضع الداكن، بخاصية media (هنشرح media queries في درس 38).",
+      "en": "The same tag with another color for dark mode, using the media attribute (media queries are explained in lesson 38)."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "color-scheme: بتقول إن صفحتك بتدعم الفاتح والداكن، فالمتصفح يلوّن عناصره الافتراضية (خلفية الصفحة، الأزرار، شريط التمرير) على حسب إعداد الجهاز.",
+      "en": "color-scheme: says your page supports light and dark, so the browser colors its default parts (page background, buttons, scrollbar) according to the device setting."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "مفيش تغيير في الصفحة نفسها. التغيير في شريط المتصفح بالموبايل وفي ألوان العناصر الافتراضية.",
+      "en": "No change in the page itself. The change is in the phone browser bar and the default element colors."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "http-equiv: أوامر بدل رؤوس HTTP",
+    "en": "http-equiv: commands standing in for HTTP headers"
+   },
+   "explanation": {
+    "ar": "بدل name بنستخدم http-equiv. هو بيحاكي الهيدرز اللي السيرفر بيبعتها.",
+    "en": "Instead of name we use http-equiv. It imitates the headers the server sends."
+   },
+   "code": "<meta http-equiv=\"refresh\" content=\"30\">\n<meta http-equiv=\"refresh\" content=\"5; url=https://example.com/new.html\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; img-src 'self' https://images.example.com\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "refresh بـ 30: يعيد تحميل الصفحة كل 30 ثانية.",
+      "en": "refresh with 30: reloads the page every 30 seconds."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "refresh بعد 5 ثواني وبـ url: يحوّل المستخدم لصفحة تانية. شكل قديم للتحويل.",
+      "en": "refresh after 5 seconds with a url: redirects the user to another page. An old way of redirecting."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "Content-Security-Policy: سياسة أمان بتحدد من أين مسموح تحمّل صور وسكريبتات (هنا من نفس الموقع بس، والصور كمان من الدومين ده). بتتعلم كاملة في درس الأمان.",
+      "en": "Content-Security-Policy: a security policy defining where images and scripts may be loaded from (here from the same site only, and images also from that domain). It is learned fully in the security lesson."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "السطر 1 و2: الصفحة بتتحدث أو تتحول لوحدها. تجنب refresh: بتفاجئ المستخدم وبتضيّع مكانه وبتخالف معايير الوصول (قارئ الشاشة بيقطع). التحويل الصح بيكون من السيرفر (301). CSP في meta بتشتغل بس بعض أجزائها، والأفضل ترسلها كـ header من السيرفر.",
+      "en": "Lines 1 and 2: the page refreshes or redirects by itself. Avoid refresh: it surprises users, loses their place and breaks accessibility rules (screen readers get cut off). A proper redirect comes from the server (301). CSP in meta works only partially, it is better to send it as a server header."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "link: ملفات CSS وأيقونة الموقع",
+    "en": "link: CSS files and the site icon"
+   },
+   "explanation": {
+    "ar": "link بيربط الصفحة بملف خارجي. خاصية rel بتقول إيه العلاقة، و href مكان الملف. وسم فاضي.",
+    "en": "link connects the page to an external file. The rel attribute says the relation, and href the file location. A void element."
+   },
+   "code": "<link rel=\"stylesheet\" href=\"css/style.css\">\n<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n<link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "rel=\"stylesheet\": ملف تنسيق CSS. اتحمل ويتطبق على الصفحة. الأهم والأكثر استخداماً. (CSS من درس 35).",
+      "en": "rel=\"stylesheet\": a CSS styling file. It is loaded and applied to the page. The most important and most used. (CSS from lesson 35)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "rel=\"icon\": أيقونة الموقع (favicon) بتظهر في التبويب والمفضلة. ملف .ico قديم ومدعوم في كل مكان. sizes بتقول المقاس (32×32).",
+      "en": "rel=\"icon\": the site icon (favicon) shown in the tab and bookmarks. The old .ico file is supported everywhere. sizes states the size (32x32)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "أيقونة SVG: بتتكبر وتصغر من غير ما تتشوه وبتدعم الوضع الداكن. نكتب type=\"image/svg+xml\". الأفضل تحط الاتنين (ico و svg).",
+      "en": "An SVG icon: scales up and down without distortion and can support dark mode. We write type=\"image/svg+xml\". Best to provide both (ico and svg)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "apple-touch-icon: الأيقونة اللي تظهر لما حد يضيف موقعك لشاشة آيفون الرئيسية. صورة PNG مربعة 180×180.",
+      "en": "apple-touch-icon: the icon shown when someone adds your site to the iPhone home screen. A square PNG of 180x180."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "عنوان التبويب هيظهر جنبه الأيقونة بتاعتك بدل الأيقونة العامة. المتصفح بيطلب /favicon.ico تلقائياً حتى من غير الوسم، لكن اكتب الوسم عشان تتحكم.",
+      "en": "The tab title now shows your icon beside it instead of the generic one. The browser requests /favicon.ico automatically even without the tag, but write the tag to stay in control."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "link: canonical و alternate و manifest و preload و preconnect",
+    "en": "link: canonical, alternate, manifest, preload and preconnect"
+   },
+   "explanation": {
+    "ar": "استخدامات تانية لـ link، بعضها لمحركات البحث وبعضها لسرعة التحميل.",
+    "en": "Other uses of link, some for search engines and some for loading speed."
+   },
+   "code": "<link rel=\"canonical\" href=\"https://example.com/coffee\">\n<link rel=\"alternate\" hreflang=\"ar\" href=\"https://example.com/ar/coffee\">\n<link rel=\"alternate\" type=\"application/rss+xml\" title=\"Blog feed\" href=\"/feed.xml\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link rel=\"preload\" href=\"/fonts/cairo.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "canonical: «العنوان الرسمي» لو نفس الصفحة ممكن توصلها بعدة عناوين (مثلاً ?utm=... أو www وبدونها). جوجل بيعتبر ده هو الأصل ومبيحسبش تكرار.",
+      "en": "canonical: the “official address” when the same page can be reached with several addresses (for example ?utm=... or with and without www). Google treats this as the original and does not count duplicates."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "alternate مع hreflang: النسخة العربي من نفس الصفحة. بتساعد جوجل يعرض لكل مستخدم نسخة لغته.",
+      "en": "alternate with hreflang: the Arabic version of the same page. It helps Google show each user the version in their language."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "alternate تانية لـ RSS feed: بتخلي قارئات الأخبار تكتشف المدونة.",
+      "en": "Another alternate for an RSS feed: it lets feed readers discover the blog."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "manifest: ملف JSON بيعرّف الموقع كتطبيق ويب (اسم، أيقونات، لون) عشان يتثبّت على الموبايل (PWA). مقدمة بس.",
+      "en": "manifest: a JSON file that defines the site as a web app (name, icons, color) so it can be installed on a phone (PWA). A teaser only."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "preconnect: بتقول للمتصفح «افتح الاتصال بالسيرفر ده بدري» لأنك هتحمّل منه حاجة. مفيدة مع خطوط جوجل. crossorigin ضرورية للخطوط.",
+      "en": "preconnect: tells the browser “open the connection to this server early” because you will load something from it. Useful with Google Fonts. crossorigin is needed for fonts."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "preload: بتقول «حمّل الملف ده فوراً لأني هحتاجه قريب». as بتحدد نوعه (font هنا، أو style أو script أو image). بتتعلم بالتفصيل في درس الأداء.",
+      "en": "preload: says “load this file right now because I will need it soon”. as sets its type (font here, or style, script, image). Learned in detail in the performance lesson."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "مفيش تغيير مرئي. الفايدة في جوجل (أقل تكرار، لغات صح) وسرعة تحميل أحسن وإمكانية تثبيت الموقع.",
+      "en": "No visible change. The benefit is in Google (less duplication, correct languages), better loading speed and the ability to install the site."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "style و script و noscript",
+    "en": "style, script and noscript"
+   },
+   "explanation": {
+    "ar": "طرق تانية لإضافة CSS وجافاسكربت من جوه head، ومكان الـ script.",
+    "en": "Other ways to add CSS and JavaScript from inside head, and where script goes."
+   },
+   "code": "<style>\n  body { font-family: sans-serif; }\n  h1 { color: teal; }\n</style>\n<style media=\"print\">\n  nav { display: none; }\n</style>\n<script src=\"js/app.js\" defer></script>\n<script>\n  console.log(\"page loaded\");\n</script>\n<noscript>\n  <style>.needs-js { display: none; }</style>\n</noscript>",
+   "notes": [
+    {
+     "lines": "1-4",
+     "text": {
+      "ar": "style: CSS مكتوب جوه الصفحة. جوا الوسم بنكتب CSS مش HTML. للتجربة والصفحات الصغيرة. للمشاريع الأفضل ملف خارجي بـ link.",
+      "en": "style: CSS written inside the page. Inside the tag we write CSS, not HTML. Good for experiments and small pages. For projects an external file with link is better."
+     }
+    },
+    {
+     "lines": "5-7",
+     "text": {
+      "ar": "media=\"print\": التنسيق ده يطبق وقت الطباعة بس (بنخفي القايمة).",
+      "en": "media=\"print\": this styling applies when printing only (we hide the menu)."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "script بـ src: ربط ملف جافاسكربت. defer بتخلي المتصفح يحمّله بالتوازي وينفذه بعد ما الصفحة تتبني، فمش بيعطّل العرض. ده الأفضل لما تحط script في head.",
+      "en": "script with src: links a JavaScript file. defer makes the browser load it in parallel and run it after the page is built, so it does not block rendering. This is best when you put script in head."
+     }
+    },
+    {
+     "lines": "9-11",
+     "text": {
+      "ar": "script بكود مكتوب جوه الصفحة. من غير defer بيوقف قراءة الصفحة لحد ما يخلص. (async و type=\"module\" و مكان الـ script في درس 31.)",
+      "en": "script with code written inside the page. Without defer it stops the page parsing until it finishes. (async, type=\"module\" and script placement in lesson 31.)"
+     }
+    },
+    {
+     "lines": "12-14",
+     "text": {
+      "ar": "noscript جوه head: لو الجافاسكربت متقفلة بينفذ الـ style اللي جواه (هنا بيخفي العناصر اللي محتاجة JS).",
+      "en": "noscript inside head: if JavaScript is off it applies the style inside (here it hides the elements that need JS)."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الصفحة بتتنسق: خط sans-serif، عنوان h1 بلون teal. لما تطبع الصفحة القايمة nav بتختفي. وفي الكونسول (F12) هتشوف «page loaded».",
+      "en": "The page gets styled: a sans-serif font and an h1 in teal. When you print the page the nav menu disappears. And in the console (F12) you see “page loaded”."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "عنصر base وخطره",
+    "en": "The base element and its danger"
+   },
+   "explanation": {
+    "ar": "بيغيّر الأساس اللي كل الروابط النسبية بتتحسب منه. قوي، وخطر لو استخدمته بدون فهم.",
+    "en": "It changes the base from which all relative links are calculated. Powerful, and dangerous if used without understanding."
+   },
+   "code": "<head>\n  <base href=\"https://example.com/shop/\" target=\"_blank\">\n</head>\n<body>\n  <a href=\"phones.html\">Phones</a>\n  <img src=\"images/logo.png\" alt=\"Logo\">\n  <a href=\"#top\">Back to top</a>\n</body>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بداية الرأس.",
+      "en": "The start of the head."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "base: href هو العنوان الأساسي. target=\"_blank\" معناها كل الروابط تفتح في تبويب جديد افتراضياً. لازم يكون في head، قبل أي عنصر فيه رابط، ومرة واحدة بس.",
+      "en": "base: href is the base address. target=\"_blank\" means all links open in a new tab by default. It must be in head, before any element that has a link, and only once."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "نهاية الرأس وبداية الجسم.",
+      "en": "The end of the head and the start of the body."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الرابط النسبي phones.html بيتحول لـ https://example.com/shop/phones.html مهما كان مكان الصفحة الحقيقي.",
+      "en": "The relative link phones.html becomes https://example.com/shop/phones.html wherever the real page lives."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "الصورة كمان: بتتحمل من https://example.com/shop/images/logo.png.",
+      "en": "The image too: it loads from https://example.com/shop/images/logo.png."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نهاية الجسم.",
+      "en": "The end of the body."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الفخ: رابط الـ #top (يروح لأول الصفحة) بيتغير لـ https://example.com/shop/#top، يعني بيسيب صفحتك ويروح لصفحة تانية! base بتأثر على كل الروابط حتى اللي جوه الصفحة نفسها.",
+      "en": "The trap: the #top link (go to the top of the page) becomes https://example.com/shop/#top, meaning it leaves your page and goes to another page! base affects all links, even those inside the page itself."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الروابط الثلاثة بتشتغل بشكل مختلف عن توقعك لو الصفحة في مكان تاني. نصيحة: متستخدمش base إلا لو عندك سبب قوي، لأنها بتلخبط المسارات وتصعّب اكتشاف الأخطاء. المسارات الصح في درس 13.",
+      "en": "The three links behave differently from what you expect if the page lives elsewhere. Advice: do not use base unless you have a strong reason, because it confuses paths and makes errors hard to find. Proper paths are in lesson 13."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قالب head احترافي بالترتيب الموصى به",
+    "en": "A professional head template in the recommended order"
+   },
+   "explanation": {
+    "ar": "ترتيب مجرّب: الترميز والـ viewport الأول، بعدين العنوان والوصف، بعدين الأيقونات والتنسيق، وفي الآخر السكريبتات.",
+    "en": "A tried and tested order: encoding and viewport first, then title and description, then icons and styling, and scripts at the end."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Espresso Menu | Nile Coffee</title>\n  <meta name=\"description\" content=\"Our full espresso menu with prices. Fresh beans roasted daily in Cairo.\">\n  <meta name=\"theme-color\" content=\"#0f766e\">\n  <meta name=\"color-scheme\" content=\"light dark\">\n  <link rel=\"canonical\" href=\"https://example.com/menu\">\n  <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n  <link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\">\n  <link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n  <link rel=\"manifest\" href=\"/site.webmanifest\">\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n  <script src=\"js/app.js\" defer></script>\n</head>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بداية الرأس.",
+      "en": "The start of the head."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الترميز أول حاجة عشان المتصفح ميتلخبطش.",
+      "en": "The encoding first so the browser does not get confused."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الـ viewport بعده مباشرة، لأنه بيأثر على طريقة العرض كلها.",
+      "en": "The viewport right after it, because it affects the whole way of rendering."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "العنوان فريد وواضح.",
+      "en": "A unique, clear title."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الوصف لجوجل.",
+      "en": "The description for Google."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "لون المتصفح ونظام الألوان.",
+      "en": "The browser color and the color scheme."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "الرابط الرسمي.",
+      "en": "The official address."
+     }
+    },
+    {
+     "lines": "9-12",
+     "text": {
+      "ar": "الأيقونات والـ manifest.",
+      "en": "The icons and the manifest."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "اتصال مبكر بسيرفر الخطوط.",
+      "en": "An early connection to the font server."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "ملف التنسيق.",
+      "en": "The styling file."
+     }
+    },
+    {
+     "lines": "15",
+     "text": {
+      "ar": "السكريبت بـ defer في الآخر، عشان ميعطّلش تحميل التنسيق.",
+      "en": "The script with defer at the end so it does not delay loading the styling."
+     }
+    },
+    {
+     "lines": "16",
+     "text": {
+      "ar": "نهاية الرأس.",
+      "en": "The end of the head."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الصفحة مفيهاش حاجة مرئية من الرأس غير العنوان في التبويب والأيقونة. الترتيب ده مش إجباري لكن الترميز لازم يكون أول 1024 بايت، والتنسيق قبل السكريبتات.",
+      "en": "Nothing is visible from this head except the tab title and icon. This order is not mandatory, but the encoding must be within the first 1024 bytes, and the styling before scripts."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "مشاركة الصفحة: مقدمة Open Graph",
+    "en": "Sharing the page: an Open Graph teaser"
+   },
+   "explanation": {
+    "ar": "لما حد يلصق رابط صفحتك في واتساب أو فيسبوك بيظهر كارت فيه صورة وعنوان. ده بيتحكم فيه وسوم og.",
+    "en": "When someone pastes your page link into WhatsApp or Facebook a card with an image and title appears. The og tags control it."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Nile Coffee | Fresh Roasted Beans</title>\n  <meta property=\"og:title\" content=\"Nile Coffee - Fresh Roasted Beans\">\n  <meta property=\"og:description\" content=\"Order specialty coffee in Cairo.\">\n  <meta property=\"og:image\" content=\"https://example.com/images/share.jpg\">\n  <meta property=\"og:url\" content=\"https://example.com/\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"twitter:card\" content=\"summary_large_image\">\n</head>",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "الرأس العادي بالترميز والعنوان.",
+      "en": "The normal head with encoding and title."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "og:title: العنوان على الكارت. لاحظ إن بنستخدم property مش name لوسوم Open Graph.",
+      "en": "og:title: the title on the card. Notice we use property, not name, for Open Graph tags."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "og:description: النص تحت العنوان.",
+      "en": "og:description: the text under the title."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "og:image: صورة الكارت. لازم رابط كامل (مش نسبي) ومقاس كبير نسبياً (حوالي 1200×630).",
+      "en": "og:image: the card image. It needs a full link (not relative) and a fairly large size (about 1200x630)."
+     }
+    },
+    {
+     "lines": "7-8",
+     "text": {
+      "ar": "og:url عنوان الصفحة الرسمي، و og:type نوعها (website أو article).",
+      "en": "og:url is the official page address, and og:type its kind (website or article)."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "twitter:card: شكل الكارت على إكس (تويتر سابقاً).",
+      "en": "twitter:card: the card style on X (formerly Twitter)."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "نهاية الرأس.",
+      "en": "The end of the head."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "الصفحة نفسها متتغيرش. التغيير في الكارت اللي بيتولّد وقت المشاركة. الموضوع كامل في درس SEO والـ meta (40).",
+      "en": "The page itself does not change. The change is in the card generated when sharing. The full topic is in the SEO and meta lesson (40)."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "خطأ شائع: محتوى مرئي جوه head",
+    "en": "A common mistake: visible content inside head"
+   },
+   "explanation": {
+    "ar": "شوف إيه اللي بيحصل لو حطيت div وسط الـ meta. الكود ده بيوضح الخطأ.",
+    "en": "See what happens if you put a div among the meta tags. This code shows the mistake."
+   },
+   "code": "<head>\n  <meta charset=\"UTF-8\">\n  <title>Broken head</title>\n  <div>Hello</div>\n  <meta name=\"description\" content=\"Never read as a description\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <p>Body text</p>\n</body>",
+   "notes": [
+    {
+     "lines": "1-3",
+     "text": {
+      "ar": "بداية سليمة: ترميز وعنوان.",
+      "en": "A fine start: encoding and title."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الغلطة: div مش مسموح في head. المتصفح بيعتبر إن head خلصت وبيفتح body فوراً من غير ما يقولك.",
+      "en": "The mistake: div is not allowed in head. The browser decides head has ended and opens body immediately without telling you."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "الـ meta الوصف والـ link اتحطوا فعلاً جوه الجسم، فوصف الصفحة مش هيتقرا كمعلومات بتاعة الرأس، وممكن الـ CSS يتأخر.",
+      "en": "The description meta and the link were actually placed in the body, so the page description is not read as head information, and the CSS may be delayed."
+     }
+    },
+    {
+     "lines": "7-10",
+     "text": {
+      "ar": "الجسم، وفيه النص الأصلي.",
+      "en": "The body, with the original text."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "هتشوف النص «Hello» ثم «Body text»، يعني الـ div ظهر. افتح Inspect (F12) هتلاقي الـ div و meta و link جوه body مش head. الحل: انقل div لـ body وخلّي head معلومات بس.",
+      "en": "You see the text “Hello” then “Body text”, so the div appeared. Open Inspect (F12) and you find the div, meta and link inside the body, not head. The fix: move the div to the body and keep head for information only."
+     }
+    }
+   ],
+   "lang": "html"
+  },
+  {
+   "title": {
+    "ar": "head لصفحة عربي وإنجليزي مع alternate",
+    "en": "A head for an Arabic and English page with alternate"
+   },
+   "explanation": {
+    "ar": "صفحة عربية ليها نسخة إنجليزي. نكتب اللغة والاتجاه على html (درس 3) ونربط النسختين في head.",
+    "en": "An Arabic page with an English version. We write language and direction on html (lesson 3) and link the two versions in head."
+   },
+   "code": "<html lang=\"ar\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>قهوة النيل | قائمة الإسبريسو</title>\n  <meta name=\"description\" content=\"قائمة الإسبريسو كاملة بالأسعار، بن محمّص طازج في القاهرة.\">\n  <link rel=\"canonical\" href=\"https://example.com/ar/menu\">\n  <link rel=\"alternate\" hreflang=\"ar\" href=\"https://example.com/ar/menu\">\n  <link rel=\"alternate\" hreflang=\"en\" href=\"https://example.com/en/menu\">\n  <link rel=\"alternate\" hreflang=\"x-default\" href=\"https://example.com/en/menu\">\n</head>\n</html>",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "الصفحة عربية بالكامل واتجاهها من اليمين لليسار، وبعدها بداية الرأس.",
+      "en": "The page is fully Arabic and flows right to left, followed by the start of the head."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "ترميز UTF-8 ضروري هنا بالذات. والـ viewport للموبايل.",
+      "en": "UTF-8 encoding is essential here especially. And the viewport for mobile."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "عنوان عربي في التبويب. ممكن تكتب عربي عادي جوه title.",
+      "en": "An Arabic title in the tab. You can write Arabic normally inside title."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "وصف عربي لجوجل.",
+      "en": "An Arabic description for Google."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الرابط الرسمي للنسخة العربي.",
+      "en": "The official link of the Arabic version."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "alternate: كل نسخة لغة بعنوانها. النسخة بتشاور على نفسها كمان.",
+      "en": "alternate: each language version with its address. The version also points to itself."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "x-default: النسخة الافتراضية لأي لغة تانية.",
+      "en": "x-default: the default version for any other language."
+     }
+    },
+    {
+     "lines": "11-12",
+     "text": {
+      "ar": "نهاية الرأس والصفحة.",
+      "en": "The end of the head and the page."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "التبويب بيعرض «قهوة النيل | قائمة الإسبريسو» والصفحة من اليمين لليسار. جوجل هيعرض النسخة المناسبة للغة كل زائر.",
+      "en": "The tab shows the Arabic title (Nile Coffee | Espresso Menu) and the page flows right to left. Google shows the right version for each visitor's language."
+     }
+    }
+   ],
+   "lang": "html"
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "نسيان <meta name=\"viewport\" ...>: الموقع على الموبايل يظهر مصغّر جداً كأنه نسخة الكمبيوتر. اكتبه في كل صفحة.",
+   "en": "Forgetting <meta name=\"viewport\" ...>: on mobile the site looks tiny, like the desktop version. Write it in every page."
+  },
+  {
+   "ar": "منع الزووم بـ user-scalable=no أو maximum-scale=1: بيحرم ضعاف النظر ومتصفحات كتير بتتجاهله. متمنعش الزووم أبداً.",
+   "en": "Blocking zoom with user-scalable=no or maximum-scale=1: it excludes people with low vision and many browsers ignore it. Never block zoom."
+  },
+  {
+   "ar": "نفس title ونفس description في كل الصفحات: جوجل مش بيعرف يفرّق وبتقلّ فرصك. اكتب لكل صفحة عنوان ووصف فريدين.",
+   "en": "The same title and description on every page: Google cannot tell them apart and your chances drop. Write a unique title and description for each page."
+  },
+  {
+   "ar": "وضع meta charset متأخر أو بعد نص طويل: المتصفح ممكن يخمّن ترميز غلط. خليه أول عنصر في head.",
+   "en": "Placing meta charset late or after long text: the browser may guess a wrong encoding. Make it the first element in head."
+  },
+  {
+   "ar": "كتابة محتوى مرئي جوه head: المتصفح بيقفل head ويفتح body، وباقي الوسوم بتقع في الجسم. head معلومات بس.",
+   "en": "Writing visible content inside head: the browser closes head and opens body, and the remaining tags fall into the body. head is for information only."
+  },
+  {
+   "ar": "استخدام meta refresh للتحويل أو التحديث: بيلخبط المستخدم وقارئات الشاشة. استخدم تحويل 301 من السيرفر، أو رابط عادي.",
+   "en": "Using meta refresh for redirecting or reloading: it confuses users and screen readers. Use a 301 redirect from the server, or a normal link."
+  },
+  {
+   "ar": "وسم base من غير فهم: بيغيّر كل الروابط حتى الداخلية (#top) والصور. تجنبه إلا لو لازم.",
+   "en": "The base element without understanding: it changes all links, even internal ones (#top) and images. Avoid it unless necessary."
+  },
+  {
+   "ar": "وضع noindex بالغلط في الموقع الحقيقي (بيتحط في مرحلة التطوير وينسوه): الموقع يختفي من جوجل. راجع robots قبل النشر.",
+   "en": "Leaving noindex by mistake on the real site (added during development and forgotten): the site disappears from Google. Check robots before publishing."
+  }
+ ]
+}

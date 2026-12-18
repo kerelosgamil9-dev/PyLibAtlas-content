@@ -1,554 +1,271 @@
 {
-  "id": "c027_set_methods1",
-  "number": 27,
-  "title": {
-    "ar": "دوال الـ Set (1): إضافة وحذف",
-    "en": "Set methods (1): add and remove"
+ "id": "c027_set_methods1",
+ "number": 27,
+ "title": {
+  "ar": "دوال الـ Set (1): إضافة وحذف",
+  "en": "Set methods (1): add and remove"
+ },
+ "name": "دوال الـ Set (1): إضافة وحذف",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "add وupdate وremove وdiscard وpop وclear وcopy",
+  "en": "add, update, remove, discard, pop, clear and copy"
+ },
+ "overview": {
+  "ar": "الـ set بتتغيّر، وليها دوال للإضافة والحذف: add بتضيف عنصر، update بتضيف مجموعة عناصر، remove بتشيل (وتزعل لو مش موجود)، discard بتشيل (وما بتزعلش)، pop بتشيل عنصر أي عنصر، clear بتفضّي، copy بتعمل نسخة.",
+  "en": "A set can change and has methods to add and remove: add adds one item, update adds a group of items, remove removes (and gets upset if missing), discard removes (and does not get upset), pop removes some item, clear empties and copy makes a copy."
+ },
+ "useCases": [
+  {
+   "ar": "قوايم ضيوف وعلامات",
+   "en": "Guest lists and tags"
   },
-  "name": "دوال الـ Set (1): إضافة وحذف",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "إضافة من غير تكرار",
+   "en": "Adding without repeats"
   },
-  "install": "",
-  "tagline": {
-    "ar": "add وupdate وremove وdiscard وpop وclear وcopy",
-    "en": "add, update, remove, discard, pop, clear and copy"
+  {
+   "ar": "حذف آمن",
+   "en": "Safe removal"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نضيف ونشيل",
+    "en": "Add and remove"
+   },
+   "explanation": {
+    "ar": "sorted بترتّب عشان نشوف.",
+    "en": "sorted arranges so we can see."
+   },
+   "code": "s = {1, 2}\ns.add(3)\nprint(sorted(s))\ns.update([3, 4, 5])\nprint(sorted(s))\ns.remove(5)\nprint(sorted(s))\ns.discard(99)\nprint(sorted(s))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "set فيها 1 و2.",
+      "en": "A set holding 1 and 2."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "add بتضيف عنصر واحد: 3.",
+      "en": "add adds one item: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع [1, 2, 3] (sorted بترتّبها عشان نشوف).",
+      "en": "We print [1, 2, 3] (sorted arranges it so we can see)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "update بتضيف كذا عنصر مرة واحدة. 3 موجودة قبل كده فمش هتتكرر: بتزوّد 4 و5.",
+      "en": "update adds several items at once. 3 is already there so it will not repeat: it adds 4 and 5."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "[1, 2, 3, 4, 5].",
+      "en": "[1, 2, 3, 4, 5]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "remove بتشيل 5.",
+      "en": "remove removes 5."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "[1, 2, 3, 4].",
+      "en": "[1, 2, 3, 4]."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "discard بتشيل 99، ولو مش موجودة ما بتعمل خطأ (عكس remove).",
+      "en": "discard removes 99 and if missing it makes no error (unlike remove)."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "القايمة زي ما هي: [1, 2, 3, 4].",
+      "en": "The set is as it was: [1, 2, 3, 4]."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "الـ set بتتغيّر، وليها دوال للإضافة والحذف: add بتضيف عنصر، update بتضيف مجموعة عناصر، remove بتشيل (وتزعل لو مش موجود)، discard بتشيل (وما بتزعلش)، pop بتشيل عنصر أي عنصر، clear بتفضّي، copy بتعمل نسخة.",
-    "en": "A set can change and has methods to add and remove: add adds one item, update adds a group of items, remove removes (and gets upset if missing), discard removes (and does not get upset), pop removes some item, clear empties and copy makes a copy."
+  {
+   "title": {
+    "ar": "pop وclear وcopy",
+    "en": "pop, clear and copy"
+   },
+   "explanation": {
+    "ar": "clear بتفضّي.",
+    "en": "clear empties."
+   },
+   "code": "s = {10}\nprint(s.pop())\nprint(s)\nt = {1, 2}\nu = t.copy()\nt.clear()\nprint(t, sorted(u))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "set فيها عنصر واحد بس 10.",
+      "en": "A set holding only one item 10."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "pop بتشيل عنصر وترجّعه. في الـ set الكبيرة مش بنعرف أنهي عنصر لأن مفيش ترتيب. هنا 10.",
+      "en": "pop removes an item and returns it. In a big set we do not know which because there is no order. Here 10."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الـ set بقت فاضية: set().",
+      "en": "The set is now empty: set()."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "set فيها 1 و2.",
+      "en": "A set holding 1 and 2."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "copy بتعمل نسخة مستقلة.",
+      "en": "copy makes an independent copy."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "clear بتفضّي الأصلية.",
+      "en": "clear empties the original."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "الأصلية فاضية والنسخة لسه فيها: set() [1, 2].",
+      "en": "The original is empty and the copy still holds: set() [1, 2]."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قايمة ضيوف",
+    "en": "A guest list"
+   },
+   "explanation": {
+    "ar": "التكرار بيتجاهل.",
+    "en": "Repeats are ignored."
+   },
+   "code": "guests = {\"Ali\", \"Sara\"}\nguests.add(\"Omar\")\nguests.add(\"Ali\")\nprint(len(guests))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "ضيفين.",
+      "en": "Two guests."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نضيف Omar.",
+      "en": "Add Omar."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نضيف Ali تاني: ما بيتكررش.",
+      "en": "Add Ali again: he does not repeat."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "العدد 3 مش 4.",
+      "en": "The count is 3, not 4."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "شيل آمن",
+    "en": "A safe removal"
+   },
+   "explanation": {
+    "ar": "discard مش بتزعل.",
+    "en": "discard does not get upset."
+   },
+   "code": "tags = {\"a\", \"b\"}\ntags.discard(\"z\")\nprint(sorted(tags))",
+   "notes": [
     {
-      "ar": "قوايم ضيوف وعلامات",
-      "en": "Guest lists and tags"
+     "lines": "1",
+     "text": {
+      "ar": "علامتين a وb.",
+      "en": "Two tags a and b."
+     }
     },
     {
-      "ar": "إضافة من غير تكرار",
-      "en": "Adding without repeats"
+     "lines": "2",
+     "text": {
+      "ar": "discard لعنصر مش موجود ما بتعمل خطأ. لو كتبنا remove(\"z\") كان هيطلع KeyError.",
+      "en": "discard of a missing item makes no error. If we wrote remove(\"z\") a KeyError would appear."
+     }
     },
     {
-      "ar": "حذف آمن",
-      "en": "Safe removal"
+     "lines": "3",
+     "text": {
+      "ar": "القايمة زي ما هي: ['a', 'b'].",
+      "en": "The set is as it was: ['a', 'b']."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "نضيف ونشيل",
-        "en": "Add and remove"
-      },
-      "explanation": {
-        "ar": "sorted بترتّب عشان نشوف.",
-        "en": "sorted arranges so we can see."
-      },
-      "code": "s = {1, 2}\ns.add(3)\nprint(sorted(s))\ns.update([3, 4, 5])\nprint(sorted(s))\ns.remove(5)\nprint(sorted(s))\ns.discard(99)\nprint(sorted(s))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها 1 و2.",
-            "en": "A set holding 1 and 2."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "add بتضيف عنصر واحد: 3.",
-            "en": "add adds one item: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنطبع [1, 2, 3] (sorted بترتّبها عشان نشوف).",
-            "en": "We print [1, 2, 3] (sorted arranges it so we can see)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "update بتضيف كذا عنصر مرة واحدة. 3 موجودة قبل كده فمش هتتكرر: بتزوّد 4 و5.",
-            "en": "update adds several items at once. 3 is already there so it will not repeat: it adds 4 and 5."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[1, 2, 3, 4, 5].",
-            "en": "[1, 2, 3, 4, 5]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "remove بتشيل 5.",
-            "en": "remove removes 5."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "[1, 2, 3, 4].",
-            "en": "[1, 2, 3, 4]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "discard بتشيل 99، ولو مش موجودة ما بتعمل خطأ (عكس remove).",
-            "en": "discard removes 99 and if missing it makes no error (unlike remove)."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "القايمة زي ما هي: [1, 2, 3, 4].",
-            "en": "The set is as it was: [1, 2, 3, 4]."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "pop وclear وcopy",
-        "en": "pop, clear and copy"
-      },
-      "explanation": {
-        "ar": "clear بتفضّي.",
-        "en": "clear empties."
-      },
-      "code": "s = {10}\nprint(s.pop())\nprint(s)\nt = {1, 2}\nu = t.copy()\nt.clear()\nprint(t, sorted(u))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها عنصر واحد بس 10.",
-            "en": "A set holding only one item 10."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "pop بتشيل عنصر وترجّعه. في الـ set الكبيرة مش بنعرف أنهي عنصر لأن مفيش ترتيب. هنا 10.",
-            "en": "pop removes an item and returns it. In a big set we do not know which because there is no order. Here 10."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "الـ set بقت فاضية: set().",
-            "en": "The set is now empty: set()."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "set فيها 1 و2.",
-            "en": "A set holding 1 and 2."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy بتعمل نسخة مستقلة.",
-            "en": "copy makes an independent copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "clear بتفضّي الأصلية.",
-            "en": "clear empties the original."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "الأصلية فاضية والنسخة لسه فيها: set() [1, 2].",
-            "en": "The original is empty and the copy still holds: set() [1, 2]."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "قايمة ضيوف",
-        "en": "A guest list"
-      },
-      "explanation": {
-        "ar": "التكرار بيتجاهل.",
-        "en": "Repeats are ignored."
-      },
-      "code": "guests = {\"Ali\", \"Sara\"}\nguests.add(\"Omar\")\nguests.add(\"Ali\")\nprint(len(guests))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "ضيفين.",
-            "en": "Two guests."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نضيف Omar.",
-            "en": "Add Omar."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نضيف Ali تاني: ما بيتكررش.",
-            "en": "Add Ali again: he does not repeat."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "العدد 3 مش 4.",
-            "en": "The count is 3, not 4."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "شيل آمن",
-        "en": "A safe removal"
-      },
-      "explanation": {
-        "ar": "discard مش بتزعل.",
-        "en": "discard does not get upset."
-      },
-      "code": "tags = {\"a\", \"b\"}\ntags.discard(\"z\")\nprint(sorted(tags))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "علامتين a وb.",
-            "en": "Two tags a and b."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "discard لعنصر مش موجود ما بتعمل خطأ. لو كتبنا remove(\"z\") كان هيطلع KeyError.",
-            "en": "discard of a missing item makes no error. If we wrote remove(\"z\") a KeyError would appear."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "القايمة زي ما هي: ['a', 'b'].",
-            "en": "The set is as it was: ['a', 'b']."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "remove لعنصر مش موجود بتعمل KeyError، استخدم discard لو مش متأكد.",
-      "en": "remove of a missing item raises KeyError; use discard if not sure."
-    },
-    {
-      "ar": "add بتاخد عنصر واحد، و update بتاخد مجموعة.",
-      "en": "add takes one item and update takes a group."
-    },
-    {
-      "ar": "pop بتشيل عنصر مش معروف أنهي واحد في الـ set الكبيرة.",
-      "en": "pop removes an unknown item in a big set."
-    },
-    {
-      "ar": "لو عملت s = {1}.add(2) بتبقى None.",
-      "en": "If you write s = {1}.add(2) it is None."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "الـ set بتتغيّر، وليها دوال للإضافة والحذف: add بتضيف عنصر، update بتضيف مجموعة عناصر، remove بتشيل (وتزعل لو مش موجود)، discard بتشيل (وما بتزعلش)، pop بتشيل عنصر أي عنصر، clear بتفضّي، copy بتعمل نسخة.",
-        "en": "A set can change and has methods to add and remove: add adds one item, update adds a group of items, remove removes (and gets upset if missing), discard removes (and does not get upset), pop removes some item, clear empties and copy makes a copy."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نضيف ونشيل",
-        "en": "Add and remove"
-      },
-      "text": {
-        "ar": "sorted بترتّب عشان نشوف.",
-        "en": "sorted arranges so we can see."
-      },
-      "code": "s = {1, 2}\ns.add(3)\nprint(sorted(s))\ns.update([3, 4, 5])\nprint(sorted(s))\ns.remove(5)\nprint(sorted(s))\ns.discard(99)\nprint(sorted(s))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها 1 و2.",
-            "en": "A set holding 1 and 2."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "add بتضيف عنصر واحد: 3.",
-            "en": "add adds one item: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنطبع [1, 2, 3] (sorted بترتّبها عشان نشوف).",
-            "en": "We print [1, 2, 3] (sorted arranges it so we can see)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "update بتضيف كذا عنصر مرة واحدة. 3 موجودة قبل كده فمش هتتكرر: بتزوّد 4 و5.",
-            "en": "update adds several items at once. 3 is already there so it will not repeat: it adds 4 and 5."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[1, 2, 3, 4, 5].",
-            "en": "[1, 2, 3, 4, 5]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "remove بتشيل 5.",
-            "en": "remove removes 5."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "[1, 2, 3, 4].",
-            "en": "[1, 2, 3, 4]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "discard بتشيل 99، ولو مش موجودة ما بتعمل خطأ (عكس remove).",
-            "en": "discard removes 99 and if missing it makes no error (unlike remove)."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "القايمة زي ما هي: [1, 2, 3, 4].",
-            "en": "The set is as it was: [1, 2, 3, 4]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "pop وclear وcopy",
-        "en": "pop, clear and copy"
-      },
-      "text": {
-        "ar": "clear بتفضّي.",
-        "en": "clear empties."
-      },
-      "code": "s = {10}\nprint(s.pop())\nprint(s)\nt = {1, 2}\nu = t.copy()\nt.clear()\nprint(t, sorted(u))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها عنصر واحد بس 10.",
-            "en": "A set holding only one item 10."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "pop بتشيل عنصر وترجّعه. في الـ set الكبيرة مش بنعرف أنهي عنصر لأن مفيش ترتيب. هنا 10.",
-            "en": "pop removes an item and returns it. In a big set we do not know which because there is no order. Here 10."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "الـ set بقت فاضية: set().",
-            "en": "The set is now empty: set()."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "set فيها 1 و2.",
-            "en": "A set holding 1 and 2."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy بتعمل نسخة مستقلة.",
-            "en": "copy makes an independent copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "clear بتفضّي الأصلية.",
-            "en": "clear empties the original."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "الأصلية فاضية والنسخة لسه فيها: set() [1, 2].",
-            "en": "The original is empty and the copy still holds: set() [1, 2]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "قايمة ضيوف",
-        "en": "A guest list"
-      },
-      "text": {
-        "ar": "التكرار بيتجاهل.",
-        "en": "Repeats are ignored."
-      },
-      "code": "guests = {\"Ali\", \"Sara\"}\nguests.add(\"Omar\")\nguests.add(\"Ali\")\nprint(len(guests))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "ضيفين.",
-            "en": "Two guests."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نضيف Omar.",
-            "en": "Add Omar."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نضيف Ali تاني: ما بيتكررش.",
-            "en": "Add Ali again: he does not repeat."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "العدد 3 مش 4.",
-            "en": "The count is 3, not 4."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "شيل آمن",
-        "en": "A safe removal"
-      },
-      "text": {
-        "ar": "discard مش بتزعل.",
-        "en": "discard does not get upset."
-      },
-      "code": "tags = {\"a\", \"b\"}\ntags.discard(\"z\")\nprint(sorted(tags))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "علامتين a وb.",
-            "en": "Two tags a and b."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "discard لعنصر مش موجود ما بتعمل خطأ. لو كتبنا remove(\"z\") كان هيطلع KeyError.",
-            "en": "discard of a missing item makes no error. If we wrote remove(\"z\") a KeyError would appear."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "القايمة زي ما هي: ['a', 'b'].",
-            "en": "The set is as it was: ['a', 'b']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "remove لعنصر مش موجود بتعمل KeyError، استخدم discard لو مش متأكد.",
-          "en": "remove of a missing item raises KeyError; use discard if not sure."
-        },
-        {
-          "ar": "add بتاخد عنصر واحد، و update بتاخد مجموعة.",
-          "en": "add takes one item and update takes a group."
-        },
-        {
-          "ar": "pop بتشيل عنصر مش معروف أنهي واحد في الـ set الكبيرة.",
-          "en": "pop removes an unknown item in a big set."
-        },
-        {
-          "ar": "لو عملت s = {1}.add(2) بتبقى None.",
-          "en": "If you write s = {1}.add(2) it is None."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "remove لعنصر مش موجود بتعمل KeyError، استخدم discard لو مش متأكد.",
+   "en": "remove of a missing item raises KeyError; use discard if not sure."
+  },
+  {
+   "ar": "add بتاخد عنصر واحد، و update بتاخد مجموعة.",
+   "en": "add takes one item and update takes a group."
+  },
+  {
+   "ar": "pop بتشيل عنصر مش معروف أنهي واحد في الـ set الكبيرة.",
+   "en": "pop removes an unknown item in a big set."
+  },
+  {
+   "ar": "لو عملت s = {1}.add(2) بتبقى None.",
+   "en": "If you write s = {1}.add(2) it is None."
+  }
+ ]
 }

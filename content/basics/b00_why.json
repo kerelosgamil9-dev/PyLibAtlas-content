@@ -1,0 +1,451 @@
+{
+ "id": "b00_why",
+ "number": 0,
+ "title": {
+  "ar": "ليه بايثون؟",
+  "en": "Why Python?"
+ },
+ "name": "ليه بايثون؟",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "مميزاتها، واستخداماتها، وإيه اللي يخليها مختلفة عن باقي اللغات",
+  "en": "Its strengths, its uses and what makes it different from other languages"
+ },
+ "overview": {
+  "ar": "",
+  "en": ""
+ },
+ "useCases": [],
+ "basics": [],
+ "examples": [],
+ "pitfalls": [],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "إيه هي بايثون؟",
+    "en": "What is Python?"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "بايثون لغة برمجة، يعني طريقة نكلّم بيها الكمبيوتر ونقوله يعمل إيه خطوة خطوة. اتعملت على إيد مبرمج هولندي اسمه جيدو فان روسوم، وطلعت أول نسخة منها سنة 1991. وسمّاها على اسم فرقة كوميدي بريطانية اسمها «مونتي بايثون» مش على اسم التعبان زي ما ناس كتير فاكرة! ومن ساعتها فضلت تتطوّر لحد ما بقت من أكتر لغات البرمجة استخداماً في الدنيا.",
+    "en": "Python is a programming language, meaning a way to talk to the computer and tell it what to do step by step. It was created by a Dutch programmer named Guido van Rossum and its first version came out in 1991. He named it after a British comedy group called “Monty Python”, not after the snake as many people think! Since then it kept developing until it became one of the most used programming languages in the world."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "إيه اللي بيميّزها؟",
+    "en": "What makes it special?"
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "سهلة القراءة",
+      "en": "Easy to read"
+     },
+     {
+      "ar": "الكود بيتقري تقريباً زي الإنجليزي البسيط، ومفيش أقواس وعلامات كتير تلخبطك. ده بيخلّيك تركّز في الفكرة مش في الشكل.",
+      "en": "The code reads almost like simple English, with no pile of brackets and signs to confuse you. This lets you focus on the idea, not the shape."
+     }
+    ],
+    [
+     {
+      "ar": "سريعة التعلم",
+      "en": "Quick to learn"
+     },
+     {
+      "ar": "القواعد اللي لازم تحفظها قليلة، فتقدر تعمل برنامج مفيد في أول أسابيع. وده بيخلّيها أنسب لغة تبدأ بيها.",
+      "en": "There are few rules to memorize, so you can build a useful program within your first weeks. That makes it the best language to start with."
+     }
+    ],
+    [
+     {
+      "ar": "مجانية ومفتوحة المصدر",
+      "en": "Free and open source"
+     },
+     {
+      "ar": "تنزّلها وتستخدمها وتعمل بيها مشاريع تجارية من غير ما تدفع، وناس من كل الدنيا بتساهم في تطويرها.",
+      "en": "You download it, use it and build commercial projects with it without paying, and people from all over the world help develop it."
+     }
+    ],
+    [
+     {
+      "ar": "مكتبات جاهزة كتير",
+      "en": "Plenty of ready libraries"
+     },
+     {
+      "ar": "فيها آلاف المكتبات الجاهزة: بدل ما تكتب كل حاجة من الصفر، بتستخدم كود ناس تانية. وفي تطبيقنا ده فيه قسم كامل لمكتبات بايثون.",
+      "en": "It has thousands of ready libraries: instead of writing everything from scratch you use other people's code. And this app has a whole section for Python libraries."
+     }
+    ],
+    [
+     {
+      "ar": "مجتمع ضخم",
+      "en": "A huge community"
+     },
+     {
+      "ar": "لو علقت في حاجة، غالباً حد سأل نفس السؤال قبلك وفي إجابة. وفي كورسات ومقالات وفيديوهات بكل اللغات.",
+      "en": "If you get stuck, someone probably asked the same question before you and there is an answer. And there are courses, articles and videos in every language."
+     }
+    ],
+    [
+     {
+      "ar": "بتشتغل في كل مكان",
+      "en": "Runs everywhere"
+     },
+     {
+      "ar": "ويندوز ولينكس وماك، ونفس الكود غالباً بيشتغل في كلهم من غير تعديل.",
+      "en": "Windows, Linux and Mac, and the same code usually runs on all of them without changes."
+     }
+    ],
+    [
+     {
+      "ar": "لغة عامة الأغراض",
+      "en": "A general-purpose language"
+     },
+     {
+      "ar": "نفس اللغة تبني بيها موقع، وتحلّل بيانات، وتعمل ذكاء اصطناعي، وتؤتمت شغلك. تتعلم لغة واحدة وتفتح مجالات كتير.",
+      "en": "The same language builds a website, analyzes data, makes artificial intelligence and automates your work. Learn one language and open many fields."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "بتتستخدم في إيه؟",
+    "en": "What is it used for?"
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "مواقع وتطبيقات الويب",
+      "en": "Websites and web apps"
+     },
+     {
+      "ar": "بتبني سيرفرات ومواقع بأطر زي Django وFlask.",
+      "en": "You build servers and sites with frameworks like Django and Flask."
+     }
+    ],
+    [
+     {
+      "ar": "الذكاء الاصطناعي وتعلّم الآلة",
+      "en": "Artificial intelligence and machine learning"
+     },
+     {
+      "ar": "هي اللغة الأولى في المجال ده، بمكتبات زي TensorFlow وPyTorch وscikit-learn.",
+      "en": "It is the first language in this field, with libraries like TensorFlow, PyTorch and scikit-learn."
+     }
+    ],
+    [
+     {
+      "ar": "تحليل البيانات والإحصاء",
+      "en": "Data analysis and statistics"
+     },
+     {
+      "ar": "جداول وحسابات ورسومات بيانية بمكتبات زي pandas وNumPy وmatplotlib.",
+      "en": "Tables, calculations and charts with libraries like pandas, NumPy and matplotlib."
+     }
+    ],
+    [
+     {
+      "ar": "أتمتة الشغل الممل",
+      "en": "Automating boring work"
+     },
+     {
+      "ar": "تخلّي الكمبيوتر يعمل بدالك: ينظّم ملفات، ويبعت إيميلات، ويملا إكسل، ويجمع بيانات من مواقع.",
+      "en": "Make the computer work for you: organize files, send emails, fill Excel and collect data from sites."
+     }
+    ],
+    [
+     {
+      "ar": "ألعاب ورسومات",
+      "en": "Games and graphics"
+     },
+     {
+      "ar": "ألعاب ثنائية الأبعاد بمكتبة pygame، وتعلّم البرمجة بالرسم بمكتبة turtle.",
+      "en": "2D games with pygame, and learning to code by drawing with turtle."
+     }
+    ],
+    [
+     {
+      "ar": "تطبيقات سطح المكتب والموبايل",
+      "en": "Desktop and mobile apps"
+     },
+     {
+      "ar": "واجهات بمكتبات زي tkinter للحاسوب وKivy للموبايل.",
+      "en": "Interfaces with libraries like tkinter for computers and Kivy for mobile."
+     }
+    ],
+    [
+     {
+      "ar": "العلوم والروبوتات",
+      "en": "Science and robotics"
+     },
+     {
+      "ar": "باحثين بيستخدموها في الحسابات والمحاكاة، وبتتحكم في أجهزة زي Raspberry Pi.",
+      "en": "Researchers use it for calculations and simulations, and it controls devices like Raspberry Pi."
+     }
+    ],
+    [
+     {
+      "ar": "الأمن والشبكات",
+      "en": "Security and networks"
+     },
+     {
+      "ar": "سكربتات سريعة لفحص الشبكات وتحليل الأمان.",
+      "en": "Quick scripts to scan networks and analyze security."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "وشركات كبيرة زي Google وInstagram وNetflix وSpotify بتستخدمها في أجزاء من شغلها.",
+    "en": "And big companies like Google, Instagram, Netflix and Spotify use it in parts of their work."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "بايثون مقابل لغات تانية",
+    "en": "Python versus other languages"
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "اللغة",
+     "en": "Language"
+    },
+    {
+     "ar": "بتتميّز بإيه",
+     "en": "Strength"
+    },
+    {
+     "ar": "أنسب استخدام",
+     "en": "Best use"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "Python",
+      "en": "Python"
+     },
+     {
+      "ar": "سهلة جداً، وكود قصير، ومكتبات ضخمة",
+      "en": "Very easy, short code, huge libraries"
+     },
+     {
+      "ar": "ذكاء اصطناعي، بيانات، ويب، أتمتة، تعلّم",
+      "en": "AI, data, web, automation, learning"
+     }
+    ],
+    [
+     {
+      "ar": "JavaScript",
+      "en": "JavaScript"
+     },
+     {
+      "ar": "لغة المتصفح، شغّالة جوه صفحات الويب",
+      "en": "The browser's language, runs inside web pages"
+     },
+     {
+      "ar": "مواقع تفاعلية وتطبيقات ويب",
+      "en": "Interactive sites and web apps"
+     }
+    ],
+    [
+     {
+      "ar": "Java",
+      "en": "Java"
+     },
+     {
+      "ar": "قوية ومستقرة وبتشتغل في أنظمة ضخمة",
+      "en": "Strong, stable and runs in huge systems"
+     },
+     {
+      "ar": "تطبيقات الشركات الكبيرة وأندرويد",
+      "en": "Big company systems and Android"
+     }
+    ],
+    [
+     {
+      "ar": "C++",
+      "en": "C++"
+     },
+     {
+      "ar": "سريعة جداً وبتتحكم في الجهاز بالتفصيل، بس أصعب",
+      "en": "Very fast and controls the device in detail, but harder"
+     },
+     {
+      "ar": "ألعاب ثقيلة وأنظمة تشغيل وبرامج الأداء العالي",
+      "en": "Heavy games, operating systems and high-performance programs"
+     }
+    ],
+    [
+     {
+      "ar": "C#",
+      "en": "C#"
+     },
+     {
+      "ar": "مرتبطة بمنظومة مايكروسوفت وسهلة نسبياً",
+      "en": "Tied to the Microsoft world and fairly easy"
+     },
+     {
+      "ar": "ألعاب Unity وتطبيقات ويندوز",
+      "en": "Unity games and Windows apps"
+     }
+    ],
+    [
+     {
+      "ar": "Kotlin",
+      "en": "Kotlin"
+     },
+     {
+      "ar": "حديثة وآمنة، واللغة الرسمية المفضلة لأندرويد",
+      "en": "Modern and safe, Android's preferred official language"
+     },
+     {
+      "ar": "تطبيقات أندرويد (زي تطبيقنا ده!)",
+      "en": "Android apps (like this very app!)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "مفيش لغة هي «الأحسن» في كل حاجة؛ كل لغة ليها مجالها. بايثون أنسب بداية لأنها الأسهل، وبتفتحلك مجالات كتير، وبعد ما تتقنها بيبقى تعلّم أي لغة تانية أسهل بكتير.",
+    "en": "No language is “the best” at everything; each has its field. Python is the best start because it is the easiest and opens many fields, and once you master it learning any other language becomes much easier."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "عيوب لازم تعرفها",
+    "en": "Weak points you should know"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "أبطأ من C++ وJava في التنفيذ الخام، لكن في أغلب البرامج الفرق ما بيفرقش، ومكتبات كتير مكتوبة بلغات أسرع جوّاها.",
+     "en": "Slower than C++ and Java in raw execution, but in most programs the difference does not matter, and many libraries are written inside in faster languages."
+    },
+    {
+     "ar": "مش الاختيار الأول لتطبيقات الموبايل الأصلية (أندرويد وiOS)، رغم إن في أدوات زي Kivy.",
+     "en": "Not the first choice for native mobile apps (Android and iOS), although tools like Kivy exist."
+    },
+    {
+     "ar": "بتستهلك ذاكرة أكتر من اللغات القريبة من الجهاز.",
+     "en": "Uses more memory than languages close to the device."
+    },
+    {
+     "ar": "المسافات في أول السطر ليها معنى، فلازم تهتم بيها وتكتب بنظام.",
+     "en": "Spaces at the start of a line have meaning, so you must care about them and write neatly."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "هتستفيد إيه لما تتعلمها؟",
+    "en": "What will you gain by learning it?"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "فرص شغل: مطوّر ويب، محلل بيانات، مهندس ذكاء اصطناعي، أتمتة، اختبار برمجيات.",
+     "en": "Job chances: web developer, data analyst, AI engineer, automation, software testing."
+    },
+    {
+     "ar": "توفّر وقتك: بتخلّي الكمبيوتر يعمل الشغل الممل بدالك.",
+     "en": "Saves your time: it makes the computer do the boring work for you."
+    },
+    {
+     "ar": "تبني مشاريعك: لعبة، موقع، أداة، تطبيق.",
+     "en": "Build your own projects: a game, a site, a tool, an app."
+    },
+    {
+     "ar": "تتعلم تفكير منطقي وحل مشاكل بينفعك في أي مجال.",
+     "en": "Learn logical thinking and problem solving that helps in any field."
+    },
+    {
+     "ar": "بتفتحلك باب لغات تانية بسهولة.",
+     "en": "Opens the door to other languages easily."
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "نصيحة",
+    "en": "Tip"
+   },
+   "text": {
+    "ar": "ما تقلقش من كتر الاستخدامات. هنبدأ بالأساسيات اللي بتتشارك فيها كل المجالات، وبعدين تختار المجال اللي بيعجبك.",
+    "en": "Do not worry about the many uses. We start with the basics shared by every field, then you choose the field you like."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "خريطة التعلم هنا",
+    "en": "Your learning map here"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "ar": "الدرس 1: تثبيت بايثون وتجهيز الجهاز.",
+     "en": "Lesson 1: installing Python and preparing the device."
+    },
+    {
+     "ar": "الدروس 2 لـ 7: الطباعة، المتغيرات، الأنواع، الأرقام، النصوص، والإدخال.",
+     "en": "Lessons 2 to 7: printing, variables, types, numbers, text and input."
+    },
+    {
+     "ar": "الدروس 8 لـ 11: القرارات (if)، والحلقات (while وfor)، والقوائم.",
+     "en": "Lessons 8 to 11: decisions (if), loops (while and for) and lists."
+    },
+    {
+     "ar": "الدروس 12 لـ 17: tuple وset، والقواميس، والدوال، والأخطاء، والملفات.",
+     "en": "Lessons 12 to 17: tuples and sets, dictionaries, functions, errors and files."
+    },
+    {
+     "ar": "الدروس 18 لـ 21: الوحدات، والكلاسات، والوراثة، والقوائم الذكية.",
+     "en": "Lessons 18 to 21: modules, classes, inheritance and comprehensions."
+    },
+    {
+     "ar": "الدرس 22: مشروع كامل بنجمّع فيه كل اللي اتعلمناه. وبعدها من القايمة الجانبية افتح «مكتبات بايثون».",
+     "en": "Lesson 22: a full project putting together everything we learned. Then from the side menu open “Python Libraries”."
+    }
+   ],
+   "title": {
+    "ar": "خطوات الرحلة",
+    "en": "The journey steps"
+   }
+  }
+ ]
+}

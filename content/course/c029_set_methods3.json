@@ -1,498 +1,243 @@
 {
-  "id": "c029_set_methods3",
-  "number": 29,
-  "title": {
-    "ar": "دوال الـ Set (3): الأسئلة والتحديث",
-    "en": "Set methods (3): questions and updates"
+ "id": "c029_set_methods3",
+ "number": 29,
+ "title": {
+  "ar": "دوال الـ Set (3): الأسئلة والتحديث",
+  "en": "Set methods (3): questions and updates"
+ },
+ "name": "دوال الـ Set (3): الأسئلة والتحديث",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "issubset وissuperset وisdisjoint وأنواع update",
+  "en": "issubset, issuperset, isdisjoint and the update kinds"
+ },
+ "overview": {
+  "ar": "أسئلة بتتسأل على مجموعتين: issubset (هل أنا جزء من التانية؟)، issuperset (هل أنا شايلة التانية؟)، isdisjoint (هل مفيش بيننا مشترك؟). وفي نسخ بتغيّر المجموعة نفسها: intersection_update وdifference_update وsymmetric_difference_update.",
+  "en": "Questions asked about two sets: issubset (am I part of the other?), issuperset (do I contain the other?), isdisjoint (do we share nothing?). And there are versions that change the set itself: intersection_update, difference_update and symmetric_difference_update."
+ },
+ "useCases": [
+  {
+   "ar": "فحص المهارات المطلوبة",
+   "en": "Checking required skills"
   },
-  "name": "دوال الـ Set (3): الأسئلة والتحديث",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "التأكد إن مفيش تعارض",
+   "en": "Making sure there is no conflict"
   },
-  "install": "",
-  "tagline": {
-    "ar": "issubset وissuperset وisdisjoint وأنواع update",
-    "en": "issubset, issuperset, isdisjoint and the update kinds"
+  {
+   "ar": "تحديث مجموعة في مكانها",
+   "en": "Updating a set in place"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الأسئلة",
+    "en": "The questions"
+   },
+   "explanation": {
+    "ar": "كلها بترجّع True أو False.",
+    "en": "All return True or False."
+   },
+   "code": "small = {1, 2}\nbig = {1, 2, 3}\nprint(small.issubset(big))\nprint(big.issuperset(small))\nprint(small.isdisjoint({7, 8}))\nprint(small <= big, small < big, big >= small)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "مجموعة صغيرة.",
+      "en": "A small set."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "مجموعة كبيرة بتشمل الصغيرة.",
+      "en": "A big set containing the small one."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "issubset: هل الصغيرة جزء من الكبيرة؟ True.",
+      "en": "issubset: is the small one part of the big one? True."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "issuperset: هل الكبيرة شايلة الصغيرة؟ True.",
+      "en": "issuperset: does the big one contain the small one? True."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "isdisjoint: هل مفيش مشترك بين الصغيرة و{7, 8}؟ True.",
+      "en": "isdisjoint: is there nothing common between the small one and {7, 8}? True."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "علامات مختصرة: <= جزء أو يساوي، < جزء فعلي، >= شايلة. كلهم True.",
+      "en": "Short signs: <= part or equal, < strict part, >= contains. All True."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "أسئلة بتتسأل على مجموعتين: issubset (هل أنا جزء من التانية؟)، issuperset (هل أنا شايلة التانية؟)، isdisjoint (هل مفيش بيننا مشترك؟). وفي نسخ بتغيّر المجموعة نفسها: intersection_update وdifference_update وsymmetric_difference_update.",
-    "en": "Questions asked about two sets: issubset (am I part of the other?), issuperset (do I contain the other?), isdisjoint (do we share nothing?). And there are versions that change the set itself: intersection_update, difference_update and symmetric_difference_update."
+  {
+   "title": {
+    "ar": "التحديث في المكان",
+    "en": "Update in place"
+   },
+   "explanation": {
+    "ar": "_update بتغيّر المجموعة نفسها.",
+    "en": "_update changes the set itself."
+   },
+   "code": "a = {1, 2, 3}\na.intersection_update({2, 3, 4})\nprint(sorted(a))\na.difference_update({3})\nprint(sorted(a))\na.symmetric_difference_update({2, 9})\nprint(sorted(a))\na.update({5})\nprint(sorted(a))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "مجموعة a.",
+      "en": "The set a."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "intersection_update بتخلّي في a المشترك بس مع {2, 3, 4}.",
+      "en": "intersection_update keeps in a only the common with {2, 3, 4}."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[2, 3].",
+      "en": "[2, 3]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "difference_update بتشيل من a كل اللي في {3}.",
+      "en": "difference_update removes from a everything in {3}."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "[2].",
+      "en": "[2]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "symmetric_difference_update بتخلّي اللي في واحدة بس: 2 موجودة في الاتنين فتتشال و9 تتضاف.",
+      "en": "symmetric_difference_update keeps what is in only one: 2 is in both so it goes and 9 is added."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "[9].",
+      "en": "[9]."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "update بتضيف 5.",
+      "en": "update adds 5."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "[5, 9].",
+      "en": "[5, 9]."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "هل عنده المهارات؟",
+    "en": "Does he have the skills?"
+   },
+   "explanation": {
+    "ar": "issubset.",
+    "en": "issubset."
+   },
+   "code": "need = {\"python\", \"sql\"}\nhas = {\"python\", \"sql\", \"git\"}\nprint(need.issubset(has))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "المهارات المطلوبة.",
+      "en": "The required skills."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "مهارات الشخص.",
+      "en": "The person's skills."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "المطلوب كله موجود عنده: True.",
+      "en": "Everything required is there: True."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "مفيش بينهم مشترك",
+    "en": "Nothing in common"
+   },
+   "explanation": {
+    "ar": "isdisjoint.",
+    "en": "isdisjoint."
+   },
+   "code": "print({1, 2}.isdisjoint({3, 4}))",
+   "notes": [
     {
-      "ar": "فحص المهارات المطلوبة",
-      "en": "Checking required skills"
-    },
-    {
-      "ar": "التأكد إن مفيش تعارض",
-      "en": "Making sure there is no conflict"
-    },
-    {
-      "ar": "تحديث مجموعة في مكانها",
-      "en": "Updating a set in place"
+     "lines": "1",
+     "text": {
+      "ar": "المجموعتين مفيش بينهم أي عنصر مشترك: True.",
+      "en": "The two sets share no item: True."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "الأسئلة",
-        "en": "The questions"
-      },
-      "explanation": {
-        "ar": "كلها بترجّع True أو False.",
-        "en": "All return True or False."
-      },
-      "code": "small = {1, 2}\nbig = {1, 2, 3}\nprint(small.issubset(big))\nprint(big.issuperset(small))\nprint(small.isdisjoint({7, 8}))\nprint(small <= big, small < big, big >= small)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "مجموعة صغيرة.",
-            "en": "A small set."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "مجموعة كبيرة بتشمل الصغيرة.",
-            "en": "A big set containing the small one."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "issubset: هل الصغيرة جزء من الكبيرة؟ True.",
-            "en": "issubset: is the small one part of the big one? True."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "issuperset: هل الكبيرة شايلة الصغيرة؟ True.",
-            "en": "issuperset: does the big one contain the small one? True."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "isdisjoint: هل مفيش مشترك بين الصغيرة و{7, 8}؟ True.",
-            "en": "isdisjoint: is there nothing common between the small one and {7, 8}? True."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "علامات مختصرة: <= جزء أو يساوي، < جزء فعلي، >= شايلة. كلهم True.",
-            "en": "Short signs: <= part or equal, < strict part, >= contains. All True."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "التحديث في المكان",
-        "en": "Update in place"
-      },
-      "explanation": {
-        "ar": "_update بتغيّر المجموعة نفسها.",
-        "en": "_update changes the set itself."
-      },
-      "code": "a = {1, 2, 3}\na.intersection_update({2, 3, 4})\nprint(sorted(a))\na.difference_update({3})\nprint(sorted(a))\na.symmetric_difference_update({2, 9})\nprint(sorted(a))\na.update({5})\nprint(sorted(a))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "مجموعة a.",
-            "en": "The set a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "intersection_update بتخلّي في a المشترك بس مع {2, 3, 4}.",
-            "en": "intersection_update keeps in a only the common with {2, 3, 4}."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[2, 3].",
-            "en": "[2, 3]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "difference_update بتشيل من a كل اللي في {3}.",
-            "en": "difference_update removes from a everything in {3}."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[2].",
-            "en": "[2]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "symmetric_difference_update بتخلّي اللي في واحدة بس: 2 موجودة في الاتنين فتتشال و9 تتضاف.",
-            "en": "symmetric_difference_update keeps what is in only one: 2 is in both so it goes and 9 is added."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "[9].",
-            "en": "[9]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "update بتضيف 5.",
-            "en": "update adds 5."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "[5, 9].",
-            "en": "[5, 9]."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "هل عنده المهارات؟",
-        "en": "Does he have the skills?"
-      },
-      "explanation": {
-        "ar": "issubset.",
-        "en": "issubset."
-      },
-      "code": "need = {\"python\", \"sql\"}\nhas = {\"python\", \"sql\", \"git\"}\nprint(need.issubset(has))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "المهارات المطلوبة.",
-            "en": "The required skills."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "مهارات الشخص.",
-            "en": "The person's skills."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "المطلوب كله موجود عنده: True.",
-            "en": "Everything required is there: True."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "مفيش بينهم مشترك",
-        "en": "Nothing in common"
-      },
-      "explanation": {
-        "ar": "isdisjoint.",
-        "en": "isdisjoint."
-      },
-      "code": "print({1, 2}.isdisjoint({3, 4}))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "المجموعتين مفيش بينهم أي عنصر مشترك: True.",
-            "en": "The two sets share no item: True."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "issubset بترجّع True لو المجموعة فاضية.",
-      "en": "issubset returns True if the set is empty."
-    },
-    {
-      "ar": "_update بتغيّر الأصل، أما من غيرها بترجّع جديدة.",
-      "en": "_update changes the original, without it a new one is returned."
-    },
-    {
-      "ar": "< للجزء الفعلي و<= للجزء أو المساوي.",
-      "en": "< is for a strict part and <= for part or equal."
-    },
-    {
-      "ar": "المجموعة الفاضية جزء من أي مجموعة.",
-      "en": "The empty set is part of any set."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "أسئلة بتتسأل على مجموعتين: issubset (هل أنا جزء من التانية؟)، issuperset (هل أنا شايلة التانية؟)، isdisjoint (هل مفيش بيننا مشترك؟). وفي نسخ بتغيّر المجموعة نفسها: intersection_update وdifference_update وsymmetric_difference_update.",
-        "en": "Questions asked about two sets: issubset (am I part of the other?), issuperset (do I contain the other?), isdisjoint (do we share nothing?). And there are versions that change the set itself: intersection_update, difference_update and symmetric_difference_update."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "الأسئلة",
-        "en": "The questions"
-      },
-      "text": {
-        "ar": "كلها بترجّع True أو False.",
-        "en": "All return True or False."
-      },
-      "code": "small = {1, 2}\nbig = {1, 2, 3}\nprint(small.issubset(big))\nprint(big.issuperset(small))\nprint(small.isdisjoint({7, 8}))\nprint(small <= big, small < big, big >= small)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "مجموعة صغيرة.",
-            "en": "A small set."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "مجموعة كبيرة بتشمل الصغيرة.",
-            "en": "A big set containing the small one."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "issubset: هل الصغيرة جزء من الكبيرة؟ True.",
-            "en": "issubset: is the small one part of the big one? True."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "issuperset: هل الكبيرة شايلة الصغيرة؟ True.",
-            "en": "issuperset: does the big one contain the small one? True."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "isdisjoint: هل مفيش مشترك بين الصغيرة و{7, 8}؟ True.",
-            "en": "isdisjoint: is there nothing common between the small one and {7, 8}? True."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "علامات مختصرة: <= جزء أو يساوي، < جزء فعلي، >= شايلة. كلهم True.",
-            "en": "Short signs: <= part or equal, < strict part, >= contains. All True."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "التحديث في المكان",
-        "en": "Update in place"
-      },
-      "text": {
-        "ar": "_update بتغيّر المجموعة نفسها.",
-        "en": "_update changes the set itself."
-      },
-      "code": "a = {1, 2, 3}\na.intersection_update({2, 3, 4})\nprint(sorted(a))\na.difference_update({3})\nprint(sorted(a))\na.symmetric_difference_update({2, 9})\nprint(sorted(a))\na.update({5})\nprint(sorted(a))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "مجموعة a.",
-            "en": "The set a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "intersection_update بتخلّي في a المشترك بس مع {2, 3, 4}.",
-            "en": "intersection_update keeps in a only the common with {2, 3, 4}."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[2, 3].",
-            "en": "[2, 3]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "difference_update بتشيل من a كل اللي في {3}.",
-            "en": "difference_update removes from a everything in {3}."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[2].",
-            "en": "[2]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "symmetric_difference_update بتخلّي اللي في واحدة بس: 2 موجودة في الاتنين فتتشال و9 تتضاف.",
-            "en": "symmetric_difference_update keeps what is in only one: 2 is in both so it goes and 9 is added."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "[9].",
-            "en": "[9]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "update بتضيف 5.",
-            "en": "update adds 5."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "[5, 9].",
-            "en": "[5, 9]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "هل عنده المهارات؟",
-        "en": "Does he have the skills?"
-      },
-      "text": {
-        "ar": "issubset.",
-        "en": "issubset."
-      },
-      "code": "need = {\"python\", \"sql\"}\nhas = {\"python\", \"sql\", \"git\"}\nprint(need.issubset(has))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "المهارات المطلوبة.",
-            "en": "The required skills."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "مهارات الشخص.",
-            "en": "The person's skills."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "المطلوب كله موجود عنده: True.",
-            "en": "Everything required is there: True."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "مفيش بينهم مشترك",
-        "en": "Nothing in common"
-      },
-      "text": {
-        "ar": "isdisjoint.",
-        "en": "isdisjoint."
-      },
-      "code": "print({1, 2}.isdisjoint({3, 4}))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "المجموعتين مفيش بينهم أي عنصر مشترك: True.",
-            "en": "The two sets share no item: True."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "issubset بترجّع True لو المجموعة فاضية.",
-          "en": "issubset returns True if the set is empty."
-        },
-        {
-          "ar": "_update بتغيّر الأصل، أما من غيرها بترجّع جديدة.",
-          "en": "_update changes the original, without it a new one is returned."
-        },
-        {
-          "ar": "< للجزء الفعلي و<= للجزء أو المساوي.",
-          "en": "< is for a strict part and <= for part or equal."
-        },
-        {
-          "ar": "المجموعة الفاضية جزء من أي مجموعة.",
-          "en": "The empty set is part of any set."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "issubset بترجّع True لو المجموعة فاضية.",
+   "en": "issubset returns True if the set is empty."
+  },
+  {
+   "ar": "_update بتغيّر الأصل، أما من غيرها بترجّع جديدة.",
+   "en": "_update changes the original, without it a new one is returned."
+  },
+  {
+   "ar": "< للجزء الفعلي و<= للجزء أو المساوي.",
+   "en": "< is for a strict part and <= for part or equal."
+  },
+  {
+   "ar": "المجموعة الفاضية جزء من أي مجموعة.",
+   "en": "The empty set is part of any set."
+  }
+ ]
 }

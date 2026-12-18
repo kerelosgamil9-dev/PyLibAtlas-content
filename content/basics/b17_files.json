@@ -1,0 +1,223 @@
+{
+ "id": "b17_files",
+ "number": 17,
+ "title": {
+  "ar": "قراءة وكتابة الملفات",
+  "en": "Reading and writing files"
+ },
+ "name": "قراءة وكتابة الملفات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نحفظ بيانات البرنامج ونقراها بعد كده",
+  "en": "Save the program's data and read it later"
+ },
+ "overview": {
+  "ar": "البرنامج لما يقفل بيفقد كل متغيراته. عشان نحفظ حاجة لازم نكتبها في ملف. بنفتح الملف بـ open، ونحدد الوضع: \"w\" للكتابة (بيمسح القديم)، \"a\" للإضافة، \"r\" للقراءة. ودايماً نستخدم with عشان يقفل الملف لوحده.",
+  "en": "When the program closes it loses all its variables. To save something we must write it in a file. We open the file with open and choose the mode: \"w\" for writing (erases the old), \"a\" for adding, \"r\" for reading. And we always use with so it closes the file by itself."
+ },
+ "useCases": [
+  {
+   "ar": "حفظ نتايج واعدادات",
+   "en": "Saving results and settings"
+  },
+  {
+   "ar": "قراءة بيانات جاهزة",
+   "en": "Reading ready data"
+  },
+  {
+   "ar": "سجلات (logs)",
+   "en": "Logs"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نكتب ونقرا",
+    "en": "Write and read"
+   },
+   "explanation": {
+    "ar": "w بتكتب و r بتقرا.",
+    "en": "w writes and r reads."
+   },
+   "code": "with open(\"note.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Hello file\\n\")\n    f.write(\"Second line\\n\")\n\nwith open(\"note.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\nprint(content)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "open بتفتح ملف note.txt (وبتعمله لو مش موجود). \"w\" معناها write يعني اكتب (وبيمسح القديم). utf-8 عشان العربي. with بتقفل الملف لوحدها، و as f معناها «هسمّي الملف f».",
+      "en": "open opens the file note.txt (making it if missing). \"w\" means write (and erases the old). utf-8 is for Arabic. with closes the file by itself, and as f means “I will call the file f”."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "write بتكتب سطر في الملف. \\n معناها «انزل سطر جديد».",
+      "en": "write writes a line in the file. \\n means “go to a new line”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "سطر تاني.",
+      "en": "A second line."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نفتح نفس الملف للقراءة \"r\".",
+      "en": "Open the same file for reading \"r\"."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "read بتقرا كل الكلام في علبة content.",
+      "en": "read reads all the words into the box content."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نطبع: Hello file ثم Second line.",
+      "en": "We print: Hello file then Second line."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نضيف ونقرا سطر سطر",
+    "en": "Add and read line by line"
+   },
+   "explanation": {
+    "ar": "\"a\" بتضيف من غير ما تمسح.",
+    "en": "\"a\" adds without erasing."
+   },
+   "code": "with open(\"note.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Added line\\n\")\n\nwith open(\"note.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "\"a\" معناها append: بتضيف في آخر الملف من غير ما تمسح اللي فيه.",
+      "en": "\"a\" means append: it adds at the end of the file without erasing what is in it."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نكتب سطر جديد.",
+      "en": "Write a new line."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نفتح الملف للقراءة (القراءة هي الافتراضي).",
+      "en": "Open the file for reading (reading is the default)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الملف نفسه تقدر تلف عليه بـ for وكل لفة سطر.",
+      "en": "The file itself can be looped over with for, and each turn is a line."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "strip بتشيل علامة النزول \\n الزيادة، فيطبع 3 سطور نضاف.",
+      "en": "strip removes the extra \\n sign, so it prints 3 clean lines."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نحفظ قايمة مهام",
+    "en": "Save a to-do list"
+   },
+   "explanation": {
+    "ar": "كل مهمة في سطر.",
+    "en": "Each task on a line."
+   },
+   "code": "tasks = [\"study\", \"play\", \"sleep\"]\nwith open(\"tasks.txt\", \"w\", encoding=\"utf-8\") as f:\n    for task in tasks:\n        f.write(task + \"\\n\")\n\nwith open(\"tasks.txt\", encoding=\"utf-8\") as f:\n    loaded = f.read().splitlines()\nprint(loaded)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فيها 3 مهام.",
+      "en": "A list with 3 tasks."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نفتح ملف للكتابة.",
+      "en": "Open a file for writing."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نلف على المهام.",
+      "en": "Loop over the tasks."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نكتب كل مهمة ومعاها \\n عشان تبقى في سطر لوحدها.",
+      "en": "Write each task with \\n so it is on its own line."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نفتح الملف للقراءة.",
+      "en": "Open the file for reading."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "read بتقرا كل الكلام، و splitlines بتقصه سطور في قايمة.",
+      "en": "read reads all the words and splitlines cuts it into lines in a list."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنطبع ['study', 'play', 'sleep'] يعني اتحفظت واتقرت.",
+      "en": "We print ['study', 'play', 'sleep'] meaning it was saved and read."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "\"w\" بتمسح الملف القديم! استخدم \"a\" لو عايز تضيف.",
+   "en": "\"w\" erases the old file! Use \"a\" if you want to add."
+  },
+  {
+   "ar": "قراءة ملف مش موجود بتعمل FileNotFoundError.",
+   "en": "Reading a missing file raises FileNotFoundError."
+  },
+  {
+   "ar": "اكتب encoding=\"utf-8\" دايماً مع العربي.",
+   "en": "Always write encoding=\"utf-8\" with Arabic."
+  },
+  {
+   "ar": "المسار النسبي بيتحسب من المجلد اللي شغّال منه البرنامج.",
+   "en": "A relative path is counted from the folder the program runs from."
+  }
+ ]
+}

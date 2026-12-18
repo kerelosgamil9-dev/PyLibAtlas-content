@@ -1,0 +1,218 @@
+{
+ "id": "os",
+ "name": "os",
+ "category": {
+  "ar": "نظام الملفات",
+  "en": "Files & system"
+ },
+ "install": "# built-in, no installation needed\nimport os",
+ "tagline": {
+  "ar": "التعامل مع المجلدات والملفات ومتغيرات النظام",
+  "en": "Work with folders, files and system variables"
+ },
+ "overview": {
+  "ar": "os بتخليك تتكلم مع نظام التشغيل: تعرف المجلد الحالي، وتعمل مجلدات، وتركّب مسارات، وتقرا متغيرات البيئة.",
+  "en": "os lets you talk to the operating system: find the current folder, create folders, build paths and read environment variables."
+ },
+ "useCases": [
+  {
+   "ar": "إنشاء مجلدات وترتيب ملفات",
+   "en": "Creating folders and organizing files"
+  },
+  {
+   "ar": "بناء مسارات تشتغل على أي نظام",
+   "en": "Building paths that work on any system"
+  },
+  {
+   "ar": "قراءة إعدادات النظام",
+   "en": "Reading system settings"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "المجلدات",
+    "en": "Folders"
+   },
+   "explanation": {
+    "ar": "os زي مفتاح بيفتح لك باب نظام الجهاز: تعرف إنت واقف فين، وتشوف اللي في المجلدات، وتعمل مجلدات جديدة.",
+    "en": "os is like a key opening the device's system door: know where you stand, see what is in folders and make new folders."
+   },
+   "code": "import os\nprint(os.getcwd())\nprint(os.listdir(\".\"))\nos.makedirs(\"data/logs\", exist_ok=True)\nprint(os.path.exists(\"data\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "os صندوق بيخلّينا نتكلم مع الجهاز.",
+      "en": "os is a box that lets us talk to the device."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "getcwd() بتسأل «أنا واقف في أنهي مجلد؟» والجواب مسار كامل زي /home/ali/project.",
+      "en": "getcwd() asks “which folder am I standing in?” and the answer is a full path like /home/ali/project."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "listdir(\".\") بتفتح المجلد وتقولك أسماء كل اللي جواه. النقطة \".\" معناها «المجلد اللي أنا فيه».",
+      "en": "listdir(\".\") opens the folder and tells you the names of everything inside. The dot \".\" means “the folder I am in”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "makedirs(\"data/logs\") بتعمل مجلد data وجواه logs مرة واحدة. exist_ok=True معناها «لو موجودين ما تزعلش».",
+      "en": "makedirs(\"data/logs\") makes a folder data with logs inside at once. exist_ok=True means “if they exist do not get upset”."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "exists(\"data\") بتسأل: المجلد ده موجود؟ الجواب True.",
+      "en": "exists(\"data\") asks: does this folder exist? The answer is True."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "المسارات ومتغيرات البيئة",
+    "en": "Paths and environment variables"
+   },
+   "explanation": {
+    "ar": "المسار زي عنوان بيت. هنتعلم نكتبه صح، ونفصل اسم الملف عن نوعه.",
+    "en": "A path is like a house address. We learn to write it right and to separate a file's name from its kind."
+   },
+   "code": "import os\npath = os.path.join(\"data\", \"notes.txt\")\nprint(path)\nprint(os.path.basename(path))\nprint(os.path.splitext(path))\nprint(os.environ.get(\"HOME\", \"unknown\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح os.",
+      "en": "We open os."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "join بتلزق أجزاء العنوان بالفاصل الصح للجهاز: / للينكس وماك و \\ للويندوز. كده برنامجك يشتغل في كل مكان.",
+      "en": "join glues the address parts with the right separator for the device: / for Linux and Mac and \\ for Windows. So your program works everywhere."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع العنوان: data/notes.txt.",
+      "en": "We print the address: data/notes.txt."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "basename بتقولك اسم الملف بس من آخر العنوان: notes.txt.",
+      "en": "basename tells you only the file name from the end of the address: notes.txt."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "splitext بتفصل الاسم عن الامتداد (نوع الملف): ('data/notes', '.txt').",
+      "en": "splitext separates the name from the extension (the file kind): ('data/notes', '.txt')."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "environ.get(\"HOME\", \"unknown\") بتسأل الجهاز عن معلومة اسمها HOME. لو مش موجودة تقول unknown بدل الخطأ.",
+      "en": "environ.get(\"HOME\", \"unknown\") asks the device for a piece of info named HOME. If missing it says unknown instead of an error."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "عدّ الملفات حسب النوع",
+    "en": "Count files by type"
+   },
+   "explanation": {
+    "ar": "هنعدّ الملفات في المجلد حسب نوعها (.py و.txt...) زي ما تفرز ألعاب حسب اللون.",
+    "en": "We count the files in the folder by kind (.py, .txt...) like sorting toys by color."
+   },
+   "code": "import os\nfrom collections import Counter\n\ncounts = Counter()\nfor name in os.listdir(\".\"):\n    if os.path.isfile(name):\n        ext = os.path.splitext(name)[1] or \"no extension\"\n        counts[ext] += 1\nprint(counts)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "بنجيب os وCounter (عدّاد جاهز).",
+      "en": "We bring os and Counter (a ready counter)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "counts عدّاد فاضي.",
+      "en": "counts is an empty counter."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنلف على كل اسم في المجلد.",
+      "en": "We go over every name in the folder."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "isfile بتتأكد إنه ملف مش مجلد.",
+      "en": "isfile makes sure it is a file, not a folder."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "splitext(name)[1] بتاخد النوع (زي .py). لو الملف ملوش نوع بتطلع كلمة فاضية، فـ or بتحط بدالها \"no extension\".",
+      "en": "splitext(name)[1] takes the kind (like .py). If the file has no kind it gives empty text, so or puts \"no extension\" instead."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنزوّد عدّاد النوع ده واحد.",
+      "en": "We add one to this kind's counter."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "بنطبع النتيجة: Counter({'.py': 3, '.txt': 2}).",
+      "en": "We print the result: Counter({'.py': 3, '.txt': 2})."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "استخدم os.path.join بدل كتابة / أو \\ بإيدك.",
+   "en": "Use os.path.join instead of typing / or \\ by hand."
+  },
+  {
+   "ar": "os.remove و os.rmdir بيمسحوا نهائياً بدون سلة محذوفات.",
+   "en": "os.remove and os.rmdir delete forever, with no recycle bin."
+  },
+  {
+   "ar": "المسارات النسبية بتعتمد على المجلد الحالي، فاتأكد منه بـ getcwd.",
+   "en": "Relative paths depend on the current folder, so check it with getcwd."
+  },
+  {
+   "ar": "للكود الجديد pathlib أسهل وأحدث.",
+   "en": "For new code pathlib is easier and newer."
+  }
+ ]
+}

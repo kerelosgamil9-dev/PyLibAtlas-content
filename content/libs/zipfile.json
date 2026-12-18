@@ -1,0 +1,207 @@
+{
+ "id": "zipfile",
+ "name": "zipfile",
+ "category": {
+  "ar": "ملفات بيانات",
+  "en": "Data files"
+ },
+ "install": "# built-in, no installation needed\nimport zipfile",
+ "tagline": {
+  "ar": "إنشاء وقراءة واستخراج ملفات zip",
+  "en": "Create, read and extract zip files"
+ },
+ "overview": {
+  "ar": "zipfile زي شنطة سفر بتحط فيها ملفات كتير وتقفلها في ملف واحد، وبعدين تفتحها وتطلّع اللي جواها.",
+  "en": "zipfile is like a travel bag where you put many files and close them into one file, then open it and take out what is inside."
+ },
+ "useCases": [
+  {
+   "ar": "ضغط ملفات لإرسالها",
+   "en": "Compressing files to send them"
+  },
+  {
+   "ar": "قراءة محتوى zip من غير فكه",
+   "en": "Reading a zip's content without unpacking"
+  },
+  {
+   "ar": "فك ملفات محمّلة",
+   "en": "Unpacking downloaded files"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل zip ونشوف اللي جواه",
+    "en": "Make a zip and see what is inside"
+   },
+   "explanation": {
+    "ar": "with بتقفل الشنطة لوحدها.",
+    "en": "with closes the bag by itself."
+   },
+   "code": "import zipfile\n\nwith zipfile.ZipFile(\"docs.zip\", \"w\") as z:\n    z.writestr(\"hello.txt\", \"Hello zip\")\n    z.writestr(\"notes/todo.txt\", \"buy milk\")\n\nwith zipfile.ZipFile(\"docs.zip\") as z:\n    print(z.namelist())",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق zipfile.",
+      "en": "We open the zipfile box."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "ZipFile(\"docs.zip\", \"w\") بتفتح شنطة جديدة اسمها docs.zip للكتابة (\"w\" يعني write). with بتقفلها لوحدها بعد ما نخلص، و as z معناها «هسمّيها z».",
+      "en": "ZipFile(\"docs.zip\", \"w\") opens a new bag named docs.zip for writing (\"w\" means write). with closes it by itself when we finish, and as z means “I will call it z”."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "writestr بتحط ملف جوه الشنطة من كلام جاهز: اسم الملف hello.txt وجواه Hello zip.",
+      "en": "writestr puts a file inside the bag from ready words: the file name hello.txt with Hello zip inside."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "ملف تاني جوه مجلد notes. الشرطة المايلة / بتعمل المجلد لوحدها.",
+      "en": "Another file inside a folder notes. The slash / makes the folder by itself."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نفتح الشنطة تاني للقراءة (من غير \"w\").",
+      "en": "We open the bag again for reading (without \"w\")."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "namelist بتقولك أسماء كل الملفات جوه الشنطة: ['hello.txt', 'notes/todo.txt'].",
+      "en": "namelist tells the names of all files inside the bag: ['hello.txt', 'notes/todo.txt']."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "نقرا ونفك",
+    "en": "Read and unpack"
+   },
+   "explanation": {
+    "ar": "read بتقرا من غير ما تفك.",
+    "en": "read reads without unpacking."
+   },
+   "code": "import zipfile\n\nwith zipfile.ZipFile(\"docs.zip\") as z:\n    print(z.read(\"hello.txt\").decode(\"utf-8\"))\n    z.extractall(\"unzipped\")\n    print(z.getinfo(\"hello.txt\").file_size)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح zipfile.",
+      "en": "Open zipfile."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نفتح الشنطة للقراءة.",
+      "en": "Open the bag for reading."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "read بتجيب محتوى hello.txt بصيغة بايتات، و decode بتحوّله كلام عادي: Hello zip.",
+      "en": "read gets hello.txt's content as bytes, and decode turns it into normal words: Hello zip."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "extractall بتفك كل الشنطة في مجلد جديد اسمه unzipped.",
+      "en": "extractall unpacks the whole bag into a new folder named unzipped."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "getinfo بتجيب معلومات ملف، و file_size حجمه بالبايت: 9.",
+      "en": "getinfo gets a file's information, and file_size is its size in bytes: 9."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نضغط كل ملفات txt",
+    "en": "Compress every txt file"
+   },
+   "explanation": {
+    "ar": "ZIP_DEFLATED بتضغط فعلاً.",
+    "en": "ZIP_DEFLATED really compresses."
+   },
+   "code": "import zipfile\nfrom pathlib import Path\n\nwith zipfile.ZipFile(\"all_txt.zip\", \"w\", zipfile.ZIP_DEFLATED) as z:\n    for p in Path(\".\").glob(\"*.txt\"):\n        z.write(p, p.name)\nprint(\"Done\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح zipfile.",
+      "en": "Open zipfile."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونجيب Path.",
+      "en": "And bring Path."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نفتح شنطة جديدة، و ZIP_DEFLATED معناها «ضغّط الملفات فعلاً» (من غيرها بتتخزّن من غير ضغط).",
+      "en": "Open a new bag, and ZIP_DEFLATED means “really compress the files” (without it they are stored uncompressed)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "glob بتجيب كل ملفات .txt في المجلد الحالي، و for بتلف عليهم واحد واحد.",
+      "en": "glob finds every .txt file in the current folder, and for goes over them one by one."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "write بتحط الملف p في الشنطة بالاسم p.name (اسم الملف بس من غير المجلد).",
+      "en": "write puts the file p in the bag under the name p.name (the file name only without the folder)."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع Done لما نخلص.",
+      "en": "We print Done when we finish."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "افتح zip من مصدر مش موثوق بحذر، extractall ممكن يكتب ملفات في أماكن غريبة.",
+   "en": "Open a zip from an untrusted source carefully; extractall can write files in strange places."
+  },
+  {
+   "ar": "اكتب \"w\" بتمسح الملف القديم لو موجود.",
+   "en": "Writing \"w\" erases the old file if it exists."
+  },
+  {
+   "ar": "أسماء الملفات جوه zip بتستخدم / حتى على ويندوز.",
+   "en": "File names inside a zip use / even on Windows."
+  }
+ ]
+}

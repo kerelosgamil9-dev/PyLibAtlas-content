@@ -1,0 +1,301 @@
+{
+ "id": "string",
+ "name": "string",
+ "category": {
+  "ar": "مدمجة مع بايثون",
+  "en": "Built-in"
+ },
+ "install": "# built-in, no installation needed\nimport string",
+ "tagline": {
+  "ar": "ثوابت الحروف والأرقام وقوالب النصوص",
+  "en": "Character constants and text templates"
+ },
+ "overview": {
+  "ar": "وحدة string تحتوي ثوابت جاهزة مثل الحروف والأرقام وعلامات الترقيم، وأداة Template لقوالب النصوص ودالة capwords. لا تخلطها مع دوال النص نفسها مثل upper وsplit فهذه تتبع النوع str وليست من هذه الوحدة.",
+  "en": "The string module provides ready-made constants (letters, digits, punctuation), a Template class for text templates, and capwords. Do not confuse it with str methods like upper and split, which belong to the str type, not this module."
+ },
+ "useCases": [
+  {
+   "ar": "التحقق من أن الحرف حرف أو رقم أو علامة ترقيم",
+   "en": "Checking if a character is a letter, digit or punctuation"
+  },
+  {
+   "ar": "حذف علامات الترقيم من نص",
+   "en": "Removing punctuation from text"
+  },
+  {
+   "ar": "توليد كلمات مرور وأكواد",
+   "en": "Generating passwords and codes"
+  },
+  {
+   "ar": "قوالب رسائل بسيطة بمتغيرات",
+   "en": "Simple message templates with variables"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الثوابت الجاهزة",
+    "en": "Ready-made constants"
+   },
+   "explanation": {
+    "ar": "مكتبة string زي صندوق فيه ورق جاهز: ورقة فيها كل الحروف، وورقة فيها كل الأرقام، وورقة فيها علامات الكتابة.",
+    "en": "The string library is like a box of ready papers: a paper with all the letters, a paper with all the digits and a paper with the punctuation marks."
+   },
+   "code": "import string\nprint(string.ascii_lowercase)\nprint(string.digits)\nprint(string.punctuation)\nprint(\"a\" in string.ascii_letters)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق string.",
+      "en": "We open the string box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ascii_lowercase ورقة فيها كل حروف الإنجليزي الصغيرة بالترتيب: abc...z. النقطة بين string وascii_lowercase معناها «اللي جوه الصندوق».",
+      "en": "ascii_lowercase is a paper with all small English letters in order: abc...z. The dot between string and ascii_lowercase means “the thing inside the box”."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "digits معناها أرقام: 0123456789. لاحظ إنها مكتوبة ككلام مش أرقام بتتحسب.",
+      "en": "digits means numbers: 0123456789. Notice they are written as words, not numbers you calculate with."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "punctuation معناها علامات الكتابة: ! ? , . @ # وغيرها.",
+      "en": "punctuation means writing marks: ! ? , . @ # and more."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "كلمة in بتسأل: هل a موجود جوه حروف الإنجليزي؟ الجواب True يعني «أيوه». لو سألت عن حرف مش موجود يقول False يعني «لأ». الحروف العربي مش في الورقة دي.",
+      "en": "The word in asks: is a inside the English letters? The answer True means “yes”. For a missing letter it says False meaning “no”. Arabic letters are not on this paper."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "حذف علامات الترقيم",
+    "en": "Removing punctuation"
+   },
+   "explanation": {
+    "ar": "هنمسح كل علامات الكتابة من جملة، زي ما تمسح بالممحاة.",
+    "en": "We will erase all writing marks from a sentence, like using an eraser."
+   },
+   "code": "import string\ntext = \"Hello, World! 2024.\"\nclean = text.translate(str.maketrans(\"\", \"\", string.punctuation))\nprint(clean)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق string.",
+      "en": "We open the string box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "text جملة فيها فاصلة وعلامة تعجب ونقطة.",
+      "en": "text is a sentence with a comma, an exclamation mark and a dot."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "maketrans بتجهّز ممحاة: أول اتنين فاضيين لأننا مش هنبدّل حروف، والتالت هو اللي هنمسحه: كل علامات الكتابة. translate بتستخدم الممحاة على الجملة.",
+      "en": "maketrans prepares an eraser: the first two are empty because we will not swap letters, and the third is what we erase: all writing marks. translate uses the eraser on the sentence."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبع الجملة نضيفة: Hello World 2024. المسافات والأرقام فضلوا لأنهم مش علامات كتابة.",
+      "en": "We print the clean sentence: Hello World 2024. Spaces and digits stayed because they are not writing marks."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "القوالب وcapwords",
+    "en": "Templates and capwords"
+   },
+   "explanation": {
+    "ar": "القالب زي ورقة دعوة فيها أماكن فاضية، وانت بتكتب في كل مكان اسم الضيف.",
+    "en": "A template is like an invitation paper with empty places, and you write a guest's name in each place."
+   },
+   "code": "from string import Template, capwords\nt = Template(\"Hello $name, you have $count messages\")\nprint(t.substitute(name=\"Ali\", count=3))\nprint(t.safe_substitute(name=\"Sara\"))\nprint(capwords(\"python is fun\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب أداتين: Template (الورقة) وcapwords (اللي بتكبّر أول حرف في كل كلمة).",
+      "en": "We bring two tools: Template (the paper) and capwords (which makes the first letter of each word big)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الورقة فيها أماكن فاضية مكتوبة بعلامة $: مكان للاسم $name ومكان للعدد $count.",
+      "en": "The paper has empty places marked with $: a place for the name $name and one for the number $count."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "substitute بتملا كل الأماكن: الاسم Ali والعدد 3. فيطلع Hello Ali, you have 3 messages. لو نسيت مكان بتزعل وتديك خطأ.",
+      "en": "substitute fills every place: name Ali and number 3. It prints Hello Ali, you have 3 messages. If you forget a place it gets upset and gives an error."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "safe_substitute نفس الحاجة بس لو نسيت مكان ما بتزعلش، بتسيبه زي ما هو: Hello Sara, you have $count messages.",
+      "en": "safe_substitute does the same but does not get upset if you forget a place; it leaves it as it is: Hello Sara, you have $count messages."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "capwords زي ما تلبس كل كلمة طاقية كبيرة: Python Is Fun.",
+      "en": "capwords is like putting a big hat on every word: Python Is Fun."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "مولّد كلمات مرور آمن",
+    "en": "Secure password generator"
+   },
+   "explanation": {
+    "ar": "هنعمل كلمة سر قوية، بنختار فيها حروف وأرقام ورموز بالحظ.",
+    "en": "We will make a strong password, choosing letters, digits and symbols by luck."
+   },
+   "code": "import secrets\nimport string\n\nalphabet = string.ascii_letters + string.digits + string.punctuation\npassword = \"\".join(secrets.choice(alphabet) for _ in range(12))\nprint(password)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "secrets زي random لكن للأسرار، لأن الحظ فيها أصعب يتخمّن. بنستخدمها لكلمات السر.",
+      "en": "secrets is like random but for secrets, because its luck is harder to guess. We use it for passwords."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "ونفتح صندوق string.",
+      "en": "And we open the string box."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "alphabet علبة كبيرة بنحط فيها 3 حاجات مع بعض بعلامة +: الحروف والأرقام والرموز.",
+      "en": "alphabet is a big box where we put 3 things together with the + sign: letters, digits and symbols."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنسحب 12 حاجة من العلبة: for _ in range(12) معناها «كرر 12 مرة» (_ اسم مش محتاجينه)، وكل مرة secrets.choice بتسحب حاجة. وبعدين \"\".join بتلزقهم جنب بعض من غير مسافات في كلمة واحدة.",
+      "en": "We pull 12 things from the box: for _ in range(12) means “repeat 12 times” (_ is a name we do not need), and each time secrets.choice pulls one. Then \"\".join glues them side by side with no spaces into one word."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنطبع كلمة السر، زي k#9Qz!aP2x_B.",
+      "en": "We print the password, like k#9Qz!aP2x_B."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "عدّاد أنواع الحروف",
+    "en": "Character type counter"
+   },
+   "explanation": {
+    "ar": "هنعدّ كام حرف وكام رقم وكام علامة في جملة، زي ما تعدّ ألعاب في سلة.",
+    "en": "We will count how many letters, digits and marks are in a sentence, like counting toys in a basket."
+   },
+   "code": "import string\n\ntext = \"Python 3.12 is Great!\"\nletters = sum(c in string.ascii_letters for c in text)\ndigits = sum(c in string.digits for c in text)\npunct = sum(c in string.punctuation for c in text)\nprint(letters, digits, punct)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق string.",
+      "en": "We open the string box."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الجملة اللي هنعدّ فيها: Python 3.12 is Great!",
+      "en": "The sentence we count in: Python 3.12 is Great!"
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "for c in text معناها «لكل حرف c في الجملة». بنسأل هل c من حروف الإنجليزي؟ لو أيوه بيتحسب 1 (True)، ولو لأ 0. sum بتجمعهم، فنعرف عدد الحروف: 13.",
+      "en": "for c in text means “for every character c in the sentence”. We ask: is c an English letter? If yes it counts as 1 (True), if not 0. sum adds them up, so we know the letters: 13."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نفس الفكرة بس مع الأرقام: 3 و1 و2، فالعدد 3.",
+      "en": "The same idea with digits: 3, 1 and 2, so the count is 3."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نفس الفكرة مع علامات الكتابة: النقطة اللي في 3.12 وعلامة التعجب، فالعدد 2.",
+      "en": "The same idea with writing marks: the dot in 3.12 and the exclamation mark, so the count is 2."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "بنطبع التلاتة: 13 3 2. المسافات ما اتحسبتش في أي مجموعة.",
+      "en": "We print the three: 13 3 2. Spaces were not counted in any group."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "ascii_letters للحروف الإنجليزية فقط؛ الحروف العربية لن تكون ضمنها.",
+   "en": "ascii_letters covers English letters only; Arabic letters are not included."
+  },
+  {
+   "ar": "punctuation لا تشمل علامات الترقيم العربية مثل ، و ؟ فأضفها يدوياً عند الحاجة.",
+   "en": "punctuation does not include Arabic marks like ، and ؟; add them manually when needed."
+  },
+  {
+   "ar": "لا تسمّي ملفك string.py فسيحجب الوحدة.",
+   "en": "Do not name your file string.py; it shadows the module."
+  },
+  {
+   "ar": "substitute يرفع KeyError إذا نقص متغير؛ استخدم safe_substitute للتسامح.",
+   "en": "substitute raises KeyError on a missing placeholder; use safe_substitute to be lenient."
+  },
+  {
+   "ar": "لكلمات المرور استخدم secrets وليس random.",
+   "en": "For passwords use secrets, not random."
+  }
+ ]
+}

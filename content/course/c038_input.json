@@ -1,414 +1,201 @@
 {
-  "id": "c038_input",
-  "number": 38,
-  "title": {
-    "ar": "إدخال المستخدم",
-    "en": "User input"
+ "id": "c038_input",
+ "number": 38,
+ "title": {
+  "ar": "إدخال المستخدم",
+  "en": "User input"
+ },
+ "name": "إدخال المستخدم",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "input بتسأل وتستنى",
+  "en": "input asks and waits"
+ },
+ "overview": {
+  "ar": "input() بتوقف البرنامج وتستنى المستخدم يكتب ويدوس Enter، وبترجّع اللي كتبه كنص (string) دايماً. الكلام اللي بين الأقواس بيظهر كسؤال. ولو عايز رقم لازم تحوّل بـ int أو float.",
+  "en": "input() pauses the program and waits for the user to type and press Enter, and returns what he typed always as text (string). The words in the brackets appear as the question. If you want a number you must convert with int or float."
+ },
+ "useCases": [
+  {
+   "ar": "برامج بتسأل المستخدم",
+   "en": "Programs that ask the user"
   },
-  "name": "إدخال المستخدم",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "حاسبات",
+   "en": "Calculators"
   },
-  "install": "",
-  "tagline": {
-    "ar": "input بتسأل وتستنى",
-    "en": "input asks and waits"
+  {
+   "ar": "نماذج بيانات",
+   "en": "Data forms"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نسأل عن اسم",
+    "en": "Ask for a name"
+   },
+   "explanation": {
+    "ar": "الإجابة نص.",
+    "en": "The answer is text."
+   },
+   "code": "name = input(\"Your name: \")\nprint(\"Hello\", name)\nprint(type(name))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "input بتعرض السؤال وتستنى. اللي بيكتبه بيتحط في name.",
+      "en": "input shows the question and waits. What he types goes into name."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنرحّب بيه: لو كتب Ali يطبع Hello Ali.",
+      "en": "We greet him: if he typed Ali it prints Hello Ali."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "النوع دايماً <class 'str'> حتى لو كتب رقم.",
+      "en": "The type is always <class 'str'> even if he typed a number."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "input() بتوقف البرنامج وتستنى المستخدم يكتب ويدوس Enter، وبترجّع اللي كتبه كنص (string) دايماً. الكلام اللي بين الأقواس بيظهر كسؤال. ولو عايز رقم لازم تحوّل بـ int أو float.",
-    "en": "input() pauses the program and waits for the user to type and press Enter, and returns what he typed always as text (string). The words in the brackets appear as the question. If you want a number you must convert with int or float."
+  {
+   "title": {
+    "ar": "نسأل عن أرقام",
+    "en": "Ask for numbers"
+   },
+   "explanation": {
+    "ar": "int وfloat.",
+    "en": "int and float."
+   },
+   "code": "age = int(input(\"Your age: \"))\nprint(\"In 10 years:\", age + 10)\nprice = float(input(\"Price: \"))\nprint(\"With tax:\", round(price * 1.14, 2))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "input بتجيب نص و int بتحوّله رقم صحيح.",
+      "en": "input gets text and int turns it into a whole number."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نحسب سنّه بعد 10 سنين: لو كتب 12 يطبع In 10 years: 22.",
+      "en": "We compute his age after 10 years: if he typed 12 it prints In 10 years: 22."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "float عشان نقبل أرقام بكسور للسعر.",
+      "en": "float so we accept fraction numbers for the price."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نزوّد ضريبة 14% (× 1.14) ونقرّب لرقمين.",
+      "en": "We add 14% tax (x 1.14) and round to two digits."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "اسم كامل",
+    "en": "A full name"
+   },
+   "explanation": {
+    "ar": "نسأل مرتين.",
+    "en": "Ask twice."
+   },
+   "code": "first = input(\"First: \")\nlast = input(\"Last: \")\nprint(first + \" \" + last)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "السؤال الأول.",
+      "en": "The first question."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "السؤال التاني.",
+      "en": "The second question."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نلزقهم بمسافة بينهم.",
+      "en": "We glue them with a space between."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "جمع رقمين",
+    "en": "Add two numbers"
+   },
+   "explanation": {
+    "ar": "int على الاتنين.",
+    "en": "int on both."
+   },
+   "code": "a = int(input(\"First: \"))\nb = int(input(\"Second: \"))\nprint(\"Sum:\", a + b)",
+   "notes": [
     {
-      "ar": "برامج بتسأل المستخدم",
-      "en": "Programs that ask the user"
+     "lines": "1",
+     "text": {
+      "ar": "الرقم الأول.",
+      "en": "The first number."
+     }
     },
     {
-      "ar": "حاسبات",
-      "en": "Calculators"
+     "lines": "2",
+     "text": {
+      "ar": "الرقم التاني.",
+      "en": "The second number."
+     }
     },
     {
-      "ar": "نماذج بيانات",
-      "en": "Data forms"
+     "lines": "3",
+     "text": {
+      "ar": "لو كتب 5 و7 يطبع Sum: 12.",
+      "en": "If he typed 5 and 7 it prints Sum: 12."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "نسأل عن اسم",
-        "en": "Ask for a name"
-      },
-      "explanation": {
-        "ar": "الإجابة نص.",
-        "en": "The answer is text."
-      },
-      "code": "name = input(\"Your name: \")\nprint(\"Hello\", name)\nprint(type(name))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "input بتعرض السؤال وتستنى. اللي بيكتبه بيتحط في name.",
-            "en": "input shows the question and waits. What he types goes into name."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنرحّب بيه: لو كتب Ali يطبع Hello Ali.",
-            "en": "We greet him: if he typed Ali it prints Hello Ali."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "النوع دايماً <class 'str'> حتى لو كتب رقم.",
-            "en": "The type is always <class 'str'> even if he typed a number."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "نسأل عن أرقام",
-        "en": "Ask for numbers"
-      },
-      "explanation": {
-        "ar": "int وfloat.",
-        "en": "int and float."
-      },
-      "code": "age = int(input(\"Your age: \"))\nprint(\"In 10 years:\", age + 10)\nprice = float(input(\"Price: \"))\nprint(\"With tax:\", round(price * 1.14, 2))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "input بتجيب نص و int بتحوّله رقم صحيح.",
-            "en": "input gets text and int turns it into a whole number."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نحسب سنّه بعد 10 سنين: لو كتب 12 يطبع In 10 years: 22.",
-            "en": "We compute his age after 10 years: if he typed 12 it prints In 10 years: 22."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "float عشان نقبل أرقام بكسور للسعر.",
-            "en": "float so we accept fraction numbers for the price."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "نزوّد ضريبة 14% (× 1.14) ونقرّب لرقمين.",
-            "en": "We add 14% tax (x 1.14) and round to two digits."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "اسم كامل",
-        "en": "A full name"
-      },
-      "explanation": {
-        "ar": "نسأل مرتين.",
-        "en": "Ask twice."
-      },
-      "code": "first = input(\"First: \")\nlast = input(\"Last: \")\nprint(first + \" \" + last)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "السؤال الأول.",
-            "en": "The first question."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "السؤال التاني.",
-            "en": "The second question."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نلزقهم بمسافة بينهم.",
-            "en": "We glue them with a space between."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "جمع رقمين",
-        "en": "Add two numbers"
-      },
-      "explanation": {
-        "ar": "int على الاتنين.",
-        "en": "int on both."
-      },
-      "code": "a = int(input(\"First: \"))\nb = int(input(\"Second: \"))\nprint(\"Sum:\", a + b)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "الرقم الأول.",
-            "en": "The first number."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "الرقم التاني.",
-            "en": "The second number."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "لو كتب 5 و7 يطبع Sum: 12.",
-            "en": "If he typed 5 and 7 it prints Sum: 12."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "input بترجّع نص دايماً: \"5\" + \"7\" بتدّي 57 مش 12.",
-      "en": "input always returns text: \"5\" + \"7\" gives 57 not 12."
-    },
-    {
-      "ar": "int(input(...)) بتعمل ValueError لو كتب حروف.",
-      "en": "int(input(...)) raises ValueError if he typed letters."
-    },
-    {
-      "ar": "اكتب سؤال واضح جوه input.",
-      "en": "Write a clear question inside input."
-    },
-    {
-      "ar": "جرّب البرنامج بقيم غلط عشان تشوف إيه اللي بيحصل.",
-      "en": "Try the program with wrong values to see what happens."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "input() بتوقف البرنامج وتستنى المستخدم يكتب ويدوس Enter، وبترجّع اللي كتبه كنص (string) دايماً. الكلام اللي بين الأقواس بيظهر كسؤال. ولو عايز رقم لازم تحوّل بـ int أو float.",
-        "en": "input() pauses the program and waits for the user to type and press Enter, and returns what he typed always as text (string). The words in the brackets appear as the question. If you want a number you must convert with int or float."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نسأل عن اسم",
-        "en": "Ask for a name"
-      },
-      "text": {
-        "ar": "الإجابة نص.",
-        "en": "The answer is text."
-      },
-      "code": "name = input(\"Your name: \")\nprint(\"Hello\", name)\nprint(type(name))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "input بتعرض السؤال وتستنى. اللي بيكتبه بيتحط في name.",
-            "en": "input shows the question and waits. What he types goes into name."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنرحّب بيه: لو كتب Ali يطبع Hello Ali.",
-            "en": "We greet him: if he typed Ali it prints Hello Ali."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "النوع دايماً <class 'str'> حتى لو كتب رقم.",
-            "en": "The type is always <class 'str'> even if he typed a number."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نسأل عن أرقام",
-        "en": "Ask for numbers"
-      },
-      "text": {
-        "ar": "int وfloat.",
-        "en": "int and float."
-      },
-      "code": "age = int(input(\"Your age: \"))\nprint(\"In 10 years:\", age + 10)\nprice = float(input(\"Price: \"))\nprint(\"With tax:\", round(price * 1.14, 2))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "input بتجيب نص و int بتحوّله رقم صحيح.",
-            "en": "input gets text and int turns it into a whole number."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نحسب سنّه بعد 10 سنين: لو كتب 12 يطبع In 10 years: 22.",
-            "en": "We compute his age after 10 years: if he typed 12 it prints In 10 years: 22."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "float عشان نقبل أرقام بكسور للسعر.",
-            "en": "float so we accept fraction numbers for the price."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "نزوّد ضريبة 14% (× 1.14) ونقرّب لرقمين.",
-            "en": "We add 14% tax (x 1.14) and round to two digits."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "اسم كامل",
-        "en": "A full name"
-      },
-      "text": {
-        "ar": "نسأل مرتين.",
-        "en": "Ask twice."
-      },
-      "code": "first = input(\"First: \")\nlast = input(\"Last: \")\nprint(first + \" \" + last)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "السؤال الأول.",
-            "en": "The first question."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "السؤال التاني.",
-            "en": "The second question."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نلزقهم بمسافة بينهم.",
-            "en": "We glue them with a space between."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "جمع رقمين",
-        "en": "Add two numbers"
-      },
-      "text": {
-        "ar": "int على الاتنين.",
-        "en": "int on both."
-      },
-      "code": "a = int(input(\"First: \"))\nb = int(input(\"Second: \"))\nprint(\"Sum:\", a + b)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "الرقم الأول.",
-            "en": "The first number."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "الرقم التاني.",
-            "en": "The second number."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "لو كتب 5 و7 يطبع Sum: 12.",
-            "en": "If he typed 5 and 7 it prints Sum: 12."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "input بترجّع نص دايماً: \"5\" + \"7\" بتدّي 57 مش 12.",
-          "en": "input always returns text: \"5\" + \"7\" gives 57 not 12."
-        },
-        {
-          "ar": "int(input(...)) بتعمل ValueError لو كتب حروف.",
-          "en": "int(input(...)) raises ValueError if he typed letters."
-        },
-        {
-          "ar": "اكتب سؤال واضح جوه input.",
-          "en": "Write a clear question inside input."
-        },
-        {
-          "ar": "جرّب البرنامج بقيم غلط عشان تشوف إيه اللي بيحصل.",
-          "en": "Try the program with wrong values to see what happens."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "input بترجّع نص دايماً: \"5\" + \"7\" بتدّي 57 مش 12.",
+   "en": "input always returns text: \"5\" + \"7\" gives 57 not 12."
+  },
+  {
+   "ar": "int(input(...)) بتعمل ValueError لو كتب حروف.",
+   "en": "int(input(...)) raises ValueError if he typed letters."
+  },
+  {
+   "ar": "اكتب سؤال واضح جوه input.",
+   "en": "Write a clear question inside input."
+  },
+  {
+   "ar": "جرّب البرنامج بقيم غلط عشان تشوف إيه اللي بيحصل.",
+   "en": "Try the program with wrong values to see what happens."
+  }
+ ]
 }

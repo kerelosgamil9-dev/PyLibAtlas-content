@@ -1,484 +1,236 @@
 {
-  "id": "c018_format_new",
-  "number": 18,
-  "title": {
-    "ar": "تنسيق النصوص: الطرق الجديدة",
-    "en": "String formatting: the new ways"
+ "id": "c018_format_new",
+ "number": 18,
+ "title": {
+  "ar": "تنسيق النصوص: الطرق الجديدة",
+  "en": "String formatting: the new ways"
+ },
+ "name": "تنسيق النصوص: الطرق الجديدة",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "format وf-string: أحلى وأسهل",
+  "en": "format and f-string: nicer and easier"
+ },
+ "overview": {
+  "ar": "الطرق الحديثة: دالة format اللي بتستخدم { } كأماكن فاضية، والـ f-string (حرف f قبل التنصيص) اللي بتكتب المتغيرات جوه { } على طول. وكمان بنقدر ننسّق الرقم: عدد الأرقام بعد الفاصلة، والأصفار، والفواصل، والمحاذاة.",
+  "en": "The modern ways: the format method which uses { } as empty places, and the f-string (the letter f before the quote) which writes the variables inside { } directly. We can also format numbers: digits after the point, zeros, commas and alignment."
+ },
+ "useCases": [
+  {
+   "ar": "كتابة رسايل بقيم",
+   "en": "Writing messages with values"
   },
-  "name": "تنسيق النصوص: الطرق الجديدة",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "طباعة أرقام بشكل منسّق",
+   "en": "Printing numbers neatly"
   },
-  "install": "",
-  "tagline": {
-    "ar": "format وf-string: أحلى وأسهل",
-    "en": "format and f-string: nicer and easier"
+  {
+   "ar": "جداول وفواتير",
+   "en": "Tables and invoices"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "دالة format",
+    "en": "The format method"
+   },
+   "explanation": {
+    "ar": "{} أماكن فاضية.",
+    "en": "{} empty places."
+   },
+   "code": "print(\"Hello {}\".format(\"Ali\"))\nprint(\"{} is {} years old\".format(\"Sara\", 22))\nprint(\"{1} {0}\".format(\"World\", \"Hello\"))\nprint(\"{name} likes {food}\".format(name=\"Ali\", food=\"pizza\"))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "{} مكان فاضي بتتملا بالقيمة اللي في format: Hello Ali.",
+      "en": "{} is an empty place filled by the value in format: Hello Ali."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "كل {} بتتملا بالترتيب: Sara is 22 years old.",
+      "en": "Each {} is filled in order: Sara is 22 years old."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الأرقام جوه { } بتحدد أنهي قيمة: {1} هي التانية (Hello) و{0} الأولى (World): Hello World.",
+      "en": "The numbers inside { } decide which value: {1} is the second (Hello) and {0} the first (World): Hello World."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ممكن نسمّي الأماكن ونديها قيم بالاسم: Ali likes pizza.",
+      "en": "We can name the places and give values by name: Ali likes pizza."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "الطرق الحديثة: دالة format اللي بتستخدم { } كأماكن فاضية، والـ f-string (حرف f قبل التنصيص) اللي بتكتب المتغيرات جوه { } على طول. وكمان بنقدر ننسّق الرقم: عدد الأرقام بعد الفاصلة، والأصفار، والفواصل، والمحاذاة.",
-    "en": "The modern ways: the format method which uses { } as empty places, and the f-string (the letter f before the quote) which writes the variables inside { } directly. We can also format numbers: digits after the point, zeros, commas and alignment."
+  {
+   "title": {
+    "ar": "الـ f-string وتنسيق الأرقام",
+    "en": "The f-string and number formatting"
+   },
+   "explanation": {
+    "ar": "بعد : بنكتب الشكل.",
+    "en": "After : we write the shape."
+   },
+   "code": "name = \"Ali\"\nage = 20\nprint(f\"{name} is {age}\")\nprint(f\"Next year: {age + 1}\")\npi = 3.14159\nprint(f\"{pi:.2f}\")\nprint(f\"{42:05d}\")\nprint(f\"{1234567:,}\")\nprint(f\"{name:>8}|\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "علبة name فيها Ali.",
+      "en": "The box name holds Ali."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "علبة age فيها 20.",
+      "en": "The box age holds 20."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "حرف f قبل التنصيص بيخلّي أي حاجة بين { } تتبدّل بقيمتها: Ali is 20.",
+      "en": "The letter f before the quote makes anything between { } be replaced by its value: Ali is 20."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ممكن نحسب جوه { }: Next year: 21.",
+      "en": "We can calculate inside { }: Next year: 21."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "رقم بكسور كتير.",
+      "en": "A number with many fractions."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": ":.2f بعد النقطتين معناها رقمين بعد الفاصلة: 3.14.",
+      "en": ":.2f after the colon means two digits after the point: 3.14."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": ":05d معناها «5 خانات وأصفار قدام»: 00042.",
+      "en": ":05d means “5 places with zeros in front”: 00042."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": ":, بتحط فواصل الآلاف: 1,234,567.",
+      "en": ":, puts thousands commas: 1,234,567."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": ":>8 معناها «على اليمين في 8 خانات»: \"     Ali|\".",
+      "en": ":>8 means “on the right in 8 places”: \"     Ali|\"."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "سطر فاتورة منسّق",
+    "en": "A neat invoice line"
+   },
+   "explanation": {
+    "ar": "< و> للمحاذاة.",
+    "en": "< and > for alignment."
+   },
+   "code": "item = \"Pen\"\nprice = 5.5\nprint(f\"{item:<10}{price:>8.2f}\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "اسم الصنف.",
+      "en": "The item's name."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "سعره.",
+      "en": "Its price."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "{item:<10} الاسم على الشمال في 10 خانات، و{price:>8.2f} السعر على اليمين في 8 خانات برقمين بعد الفاصلة. فبتتصف الأعمدة زي الفواتير.",
+      "en": "{item:<10} the name on the left in 10 places, and {price:>8.2f} the price on the right in 8 places with two digits after the point. So the columns line up like invoices."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "نسبة مئوية",
+    "en": "A percentage"
+   },
+   "explanation": {
+    "ar": "% بتضرب في 100.",
+    "en": "% multiplies by 100."
+   },
+   "code": "rate = 0.256\nprint(f\"{rate:.1%}\")",
+   "notes": [
     {
-      "ar": "كتابة رسايل بقيم",
-      "en": "Writing messages with values"
+     "lines": "1",
+     "text": {
+      "ar": "نسبة 0.256.",
+      "en": "A rate of 0.256."
+     }
     },
     {
-      "ar": "طباعة أرقام بشكل منسّق",
-      "en": "Printing numbers neatly"
-    },
-    {
-      "ar": "جداول وفواتير",
-      "en": "Tables and invoices"
+     "lines": "2",
+     "text": {
+      "ar": ":.1% بتحوّلها نسبة مئوية برقم بعد الفاصلة: 25.6%.",
+      "en": ":.1% turns it into a percentage with one digit after the point: 25.6%."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "دالة format",
-        "en": "The format method"
-      },
-      "explanation": {
-        "ar": "{} أماكن فاضية.",
-        "en": "{} empty places."
-      },
-      "code": "print(\"Hello {}\".format(\"Ali\"))\nprint(\"{} is {} years old\".format(\"Sara\", 22))\nprint(\"{1} {0}\".format(\"World\", \"Hello\"))\nprint(\"{name} likes {food}\".format(name=\"Ali\", food=\"pizza\"))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "{} مكان فاضي بتتملا بالقيمة اللي في format: Hello Ali.",
-            "en": "{} is an empty place filled by the value in format: Hello Ali."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "كل {} بتتملا بالترتيب: Sara is 22 years old.",
-            "en": "Each {} is filled in order: Sara is 22 years old."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "الأرقام جوه { } بتحدد أنهي قيمة: {1} هي التانية (Hello) و{0} الأولى (World): Hello World.",
-            "en": "The numbers inside { } decide which value: {1} is the second (Hello) and {0} the first (World): Hello World."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نسمّي الأماكن ونديها قيم بالاسم: Ali likes pizza.",
-            "en": "We can name the places and give values by name: Ali likes pizza."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "الـ f-string وتنسيق الأرقام",
-        "en": "The f-string and number formatting"
-      },
-      "explanation": {
-        "ar": "بعد : بنكتب الشكل.",
-        "en": "After : we write the shape."
-      },
-      "code": "name = \"Ali\"\nage = 20\nprint(f\"{name} is {age}\")\nprint(f\"Next year: {age + 1}\")\npi = 3.14159\nprint(f\"{pi:.2f}\")\nprint(f\"{42:05d}\")\nprint(f\"{1234567:,}\")\nprint(f\"{name:>8}|\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "علبة name فيها Ali.",
-            "en": "The box name holds Ali."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "علبة age فيها 20.",
-            "en": "The box age holds 20."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "حرف f قبل التنصيص بيخلّي أي حاجة بين { } تتبدّل بقيمتها: Ali is 20.",
-            "en": "The letter f before the quote makes anything between { } be replaced by its value: Ali is 20."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نحسب جوه { }: Next year: 21.",
-            "en": "We can calculate inside { }: Next year: 21."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "رقم بكسور كتير.",
-            "en": "A number with many fractions."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": ":.2f بعد النقطتين معناها رقمين بعد الفاصلة: 3.14.",
-            "en": ":.2f after the colon means two digits after the point: 3.14."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": ":05d معناها «5 خانات وأصفار قدام»: 00042.",
-            "en": ":05d means “5 places with zeros in front”: 00042."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": ":, بتحط فواصل الآلاف: 1,234,567.",
-            "en": ":, puts thousands commas: 1,234,567."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": ":>8 معناها «على اليمين في 8 خانات»: \"     Ali|\".",
-            "en": ":>8 means “on the right in 8 places”: \"     Ali|\"."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "سطر فاتورة منسّق",
-        "en": "A neat invoice line"
-      },
-      "explanation": {
-        "ar": "< و> للمحاذاة.",
-        "en": "< and > for alignment."
-      },
-      "code": "item = \"Pen\"\nprice = 5.5\nprint(f\"{item:<10}{price:>8.2f}\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "اسم الصنف.",
-            "en": "The item's name."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "سعره.",
-            "en": "Its price."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{item:<10} الاسم على الشمال في 10 خانات، و{price:>8.2f} السعر على اليمين في 8 خانات برقمين بعد الفاصلة. فبتتصف الأعمدة زي الفواتير.",
-            "en": "{item:<10} the name on the left in 10 places, and {price:>8.2f} the price on the right in 8 places with two digits after the point. So the columns line up like invoices."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "نسبة مئوية",
-        "en": "A percentage"
-      },
-      "explanation": {
-        "ar": "% بتضرب في 100.",
-        "en": "% multiplies by 100."
-      },
-      "code": "rate = 0.256\nprint(f\"{rate:.1%}\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "نسبة 0.256.",
-            "en": "A rate of 0.256."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": ":.1% بتحوّلها نسبة مئوية برقم بعد الفاصلة: 25.6%.",
-            "en": ":.1% turns it into a percentage with one digit after the point: 25.6%."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "الـ f-string محتاجة حرف f قبل التنصيص، من غيره { } بتتطبع زي ما هي.",
-      "en": "The f-string needs the letter f before the quote; without it { } is printed as is."
-    },
-    {
-      "ar": "لو عايز تكتب { } حقيقية اكتبها مرتين {{ }}.",
-      "en": "If you want real { } write them twice {{ }}."
-    },
-    {
-      "ar": "مينفعش تحط نفس نوع التنصيص جوه { } في الإصدارات القديمة.",
-      "en": "You cannot put the same kind of quote inside { } in older versions."
-    },
-    {
-      "ar": "الـ f-string أسرع وأوضح من format ومن %.",
-      "en": "The f-string is faster and clearer than format and %."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "الطرق الحديثة: دالة format اللي بتستخدم { } كأماكن فاضية، والـ f-string (حرف f قبل التنصيص) اللي بتكتب المتغيرات جوه { } على طول. وكمان بنقدر ننسّق الرقم: عدد الأرقام بعد الفاصلة، والأصفار، والفواصل، والمحاذاة.",
-        "en": "The modern ways: the format method which uses { } as empty places, and the f-string (the letter f before the quote) which writes the variables inside { } directly. We can also format numbers: digits after the point, zeros, commas and alignment."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "دالة format",
-        "en": "The format method"
-      },
-      "text": {
-        "ar": "{} أماكن فاضية.",
-        "en": "{} empty places."
-      },
-      "code": "print(\"Hello {}\".format(\"Ali\"))\nprint(\"{} is {} years old\".format(\"Sara\", 22))\nprint(\"{1} {0}\".format(\"World\", \"Hello\"))\nprint(\"{name} likes {food}\".format(name=\"Ali\", food=\"pizza\"))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "{} مكان فاضي بتتملا بالقيمة اللي في format: Hello Ali.",
-            "en": "{} is an empty place filled by the value in format: Hello Ali."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "كل {} بتتملا بالترتيب: Sara is 22 years old.",
-            "en": "Each {} is filled in order: Sara is 22 years old."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "الأرقام جوه { } بتحدد أنهي قيمة: {1} هي التانية (Hello) و{0} الأولى (World): Hello World.",
-            "en": "The numbers inside { } decide which value: {1} is the second (Hello) and {0} the first (World): Hello World."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نسمّي الأماكن ونديها قيم بالاسم: Ali likes pizza.",
-            "en": "We can name the places and give values by name: Ali likes pizza."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "الـ f-string وتنسيق الأرقام",
-        "en": "The f-string and number formatting"
-      },
-      "text": {
-        "ar": "بعد : بنكتب الشكل.",
-        "en": "After : we write the shape."
-      },
-      "code": "name = \"Ali\"\nage = 20\nprint(f\"{name} is {age}\")\nprint(f\"Next year: {age + 1}\")\npi = 3.14159\nprint(f\"{pi:.2f}\")\nprint(f\"{42:05d}\")\nprint(f\"{1234567:,}\")\nprint(f\"{name:>8}|\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "علبة name فيها Ali.",
-            "en": "The box name holds Ali."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "علبة age فيها 20.",
-            "en": "The box age holds 20."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "حرف f قبل التنصيص بيخلّي أي حاجة بين { } تتبدّل بقيمتها: Ali is 20.",
-            "en": "The letter f before the quote makes anything between { } be replaced by its value: Ali is 20."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نحسب جوه { }: Next year: 21.",
-            "en": "We can calculate inside { }: Next year: 21."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "رقم بكسور كتير.",
-            "en": "A number with many fractions."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": ":.2f بعد النقطتين معناها رقمين بعد الفاصلة: 3.14.",
-            "en": ":.2f after the colon means two digits after the point: 3.14."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": ":05d معناها «5 خانات وأصفار قدام»: 00042.",
-            "en": ":05d means “5 places with zeros in front”: 00042."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": ":, بتحط فواصل الآلاف: 1,234,567.",
-            "en": ":, puts thousands commas: 1,234,567."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": ":>8 معناها «على اليمين في 8 خانات»: \"     Ali|\".",
-            "en": ":>8 means “on the right in 8 places”: \"     Ali|\"."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "سطر فاتورة منسّق",
-        "en": "A neat invoice line"
-      },
-      "text": {
-        "ar": "< و> للمحاذاة.",
-        "en": "< and > for alignment."
-      },
-      "code": "item = \"Pen\"\nprice = 5.5\nprint(f\"{item:<10}{price:>8.2f}\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "اسم الصنف.",
-            "en": "The item's name."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "سعره.",
-            "en": "Its price."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{item:<10} الاسم على الشمال في 10 خانات، و{price:>8.2f} السعر على اليمين في 8 خانات برقمين بعد الفاصلة. فبتتصف الأعمدة زي الفواتير.",
-            "en": "{item:<10} the name on the left in 10 places, and {price:>8.2f} the price on the right in 8 places with two digits after the point. So the columns line up like invoices."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نسبة مئوية",
-        "en": "A percentage"
-      },
-      "text": {
-        "ar": "% بتضرب في 100.",
-        "en": "% multiplies by 100."
-      },
-      "code": "rate = 0.256\nprint(f\"{rate:.1%}\")",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "نسبة 0.256.",
-            "en": "A rate of 0.256."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": ":.1% بتحوّلها نسبة مئوية برقم بعد الفاصلة: 25.6%.",
-            "en": ":.1% turns it into a percentage with one digit after the point: 25.6%."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "الـ f-string محتاجة حرف f قبل التنصيص، من غيره { } بتتطبع زي ما هي.",
-          "en": "The f-string needs the letter f before the quote; without it { } is printed as is."
-        },
-        {
-          "ar": "لو عايز تكتب { } حقيقية اكتبها مرتين {{ }}.",
-          "en": "If you want real { } write them twice {{ }}."
-        },
-        {
-          "ar": "مينفعش تحط نفس نوع التنصيص جوه { } في الإصدارات القديمة.",
-          "en": "You cannot put the same kind of quote inside { } in older versions."
-        },
-        {
-          "ar": "الـ f-string أسرع وأوضح من format ومن %.",
-          "en": "The f-string is faster and clearer than format and %."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "الـ f-string محتاجة حرف f قبل التنصيص، من غيره { } بتتطبع زي ما هي.",
+   "en": "The f-string needs the letter f before the quote; without it { } is printed as is."
+  },
+  {
+   "ar": "لو عايز تكتب { } حقيقية اكتبها مرتين {{ }}.",
+   "en": "If you want real { } write them twice {{ }}."
+  },
+  {
+   "ar": "مينفعش تحط نفس نوع التنصيص جوه { } في الإصدارات القديمة.",
+   "en": "You cannot put the same kind of quote inside { } in older versions."
+  },
+  {
+   "ar": "الـ f-string أسرع وأوضح من format ومن %.",
+   "en": "The f-string is faster and clearer than format and %."
+  }
+ ]
 }

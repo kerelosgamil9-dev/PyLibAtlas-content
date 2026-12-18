@@ -1,0 +1,239 @@
+{
+ "id": "threading",
+ "name": "threading",
+ "category": {
+  "ar": "تشغيل متوازي",
+  "en": "Concurrency"
+ },
+ "install": "# built-in, no installation needed\nimport threading",
+ "tagline": {
+  "ar": "شغّل أكتر من مهمة في نفس الوقت",
+  "en": "Run more than one task at the same time"
+ },
+ "overview": {
+  "ar": "threading بتخليك تشغّل دوال في نفس الوقت (خيوط). مفيدة لما برنامجك بيستنى: تحميل ملفات أو طلبات إنترنت. مش بتسرّع الحسابات الثقيلة بسبب GIL.",
+  "en": "threading lets you run functions at the same time (threads). It helps when your program waits: downloads or web requests. It does not speed up heavy calculations because of the GIL."
+ },
+ "useCases": [
+  {
+   "ar": "تحميل عدة ملفات مع بعض",
+   "en": "Downloading several files together"
+  },
+  {
+   "ar": "إبقاء الواجهة شغالة أثناء مهمة طويلة",
+   "en": "Keeping the UI alive during a long task"
+  },
+  {
+   "ar": "مهام انتظار كتير",
+   "en": "Many waiting tasks"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول خيط",
+    "en": "Your first thread"
+   },
+   "explanation": {
+    "ar": "تخيّل بتعمل ساندوتش وبتسخّن حليب في نفس الوقت. الخيط (thread) زي «إيد تانية» بتشتغل جنبك.",
+    "en": "Imagine making a sandwich and warming milk at the same time. A thread is like “another hand” working beside you."
+   },
+   "code": "import threading\nimport time\n\ndef worker(name):\n    time.sleep(1)\n    print(\"done\", name)\n\nt = threading.Thread(target=worker, args=(\"A\",))\nt.start()\nprint(\"main continues\")\nt.join()",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح threading (الأيادي الإضافية) و time (الساعة).",
+      "en": "We open threading (the extra hands) and time (the clock)."
+     }
+    },
+    {
+     "lines": "4-6",
+     "text": {
+      "ar": "حركة worker بتاخد اسم. sleep(1) بتخلّيها تستنى ثانية (زي ما شغل بياخد وقت)، وبعدين تطبع done واسمها.",
+      "en": "The move worker takes a name. sleep(1) makes it wait a second (like work taking time), then it prints done and its name."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "Thread بتجهّز إيد جديدة. target هو الشغل اللي هتعمله (من غير أقواس). args هي اللي بنديها للشغل ولازم بين أقواس، والفاصلة بعد \"A\" لازم عشان قيمة واحدة.",
+      "en": "Thread prepares a new hand. target is the work it will do (no brackets). args is what we give the work and must be in brackets, and the comma after \"A\" is needed for one value."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "start بتخلّي الإيد تبدأ الشغل في الخلفية.",
+      "en": "start makes the hand begin working in the background."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "البرنامج الأساسي ما استناش، فبيطبع main continues فوراً، قبل done A بثانية.",
+      "en": "The main program did not wait, so it prints main continues at once, a second before done A."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "join زي ما تقول «هستناك لحد ما تخلص». من غيرها البرنامج ممكن يخلص قبل الإيد.",
+      "en": "join is like saying “I will wait for you until you finish”. Without it the program might end before the hand."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "القفل Lock",
+    "en": "The Lock"
+   },
+   "explanation": {
+    "ar": "لو إيدين بيكتبوا على نفس الورقة في نفس اللحظة، الكلام هيتلخبط. القفل Lock زي «دور واحد بس كل مرة».",
+    "en": "If two hands write on the same paper at once the writing gets mixed up. The Lock is like “one turn at a time”."
+   },
+   "code": "import threading\ncounter = 0\nlock = threading.Lock()\n\ndef add():\n    global counter\n    for _ in range(10000):\n        with lock:\n            counter += 1\n\nthreads = [threading.Thread(target=add) for _ in range(4)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()\nprint(counter)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح threading.",
+      "en": "Open threading."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "counter عدّاد مشترك بين كل الأيادي.",
+      "en": "counter is a counter shared by all hands."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "Lock قفل: إيد واحدة بس تدخل المكان المحمي في نفس الوقت.",
+      "en": "Lock is a lock: only one hand enters the protected place at a time."
+     }
+    },
+    {
+     "lines": "5-9",
+     "text": {
+      "ar": "الحركة add: global counter عشان نعدّل العدّاد اللي برة، وحلقة 10000 مرة، وكل مرة with lock: بتمسك القفل وتزوّد واحد وتسيبه. من غير القفل إيدين ممكن يقروا نفس الرقم ويكتبوا نفس الناتج فتضيع زيادات.",
+      "en": "The move add: global counter to change the outside counter, a loop of 10000 times, and each time with lock: takes the lock, adds one and releases it. Without the lock two hands may read the same number and write the same result, losing additions."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "بنعمل 4 أيادي كلها بتشغّل add.",
+      "en": "We make 4 hands all running add."
+     }
+    },
+    {
+     "lines": "12-13",
+     "text": {
+      "ar": "نبدأ كل إيد.",
+      "en": "Start every hand."
+     }
+    },
+    {
+     "lines": "14-15",
+     "text": {
+      "ar": "نستنى كلهم يخلصوا.",
+      "en": "Wait for all of them to finish."
+     }
+    },
+    {
+     "lines": "16",
+     "text": {
+      "ar": "النتيجة 40000 مضمونة بفضل القفل (4 × 10000).",
+      "en": "The result 40000 is guaranteed thanks to the lock (4 x 10000)."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "تحميل 3 ملفات مع بعض",
+    "en": "Three downloads together"
+   },
+   "explanation": {
+    "ar": "تحميل 3 ملفات مع بعض: بدل 3 ثواني ياخد ثانية واحدة لأنهم بيشتغلوا في نفس الوقت.",
+    "en": "Downloading 3 files together: one second instead of 3 because they work at the same time."
+   },
+   "code": "import threading\nimport time\n\ndef download(n):\n    time.sleep(1)\n    print(f\"file {n} ready\")\n\nstart = time.time()\nthreads = [threading.Thread(target=download, args=(i,)) for i in range(3)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()\nprint(round(time.time() - start))",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نفتح threading و time.",
+      "en": "Open threading and time."
+     }
+    },
+    {
+     "lines": "4-6",
+     "text": {
+      "ar": "حركة download بتاخد رقم ملف، تستنى ثانية (زي التحميل) وبعدين تقول الملف جاهز.",
+      "en": "The move download takes a file number, waits a second (like downloading) and then says the file is ready."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "time.time() الساعة الحالية بالثواني، فنحفظ وقت البداية.",
+      "en": "time.time() is the current clock in seconds, so we save the start time."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "بنعمل 3 أيادي، كل واحدة بتحمّل ملف برقم مختلف (0 و1 و2).",
+      "en": "We make 3 hands, each downloading a file with a different number (0, 1, 2)."
+     }
+    },
+    {
+     "lines": "10-11",
+     "text": {
+      "ar": "نبدأ الأيادي كلها ورا بعض بسرعة.",
+      "en": "Start all hands quickly one after another."
+     }
+    },
+    {
+     "lines": "12-13",
+     "text": {
+      "ar": "نستنى كلهم.",
+      "en": "Wait for all."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "الوقت دلوقتي ناقص وقت البداية: حوالي 1 ثانية مش 3.",
+      "en": "Time now minus the start time: about 1 second, not 3."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "GIL يخلي الحسابات الثقيلة مش أسرع بالخيوط؛ استخدم multiprocessing.",
+   "en": "The GIL keeps heavy calculations from being faster with threads; use multiprocessing."
+  },
+  {
+   "ar": "أي متغير مشترك محتاج Lock.",
+   "en": "Any shared variable needs a Lock."
+  },
+  {
+   "ar": "args لازم tuple، وقيمة واحدة تتكتب بفاصلة: (\"A\",)",
+   "en": "args must be a tuple, and a single value needs a comma: (\"A\",)"
+  },
+  {
+   "ar": "ما تعدّلش واجهة Tkinter أو Kivy من خيط تاني.",
+   "en": "Do not change a Tkinter or Kivy UI from another thread."
+  }
+ ]
+}

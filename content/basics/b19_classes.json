@@ -1,0 +1,272 @@
+{
+ "id": "b19_classes",
+ "number": 19,
+ "title": {
+  "ar": "الكلاسات والكائنات (OOP)",
+  "en": "Classes and objects (OOP)"
+ },
+ "name": "الكلاسات والكائنات (OOP)",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "قالب بنعمل منه حاجات كتير زي كلب أو حساب بنك",
+  "en": "A mold we make many things from, like a dog or a bank account"
+ },
+ "overview": {
+  "ar": "الكلاس (class) زي قالب الكعك، والكائن (object) هو الكعكة اللي بنعملها منه. القالب بيحدد الخصائص (زي الاسم) والحركات (methods زي النباح). كل كائن ليه بياناته الخاصة. ده اسمه البرمجة الكائنية OOP.",
+  "en": "A class is like a cookie mold and an object is the cookie we make from it. The mold defines the properties (like the name) and the moves (methods like barking). Each object has its own data. This is called object-oriented programming (OOP)."
+ },
+ "useCases": [
+  {
+   "ar": "تمثيل أشياء من الواقع",
+   "en": "Representing real-world things"
+  },
+  {
+   "ar": "تنظيم برامج كبيرة",
+   "en": "Organizing big programs"
+  },
+  {
+   "ar": "ألعاب وتطبيقات",
+   "en": "Games and apps"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول كلاس",
+    "en": "The first class"
+   },
+   "explanation": {
+    "ar": "__init__ بتجهّز الكائن.",
+    "en": "__init__ prepares the object."
+   },
+   "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        print(self.name, \"says Woof!\")\n\nrex = Dog(\"Rex\")\nrex.bark()\nprint(rex.name)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "class Dog معناها «قالب اسمه Dog». الاسم بيبدأ بحرف كبير بالعادة.",
+      "en": "class Dog means “a mold named Dog”. The name usually starts with a capital letter."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "__init__ دالة خاصة بتشتغل لوحدها أول ما نعمل كلب جديد. self معناها «الكلب ده نفسه»، و name هو اسم الكلب.",
+      "en": "__init__ is a special function that runs by itself when we make a new dog. self means “this dog itself” and name is the dog's name."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "self.name = name بتحفظ الاسم جوه الكلب ده. اسمها خاصية (attribute).",
+      "en": "self.name = name saves the name inside this dog. It is called an attribute."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "bark حركة (method) بتاخد self عشان تعرف مين اللي بينبح.",
+      "en": "bark is a move (method) taking self so it knows who is barking."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بتطبع اسم الكلب وكلمة says Woof!",
+      "en": "It prints the dog's name and says Woof!"
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "Dog(\"Rex\") بتعمل كائن (كلب) اسمه Rex من القالب، ونحطه في علبة rex.",
+      "en": "Dog(\"Rex\") makes an object (a dog) named Rex from the mold, and we put it in the box rex."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "rex.bark() بننادي الحركة بنقطة بعد الكائن: Rex says Woof!",
+      "en": "rex.bark() calls the move with a dot after the object: Rex says Woof!"
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "rex.name بتجيب الخاصية: Rex.",
+      "en": "rex.name gets the attribute: Rex."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "كلاس بيعدّ",
+    "en": "A class that counts"
+   },
+   "explanation": {
+    "ar": "الحالة بتفضل جوه الكائن.",
+    "en": "The state stays inside the object."
+   },
+   "code": "class Counter:\n    def __init__(self):\n        self.value = 0\n\n    def add(self, n=1):\n        self.value += n\n\nc = Counter()\nc.add()\nc.add(5)\nprint(c.value)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قالب عدّاد.",
+      "en": "A counter mold."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "أول ما نعمل عدّاد جديد، قيمته الأولى 0.",
+      "en": "When we make a new counter its first value is 0."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "الحركة add بتزوّد القيمة بـ n (والجاهز 1).",
+      "en": "The move add increases the value by n (ready value 1)."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نعمل عدّاد جديد c.",
+      "en": "Make a new counter c."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "c.add() بتزوّد 1: القيمة 1.",
+      "en": "c.add() adds 1: the value is 1."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "c.add(5) بتزوّد 5: القيمة 6.",
+      "en": "c.add(5) adds 5: the value is 6."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "بنطبع 6. العدّاد فاكر قيمته بين الحركات.",
+      "en": "We print 6. The counter remembers its value between moves."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "حساب بنك",
+    "en": "A bank account"
+   },
+   "explanation": {
+    "ar": "إيداع وسحب.",
+    "en": "Deposit and withdraw."
+   },
+   "code": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            print(\"Not enough money\")\n        else:\n            self.balance -= amount\n\nacc = Account(\"Ali\", 100)\nacc.deposit(50)\nacc.withdraw(500)\nacc.withdraw(30)\nprint(acc.balance)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قالب حساب بنك.",
+      "en": "A bank account mold."
+     }
+    },
+    {
+     "lines": "2-4",
+     "text": {
+      "ar": "الحساب بيتعمل باسم صاحبه ورصيد (الجاهز صفر)، ونحفظهم في الكائن.",
+      "en": "The account is made with its owner's name and a balance (ready zero), and we store them in the object."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "deposit بتزوّد الرصيد بالمبلغ.",
+      "en": "deposit adds the amount to the balance."
+     }
+    },
+    {
+     "lines": "9-11",
+     "text": {
+      "ar": "withdraw بتفحص: لو المبلغ أكبر من الرصيد نطبع Not enough money.",
+      "en": "withdraw checks: if the amount is bigger than the balance we print Not enough money."
+     }
+    },
+    {
+     "lines": "12-13",
+     "text": {
+      "ar": "وإلا بننقص المبلغ من الرصيد.",
+      "en": "Otherwise we subtract the amount from the balance."
+     }
+    },
+    {
+     "lines": "15",
+     "text": {
+      "ar": "نعمل حساب لـ Ali بـ 100.",
+      "en": "Make an account for Ali with 100."
+     }
+    },
+    {
+     "lines": "16",
+     "text": {
+      "ar": "نودّع 50: الرصيد 150.",
+      "en": "Deposit 50: the balance is 150."
+     }
+    },
+    {
+     "lines": "17",
+     "text": {
+      "ar": "نسحب 500: أكبر من الرصيد فيطبع Not enough money.",
+      "en": "Withdraw 500: more than the balance so it prints Not enough money."
+     }
+    },
+    {
+     "lines": "18",
+     "text": {
+      "ar": "نسحب 30: الرصيد 120.",
+      "en": "Withdraw 30: the balance is 120."
+     }
+    },
+    {
+     "lines": "19",
+     "text": {
+      "ar": "بنطبع 120.",
+      "en": "We print 120."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "self لازم أول مدخل في أي حركة جوه الكلاس.",
+   "en": "self must be the first input of any move inside a class."
+  },
+  {
+   "ar": "ما تنساش self. قبل اسم الخاصية: self.name مش name.",
+   "en": "Do not forget self. before the property name: self.name not name."
+  },
+  {
+   "ar": "كل كائن له بياناته الخاصة، تغيير واحد ما بيأثرش في التاني.",
+   "en": "Each object has its own data; changing one does not affect another."
+  },
+  {
+   "ar": "اسم الكلاس بحرف كبير وأسماء الحركات بحروف صغيرة.",
+   "en": "Class names start with a capital letter and move names with small letters."
+  }
+ ]
+}

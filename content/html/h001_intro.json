@@ -1,0 +1,1361 @@
+{
+ "id": "h001_intro",
+ "number": 1,
+ "title": {
+  "ar": "إيه هي HTML وإزاي الويب بيشتغل",
+  "en": "What is HTML and how the web works"
+ },
+ "name": "إيه هي HTML وإزاي الويب بيشتغل",
+ "category": {
+  "ar": "كورس HTML | 1. الانطلاقة",
+  "en": "HTML Course | 1. Getting started"
+ },
+ "install": "",
+ "lang": "html",
+ "tagline": {
+  "ar": "نفهم الصورة الكبيرة قبل أول سطر كود: يعني إيه HTML، وإيه اللي بيحصل لما تفتح موقع",
+  "en": "Understand the big picture before the first line of code: what HTML means and what happens when you open a website"
+ },
+ "overview": {
+  "ar": "قبل ما نكتب أي كود لازم نفهم إحنا بنبني إيه وفين. في الدرس ده هنفك اسم HTML كلمة كلمة (HyperText Markup Language)، ونعرف يعني إيه صفحة ويب وموقع، وإيه اللي بيحصل بالظبط من لحظة ما تكتب عنوان في المتصفح لحد ما الصفحة تظهر قدامك: العميل والسيرفر والطلب والرد. هنتعرف كمان على الشغلانة الثلاثية: HTML هي الهيكل، CSS هي الشكل، JavaScript هي الحركة. وهناخد لمحة سريعة عن تاريخ HTML من تيم بيرنرز-لي لحد المعيار الحي الحالي، ونكتب أول كود صغير ونشرحه سطر سطر، ونشوف خريطة الكورس كله والوظايف اللي هتفتحها لك، ونختم بنصايح للمذاكرة وأسئلة بيسألها كل مبتدئ.",
+  "en": "Before we write any code we must understand what we are building and where. In this lesson we break the name HTML into its words (HyperText Markup Language), learn what a web page and a website are, and follow exactly what happens from the moment you type an address in the browser until the page appears: the client, the server, the request and the response. We also meet the three-part team: HTML is the structure, CSS is the look, JavaScript is the behaviour. We take a quick look at the history of HTML from Tim Berners-Lee to today's Living Standard, write a tiny first piece of code and explain it line by line, see the map of the whole course and the jobs it opens for you, and finish with study tips and the questions every beginner asks."
+ },
+ "useCases": [
+  {
+   "ar": "تفهم إيه اللي بيحصل ورا الستارة كل ما تفتح موقع",
+   "en": "Understand what happens behind the curtain every time you open a website"
+  },
+  {
+   "ar": "تعرف تقرر إنت محتاج تتعلم إيه عشان تبني موقع أو تشتغل مطور ويب",
+   "en": "Decide what you need to learn to build a website or work as a web developer"
+  },
+  {
+   "ar": "تفرّق بين HTML و CSS و JavaScript وتعرف كل واحدة مسؤولة عن إيه",
+   "en": "Tell HTML, CSS and JavaScript apart and know what each one is responsible for"
+  },
+  {
+   "ar": "تقرا أي مقال أو فيديو عن الويب وتفهم المصطلحات (URL، سيرفر، متصفح، HTTP)",
+   "en": "Read any article or watch any video about the web and understand the terms (URL, server, browser, HTTP)"
+  },
+  {
+   "ar": "تحط خطة مذاكرة واقعية للكورس ده وتعرف مكانك فيه",
+   "en": "Make a realistic study plan for this course and know where you are in it"
+  },
+  {
+   "ar": "تبدأ مشوارك في أي مسار وظيفي في الويب (واجهات، تصميم، محتوى، اختبار)",
+   "en": "Start your journey into any web career path (front-end, design, content, testing)"
+  }
+ ],
+ "basics": [],
+ "examples": [],
+ "pitfalls": [],
+ "blocks": [
+  {
+   "type": "heading",
+   "title": {
+    "ar": "1) الاسم نفسه: HyperText Markup Language",
+    "en": "1) The name itself: HyperText Markup Language"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "HTML اختصار لتلات كلمات. لو فهمت كل كلمة هتفهم الفكرة كلها. هنفكها واحدة واحدة.",
+    "en": "HTML is short for three words. If you understand each word you understand the whole idea. Let us take them one by one."
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "HyperText (نص فائق)",
+      "en": "HyperText"
+     },
+     {
+      "ar": "النص العادي بتقراه من أوله لآخره. النص الفائق فيه «روابط» (Links) بتنقلك لحتة تانية بضغطة واحدة: صفحة تانية، موقع تاني، أو مكان تاني في نفس الصفحة. فكّر في موسوعة كل كلمة فيها تفتحلك مقال جديد.",
+      "en": "Normal text is read from start to end. HyperText has “links” that take you somewhere else with one tap: another page, another website, or another place in the same page. Think of an encyclopedia where every word opens a new article."
+     }
+    ],
+    [
+     {
+      "ar": "Markup (ترميز / وسم)",
+      "en": "Markup"
+     },
+     {
+      "ar": "معناها «تعليم على النص». زي ما المدرس بياخد قلم ماركر ويعلّم على الكتاب: ده عنوان، ده مهم، ده تعريف. إحنا بنحط علامات (Tags) حوالين النص نقول للمتصفح النص ده عنوان، وده فقرة، وده رابط.",
+      "en": "It means “marking up the text”. Like a teacher with a highlighter marking a book: this is a title, this is important, this is a definition. We put marks (tags) around the text to tell the browser: this text is a heading, this is a paragraph, this is a link."
+     }
+    ],
+    [
+     {
+      "ar": "Language (لغة)",
+      "en": "Language"
+     },
+     {
+      "ar": "مجموعة قواعد متفق عليها بين اللي بيكتب (إنت) واللي بيقرا (المتصفح). لو كتبت بالقواعد دي، أي متصفح في الدنيا (كروم، فايرفوكس، سفاري) هيفهمك بنفس الطريقة تقريباً.",
+      "en": "A set of agreed rules between the writer (you) and the reader (the browser). If you write following these rules, every browser in the world (Chrome, Firefox, Safari) understands you in almost the same way."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "يعني HTML = لغة بنعلّم بيها على النصوص (ونحط فيها صور وروابط وفيديو وفورم) عشان المتصفح يعرف يعرضها ويربط بينها. نقطة مهمة: الاسم بيقول «لغة ترميز» مش «لغة برمجة». هنرجع للفرق ده بعد شوية.",
+    "en": "So HTML = a language we use to mark up text (and put in images, links, video and forms) so the browser knows how to show it and connect it together. Important: the name says “markup language”, not “programming language”. We come back to this difference in a moment."
+   }
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "الاسم بيتقال إزاي؟",
+    "en": "How do you say it?"
+   },
+   "text": {
+    "ar": "بتتنطق «إتش تي إم إل» حرف حرف. مش كلمة واحدة.",
+    "en": "Say it letter by letter: H-T-M-L. It is not one word."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "2) صفحة ويب، موقع، ومتصفح",
+    "en": "2) Web page, website and browser"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الناس بتخلط بين المصطلحات دي. خلينا نفرّق بينهم بمثال: الكتاب والمكتبة.",
+    "en": "People mix these terms up. Let us separate them with an example: a book and a library."
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "المصطلح",
+     "en": "Term"
+    },
+    {
+     "ar": "معناه",
+     "en": "Meaning"
+    },
+    {
+     "ar": "تشبيه",
+     "en": "Analogy"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "صفحة ويب (Web page)",
+      "en": "Web page"
+     },
+     {
+      "ar": "مستند واحد (ملف HTML) المتصفح بيعرضه",
+      "en": "One document (an HTML file) that the browser displays"
+     },
+     {
+      "ar": "ورقة واحدة في كتاب",
+      "en": "One page in a book"
+     }
+    ],
+    [
+     {
+      "ar": "موقع (Website)",
+      "en": "Website"
+     },
+     {
+      "ar": "مجموعة صفحات مترابطة تحت نفس العنوان",
+      "en": "A group of linked pages under the same address"
+     },
+     {
+      "ar": "الكتاب كله",
+      "en": "The whole book"
+     }
+    ],
+    [
+     {
+      "ar": "متصفح (Browser)",
+      "en": "Browser"
+     },
+     {
+      "ar": "برنامج بيجيب الصفحات ويعرضها: Chrome, Firefox, Safari, Edge",
+      "en": "A program that fetches pages and shows them: Chrome, Firefox, Safari, Edge"
+     },
+     {
+      "ar": "القارئ اللي بيفتح الكتاب",
+      "en": "The reader who opens the book"
+     }
+    ],
+    [
+     {
+      "ar": "سيرفر (Server)",
+      "en": "Server"
+     },
+     {
+      "ar": "كمبيوتر شغال 24 ساعة بيخزّن ملفات الموقع ويبعتها لما حد يطلبها",
+      "en": "A computer running 24 hours that stores the site files and sends them when someone asks"
+     },
+     {
+      "ar": "المكتبة اللي فيها الكتب",
+      "en": "The library that holds the books"
+     }
+    ],
+    [
+     {
+      "ar": "ويب مقابل إنترنت",
+      "en": "Web vs Internet"
+     },
+     {
+      "ar": "الإنترنت هو الشبكة (الكابلات والأجهزة). الويب خدمة شغالة عليها (المواقع). فيه خدمات تانية زي الإيميل",
+      "en": "The Internet is the network (cables and devices). The Web is one service running on it (websites). Email is another service"
+     },
+     {
+      "ar": "الإنترنت = الطرق، الويب = المحلات اللي على الطرق",
+      "en": "Internet = the roads, Web = the shops along the roads"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "أي صفحة ويب في الآخر هي ملف نصي عادي اسمه مثلاً index.html. الملف ده مكتوب بـ HTML، والمتصفح هو اللي بيحوّله لشكل جميل قدامك. تقدر تفتح أي ملف HTML بأي برنامج نصوص وتشوف الكلام اللي جواه.",
+    "en": "In the end, any web page is just a plain text file called, for example, index.html. It is written in HTML, and the browser is what turns it into the nice picture you see. You can open any HTML file in any text editor and read what is inside."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "3) إيه اللي بيحصل لما تفتح موقع؟",
+    "en": "3) What happens when you open a website?"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الويب شغال بنظام «العميل والسيرفر» (Client-Server). العميل هو جهازك والمتصفح اللي عليه، والسيرفر هو الكمبيوتر البعيد اللي عنده الموقع. العميل بيبعت «طلب» (Request) والسيرفر بيرد «رد» (Response). زي زبون في مطعم: بتطلب من الجرسون (الطلب)، المطبخ يجهّز، والأكل يجيلك (الرد).",
+    "en": "The web works with a “client-server” system. The client is your device and the browser on it, and the server is the far-away computer that holds the website. The client sends a “request” and the server sends back a “response”. Like a customer in a restaurant: you order from the waiter (request), the kitchen prepares, and the food comes to you (response)."
+   }
+  },
+  {
+   "type": "code",
+   "code": "You (browser)                                Server (example.com)\n    |                                               |\n    | 1. Where is example.com?  --> DNS             |\n    |------------------ (finds the IP) ------------>|\n    |                                               |\n    | 2. REQUEST:  GET /index.html                  |\n    |---------------------------------------------->|\n    |                                               |\n    |        3. RESPONSE: 200 OK + the HTML file    |\n    |<----------------------------------------------|\n    |                                               |\n    | 4. Browser reads the HTML                     |\n    |    and asks for CSS, images, JS               |\n    |---------------------------------------------->|\n    |<----------------------------------------------|\n    |                                               |\n    | 5. Browser draws the page on your screen      |",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "طرفين الحوار: إنت (المتصفح) على الشمال والسيرفر على اليمين. الخط الرأسي هو الزمن بيعدي من فوق لتحت.",
+      "en": "The two sides of the conversation: you (the browser) on the left and the server on the right. The vertical line is time passing from top to bottom."
+     }
+    },
+    {
+     "lines": "3-5",
+     "text": {
+      "ar": "الخطوة 1: المتصفح مبيعرفش مكان السيرفر من الاسم. بيسأل نظام اسمه DNS (دفتر تليفونات الإنترنت) فيرجّعله رقم عنوان السيرفر (IP).",
+      "en": "Step 1: the browser does not know where the server is from the name alone. It asks a system called DNS (the phone book of the Internet), which returns the server's number address (IP)."
+     }
+    },
+    {
+     "lines": "6-8",
+     "text": {
+      "ar": "الخطوة 2: المتصفح يبعت الطلب: «عايز الملف index.html». الكلمة GET معناها «هات».",
+      "en": "Step 2: the browser sends the request: “I want the file index.html”. The word GET means “give me”."
+     }
+    },
+    {
+     "lines": "9-11",
+     "text": {
+      "ar": "الخطوة 3: السيرفر يرد بكود 200 OK (تمام) ومعاه محتوى ملف HTML نفسه.",
+      "en": "Step 3: the server answers with code 200 OK (all good) together with the content of the HTML file itself."
+     }
+    },
+    {
+     "lines": "12-16",
+     "text": {
+      "ar": "الخطوة 4: المتصفح يقرا الـ HTML، ويلاقي فيه إشارات لملفات تانية (تنسيق CSS، صور، جافاسكربت)، فيطلب كل واحد منهم بطلب جديد.",
+      "en": "Step 4: the browser reads the HTML and finds references to other files (CSS, images, JavaScript), so it requests each one with a new request."
+     }
+    },
+    {
+     "lines": "17",
+     "text": {
+      "ar": "الخطوة 5: لما كل حاجة توصل، المتصفح يرسم الصفحة على الشاشة. كل ده بياخد أجزاء من الثانية.",
+      "en": "Step 5: when everything has arrived, the browser draws the page on the screen. All this takes a fraction of a second."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "اللي إنت بتشوفه في الآخر صفحة كاملة، لكن في الحقيقة جت على عدة طلبات صغيرة. صفحة واحدة ممكن تعمل من 10 لـ 100 طلب.",
+      "en": "What you see in the end is one complete page, but in reality it arrived through many small requests. A single page may make from 10 to 100 requests."
+     }
+    }
+   ],
+   "lang": "text",
+   "title": {
+    "ar": "رسمة الطلب والرد",
+    "en": "The request and response diagram"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الطلب والرد بيتبعتوا بلغة اسمها HTTP (أو HTTPS لو مشفّرة وآمنة، وده الشكل المعتاد اليومين دول). دي شكلها الحقيقي لو شفناها كنص:",
+    "en": "The request and response travel in a language called HTTP (or HTTPS when it is encrypted and safe, which is the normal case today). Here is how they really look as text:"
+   }
+  },
+  {
+   "type": "code",
+   "code": "GET /index.html HTTP/1.1\nHost: www.example.com\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=UTF-8\n\n<!DOCTYPE html>\n<html lang=\"en\">\n  <body><h1>Hello</h1></body>\n</html>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "سطر الطلب: الطريقة GET (هات)، والمسار /index.html (اللي عايزه)، ونسخة البروتوكول HTTP/1.1.",
+      "en": "The request line: the method GET (fetch), the path /index.html (what I want), and the protocol version HTTP/1.1."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الهيدر Host بيقول اسم الموقع المطلوب، لأن سيرفر واحد ممكن يستضيف مواقع كتير.",
+      "en": "The Host header names the wanted site, because one server can host many sites."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "سطر الرد: النسخة + كود الحالة 200 + كلمة OK.",
+      "en": "The response line: version + status code 200 + the word OK."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "الهيدر Content-Type بيقول للمتصفح: اللي جاي ده HTML والترميز UTF-8. من هنا المتصفح يعرف يعامله إزاي.",
+      "en": "The Content-Type header tells the browser: what follows is HTML in UTF-8. This is how the browser knows how to treat it."
+     }
+    },
+    {
+     "lines": "7-10",
+     "text": {
+      "ar": "بعد سطر فاضي بييجي جسم الرد: ملف HTML نفسه. ده الجزء اللي إحنا هنقضي الكورس كله نتعلم نكتبه.",
+      "en": "After a blank line comes the body of the response: the HTML file itself. This is the part we will spend the whole course learning to write."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "إنت مبتشوفش النص ده، المتصفح بيبعته ويستقبله لوحده. تقدر تشوفه في أدوات المطور (DevTools) تبويب Network، وهنتعلم ده في درس لاحق.",
+      "en": "You never see this text, the browser sends and receives it by itself. You can see it in DevTools, the Network tab, which we learn in a later lesson."
+     }
+    }
+   ],
+   "lang": "text",
+   "title": {
+    "ar": "شكل الطلب والرد الحقيقي",
+    "en": "What a real request and response look like"
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "الكود",
+     "en": "Code"
+    },
+    {
+     "ar": "المعنى",
+     "en": "Meaning"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "200 OK",
+      "en": "200 OK"
+     },
+     {
+      "ar": "تمام، الصفحة جت",
+      "en": "Fine, here is the page"
+     }
+    ],
+    [
+     {
+      "ar": "301 / 302",
+      "en": "301 / 302"
+     },
+     {
+      "ar": "الصفحة اتنقلت لعنوان تاني، المتصفح هيروح له لوحده",
+      "en": "The page moved to another address, the browser follows by itself"
+     }
+    ],
+    [
+     {
+      "ar": "404 Not Found",
+      "en": "404 Not Found"
+     },
+     {
+      "ar": "مفيش صفحة بالعنوان ده (غلط في الكتابة أو اتمسحت)",
+      "en": "There is no page at this address (typo or deleted)"
+     }
+    ],
+    [
+     {
+      "ar": "403 Forbidden",
+      "en": "403 Forbidden"
+     },
+     {
+      "ar": "الصفحة موجودة لكن ممنوع تدخلها",
+      "en": "The page exists but you may not enter"
+     }
+    ],
+    [
+     {
+      "ar": "500 Server Error",
+      "en": "500 Server Error"
+     },
+     {
+      "ar": "السيرفر نفسه عنده مشكلة",
+      "en": "The server itself has a problem"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "4) تشريح العنوان (URL)",
+    "en": "4) Anatomy of an address (URL)"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "العنوان اللي بتكتبه في المتصفح اسمه URL (Uniform Resource Locator): «محدد موقع المورد». هو مش كلمة واحدة، هو عدة أجزاء كل جزء ليه وظيفة.",
+    "en": "The address you type in the browser is called a URL (Uniform Resource Locator). It is not one word, it is several parts and each part has a job."
+   }
+  },
+  {
+   "type": "code",
+   "code": "https://www.example.com:443/blog/post.html?id=5&lang=ar#comments",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "ده URL كامل. هنقسمه تحت لأجزاء.",
+      "en": "This is a complete URL. We split it into parts below."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "https = البروتوكول (طريقة الكلام: آمن ومشفّر). www.example.com = اسم النطاق (Domain) وهو اسم السيرفر. :443 = رقم البوابة (Port) وده بيتكتب لوحده في الغالب فبنخفيه. /blog/post.html = المسار (Path) للملف جوه السيرفر. ?id=5&lang=ar = معاملات الاستعلام (Query) بتتبعت للسيرفر كمعلومات إضافية. #comments = الشريحة (Fragment) اسم مكان جوه الصفحة نفسها، وبتتعمله Scroll تلقائي وبيتعامل معاه المتصفح بس مبيتبعتش للسيرفر.",
+      "en": "https = the protocol (the way of talking: safe and encrypted). www.example.com = the domain name, i.e. the name of the server. :443 = the port number, which is usually implied so we hide it. /blog/post.html = the path to the file on the server. ?id=5&lang=ar = the query parameters, extra information sent to the server. #comments = the fragment, a place inside the page itself; the browser scrolls to it and does not send it to the server."
+     }
+    }
+   ],
+   "lang": "text",
+   "title": {
+    "ar": "أجزاء الـ URL",
+    "en": "Parts of a URL"
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "5) الثلاثي: HTML و CSS و JavaScript",
+    "en": "5) The trio: HTML, CSS and JavaScript"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "أي موقع بتشوفه مبني من تلات تقنيات بتشتغل مع بعض. تخيل جسم الإنسان:",
+    "en": "Any website you see is built from three technologies working together. Imagine the human body:"
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "التقنية",
+     "en": "Technology"
+    },
+    {
+     "ar": "بتعمل إيه",
+     "en": "What it does"
+    },
+    {
+     "ar": "التشبيه",
+     "en": "Analogy"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "HTML",
+      "en": "HTML"
+     },
+     {
+      "ar": "المحتوى والهيكل: إيه الموجود في الصفحة (عنوان، فقرة، صورة، زرار)",
+      "en": "Content and structure: what exists in the page (heading, paragraph, image, button)"
+     },
+     {
+      "ar": "الهيكل العظمي",
+      "en": "The skeleton"
+     }
+    ],
+    [
+     {
+      "ar": "CSS",
+      "en": "CSS"
+     },
+     {
+      "ar": "الشكل: ألوان، خطوط، مسافات، ترتيب، أحجام",
+      "en": "The look: colors, fonts, spacing, layout, sizes"
+     },
+     {
+      "ar": "الهدوم والمكياج",
+      "en": "Clothes and make-up"
+     }
+    ],
+    [
+     {
+      "ar": "JavaScript",
+      "en": "JavaScript"
+     },
+     {
+      "ar": "السلوك: تفاعل، حسابات، رد فعل لما المستخدم يضغط",
+      "en": "Behaviour: interaction, calculations, reacting when the user clicks"
+     },
+     {
+      "ar": "العقل والعضلات",
+      "en": "Brain and muscles"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "مثال: زرار «اشترِ الآن». الـ HTML بتقول «هنا في زرار مكتوب عليه اشترِ». الـ CSS بتخليه أخضر ومدور الأطراف. الـ JavaScript بتخليه لما تدوس عليه يضيف المنتج للسلة. من غير HTML مفيش زرار أصلاً، فهي الأساس.",
+    "en": "Example: a “Buy now” button. HTML says “here is a button labelled Buy”. CSS makes it green with rounded corners. JavaScript makes it add the product to the cart when you click it. Without HTML there is no button at all, so it is the foundation."
+   }
+  },
+  {
+   "type": "code",
+   "code": "<button>Buy now</button>\n\n<button style=\"background: green; color: white;\">Buy now</button>\n\n<button onclick=\"alert('Added to cart')\">Buy now</button>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "HTML فقط: زرار رمادي عادي مكتوب عليه Buy now. شغال كزرار لكن مبيعملش حاجة.",
+      "en": "HTML only: a plain grey button labelled Buy now. It is a button but does nothing."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "HTML + CSS: نفس الزرار لكن بلون أخضر وخط أبيض. الجزء style هو CSS (هنتعلمه بعدين).",
+      "en": "HTML + CSS: the same button but green with white text. The style part is CSS (learned later)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "HTML + JavaScript: لما تدوس تظهر رسالة. الجزء onclick هو JavaScript (برضه بعدين).",
+      "en": "HTML + JavaScript: when you click, a message appears. The onclick part is JavaScript (also later)."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "التلات أزرار شغالين في المتصفح: الأول رمادي صامت، التاني أخضر، التالت لما تدوس عليه تظهر رسالة «Added to cart». متقلقش من الكود، هيتشرح بالتفصيل في دروسه.",
+      "en": "All three buttons work in a browser: the first is grey and silent, the second is green, and clicking the third shows a message “Added to cart”. Do not worry about the code, it is explained in detail in its own lessons."
+     }
+    }
+   ],
+   "lang": "html",
+   "title": {
+    "ar": "نفس الزرار بتلات مستويات",
+    "en": "The same button at three levels"
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "6) HTML مش لغة برمجة",
+    "en": "6) HTML is not a programming language"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "ده سؤال شائع جداً. لغة البرمجة (زي Python و JavaScript) بتقدر تحسب وتتخذ قرارات (لو كذا اعمل كذا) وتكرر شغل. HTML بتوصّف وبس: بتقول «ده عنوان» و«ده رابط». مفيش فيها جمع ولا شرط ولا تكرار.",
+    "en": "This is a very common question. A programming language (like Python or JavaScript) can calculate, make decisions (if this then do that) and repeat work. HTML only describes: it says “this is a heading” and “this is a link”. It has no adding, no conditions and no loops."
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "HTML تقدر",
+     "en": "HTML can"
+    },
+    {
+     "ar": "HTML مبتقدرش",
+     "en": "HTML cannot"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "تعرض نص وصور وفيديو وصوت",
+      "en": "Show text, images, video and audio"
+     },
+     {
+      "ar": "تحسب 2+2 أو تتصرف حسب شرط",
+      "en": "Calculate 2+2 or act on a condition"
+     }
+    ],
+    [
+     {
+      "ar": "تعمل روابط بين الصفحات",
+      "en": "Create links between pages"
+     },
+     {
+      "ar": "تحفظ بيانات في قاعدة بيانات",
+      "en": "Save data in a database"
+     }
+    ],
+    [
+     {
+      "ar": "تعمل نموذج (Form) لإدخال بيانات",
+      "en": "Create a form to enter data"
+     },
+     {
+      "ar": "تعالج بيانات النموذج بنفسها (محتاجة سيرفر)",
+      "en": "Process the form data by itself (needs a server)"
+     }
+    ],
+    [
+     {
+      "ar": "تنظم المحتوى بعناوين وقوائم وجداول",
+      "en": "Organize content in headings, lists and tables"
+     },
+     {
+      "ar": "تعمل حركات وتفاعل معقد (محتاجة CSS و JavaScript)",
+      "en": "Make complex animation and interaction (needs CSS and JavaScript)"
+     }
+    ],
+    [
+     {
+      "ar": "تساعد ذوي الإعاقة وتحسّن ظهورك في جوجل",
+      "en": "Help people with disabilities and improve your Google ranking"
+     },
+     {
+      "ar": "تخلي الصفحة تبان حلوة لوحدها (الشكل شغل CSS)",
+      "en": "Make the page look beautiful by itself (looks are CSS work)"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "7) نبذة تاريخية سريعة",
+    "en": "7) A quick history"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "اللي اخترع الويب هو العالم البريطاني تيم بيرنرز-لي (Tim Berners-Lee) وهو بيشتغل في مركز الأبحاث الأوروبي CERN في سويسرا. كان عايز العلماء يشاركوا الأبحاث ويربطوها ببعض بسهولة. في 1989 كتب الفكرة، وفي 1990-1991 عمل أول متصفح وأول سيرفر وأول موقع في التاريخ، وقدّم أول وصف لـ HTML بحوالي 18 وسم بس.",
+    "en": "The web was invented by the British scientist Tim Berners-Lee while working at the research center CERN in Switzerland. He wanted scientists to share and link their research easily. In 1989 he wrote down the idea, and in 1990-1991 he built the first browser, the first server and the first website in history, and published the first description of HTML with only about 18 tags."
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "السنة",
+     "en": "Year"
+    },
+    {
+     "ar": "الإصدار",
+     "en": "Version"
+    },
+    {
+     "ar": "أهم حاجة",
+     "en": "What matters"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "1989-1991",
+      "en": "1989-1991"
+     },
+     {
+      "ar": "الميلاد",
+      "en": "The birth"
+     },
+     {
+      "ar": "فكرة الويب وأول HTML (حوالي 18 وسم) على يد تيم بيرنرز-لي",
+      "en": "The idea of the web and the first HTML (about 18 tags) by Tim Berners-Lee"
+     }
+    ],
+    [
+     {
+      "ar": "1995",
+      "en": "1995"
+     },
+     {
+      "ar": "HTML 2.0",
+      "en": "HTML 2.0"
+     },
+     {
+      "ar": "أول معيار رسمي، فيه النماذج (Forms)",
+      "en": "The first official standard, with forms"
+     }
+    ],
+    [
+     {
+      "ar": "1997",
+      "en": "1997"
+     },
+     {
+      "ar": "HTML 3.2",
+      "en": "HTML 3.2"
+     },
+     {
+      "ar": "الجداول وبعض التنسيق (من W3C)",
+      "en": "Tables and some styling (by W3C)"
+     }
+    ],
+    [
+     {
+      "ar": "1997-1999",
+      "en": "1997-1999"
+     },
+     {
+      "ar": "HTML 4 / 4.01",
+      "en": "HTML 4 / 4.01"
+     },
+     {
+      "ar": "فصل الشكل عن المحتوى بـ CSS، استقر عليه الويب سنين",
+      "en": "Separated the look from content with CSS; the web relied on it for years"
+     }
+    ],
+    [
+     {
+      "ar": "2000",
+      "en": "2000"
+     },
+     {
+      "ar": "XHTML 1.0",
+      "en": "XHTML 1.0"
+     },
+     {
+      "ar": "HTML بقواعد صارمة زي XML (كل وسم لازم يتقفل). فكرة اتساب لاحقاً",
+      "en": "HTML with strict XML rules (every tag must close). The idea faded later"
+     }
+    ],
+    [
+     {
+      "ar": "2004",
+      "en": "2004"
+     },
+     {
+      "ar": "تأسيس WHATWG",
+      "en": "WHATWG founded"
+     },
+     {
+      "ar": "مطورين من أبل وموزيلا وأوبرا كملوا تطوير HTML لأن W3C اتجهت لـ XHTML",
+      "en": "Developers from Apple, Mozilla and Opera kept developing HTML because W3C had moved to XHTML"
+     }
+    ],
+    [
+     {
+      "ar": "2014",
+      "en": "2014"
+     },
+     {
+      "ar": "HTML5",
+      "en": "HTML5"
+     },
+     {
+      "ar": "W3C أصدرته رسمياً: فيديو وصوت وعناصر دلالية وواجهات برمجية بدون إضافات",
+      "en": "Officially released by W3C: video, audio, semantic elements and APIs without plugins"
+     }
+    ],
+    [
+     {
+      "ar": "2019 لحد دلوقتي",
+      "en": "2019 to today"
+     },
+     {
+      "ar": "Living Standard",
+      "en": "Living Standard"
+     },
+     {
+      "ar": "W3C و WHATWG اتفقوا إن المعيار المرجعي الوحيد هو HTML Living Standard بتاع WHATWG، وبيتحدّث باستمرار",
+      "en": "W3C and WHATWG agreed that the only reference is the WHATWG HTML Living Standard, which is updated continuously"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "النتيجة العملية: مفيش «HTML6» جاي. HTML دلوقتي «معيار حي»: بيتضاف له حاجات جديدة وبيتشال منه القديم بالتدريج. لما حد يقول HTML5 يقصد في العادة «HTML الحديثة»، وده اللي هنتعلمه.",
+    "en": "The practical result: there is no “HTML6” coming. HTML is now a “living standard”: new things are added and old things removed gradually. When someone says HTML5 they usually mean “modern HTML”, which is what we learn."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "8) أول كود صغير ليك",
+    "en": "8) Your first tiny code"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "مش هنقعد نتفرج. ده أصغر مثال بيوريك الفكرة كلها. متقلقش لو مش فاهم كل حاجة، الدرس التالت بيفككه كامل. المهم تشوف إن HTML نص عادي حواليه وسوم.",
+    "en": "We will not just sit and watch. This is the smallest example showing the whole idea. Do not worry if you do not understand everything, lesson 3 takes it apart completely. What matters is to see that HTML is plain text with tags around it."
+   }
+  },
+  {
+   "type": "code",
+   "code": "<h1>Hello, Web!</h1>\n<p>My name is <strong>Sara</strong>.</p>\n<a href=\"https://example.com\">Visit a website</a>",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "<h1> وسم فتح، ثم النص، ثم </h1> وسم قفل. المعنى: «النص ده عنوان رئيسي». المتصفح بيعرضه كبير وغامق.",
+      "en": "<h1> is an opening tag, then the text, then </h1> the closing tag. Meaning: “this text is a main heading”. The browser shows it big and bold."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "<p> فقرة. جواها كلمة Sara محاطة بوسم <strong> معناه «مهمة». يعني وسم جوه وسم.",
+      "en": "<p> is a paragraph. Inside it the word Sara is wrapped in <strong>, meaning “important”. So a tag inside a tag."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "<a> رابط (anchor). الخاصية href فيها العنوان اللي هيروحله الزائر، والنص بين الوسمين هو اللي بيظهر ويتضغط عليه.",
+      "en": "<a> is a link (anchor). The href attribute holds the address the visitor goes to, and the text between the tags is what shows and gets clicked."
+     }
+    },
+    {
+     "lines": "▶",
+     "text": {
+      "ar": "هتشوف: عنوان كبير «Hello, Web!»، تحته جملة «My name is Sara.» وكلمة Sara غامقة، وتحتها رابط أزرق مسطّر «Visit a website» لما تدوس عليه تروح example.com.",
+      "en": "You see: a big heading “Hello, Web!”, under it the sentence “My name is Sara.” with Sara in bold, and under that a blue underlined link “Visit a website” which opens example.com when clicked."
+     }
+    }
+   ],
+   "lang": "html",
+   "title": {
+    "ar": "ثلاث سطور HTML",
+    "en": "Three lines of HTML"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "الوسوم بتتكتب بين علامتين < و >.",
+     "en": "Tags are written between the signs < and >."
+    },
+    {
+     "ar": "أغلب الوسوم ليها فتح وقفل، والقفل فيه شرطة مايلة /.",
+     "en": "Most tags come as an opening and a closing one, the closing one has a slash /."
+    },
+    {
+     "ar": "الوسوم ممكن تتداخل جوه بعض.",
+     "en": "Tags can be nested inside each other."
+    },
+    {
+     "ar": "الخواص (زي href) بتتكتب جوه وسم الفتح وبتدّي معلومات إضافية.",
+     "en": "Attributes (like href) are written inside the opening tag and give extra information."
+    }
+   ],
+   "title": {
+    "ar": "اللي لازم تلاحظه",
+    "en": "What to notice"
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "9) إيه اللي تقدر تبنيه؟",
+    "en": "9) What can you build?"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "بعد ما تخلّص الكورس هتقدر تبني صفحات حقيقية. ومع تعلم CSS و JavaScript (بعد الكورس ده أو معاه) الإمكانيات بتكبر جداً.",
+    "en": "After finishing this course you will be able to build real pages. And with CSS and JavaScript (after or along with this course) the possibilities grow a lot."
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "سيرة ذاتية أونلاين (CV) وبورتفوليو شخصي.",
+     "en": "An online CV and a personal portfolio."
+    },
+    {
+     "ar": "صفحة هبوط (Landing page) لمنتج أو محل أو عيادة.",
+     "en": "A landing page for a product, a shop or a clinic."
+    },
+    {
+     "ar": "مدونة ومقالات منظمة.",
+     "en": "A blog and well-organized articles."
+    },
+    {
+     "ar": "نماذج تسجيل واتصال وحجز.",
+     "en": "Registration, contact and booking forms."
+    },
+    {
+     "ar": "جداول أسعار ومواعيد ونتايج.",
+     "en": "Price, schedule and results tables."
+    },
+    {
+     "ar": "صفحات فيها فيديو وصوت وخرائط مدمجة.",
+     "en": "Pages with video, audio and embedded maps."
+    },
+    {
+     "ar": "والأهم: أساس ممتاز تبني عليه أي إطار عمل (React, Vue, Angular) أو أي موقع كبير.",
+     "en": "Most important: an excellent base to build any framework (React, Vue, Angular) or any big website on."
+    }
+   ],
+   "title": {
+    "ar": "أمثلة",
+    "en": "Examples"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الكورس فيه 5 مشاريع كاملة في الجزء I: سيرة ذاتية، صفحة هبوط، مدونة، نموذج تسجيل، وموقع بورتفوليو من كذا صفحة.",
+    "en": "The course has 5 complete projects in part I: a CV, a landing page, a blog, a registration form, and a multi-page portfolio site."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "10) خريطة الكورس",
+    "en": "10) The course map"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "الكورس ده 52 درس مقسّمين على 10 أجزاء، كل جزء بيبني على اللي قبله. متقفزش على جزء قبل ما تخلّص اللي قبله.",
+    "en": "This course has 52 lessons divided into 10 parts, and each part builds on the one before. Do not jump ahead before finishing the previous part."
+   }
+  },
+  {
+   "type": "compare",
+   "headers": [
+    {
+     "ar": "الجزء",
+     "en": "Part"
+    },
+    {
+     "ar": "الموضوع",
+     "en": "Topic"
+    }
+   ],
+   "rows": [
+    [
+     {
+      "ar": "A",
+      "en": "A"
+     },
+     {
+      "ar": "الانطلاقة: الأدوات، أول صفحة، العناصر والخصائص، الـ head، التعليقات، طريقة قراءة المتصفح",
+      "en": "Getting started: tools, first page, elements and attributes, the head, comments, how the browser reads"
+     }
+    ],
+    [
+     {
+      "ar": "B",
+      "en": "B"
+     },
+     {
+      "ar": "النصوص والروابط والصور: عناوين، فقرات، تنسيق، قوائم، روابط، مسارات، صور",
+      "en": "Text, links and images: headings, paragraphs, formatting, lists, links, paths, images"
+     }
+    ],
+    [
+     {
+      "ar": "C",
+      "en": "C"
+     },
+     {
+      "ar": "هيكل الصفحة والجداول: div و span، العناصر الدلالية، الجداول، iframe",
+      "en": "Page structure and tables: div and span, semantic elements, tables, iframe"
+     }
+    ],
+    [
+     {
+      "ar": "D",
+      "en": "D"
+     },
+     {
+      "ar": "الصوت والفيديو والرسومات: audio و video و SVG و canvas",
+      "en": "Audio, video and graphics: audio, video, SVG, canvas"
+     }
+    ],
+    [
+     {
+      "ar": "E",
+      "en": "E"
+     },
+     {
+      "ar": "النماذج: كل أنواع الإدخال والتحقق والإرسال",
+      "en": "Forms: every input type, validation and submitting"
+     }
+    ],
+    [
+     {
+      "ar": "F",
+      "en": "F"
+     },
+     {
+      "ar": "HTML5 الحديثة والجافاسكربت: script، DOM، واجهات المتصفح، Web Components",
+      "en": "Modern HTML5 and JavaScript: script, DOM, browser APIs, Web Components"
+     }
+    ],
+    [
+     {
+      "ar": "G",
+      "en": "G"
+     },
+     {
+      "ar": "CSS مع HTML: أساسيات، صندوق العنصر، Flexbox و Grid",
+      "en": "CSS with HTML: basics, box model, Flexbox and Grid"
+     }
+    ],
+    [
+     {
+      "ar": "H",
+      "en": "H"
+     },
+     {
+      "ar": "الاحتراف: تصميم متجاوب، إمكانية الوصول، SEO، الأداء، الأمان، أدوات المطور، النشر",
+      "en": "Going pro: responsive design, accessibility, SEO, performance, security, DevTools, publishing"
+     }
+    ],
+    [
+     {
+      "ar": "I",
+      "en": "I"
+     },
+     {
+      "ar": "5 مشاريع تطبيقية كاملة خطوة بخطوة",
+      "en": "5 complete practical projects step by step"
+     }
+    ],
+    [
+     {
+      "ar": "J",
+      "en": "J"
+     },
+     {
+      "ar": "الختام: مرجع سريع لكل الوسوم وأسئلة المقابلات وخطة ما بعد الكورس",
+      "en": "Wrap-up: a quick reference of all tags, interview questions and a plan for after the course"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "كل درس عادي (مش دليل) مقسّم لأربع تبويبات: نظرة عامة، أساسيات (خطوات صغيرة)، أمثلة (صفحات صغيرة حقيقية)، وأخطاء ونصايح. كل خطوة فيها كود ومعاه شرح لكل سطر، وسطر ▶ بيقولك الصفحة هتظهر إزاي.",
+    "en": "Every normal lesson (not a guide) is divided into four tabs: Overview, Basics (small steps), Examples (small real pages) and Pitfalls & Tips. Every step has code with an explanation of every line, and a ▶ line that tells you how the page will look."
+   }
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "11) الوظايف والمسارات",
+    "en": "11) Jobs and career paths"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "HTML مش وظيفة لوحدها، لكنها بوابة لوظايف كتير. أغلب الشغل في الويب بيحتاجها كأساس.",
+    "en": "HTML is not a job by itself, but it is a gateway to many jobs. Most web work needs it as a base."
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "مطور واجهات أمامية (Front-end Developer)",
+      "en": "Front-end developer"
+     },
+     {
+      "ar": "بيبني اللي المستخدم بيشوفه ويتعامل معاه بـ HTML و CSS و JavaScript وأطر زي React. المسار الأكثر مباشرة بعد الكورس ده.",
+      "en": "Builds what the user sees and uses with HTML, CSS, JavaScript and frameworks like React. The most direct path after this course."
+     }
+    ],
+    [
+     {
+      "ar": "مطور Full-stack",
+      "en": "Full-stack developer"
+     },
+     {
+      "ar": "واجهة + سيرفر + قاعدة بيانات. بيبدأ من HTML وبيكمل للباك إند.",
+      "en": "Front end + server + database. Starts from HTML and continues to the back end."
+     }
+    ],
+    [
+     {
+      "ar": "مصمم UI/UX بيفهم كود",
+      "en": "UI/UX designer who understands code"
+     },
+     {
+      "ar": "بيصمم في Figma ويفهم الـ HTML فبيتواصل مع المبرمجين أحسن وممكن ينفذ بنفسه.",
+      "en": "Designs in Figma and understands HTML, so communicates with developers better and can even implement it."
+     }
+    ],
+    [
+     {
+      "ar": "مختص SEO / تسويق رقمي",
+      "en": "SEO / digital marketing specialist"
+     },
+     {
+      "ar": "بيعدّل بنية الصفحات والـ meta عشان الموقع يظهر أعلى في جوجل.",
+      "en": "Edits the page structure and meta tags so the site ranks higher on Google."
+     }
+    ],
+    [
+     {
+      "ar": "كاتب محتوى / مدير موقع (WordPress وغيره)",
+      "en": "Content writer / site manager (WordPress and others)"
+     },
+     {
+      "ar": "بيعدّل الصفحات ويصلّح الأخطاء الصغيرة في القوالب.",
+      "en": "Edits pages and fixes small errors in templates."
+     }
+    ],
+    [
+     {
+      "ar": "مختبر جودة (QA) للويب",
+      "en": "Web QA tester"
+     },
+     {
+      "ar": "بيكتب اختبارات آلية بتدور على عناصر الصفحة، يعني لازم يفهم HTML.",
+      "en": "Writes automated tests that look for page elements, so must understand HTML."
+     }
+    ],
+    [
+     {
+      "ar": "فريلانسر",
+      "en": "Freelancer"
+     },
+     {
+      "ar": "بيبني مواقع صغيرة للمحلات والعيادات والأفراد ويشتغل لحسابه.",
+      "en": "Builds small sites for shops, clinics and individuals and works for himself."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "12) إزاي تذاكر صح",
+    "en": "12) How to study properly"
+   }
+  },
+  {
+   "type": "steps",
+   "items": [
+    {
+     "ar": "اكتب الكود بإيدك، متنسخش. العضلات بتفتكر. النسخ بيدّيك إحساس كاذب إنك فاهم.",
+     "en": "Type the code yourself, do not copy it. Your hands remember. Copying gives a false feeling that you understand."
+    },
+    {
+     "ar": "ذاكر شوية كل يوم (30 لـ 60 دقيقة) أحسن من 6 ساعات مرة في الأسبوع.",
+     "en": "Study a little every day (30 to 60 minutes), which is better than 6 hours once a week."
+    },
+    {
+     "ar": "بعد كل درس غيّر في الأمثلة: امسح سطر، غيّر كلمة، وشوف النتيجة. التجربة بتعلّم أكتر من القراية.",
+     "en": "After each lesson change the examples: delete a line, change a word, see the result. Experimenting teaches more than reading."
+    },
+    {
+     "ar": "اتعمّد تغلط وشوف رسالة الغلط أو النتيجة الغريبة. بعدها هتعرف تكتشف أخطاءك لوحدك.",
+     "en": "Make mistakes on purpose and see the strange result. After that you will find your own bugs alone."
+    },
+    {
+     "ar": "اعمل مشروع صغير بتاعك من أول يوم (صفحة عن نفسك، عن هوايتك، عن محلك) وحسّنه مع كل درس.",
+     "en": "Build a small project of your own from day one (a page about you, your hobby, your shop) and improve it with every lesson."
+    },
+    {
+     "ar": "لما تتوه، ارجع لـ MDN، ولو لسه مش فاهم ابحث بالإنجليزي: غالباً حد سأل نفس سؤالك.",
+     "en": "When you are lost, go back to MDN, and if you still do not understand search in English: someone has probably asked your question."
+    },
+    {
+     "ar": "راجع الدروس القديمة كل أسبوع. التكرار المتباعد بيثبّت المعلومة.",
+     "en": "Review old lessons every week. Spaced repetition makes information stick."
+    }
+   ],
+   "title": {
+    "ar": "7 عادات",
+    "en": "7 habits"
+   }
+  },
+  {
+   "type": "warning",
+   "title": {
+    "ar": "أخطاء المبتدئين في المذاكرة",
+    "en": "Common beginner study mistakes"
+   },
+   "items": [
+    {
+     "ar": "مشاهدة 20 فيديو من غير ما تكتب سطر كود (Tutorial Hell).",
+     "en": "Watching 20 videos without writing one line of code (tutorial hell)."
+    },
+    {
+     "ar": "الاستعجال للوصول لـ JavaScript والأطر وإهمال أساسيات HTML.",
+     "en": "Rushing to JavaScript and frameworks and ignoring HTML basics."
+    },
+    {
+     "ar": "حفظ الوسوم عن ظهر قلب. الأفضل تفهم الفكرة وترجع للمرجع وقت الحاجة.",
+     "en": "Memorizing tags by heart. Better to understand the idea and go to the reference when needed."
+    },
+    {
+     "ar": "الاستسلام عند أول رسالة غريبة. كل مطور محترف قابلها ألف مرة.",
+     "en": "Giving up at the first strange result. Every professional developer has met it a thousand times."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "13) أسئلة بيسألها كل مبتدئ",
+    "en": "13) Questions every beginner asks"
+   }
+  },
+  {
+   "type": "cards",
+   "rows": [
+    [
+     {
+      "ar": "محتاج رياضيات؟",
+      "en": "Do I need math?"
+     },
+     {
+      "ar": "لا. HTML مفيهاش أي حسابات. الحاجة الوحيدة هي منطق بسيط وتنظيم.",
+      "en": "No. HTML has no calculations. All you need is simple logic and organization."
+     }
+    ],
+    [
+     {
+      "ar": "هاخد وقت قد إيه؟",
+      "en": "How long will it take?"
+     },
+     {
+      "ar": "لو ذاكرت ساعة يومياً تقدر تخلّص أساسيات HTML (الأجزاء A لـ C) في 3-4 أسابيع، والكورس كله في 3-4 شهور تقريباً. الأمر بيختلف من شخص لشخص ومفيش سباق.",
+      "en": "If you study one hour a day you can finish HTML basics (parts A to C) in 3-4 weeks, and the whole course in about 3-4 months. It differs from person to person and it is not a race."
+     }
+    ],
+    [
+     {
+      "ar": "أستخدم ويندوز ولا ماك ولا لينكس؟",
+      "en": "Windows, Mac or Linux?"
+     },
+     {
+      "ar": "أي نظام شغال. HTML مبتفرقش. وحتى لو معاك موبايل بس تقدر تبدأ (هنشرح الطريقة في الدرس الجاي).",
+      "en": "Any system works. HTML does not care. Even if you only have a phone you can start (we explain how in the next lesson)."
+     }
+    ],
+    [
+     {
+      "ar": "HTML لسه مطلوبة ولا اتجاوزتها الأدوات الجاهزة (WordPress والذكاء الاصطناعي)؟",
+      "en": "Is HTML still needed, or have ready tools (WordPress, AI) replaced it?"
+     },
+     {
+      "ar": "لسه مطلوبة وهتفضل. حتى الأدوات الجاهزة بتطلع HTML، ومن يفهمها يعرف يراجع ويصلّح اللي الأداة تطلعه.",
+      "en": "Still needed and will stay. Even ready tools output HTML, and whoever understands it can review and fix what the tool produces."
+     }
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "title": {
+    "ar": "14) لخّص الدرس",
+    "en": "14) Lesson summary"
+   }
+  },
+  {
+   "type": "bullets",
+   "items": [
+    {
+     "ar": "HTML = HyperText Markup Language: لغة ترميز بنعلّم بيها على المحتوى (مش لغة برمجة).",
+     "en": "HTML = HyperText Markup Language: a markup language we use to mark up content (not a programming language)."
+    },
+    {
+     "ar": "الموقع = صفحات، الصفحة = ملف HTML، والمتصفح بيقراه ويعرضه.",
+     "en": "A website = pages, a page = an HTML file, and the browser reads and shows it."
+    },
+    {
+     "ar": "العميل بيبعت طلب والسيرفر بيرد (HTTP)، والعنوان (URL) له أجزاء: بروتوكول، دومين، مسار، استعلام، شريحة.",
+     "en": "The client sends a request and the server replies (HTTP), and the URL has parts: protocol, domain, path, query, fragment."
+    },
+    {
+     "ar": "HTML هيكل، CSS شكل، JavaScript سلوك.",
+     "en": "HTML is structure, CSS is look, JavaScript is behaviour."
+    },
+    {
+     "ar": "HTML معيار حي بيتطور، ومفيش HTML6، والمرجع هو WHATWG و MDN.",
+     "en": "HTML is a living standard that keeps evolving, there is no HTML6, and the references are WHATWG and MDN."
+    },
+    {
+     "ar": "الوسوم بتتكتب بين < >، والغالب ليها فتح وقفل، وبتتداخل، وليها خصائص.",
+     "en": "Tags are written between < >, mostly come as opening and closing, nest inside each other and have attributes."
+    }
+   ],
+   "title": {
+    "ar": "اللي اتعلمناه",
+    "en": "What we learned"
+   }
+  },
+  {
+   "type": "text",
+   "text": {
+    "ar": "في الدرس الجاي (التاني) هنجهّز جهازك: المتصفح ومحرر VS Code وإضافاته ونعمل أول مجلد مشروع وأول ملف index.html.",
+    "en": "In the next lesson (lesson 2) we set up your device: the browser, the VS Code editor and its extensions, and we create the first project folder and the first index.html file."
+   }
+  },
+  {
+   "type": "tip",
+   "title": {
+    "ar": "تحدي صغير قبل ما تكمّل",
+    "en": "A small challenge before you continue"
+   },
+   "text": {
+    "ar": "افتح أي موقع تحبه، ودوس بزر الفأرة اليمين واختار «View Page Source» (أو اكتب view-source: قبل العنوان في الكروم). هتشوف الـ HTML الحقيقي بتاعه. مش هتفهمه كله دلوقتي، بس دور على كلمات إنجليزي عرفتها (h1, p, a, img). ده أول خطوة في قراءة كود الناس.",
+    "en": "Open any site you like, right-click and choose “View Page Source” (or type view-source: before the address in Chrome). You will see its real HTML. You will not understand it all now, but look for English words you know (h1, p, a, img). This is the first step in reading other people's code."
+   }
+  }
+ ]
+}

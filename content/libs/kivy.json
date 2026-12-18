@@ -1,0 +1,382 @@
+{
+ "id": "kivy",
+ "name": "Kivy",
+ "category": {
+  "ar": "واجهات للموبايل واللمس",
+  "en": "Mobile & touch UI"
+ },
+ "install": "pip install kivy\n\n# to build an Android APK (Linux or WSL):\npip install buildozer",
+ "tagline": {
+  "ar": "تطبيقات تعمل على أندرويد وiOS والحاسوب بكود واحد",
+  "en": "One codebase for Android, iOS and desktop apps"
+ },
+ "overview": {
+  "ar": "Kivy إطار عمل مفتوح المصدر لتطبيقات تدعم اللمس. تكتب التطبيق مرة بلغة بايثون ويعمل على أندرويد وiOS وويندوز ولينكس وماك. له لغة تصميم خاصة اسمها KV تفصل شكل الواجهة عن منطق البرنامج، وتحوّل التطبيق إلى APK بأداة Buildozer.",
+  "en": "Kivy is an open-source framework for touch apps. You write Python once and run on Android, iOS, Windows, Linux and macOS. It has its own layout language, KV, which separates UI from logic, and you package an APK with Buildozer."
+ },
+ "useCases": [
+  {
+   "ar": "تطبيقات أندرويد مكتوبة بالكامل بـ Python",
+   "en": "Android apps written fully in Python"
+  },
+  {
+   "ar": "واجهات تعمل باللمس وتعدد اللمسات",
+   "en": "Touch and multi-touch interfaces"
+  },
+  {
+   "ar": "نماذج أولية سريعة لتطبيقات",
+   "en": "Quick app prototypes"
+  },
+  {
+   "ar": "ألعاب وتطبيقات تفاعلية بسيطة",
+   "en": "Simple games and interactive apps"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول تطبيق",
+    "en": "First app"
+   },
+   "explanation": {
+    "ar": "Kivy زي علبة تركيب: الكلاس هو «بيت التطبيق»، و build بتقول إيه اللي يتحط على الشاشة.",
+    "en": "Kivy is like a building set: the class is the “app house”, and build says what goes on the screen."
+   },
+   "code": "from kivy.app import App\nfrom kivy.uix.label import Label\n\nclass MyApp(App):\n    def build(self):\n        return Label(text=\"Hello Kivy\")\n\nMyApp().run()",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "App هو القالب اللي كل تطبيق Kivy بيتبنى منه.",
+      "en": "App is the mold every Kivy app is built from."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "Label ورقة فيها كلام. uix معناها عناصر الواجهة.",
+      "en": "Label is a paper with words. uix means the interface parts."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنعمل بيت جديد اسمه MyApp، والأقواس (App) معناها «أخد كل إمكانيات App». ده تطبيقنا.",
+      "en": "We make a new house named MyApp, and the brackets (App) mean “take all of App's abilities”. This is our app."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "build حركة Kivy بتنادي عليها لما التطبيق يبدأ. self معناها «أنا نفسي». شغلتها ترجّع اللي هيظهر.",
+      "en": "build is a move Kivy calls when the app starts. self means “myself”. Its job is to return what will show."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنرجّع ورقة مكتوب عليها Hello Kivy تملا الشاشة. لو ما رجّعنا حاجة تطلع شاشة سودا.",
+      "en": "We return a paper saying Hello Kivy that fills the screen. If we return nothing a black screen appears."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نعمل نسخة من التطبيق (الأقواس) ونشغّلها بـ run.",
+      "en": "We make a copy of the app (the brackets) and start it with run."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "التخطيطات والأزرار",
+    "en": "Layouts and buttons"
+   },
+   "explanation": {
+    "ar": "نص وزرار: كل دوسة بتزوّد رقم. بنتعلم BoxLayout (صندوق بيرصّ الحاجات).",
+    "en": "A text and a button: each press raises a number. We learn BoxLayout (a box that lines things up)."
+   },
+   "code": "from kivy.app import App\nfrom kivy.uix.boxlayout import BoxLayout\nfrom kivy.uix.button import Button\nfrom kivy.uix.label import Label\n\nclass Root(BoxLayout):\n    def __init__(self, **kwargs):\n        super().__init__(orientation=\"vertical\", padding=20, spacing=10, **kwargs)\n        self.count = 0\n        self.label = Label(text=\"Taps: 0\")\n        btn = Button(text=\"Tap me\", size_hint_y=0.3)\n        btn.bind(on_press=self.on_tap)\n        self.add_widget(self.label)\n        self.add_widget(btn)\n\n    def on_tap(self, instance):\n        self.count += 1\n        self.label.text = f\"Taps: {self.count}\"\n\nclass TapApp(App):\n    def build(self):\n        return Root()\n\nTapApp().run()",
+   "notes": [
+    {
+     "lines": "1-4",
+     "text": {
+      "ar": "بنجيب الأدوات: App للتطبيق، BoxLayout يرصّ، Button زرار، Label كلام.",
+      "en": "We bring the tools: App for the app, BoxLayout to line up, Button for the button, Label for words."
+     }
+    },
+    {
+     "lines": "6-8",
+     "text": {
+      "ar": "Root هي الشاشة الرئيسية، بترث من BoxLayout. __init__ حركة البداية بتشتغل أول ما الشاشة تتعمل. super().__init__ بتنادي بداية الأب: orientation=\"vertical\" ارصّ فوق بعض، padding=20 مسافة من الحواف، spacing=10 مسافة بين الحاجات. و**kwargs بتمرّر أي إعدادات زيادة.",
+      "en": "Root is the main screen, inheriting from BoxLayout. __init__ is the start move running when the screen is made. super().__init__ calls the parent's start: orientation=\"vertical\" lines up top to bottom, padding=20 space from the edges, spacing=10 space between things. And **kwargs passes any extra settings."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "count صندوق بيعدّ الدوسات جوه الشاشة، يفضل محفوظ.",
+      "en": "count is a box counting presses inside the screen, kept saved."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "ورقة مكتوب عليها Taps: 0 نخزّنها في self عشان نغيّرها بعدين.",
+      "en": "A paper saying Taps: 0 that we keep in self so we can change it later."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "زرار Tap me. size_hint_y=0.3 معناها ياخد 30% من الطول، والباقي للورقة.",
+      "en": "A button Tap me. size_hint_y=0.3 means it takes 30% of the height, the rest goes to the paper."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "bind بتربط الدوسة on_press بالحركة on_tap من غير أقواس.",
+      "en": "bind connects the press on_press to the move on_tap with no brackets."
+     }
+    },
+    {
+     "lines": "13-14",
+     "text": {
+      "ar": "add_widget بتحط الحاجة على الشاشة. الأول فوق: الورقة فوق والزرار تحت.",
+      "en": "add_widget puts the thing on the screen. The first is on top: paper above, button below."
+     }
+    },
+    {
+     "lines": "16-18",
+     "text": {
+      "ar": "on_tap بتشتغل مع كل دوسة. instance هو الزرار اللي اتداس (Kivy بتبعته لوحدها). السطر 17 بيزوّد العدّاد و18 بيغيّر كلام الورقة.",
+      "en": "on_tap runs with every press. instance is the pressed button (Kivy sends it by itself). Line 17 raises the counter and line 18 changes the paper's words."
+     }
+    },
+    {
+     "lines": "20-22",
+     "text": {
+      "ar": "بيت التطبيق TapApp، و build بترجّع Root.",
+      "en": "The app house TapApp, and build returns Root."
+     }
+    },
+    {
+     "lines": "24",
+     "text": {
+      "ar": "نشغّل.",
+      "en": "Start."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "لغة KV",
+    "en": "The KV language"
+   },
+   "explanation": {
+    "ar": "KV لغة بنوصف بيها شكل الشاشة بكلام بسيط، زي ما ترسم مخطط قبل البناء.",
+    "en": "KV is a language to describe the screen's look in simple words, like drawing a plan before building."
+   },
+   "code": "from kivy.app import App\nfrom kivy.lang import Builder\n\nKV = '''\nBoxLayout:\n    orientation: \"vertical\"\n    padding: 20\n    spacing: 10\n    TextInput:\n        id: name\n        hint_text: \"Your name\"\n        multiline: False\n    Button:\n        text: \"Greet\"\n        on_press: out.text = \"Hello \" + name.text\n    Label:\n        id: out\n        text: \"\"\n'''\n\nclass DemoApp(App):\n    def build(self):\n        return Builder.load_string(KV)\n\nDemoApp().run()",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "بنجيب App و Builder اللي بيحوّل كلام KV لحاجات حقيقية.",
+      "en": "We bring App and Builder, which turns KV words into real things."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "KV = ''' بتبدأ كلام طويل على أسطر. BoxLayout أساس الشاشة، والنقطتين بعدها معناها «تحتها خصائصه وولاده».",
+      "en": "KV = ''' starts long text over lines. BoxLayout is the base of the screen, and the colon after it means “below it are its properties and children”."
+     }
+    },
+    {
+     "lines": "6-8",
+     "text": {
+      "ar": "خصائص: رصّ فوق بعض، مسافة حواف 20، مسافة بين الحاجات 10. المسافات اللي في أول السطر لها معنى زي بايثون.",
+      "en": "Properties: line up top to bottom, edge space 20, space between things 10. The spaces at the start of a line have meaning like in Python."
+     }
+    },
+    {
+     "lines": "9-12",
+     "text": {
+      "ar": "TextInput مربع كتابة. id: name بيدّيه اسم نناديه بيه. hint_text كلام باهت قبل الكتابة. multiline: False معناها سطر واحد.",
+      "en": "TextInput is a writing box. id: name gives it a name to call it by. hint_text is faded words before typing. multiline: False means one line."
+     }
+    },
+    {
+     "lines": "13-15",
+     "text": {
+      "ar": "Button مكتوب Greet. on_press بتقول اللي يحصل عند الدوس: out.text = \"Hello \" + name.text يعني اكتب Hello واللي في المربع في الورقة out.",
+      "en": "A Button saying Greet. on_press says what happens on press: out.text = \"Hello \" + name.text means write Hello and what is in the box into the paper out."
+     }
+    },
+    {
+     "lines": "16-18",
+     "text": {
+      "ar": "ورقة اسمها out فاضية، هيظهر فيها الترحيب.",
+      "en": "A paper named out, empty, where the greeting will show."
+     }
+    },
+    {
+     "lines": "19",
+     "text": {
+      "ar": "علامات ''' بتقفل كلام KV.",
+      "en": "The ''' closes the KV words."
+     }
+    },
+    {
+     "lines": "21-23",
+     "text": {
+      "ar": "بيت التطبيق، و build بترجّع Builder.load_string(KV) اللي بتبني الشاشة من الكلام.",
+      "en": "The app house, and build returns Builder.load_string(KV) which builds the screen from the words."
+     }
+    },
+    {
+     "lines": "25",
+     "text": {
+      "ar": "نشغّل.",
+      "en": "Start."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "التنقل بين شاشتين",
+    "en": "Navigating between two screens"
+   },
+   "explanation": {
+    "ar": "شاشتين وزرار بينقلنا من واحدة للتانية، زي صفحتين في كتاب.",
+    "en": "Two screens and a button moving us from one to the other, like two pages in a book."
+   },
+   "code": "from kivy.app import App\nfrom kivy.lang import Builder\n\nKV = '''\nScreenManager:\n    Screen:\n        name: \"home\"\n        Button:\n            text: \"Go to settings\"\n            on_press: root.current = \"settings\"\n    Screen:\n        name: \"settings\"\n        Button:\n            text: \"Back\"\n            on_press: root.current = \"home\"\n'''\n\nclass NavApp(App):\n    def build(self):\n        return Builder.load_string(KV)\n\nNavApp().run()",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نجيب App و Builder.",
+      "en": "Bring App and Builder."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "KV يبدأ. ScreenManager هو «أمين الكتاب»: ماسك كل الصفحات ويعرض واحدة بس.",
+      "en": "KV begins. ScreenManager is the “book keeper”: holding all pages and showing only one."
+     }
+    },
+    {
+     "lines": "6-10",
+     "text": {
+      "ar": "الصفحة الأولى اسمها home، فيها زرار Go to settings. لما ندوس بيغيّر root.current لـ \"settings\". root هو أمين الكتاب نفسه و current الصفحة اللي ظاهرة.",
+      "en": "The first page is named home, with a button Go to settings. On press it sets root.current to \"settings\". root is the keeper himself and current is the page showing."
+     }
+    },
+    {
+     "lines": "11-15",
+     "text": {
+      "ar": "الصفحة التانية settings، فيها زرار Back يرجّعنا لـ home.",
+      "en": "The second page settings has a Back button returning us to home."
+     }
+    },
+    {
+     "lines": "16",
+     "text": {
+      "ar": "نقفل KV.",
+      "en": "Close KV."
+     }
+    },
+    {
+     "lines": "18-20",
+     "text": {
+      "ar": "بيت التطبيق، وبناء الشاشة من KV.",
+      "en": "The app house, and building the screen from KV."
+     }
+    },
+    {
+     "lines": "22",
+     "text": {
+      "ar": "نشغّل.",
+      "en": "Start."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "تحويل التطبيق إلى APK",
+    "en": "Packaging as an APK"
+   },
+   "explanation": {
+    "ar": "بنحوّل التطبيق لملف APK يتثبّت على أندرويد باستخدام Buildozer، من الطرفية على لينكس أو WSL.",
+    "en": "We turn the app into an APK file to install on Android using Buildozer, from the terminal on Linux or WSL."
+   },
+   "code": "pip install buildozer\nbuildozer init\n# edit buildozer.spec: title, package.name, package.domain\n# requirements = python3,kivy\nbuildozer -v android debug",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "pip install بتنزّل أداة Buildozer من الإنترنت. pip هو «سوبرماركت» أدوات بايثون.",
+      "en": "pip install downloads the Buildozer tool from the internet. pip is Python's “supermarket” of tools."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "buildozer init بتعمل ملف إعدادات اسمه buildozer.spec.",
+      "en": "buildozer init makes a settings file named buildozer.spec."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "افتح الملف وعدّل: title اسم التطبيق، package.name، package.domain، وفي requirements اكتب python3,kivy وأي مكتبة تانية. السطرين دول تعليقات (#) بتتكتب في الملف مش في الطرفية.",
+      "en": "Open the file and edit: title the app name, package.name, package.domain, and in requirements write python3,kivy and any other library. These two lines are comments (#) written in the file, not in the terminal."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "buildozer -v android debug بتبني APK. -v معناها «وريني التفاصيل». أول مرة بتاخد وقت طويل لأنها بتنزّل أدوات أندرويد، والنتيجة في مجلد bin.",
+      "en": "buildozer -v android debug builds the APK. -v means “show me details”. The first time takes long because it downloads Android tools, and the result is in the bin folder."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "دالة build لازم ترجع عنصراً وإلا ستظهر شاشة سوداء.",
+   "en": "build must return a widget or you get a black screen."
+  },
+  {
+   "ar": "Buildozer يعمل على لينكس وماك؛ في ويندوز استخدم WSL.",
+   "en": "Buildozer runs on Linux and macOS; on Windows use WSL."
+  },
+  {
+   "ar": "لا تستخدم time.sleep في الواجهة؛ استخدم Clock.schedule_once.",
+   "en": "Do not use time.sleep in the UI; use Clock.schedule_once."
+  },
+  {
+   "ar": "المسافات في KV: استخدم 4 مسافات ثابتة ولا تخلط مع tabs.",
+   "en": "In KV use consistent 4-space indentation and never mix tabs."
+  },
+  {
+   "ar": "النص العربي يحتاج مكتبتي arabic-reshaper وpython-bidi وخطاً عربياً (خاصية font_name).",
+   "en": "Arabic text needs arabic-reshaper, python-bidi and an Arabic font (font_name)."
+  },
+  {
+   "ar": "في android أضف كل مكتبة تستخدمها إلى requirements في buildozer.spec.",
+   "en": "For Android add every library you use to requirements in buildozer.spec."
+  }
+ ]
+}

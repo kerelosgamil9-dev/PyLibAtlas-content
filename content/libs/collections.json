@@ -1,0 +1,214 @@
+{
+ "id": "collections",
+ "name": "collections",
+ "category": {
+  "ar": "هياكل بيانات",
+  "en": "Data structures"
+ },
+ "install": "# built-in, no installation needed\nimport collections",
+ "tagline": {
+  "ar": "Counter وdefaultdict وdeque: أدوات جاهزة للعدّ والتجميع",
+  "en": "Counter, defaultdict and deque: ready tools for counting and grouping"
+ },
+ "overview": {
+  "ar": "collections فيها أنواع بيانات متخصصة أحسن من القوائم والقواميس العادية في حالات معينة: Counter للعدّ، defaultdict للتجميع، deque للطوابير.",
+  "en": "collections has special data types that beat plain lists and dicts in some cases: Counter for counting, defaultdict for grouping, deque for queues."
+ },
+ "useCases": [
+  {
+   "ar": "عدّ تكرار الكلمات",
+   "en": "Counting word frequency"
+  },
+  {
+   "ar": "تجميع عناصر حسب مفتاح",
+   "en": "Grouping items by a key"
+  },
+  {
+   "ar": "طوابير وآخر N عناصر",
+   "en": "Queues and the last N items"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "Counter للعدّ",
+    "en": "Counter for counting"
+   },
+   "explanation": {
+    "ar": "Counter زي ولد صغير بيعدّ لك الحاجات: بيقولك كل حاجة اتكررت كام مرة.",
+    "en": "Counter is like a little boy counting things for you: he tells how many times each thing appeared."
+   },
+   "code": "from collections import Counter\nwords = [\"a\", \"b\", \"a\", \"c\", \"a\", \"b\"]\nc = Counter(words)\nprint(c)\nprint(c.most_common(2))\nprint(c[\"a\"])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب أداة Counter من صندوق collections.",
+      "en": "We bring the Counter tool from the collections box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "words قايمة فيها 6 كلمات بتتكرر: a تلات مرات، b مرتين، c مرة.",
+      "en": "words is a list of 6 repeating words: a three times, b twice, c once."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "Counter(words) بيعدّ كل كلمة لوحده ويحط النتيجة في c.",
+      "en": "Counter(words) counts every word by itself and puts the result in c."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بيطبع Counter({'a': 3, 'b': 2, 'c': 1}) يعني كل كلمة وعددها، الأكتر الأول.",
+      "en": "It prints Counter({'a': 3, 'b': 2, 'c': 1}), each word with its count, the most first."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "most_common(2) بتجيب أكتر اتنين متكررين: [('a', 3), ('b', 2)].",
+      "en": "most_common(2) gets the two most repeated: [('a', 3), ('b', 2)]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "c[\"a\"] بتسأل «a اتكررت كام؟» الجواب 3. ولو سألت عن حاجة مش موجودة يقول 0 مش خطأ.",
+      "en": "c[\"a\"] asks “how many times did a appear?” The answer is 3. If you ask about something missing it says 0, not an error."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "defaultdict وdeque",
+    "en": "defaultdict and deque"
+   },
+   "explanation": {
+    "ar": "defaultdict زي دولاب بيعمل درج جديد فاضي لوحده لما تطلب درج مش موجود. deque زي طابور قصير: لما يتملي أول واحد بيمشي.",
+    "en": "defaultdict is like a cupboard that makes a new empty drawer by itself when you ask for a missing drawer. deque is like a short queue: when it is full the first person leaves."
+   },
+   "code": "from collections import defaultdict, deque\ngroups = defaultdict(list)\ngroups[\"fruits\"].append(\"apple\")\ngroups[\"fruits\"].append(\"kiwi\")\nprint(dict(groups))\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)\nprint(q)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب الاتنين.",
+      "en": "We bring both."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "defaultdict(list) دولاب: لو طلبت درج مش موجود بيعمله ويحط فيه قايمة فاضية لوحده. الدولاب العادي كان هيزعل ويقول خطأ.",
+      "en": "defaultdict(list) is a cupboard: if you ask for a missing drawer it makes it and puts an empty list in by itself. A normal cupboard would get upset and give an error."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "groups[\"fruits\"] الدرج ده ما كانش موجود فاتعمل لوحده، و append(\"apple\") بتحط apple جواه.",
+      "en": "groups[\"fruits\"] did not exist so it was made by itself, and append(\"apple\") puts apple inside."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الدرج بقى موجود، فبنحط kiwi جنب apple.",
+      "en": "The drawer exists now, so we put kiwi next to apple."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "dict(groups) بتحوّله دولاب عادي عشان نطبعه: {'fruits': ['apple', 'kiwi']}.",
+      "en": "dict(groups) turns it into a normal cupboard to print it: {'fruits': ['apple', 'kiwi']}."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "deque([1, 2, 3], maxlen=3) طابور فيه 1 و2 و3، وأقصى حجم 3 أشخاص.",
+      "en": "deque([1, 2, 3], maxlen=3) is a queue with 1, 2 and 3, and a maximum of 3 people."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "append(4) بتجيب شخص رابع في الآخر، والطابور مليان فأول واحد (1) بيمشي.",
+      "en": "append(4) brings a fourth person at the end, and the queue is full so the first one (1) leaves."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بيطبع deque([2, 3, 4], maxlen=3).",
+      "en": "It prints deque([2, 3, 4], maxlen=3)."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أكتر الكلمات تكراراً",
+    "en": "Most common words"
+   },
+   "explanation": {
+    "ar": "هنعرف أكتر 3 كلمات اتقالت في جملة.",
+    "en": "We find the 3 most said words in a sentence."
+   },
+   "code": "from collections import Counter\n\ntext = \"to be or not to be that is the question\"\nfreq = Counter(text.split())\nfor word, n in freq.most_common(3):\n    print(word, n)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنجيب Counter.",
+      "en": "We bring Counter."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "الجملة، فيها to و be مرتين.",
+      "en": "The sentence, with to and be twice."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "split بتقص الجملة كلمات عند المسافات، و Counter بيعدّها.",
+      "en": "split cuts the sentence into words at the spaces, and Counter counts them."
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "most_common(3) بتجيب أول 3 (كلمة وعددها)، وfor بتفك كل زوج في word و n. السطر 6 بيطبع: to 2 ثم be 2 ثم or 1.",
+      "en": "most_common(3) gets the first 3 (word and count), and for unpacks each pair into word and n. Line 6 prints: to 2 then be 2 then or 1."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "Counter لما تسأله عن مفتاح مش موجود يرجّع 0 مش خطأ.",
+   "en": "Counter returns 0 for a missing key, not an error."
+  },
+  {
+   "ar": "defaultdict بيضيف المفتاح بمجرد ما تقراه.",
+   "en": "defaultdict adds the key just by reading it."
+  },
+  {
+   "ar": "deque أسرع من القائمة في الحذف من الأول.",
+   "en": "deque is faster than a list for removing from the front."
+  }
+ ]
+}

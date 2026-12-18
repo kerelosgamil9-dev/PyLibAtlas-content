@@ -1,582 +1,285 @@
 {
-  "id": "c022_list_methods1",
-  "number": 22,
-  "title": {
-    "ar": "دوال القوائم (1): إضافة وحذف",
-    "en": "List methods (1): add and remove"
+ "id": "c022_list_methods1",
+ "number": 22,
+ "title": {
+  "ar": "دوال القوائم (1): إضافة وحذف",
+  "en": "List methods (1): add and remove"
+ },
+ "name": "دوال القوائم (1): إضافة وحذف",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "append وextend وinsert وremove وpop",
+  "en": "append, extend, insert, remove and pop"
+ },
+ "overview": {
+  "ar": "القايمة بتتغيّر، وليها دوال بتضيف وتشيل: append بتضيف عنصر في الآخر، extend بتضيف عناصر قايمة تانية، insert بتحط في مكان معين، remove بتشيل بالقيمة، pop بتشيل بالمكان وبترجّع العنصر. الدوال دي بتغيّر القايمة نفسها.",
+  "en": "A list can change and has methods to add and remove: append adds an item at the end, extend adds the items of another list, insert puts at a chosen place, remove removes by value, pop removes by place and returns the item. These methods change the list itself."
+ },
+ "useCases": [
+  {
+   "ar": "قايمة تسوق",
+   "en": "A shopping list"
   },
-  "name": "دوال القوائم (1): إضافة وحذف",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "طابور مهام",
+   "en": "A task queue"
   },
-  "install": "",
-  "tagline": {
-    "ar": "append وextend وinsert وremove وpop",
-    "en": "append, extend, insert, remove and pop"
+  {
+   "ar": "بناء قايمة خطوة خطوة",
+   "en": "Building a list step by step"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نضيف",
+    "en": "Add"
+   },
+   "explanation": {
+    "ar": "append وextend وinsert.",
+    "en": "append, extend and insert."
+   },
+   "code": "items = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items)\nitems.extend([\"d\", \"e\"])\nprint(items)\nitems.insert(1, \"X\")\nprint(items)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فيها a و b.",
+      "en": "A list with a and b."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "append بتضيف c في الآخر.",
+      "en": "append adds c at the end."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "['a', 'b', 'c'].",
+      "en": "['a', 'b', 'c']."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "extend بتضيف كل عناصر قايمة تانية: d وe.",
+      "en": "extend adds all the items of another list: d and e."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "['a', 'b', 'c', 'd', 'e'].",
+      "en": "['a', 'b', 'c', 'd', 'e']."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "insert(1, \"X\") بتحط X في المكان رقم 1 وبتزحزح الباقي.",
+      "en": "insert(1, \"X\") puts X at place number 1 and shifts the rest."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "['a', 'X', 'b', 'c', 'd', 'e'].",
+      "en": "['a', 'X', 'b', 'c', 'd', 'e']."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "القايمة بتتغيّر، وليها دوال بتضيف وتشيل: append بتضيف عنصر في الآخر، extend بتضيف عناصر قايمة تانية، insert بتحط في مكان معين، remove بتشيل بالقيمة، pop بتشيل بالمكان وبترجّع العنصر. الدوال دي بتغيّر القايمة نفسها.",
-    "en": "A list can change and has methods to add and remove: append adds an item at the end, extend adds the items of another list, insert puts at a chosen place, remove removes by value, pop removes by place and returns the item. These methods change the list itself."
+  {
+   "title": {
+    "ar": "نشيل",
+    "en": "Remove"
+   },
+   "explanation": {
+    "ar": "remove بالقيمة وpop بالمكان.",
+    "en": "remove by value and pop by place."
+   },
+   "code": "items = [\"a\", \"b\", \"c\", \"b\"]\nitems.remove(\"b\")\nprint(items)\nprint(items.pop())\nprint(items.pop(0))\nprint(items)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فيها b مرتين.",
+      "en": "A list with b twice."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "remove بتشيل أول b بس.",
+      "en": "remove removes only the first b."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "['a', 'c', 'b'].",
+      "en": "['a', 'c', 'b']."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "pop من غير رقم بتشيل آخر عنصر وبترجّعه: b.",
+      "en": "pop with no number removes the last item and returns it: b."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "pop(0) بتشيل العنصر رقم 0 وبترجّعه: a.",
+      "en": "pop(0) removes item number 0 and returns it: a."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "اللي فضل: ['c'].",
+      "en": "What is left: ['c']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "قايمة تسوق",
+    "en": "A shopping list"
+   },
+   "explanation": {
+    "ar": "نضيف ونشيل.",
+    "en": "Add and remove."
+   },
+   "code": "cart = []\ncart.append(\"milk\")\ncart.append(\"eggs\")\ncart.extend([\"bread\", \"tea\"])\ncart.remove(\"eggs\")\nprint(cart)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فاضية [].",
+      "en": "An empty list []."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نضيف لبن.",
+      "en": "Add milk."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نضيف بيض.",
+      "en": "Add eggs."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نضيف خبز وشاي مرة واحدة.",
+      "en": "Add bread and tea at once."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "نشيل البيض.",
+      "en": "Remove the eggs."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بتطبع: ['milk', 'bread', 'tea'].",
+      "en": "It prints: ['milk', 'bread', 'tea']."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "append ضد extend",
+    "en": "append versus extend"
+   },
+   "explanation": {
+    "ar": "الفرق مهم.",
+    "en": "The difference matters."
+   },
+   "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)",
+   "notes": [
     {
-      "ar": "قايمة تسوق",
-      "en": "A shopping list"
+     "lines": "1",
+     "text": {
+      "ar": "قايمة a.",
+      "en": "The list a."
+     }
     },
     {
-      "ar": "طابور مهام",
-      "en": "A task queue"
+     "lines": "2",
+     "text": {
+      "ar": "append بتضيف القايمة [3, 4] كلها كعنصر واحد.",
+      "en": "append adds the whole list [3, 4] as one item."
+     }
     },
     {
-      "ar": "بناء قايمة خطوة خطوة",
-      "en": "Building a list step by step"
+     "lines": "3",
+     "text": {
+      "ar": "النتيجة قايمة جوه قايمة: [1, 2, [3, 4]].",
+      "en": "The result is a list inside a list: [1, 2, [3, 4]]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "قايمة b.",
+      "en": "The list b."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "extend بتفرد العناصر وتضيفهم واحد واحد.",
+      "en": "extend spreads out the items and adds them one by one."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "النتيجة: [1, 2, 3, 4].",
+      "en": "The result: [1, 2, 3, 4]."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "نضيف",
-        "en": "Add"
-      },
-      "explanation": {
-        "ar": "append وextend وinsert.",
-        "en": "append, extend and insert."
-      },
-      "code": "items = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items)\nitems.extend([\"d\", \"e\"])\nprint(items)\nitems.insert(1, \"X\")\nprint(items)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها a و b.",
-            "en": "A list with a and b."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "append بتضيف c في الآخر.",
-            "en": "append adds c at the end."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "['a', 'b', 'c'].",
-            "en": "['a', 'b', 'c']."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "extend بتضيف كل عناصر قايمة تانية: d وe.",
-            "en": "extend adds all the items of another list: d and e."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "['a', 'b', 'c', 'd', 'e'].",
-            "en": "['a', 'b', 'c', 'd', 'e']."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "insert(1, \"X\") بتحط X في المكان رقم 1 وبتزحزح الباقي.",
-            "en": "insert(1, \"X\") puts X at place number 1 and shifts the rest."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "['a', 'X', 'b', 'c', 'd', 'e'].",
-            "en": "['a', 'X', 'b', 'c', 'd', 'e']."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "نشيل",
-        "en": "Remove"
-      },
-      "explanation": {
-        "ar": "remove بالقيمة وpop بالمكان.",
-        "en": "remove by value and pop by place."
-      },
-      "code": "items = [\"a\", \"b\", \"c\", \"b\"]\nitems.remove(\"b\")\nprint(items)\nprint(items.pop())\nprint(items.pop(0))\nprint(items)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها b مرتين.",
-            "en": "A list with b twice."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "remove بتشيل أول b بس.",
-            "en": "remove removes only the first b."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "['a', 'c', 'b'].",
-            "en": "['a', 'c', 'b']."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "pop من غير رقم بتشيل آخر عنصر وبترجّعه: b.",
-            "en": "pop with no number removes the last item and returns it: b."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "pop(0) بتشيل العنصر رقم 0 وبترجّعه: a.",
-            "en": "pop(0) removes item number 0 and returns it: a."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "اللي فضل: ['c'].",
-            "en": "What is left: ['c']."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "قايمة تسوق",
-        "en": "A shopping list"
-      },
-      "explanation": {
-        "ar": "نضيف ونشيل.",
-        "en": "Add and remove."
-      },
-      "code": "cart = []\ncart.append(\"milk\")\ncart.append(\"eggs\")\ncart.extend([\"bread\", \"tea\"])\ncart.remove(\"eggs\")\nprint(cart)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فاضية [].",
-            "en": "An empty list []."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نضيف لبن.",
-            "en": "Add milk."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نضيف بيض.",
-            "en": "Add eggs."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "نضيف خبز وشاي مرة واحدة.",
-            "en": "Add bread and tea at once."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "نشيل البيض.",
-            "en": "Remove the eggs."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بتطبع: ['milk', 'bread', 'tea'].",
-            "en": "It prints: ['milk', 'bread', 'tea']."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "append ضد extend",
-        "en": "append versus extend"
-      },
-      "explanation": {
-        "ar": "الفرق مهم.",
-        "en": "The difference matters."
-      },
-      "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة a.",
-            "en": "The list a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "append بتضيف القايمة [3, 4] كلها كعنصر واحد.",
-            "en": "append adds the whole list [3, 4] as one item."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "النتيجة قايمة جوه قايمة: [1, 2, [3, 4]].",
-            "en": "The result is a list inside a list: [1, 2, [3, 4]]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "قايمة b.",
-            "en": "The list b."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "extend بتفرد العناصر وتضيفهم واحد واحد.",
-            "en": "extend spreads out the items and adds them one by one."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "النتيجة: [1, 2, 3, 4].",
-            "en": "The result: [1, 2, 3, 4]."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "remove لعنصر مش موجود بتعمل ValueError.",
-      "en": "remove of a missing item raises ValueError."
-    },
-    {
-      "ar": "pop من قايمة فاضية بتعمل IndexError.",
-      "en": "pop from an empty list raises IndexError."
-    },
-    {
-      "ar": "append بتضيف عنصر واحد بس، و extend بتضيف كتير.",
-      "en": "append adds one item only and extend adds many."
-    },
-    {
-      "ar": "الدوال دي بترجّع None، فما تكتبش items = items.append(1).",
-      "en": "These methods return None, so do not write items = items.append(1)."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "القايمة بتتغيّر، وليها دوال بتضيف وتشيل: append بتضيف عنصر في الآخر، extend بتضيف عناصر قايمة تانية، insert بتحط في مكان معين، remove بتشيل بالقيمة، pop بتشيل بالمكان وبترجّع العنصر. الدوال دي بتغيّر القايمة نفسها.",
-        "en": "A list can change and has methods to add and remove: append adds an item at the end, extend adds the items of another list, insert puts at a chosen place, remove removes by value, pop removes by place and returns the item. These methods change the list itself."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نضيف",
-        "en": "Add"
-      },
-      "text": {
-        "ar": "append وextend وinsert.",
-        "en": "append, extend and insert."
-      },
-      "code": "items = [\"a\", \"b\"]\nitems.append(\"c\")\nprint(items)\nitems.extend([\"d\", \"e\"])\nprint(items)\nitems.insert(1, \"X\")\nprint(items)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها a و b.",
-            "en": "A list with a and b."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "append بتضيف c في الآخر.",
-            "en": "append adds c at the end."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "['a', 'b', 'c'].",
-            "en": "['a', 'b', 'c']."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "extend بتضيف كل عناصر قايمة تانية: d وe.",
-            "en": "extend adds all the items of another list: d and e."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "['a', 'b', 'c', 'd', 'e'].",
-            "en": "['a', 'b', 'c', 'd', 'e']."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "insert(1, \"X\") بتحط X في المكان رقم 1 وبتزحزح الباقي.",
-            "en": "insert(1, \"X\") puts X at place number 1 and shifts the rest."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "['a', 'X', 'b', 'c', 'd', 'e'].",
-            "en": "['a', 'X', 'b', 'c', 'd', 'e']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نشيل",
-        "en": "Remove"
-      },
-      "text": {
-        "ar": "remove بالقيمة وpop بالمكان.",
-        "en": "remove by value and pop by place."
-      },
-      "code": "items = [\"a\", \"b\", \"c\", \"b\"]\nitems.remove(\"b\")\nprint(items)\nprint(items.pop())\nprint(items.pop(0))\nprint(items)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها b مرتين.",
-            "en": "A list with b twice."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "remove بتشيل أول b بس.",
-            "en": "remove removes only the first b."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "['a', 'c', 'b'].",
-            "en": "['a', 'c', 'b']."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "pop من غير رقم بتشيل آخر عنصر وبترجّعه: b.",
-            "en": "pop with no number removes the last item and returns it: b."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "pop(0) بتشيل العنصر رقم 0 وبترجّعه: a.",
-            "en": "pop(0) removes item number 0 and returns it: a."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "اللي فضل: ['c'].",
-            "en": "What is left: ['c']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "قايمة تسوق",
-        "en": "A shopping list"
-      },
-      "text": {
-        "ar": "نضيف ونشيل.",
-        "en": "Add and remove."
-      },
-      "code": "cart = []\ncart.append(\"milk\")\ncart.append(\"eggs\")\ncart.extend([\"bread\", \"tea\"])\ncart.remove(\"eggs\")\nprint(cart)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فاضية [].",
-            "en": "An empty list []."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نضيف لبن.",
-            "en": "Add milk."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "نضيف بيض.",
-            "en": "Add eggs."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "نضيف خبز وشاي مرة واحدة.",
-            "en": "Add bread and tea at once."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "نشيل البيض.",
-            "en": "Remove the eggs."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بتطبع: ['milk', 'bread', 'tea'].",
-            "en": "It prints: ['milk', 'bread', 'tea']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "append ضد extend",
-        "en": "append versus extend"
-      },
-      "text": {
-        "ar": "الفرق مهم.",
-        "en": "The difference matters."
-      },
-      "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\nb = [1, 2]\nb.extend([3, 4])\nprint(b)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة a.",
-            "en": "The list a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "append بتضيف القايمة [3, 4] كلها كعنصر واحد.",
-            "en": "append adds the whole list [3, 4] as one item."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "النتيجة قايمة جوه قايمة: [1, 2, [3, 4]].",
-            "en": "The result is a list inside a list: [1, 2, [3, 4]]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "قايمة b.",
-            "en": "The list b."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "extend بتفرد العناصر وتضيفهم واحد واحد.",
-            "en": "extend spreads out the items and adds them one by one."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "النتيجة: [1, 2, 3, 4].",
-            "en": "The result: [1, 2, 3, 4]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "remove لعنصر مش موجود بتعمل ValueError.",
-          "en": "remove of a missing item raises ValueError."
-        },
-        {
-          "ar": "pop من قايمة فاضية بتعمل IndexError.",
-          "en": "pop from an empty list raises IndexError."
-        },
-        {
-          "ar": "append بتضيف عنصر واحد بس، و extend بتضيف كتير.",
-          "en": "append adds one item only and extend adds many."
-        },
-        {
-          "ar": "الدوال دي بترجّع None، فما تكتبش items = items.append(1).",
-          "en": "These methods return None, so do not write items = items.append(1)."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "remove لعنصر مش موجود بتعمل ValueError.",
+   "en": "remove of a missing item raises ValueError."
+  },
+  {
+   "ar": "pop من قايمة فاضية بتعمل IndexError.",
+   "en": "pop from an empty list raises IndexError."
+  },
+  {
+   "ar": "append بتضيف عنصر واحد بس، و extend بتضيف كتير.",
+   "en": "append adds one item only and extend adds many."
+  },
+  {
+   "ar": "الدوال دي بترجّع None، فما تكتبش items = items.append(1).",
+   "en": "These methods return None, so do not write items = items.append(1)."
+  }
+ ]
 }

@@ -1,484 +1,236 @@
 {
-  "id": "c032_dict_methods2",
-  "number": 32,
-  "title": {
-    "ar": "دوال القواميس (2)",
-    "en": "Dictionary methods (2)"
+ "id": "c032_dict_methods2",
+ "number": 32,
+ "title": {
+  "ar": "دوال القواميس (2)",
+  "en": "Dictionary methods (2)"
+ },
+ "name": "دوال القواميس (2)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "pop وpopitem وsetdefault وfromkeys وcopy وclear",
+  "en": "pop, popitem, setdefault, fromkeys, copy and clear"
+ },
+ "overview": {
+  "ar": "pop بتشيل مفتاح وبترجّع قيمته، popitem بتشيل آخر مدخل، setdefault بتجيب القيمة ولو مش موجودة بتحطها، fromkeys بتعمل قاموس من قايمة مفاتيح، copy نسخة، clear بتفضّي.",
+  "en": "pop removes a key and returns its value, popitem removes the last entry, setdefault gets the value and if missing sets it, fromkeys makes a dictionary from a list of keys, copy a copy and clear empties."
+ },
+ "useCases": [
+  {
+   "ar": "حذف مدخل وإرجاعه",
+   "en": "Removing an entry and getting it back"
   },
-  "name": "دوال القواميس (2)",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "إنشاء قاموس بقيم ابتدائية",
+   "en": "Making a dictionary with starting values"
   },
-  "install": "",
-  "tagline": {
-    "ar": "pop وpopitem وsetdefault وfromkeys وcopy وclear",
-    "en": "pop, popitem, setdefault, fromkeys, copy and clear"
+  {
+   "ar": "عدّ تكرار",
+   "en": "Counting repeats"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "pop وpopitem",
+    "en": "pop and popitem"
+   },
+   "explanation": {
+    "ar": "بيشيلوا ويرجّعوا.",
+    "en": "They remove and return."
+   },
+   "code": "d = {\"a\": 1, \"b\": 2, \"c\": 3}\nprint(d.pop(\"a\"))\nprint(d)\nprint(d.popitem())\nprint(d)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قاموس فيه 3 مدخلات.",
+      "en": "A dictionary with 3 entries."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "pop(\"a\") بتشيل مدخل a وبترجّع قيمته: 1.",
+      "en": "pop(\"a\") removes the entry a and returns its value: 1."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "{'b': 2, 'c': 3}.",
+      "en": "{'b': 2, 'c': 3}."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "popitem بتشيل آخر مدخل اتضاف وبترجّعه كزوج: ('c', 3).",
+      "en": "popitem removes the last added entry and returns it as a pair: ('c', 3)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "{'b': 2}.",
+      "en": "{'b': 2}."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "pop بتشيل مفتاح وبترجّع قيمته، popitem بتشيل آخر مدخل، setdefault بتجيب القيمة ولو مش موجودة بتحطها، fromkeys بتعمل قاموس من قايمة مفاتيح، copy نسخة، clear بتفضّي.",
-    "en": "pop removes a key and returns its value, popitem removes the last entry, setdefault gets the value and if missing sets it, fromkeys makes a dictionary from a list of keys, copy a copy and clear empties."
+  {
+   "title": {
+    "ar": "setdefault وfromkeys وcopy وclear",
+    "en": "setdefault, fromkeys, copy and clear"
+   },
+   "explanation": {
+    "ar": "setdefault تحمي القيمة الموجودة.",
+    "en": "setdefault protects an existing value."
+   },
+   "code": "d = {\"x\": 1}\nprint(d.setdefault(\"x\", 99))\nprint(d.setdefault(\"y\", 5))\nprint(d)\nc = d.copy()\nd.clear()\nprint(d, c)\nprint(dict.fromkeys([\"a\", \"b\"], 0))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قاموس فيه x.",
+      "en": "A dictionary holding x."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "setdefault لمفتاح موجود بترجّع قيمته ومش بتغيّرها: 1.",
+      "en": "setdefault for an existing key returns its value and does not change it: 1."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "لمفتاح مش موجود بتضيفه بالقيمة الجاهزة وبترجّعها: 5.",
+      "en": "For a missing key it adds it with the ready value and returns it: 5."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "{'x': 1, 'y': 5}.",
+      "en": "{'x': 1, 'y': 5}."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "copy نسخة مستقلة.",
+      "en": "copy an independent copy."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "clear بتفضّي الأصل.",
+      "en": "clear empties the original."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "{} {'x': 1, 'y': 5}.",
+      "en": "{} {'x': 1, 'y': 5}."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "fromkeys بتعمل قاموس من المفاتيح وكلها بنفس القيمة 0: {'a': 0, 'b': 0}.",
+      "en": "fromkeys makes a dictionary from the keys all with the same value 0: {'a': 0, 'b': 0}."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نعدّ بـ get",
+    "en": "Count with get"
+   },
+   "explanation": {
+    "ar": "get بقيمة 0.",
+    "en": "get with value 0."
+   },
+   "code": "counts = {}\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\nprint(counts)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قاموس فاضي.",
+      "en": "An empty dictionary."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "a مش موجودة فـ get بترجّع 0، نزوّد 1: 1.",
+      "en": "a is not there so get returns 0, we add 1: 1."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "المرة دي get بترجّع 1، نزوّد 1: 2.",
+      "en": "This time get returns 1, we add 1: 2."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "{'a': 2}.",
+      "en": "{'a': 2}."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "مفاتيح من غير قيم",
+    "en": "Keys without values"
+   },
+   "explanation": {
+    "ar": "None هي الجاهزة.",
+    "en": "None is the ready one."
+   },
+   "code": "print(dict.fromkeys([\"x\", \"y\", \"z\"]))",
+   "notes": [
     {
-      "ar": "حذف مدخل وإرجاعه",
-      "en": "Removing an entry and getting it back"
-    },
-    {
-      "ar": "إنشاء قاموس بقيم ابتدائية",
-      "en": "Making a dictionary with starting values"
-    },
-    {
-      "ar": "عدّ تكرار",
-      "en": "Counting repeats"
+     "lines": "1",
+     "text": {
+      "ar": "من غير قيمة تانية كل المفاتيح بياخدوا None: {'x': None, 'y': None, 'z': None}.",
+      "en": "With no second value every key gets None: {'x': None, 'y': None, 'z': None}."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "pop وpopitem",
-        "en": "pop and popitem"
-      },
-      "explanation": {
-        "ar": "بيشيلوا ويرجّعوا.",
-        "en": "They remove and return."
-      },
-      "code": "d = {\"a\": 1, \"b\": 2, \"c\": 3}\nprint(d.pop(\"a\"))\nprint(d)\nprint(d.popitem())\nprint(d)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فيه 3 مدخلات.",
-            "en": "A dictionary with 3 entries."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "pop(\"a\") بتشيل مدخل a وبترجّع قيمته: 1.",
-            "en": "pop(\"a\") removes the entry a and returns its value: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{'b': 2, 'c': 3}.",
-            "en": "{'b': 2, 'c': 3}."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "popitem بتشيل آخر مدخل اتضاف وبترجّعه كزوج: ('c', 3).",
-            "en": "popitem removes the last added entry and returns it as a pair: ('c', 3)."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "{'b': 2}.",
-            "en": "{'b': 2}."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "setdefault وfromkeys وcopy وclear",
-        "en": "setdefault, fromkeys, copy and clear"
-      },
-      "explanation": {
-        "ar": "setdefault تحمي القيمة الموجودة.",
-        "en": "setdefault protects an existing value."
-      },
-      "code": "d = {\"x\": 1}\nprint(d.setdefault(\"x\", 99))\nprint(d.setdefault(\"y\", 5))\nprint(d)\nc = d.copy()\nd.clear()\nprint(d, c)\nprint(dict.fromkeys([\"a\", \"b\"], 0))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فيه x.",
-            "en": "A dictionary holding x."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "setdefault لمفتاح موجود بترجّع قيمته ومش بتغيّرها: 1.",
-            "en": "setdefault for an existing key returns its value and does not change it: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "لمفتاح مش موجود بتضيفه بالقيمة الجاهزة وبترجّعها: 5.",
-            "en": "For a missing key it adds it with the ready value and returns it: 5."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "{'x': 1, 'y': 5}.",
-            "en": "{'x': 1, 'y': 5}."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy نسخة مستقلة.",
-            "en": "copy an independent copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "clear بتفضّي الأصل.",
-            "en": "clear empties the original."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "{} {'x': 1, 'y': 5}.",
-            "en": "{} {'x': 1, 'y': 5}."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "fromkeys بتعمل قاموس من المفاتيح وكلها بنفس القيمة 0: {'a': 0, 'b': 0}.",
-            "en": "fromkeys makes a dictionary from the keys all with the same value 0: {'a': 0, 'b': 0}."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "نعدّ بـ get",
-        "en": "Count with get"
-      },
-      "explanation": {
-        "ar": "get بقيمة 0.",
-        "en": "get with value 0."
-      },
-      "code": "counts = {}\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\nprint(counts)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فاضي.",
-            "en": "An empty dictionary."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "a مش موجودة فـ get بترجّع 0، نزوّد 1: 1.",
-            "en": "a is not there so get returns 0, we add 1: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "المرة دي get بترجّع 1، نزوّد 1: 2.",
-            "en": "This time get returns 1, we add 1: 2."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "{'a': 2}.",
-            "en": "{'a': 2}."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "مفاتيح من غير قيم",
-        "en": "Keys without values"
-      },
-      "explanation": {
-        "ar": "None هي الجاهزة.",
-        "en": "None is the ready one."
-      },
-      "code": "print(dict.fromkeys([\"x\", \"y\", \"z\"]))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "من غير قيمة تانية كل المفاتيح بياخدوا None: {'x': None, 'y': None, 'z': None}.",
-            "en": "With no second value every key gets None: {'x': None, 'y': None, 'z': None}."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "pop لمفتاح مش موجود بتعمل KeyError إلا لو حطيت قيمة تانية.",
-      "en": "pop for a missing key raises KeyError unless you give a second value."
-    },
-    {
-      "ar": "popitem بتشيل الأخير، ولقاموس فاضي بتعمل خطأ.",
-      "en": "popitem removes the last and for an empty dictionary raises an error."
-    },
-    {
-      "ar": "fromkeys بتحط نفس القيمة للكل: لو قايمة هتتشارك.",
-      "en": "fromkeys puts the same value for all: if a list it will be shared."
-    },
-    {
-      "ar": "copy سطحية: القوايم اللي جواها لسه مشتركة.",
-      "en": "copy is shallow: lists inside are still shared."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "pop بتشيل مفتاح وبترجّع قيمته، popitem بتشيل آخر مدخل، setdefault بتجيب القيمة ولو مش موجودة بتحطها، fromkeys بتعمل قاموس من قايمة مفاتيح، copy نسخة، clear بتفضّي.",
-        "en": "pop removes a key and returns its value, popitem removes the last entry, setdefault gets the value and if missing sets it, fromkeys makes a dictionary from a list of keys, copy a copy and clear empties."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "pop وpopitem",
-        "en": "pop and popitem"
-      },
-      "text": {
-        "ar": "بيشيلوا ويرجّعوا.",
-        "en": "They remove and return."
-      },
-      "code": "d = {\"a\": 1, \"b\": 2, \"c\": 3}\nprint(d.pop(\"a\"))\nprint(d)\nprint(d.popitem())\nprint(d)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فيه 3 مدخلات.",
-            "en": "A dictionary with 3 entries."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "pop(\"a\") بتشيل مدخل a وبترجّع قيمته: 1.",
-            "en": "pop(\"a\") removes the entry a and returns its value: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{'b': 2, 'c': 3}.",
-            "en": "{'b': 2, 'c': 3}."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "popitem بتشيل آخر مدخل اتضاف وبترجّعه كزوج: ('c', 3).",
-            "en": "popitem removes the last added entry and returns it as a pair: ('c', 3)."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "{'b': 2}.",
-            "en": "{'b': 2}."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "setdefault وfromkeys وcopy وclear",
-        "en": "setdefault, fromkeys, copy and clear"
-      },
-      "text": {
-        "ar": "setdefault تحمي القيمة الموجودة.",
-        "en": "setdefault protects an existing value."
-      },
-      "code": "d = {\"x\": 1}\nprint(d.setdefault(\"x\", 99))\nprint(d.setdefault(\"y\", 5))\nprint(d)\nc = d.copy()\nd.clear()\nprint(d, c)\nprint(dict.fromkeys([\"a\", \"b\"], 0))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فيه x.",
-            "en": "A dictionary holding x."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "setdefault لمفتاح موجود بترجّع قيمته ومش بتغيّرها: 1.",
-            "en": "setdefault for an existing key returns its value and does not change it: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "لمفتاح مش موجود بتضيفه بالقيمة الجاهزة وبترجّعها: 5.",
-            "en": "For a missing key it adds it with the ready value and returns it: 5."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "{'x': 1, 'y': 5}.",
-            "en": "{'x': 1, 'y': 5}."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy نسخة مستقلة.",
-            "en": "copy an independent copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "clear بتفضّي الأصل.",
-            "en": "clear empties the original."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "{} {'x': 1, 'y': 5}.",
-            "en": "{} {'x': 1, 'y': 5}."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "fromkeys بتعمل قاموس من المفاتيح وكلها بنفس القيمة 0: {'a': 0, 'b': 0}.",
-            "en": "fromkeys makes a dictionary from the keys all with the same value 0: {'a': 0, 'b': 0}."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نعدّ بـ get",
-        "en": "Count with get"
-      },
-      "text": {
-        "ar": "get بقيمة 0.",
-        "en": "get with value 0."
-      },
-      "code": "counts = {}\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\ncounts[\"a\"] = counts.get(\"a\", 0) + 1\nprint(counts)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قاموس فاضي.",
-            "en": "An empty dictionary."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "a مش موجودة فـ get بترجّع 0، نزوّد 1: 1.",
-            "en": "a is not there so get returns 0, we add 1: 1."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "المرة دي get بترجّع 1، نزوّد 1: 2.",
-            "en": "This time get returns 1, we add 1: 2."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "{'a': 2}.",
-            "en": "{'a': 2}."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "مفاتيح من غير قيم",
-        "en": "Keys without values"
-      },
-      "text": {
-        "ar": "None هي الجاهزة.",
-        "en": "None is the ready one."
-      },
-      "code": "print(dict.fromkeys([\"x\", \"y\", \"z\"]))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "من غير قيمة تانية كل المفاتيح بياخدوا None: {'x': None, 'y': None, 'z': None}.",
-            "en": "With no second value every key gets None: {'x': None, 'y': None, 'z': None}."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "pop لمفتاح مش موجود بتعمل KeyError إلا لو حطيت قيمة تانية.",
-          "en": "pop for a missing key raises KeyError unless you give a second value."
-        },
-        {
-          "ar": "popitem بتشيل الأخير، ولقاموس فاضي بتعمل خطأ.",
-          "en": "popitem removes the last and for an empty dictionary raises an error."
-        },
-        {
-          "ar": "fromkeys بتحط نفس القيمة للكل: لو قايمة هتتشارك.",
-          "en": "fromkeys puts the same value for all: if a list it will be shared."
-        },
-        {
-          "ar": "copy سطحية: القوايم اللي جواها لسه مشتركة.",
-          "en": "copy is shallow: lists inside are still shared."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "pop لمفتاح مش موجود بتعمل KeyError إلا لو حطيت قيمة تانية.",
+   "en": "pop for a missing key raises KeyError unless you give a second value."
+  },
+  {
+   "ar": "popitem بتشيل الأخير، ولقاموس فاضي بتعمل خطأ.",
+   "en": "popitem removes the last and for an empty dictionary raises an error."
+  },
+  {
+   "ar": "fromkeys بتحط نفس القيمة للكل: لو قايمة هتتشارك.",
+   "en": "fromkeys puts the same value for all: if a list it will be shared."
+  },
+  {
+   "ar": "copy سطحية: القوايم اللي جواها لسه مشتركة.",
+   "en": "copy is shallow: lists inside are still shared."
+  }
+ ]
 }

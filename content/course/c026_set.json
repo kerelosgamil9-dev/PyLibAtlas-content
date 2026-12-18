@@ -1,414 +1,201 @@
 {
-  "id": "c026_set",
-  "number": 26,
-  "title": {
-    "ar": "المجموعات (Set)",
-    "en": "Sets"
+ "id": "c026_set",
+ "number": 26,
+ "title": {
+  "ar": "المجموعات (Set)",
+  "en": "Sets"
+ },
+ "name": "المجموعات (Set)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "علبة من غير تكرار ومن غير ترتيب",
+  "en": "A box with no repeats and no order"
+ },
+ "overview": {
+  "ar": "الـ set مجموعة من القيم بين { } فيها حاجتين مميزتين: ما بتقبلش تكرار، ومالهاش ترتيب (فمفيش فهرس). بتتغيّر بالإضافة والحذف. مفيدة لشيل التكرار وللسؤال السريع «الحاجة دي موجودة؟». ولو عايز set فاضية اكتب set() مش {}.",
+  "en": "A set is a group of values between { } with two special traits: it accepts no repeats and has no order (so no index). It changes by adding and removing. Useful to remove repeats and to ask quickly “is this thing there?”. And for an empty set write set() not {}."
+ },
+ "useCases": [
+  {
+   "ar": "إزالة التكرار",
+   "en": "Removing repeats"
   },
-  "name": "المجموعات (Set)",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "اختبار الوجود بسرعة",
+   "en": "A quick existence test"
   },
-  "install": "",
-  "tagline": {
-    "ar": "علبة من غير تكرار ومن غير ترتيب",
-    "en": "A box with no repeats and no order"
+  {
+   "ar": "مقارنة مجموعات",
+   "en": "Comparing groups"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول set",
+    "en": "The first set"
+   },
+   "explanation": {
+    "ar": "التكرار بيختفي.",
+    "en": "Repeats disappear."
+   },
+   "code": "colors = {\"red\", \"green\", \"blue\"}\nprint(len(colors))\nprint(\"red\" in colors)\nnums = {1, 2, 2, 3, 3, 3}\nprint(nums)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "set فيها 3 ألوان بين { }.",
+      "en": "A set with 3 colors between { }."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "len بتعدّ: 3.",
+      "en": "len counts: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "in بتسأل بسرعة كبيرة: True.",
+      "en": "in asks very fast: True."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "القيم 2 و3 مكتوبين أكتر من مرة.",
+      "en": "The values 2 and 3 are written more than once."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "التكرار اتشال: {1, 2, 3}.",
+      "en": "The repeats were removed: {1, 2, 3}."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "الـ set مجموعة من القيم بين { } فيها حاجتين مميزتين: ما بتقبلش تكرار، ومالهاش ترتيب (فمفيش فهرس). بتتغيّر بالإضافة والحذف. مفيدة لشيل التكرار وللسؤال السريع «الحاجة دي موجودة؟». ولو عايز set فاضية اكتب set() مش {}.",
-    "en": "A set is a group of values between { } with two special traits: it accepts no repeats and has no order (so no index). It changes by adding and removing. Useful to remove repeats and to ask quickly “is this thing there?”. And for an empty set write set() not {}."
+  {
+   "title": {
+    "ar": "set فاضية والتحويل",
+    "en": "An empty set and conversion"
+   },
+   "explanation": {
+    "ar": "{} مش set فاضية.",
+    "en": "{} is not an empty set."
+   },
+   "code": "empty = set()\nprint(type(empty))\nprint(type({}))\nprint(set([1, 1, 2]))\nprint(sorted(set(\"hello\")))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "set() بتعمل set فاضية.",
+      "en": "set() makes an empty set."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "<class 'set'>.",
+      "en": "<class 'set'>."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "{} لوحدها بتعمل قاموس (dict) مش set!",
+      "en": "{} alone makes a dictionary (dict), not a set!"
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "<class 'dict'>.",
+      "en": "<class 'dict'>."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "set بتحوّل قايمة لـ set وتشيل التكرار: {1, 2}.",
+      "en": "set turns a list into a set and removes repeats: {1, 2}."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "set(\"hello\") بتاخد الحروف من غير تكرار، و sorted بترتّبهم عشان نشوفهم: ['e', 'h', 'l', 'o'].",
+      "en": "set(\"hello\") takes the letters without repeats and sorted arranges them so we can see them: ['e', 'h', 'l', 'o']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "كام عنصر مميز؟",
+    "en": "How many unique items?"
+   },
+   "explanation": {
+    "ar": "set + len.",
+    "en": "set + len."
+   },
+   "code": "print(len(set([1, 2, 2, 3, 3])))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنحوّل القايمة لـ set (تشيل التكرار) وبنعدّ: 3.",
+      "en": "We turn the list into a set (removes repeats) and count: 3."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "مالهاش ترتيب",
+    "en": "It has no order"
+   },
+   "explanation": {
+    "ar": "sorted بترتّبها.",
+    "en": "sorted arranges it."
+   },
+   "code": "print(sorted({3, 1, 2}))",
+   "notes": [
     {
-      "ar": "إزالة التكرار",
-      "en": "Removing repeats"
-    },
-    {
-      "ar": "اختبار الوجود بسرعة",
-      "en": "A quick existence test"
-    },
-    {
-      "ar": "مقارنة مجموعات",
-      "en": "Comparing groups"
+     "lines": "1",
+     "text": {
+      "ar": "الـ set مالهاش ترتيب ثابت فمينفعش نطلب عنصر بالرقم، لكن sorted بتطلّعها قايمة مرتبة: [1, 2, 3].",
+      "en": "A set has no fixed order so we cannot ask for an item by number, but sorted gives it as a sorted list: [1, 2, 3]."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "أول set",
-        "en": "The first set"
-      },
-      "explanation": {
-        "ar": "التكرار بيختفي.",
-        "en": "Repeats disappear."
-      },
-      "code": "colors = {\"red\", \"green\", \"blue\"}\nprint(len(colors))\nprint(\"red\" in colors)\nnums = {1, 2, 2, 3, 3, 3}\nprint(nums)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها 3 ألوان بين { }.",
-            "en": "A set with 3 colors between { }."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "len بتعدّ: 3.",
-            "en": "len counts: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "in بتسأل بسرعة كبيرة: True.",
-            "en": "in asks very fast: True."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "القيم 2 و3 مكتوبين أكتر من مرة.",
-            "en": "The values 2 and 3 are written more than once."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "التكرار اتشال: {1, 2, 3}.",
-            "en": "The repeats were removed: {1, 2, 3}."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "set فاضية والتحويل",
-        "en": "An empty set and conversion"
-      },
-      "explanation": {
-        "ar": "{} مش set فاضية.",
-        "en": "{} is not an empty set."
-      },
-      "code": "empty = set()\nprint(type(empty))\nprint(type({}))\nprint(set([1, 1, 2]))\nprint(sorted(set(\"hello\")))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set() بتعمل set فاضية.",
-            "en": "set() makes an empty set."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "<class 'set'>.",
-            "en": "<class 'set'>."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{} لوحدها بتعمل قاموس (dict) مش set!",
-            "en": "{} alone makes a dictionary (dict), not a set!"
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "<class 'dict'>.",
-            "en": "<class 'dict'>."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "set بتحوّل قايمة لـ set وتشيل التكرار: {1, 2}.",
-            "en": "set turns a list into a set and removes repeats: {1, 2}."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "set(\"hello\") بتاخد الحروف من غير تكرار، و sorted بترتّبهم عشان نشوفهم: ['e', 'h', 'l', 'o'].",
-            "en": "set(\"hello\") takes the letters without repeats and sorted arranges them so we can see them: ['e', 'h', 'l', 'o']."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "كام عنصر مميز؟",
-        "en": "How many unique items?"
-      },
-      "explanation": {
-        "ar": "set + len.",
-        "en": "set + len."
-      },
-      "code": "print(len(set([1, 2, 2, 3, 3])))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "بنحوّل القايمة لـ set (تشيل التكرار) وبنعدّ: 3.",
-            "en": "We turn the list into a set (removes repeats) and count: 3."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "مالهاش ترتيب",
-        "en": "It has no order"
-      },
-      "explanation": {
-        "ar": "sorted بترتّبها.",
-        "en": "sorted arranges it."
-      },
-      "code": "print(sorted({3, 1, 2}))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "الـ set مالهاش ترتيب ثابت فمينفعش نطلب عنصر بالرقم، لكن sorted بتطلّعها قايمة مرتبة: [1, 2, 3].",
-            "en": "A set has no fixed order so we cannot ask for an item by number, but sorted gives it as a sorted list: [1, 2, 3]."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "{} فاضية قاموس، استخدم set() للـ set الفاضية.",
-      "en": "An empty {} is a dictionary; use set() for an empty set."
-    },
-    {
-      "ar": "مينفعش my_set[0] لأنها من غير ترتيب.",
-      "en": "You cannot do my_set[0] because it has no order."
-    },
-    {
-      "ar": "عناصر الـ set لازم تكون ثابتة (رقم، نص، tuple) مش قايمة.",
-      "en": "Set items must be fixed (number, text, tuple), not a list."
-    },
-    {
-      "ar": "ترتيب العناصر في الطباعة ممكن يتغيّر من مرة للتانية.",
-      "en": "The order of items in printing may change from run to run."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "الـ set مجموعة من القيم بين { } فيها حاجتين مميزتين: ما بتقبلش تكرار، ومالهاش ترتيب (فمفيش فهرس). بتتغيّر بالإضافة والحذف. مفيدة لشيل التكرار وللسؤال السريع «الحاجة دي موجودة؟». ولو عايز set فاضية اكتب set() مش {}.",
-        "en": "A set is a group of values between { } with two special traits: it accepts no repeats and has no order (so no index). It changes by adding and removing. Useful to remove repeats and to ask quickly “is this thing there?”. And for an empty set write set() not {}."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "أول set",
-        "en": "The first set"
-      },
-      "text": {
-        "ar": "التكرار بيختفي.",
-        "en": "Repeats disappear."
-      },
-      "code": "colors = {\"red\", \"green\", \"blue\"}\nprint(len(colors))\nprint(\"red\" in colors)\nnums = {1, 2, 2, 3, 3, 3}\nprint(nums)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set فيها 3 ألوان بين { }.",
-            "en": "A set with 3 colors between { }."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "len بتعدّ: 3.",
-            "en": "len counts: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "in بتسأل بسرعة كبيرة: True.",
-            "en": "in asks very fast: True."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "القيم 2 و3 مكتوبين أكتر من مرة.",
-            "en": "The values 2 and 3 are written more than once."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "التكرار اتشال: {1, 2, 3}.",
-            "en": "The repeats were removed: {1, 2, 3}."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "set فاضية والتحويل",
-        "en": "An empty set and conversion"
-      },
-      "text": {
-        "ar": "{} مش set فاضية.",
-        "en": "{} is not an empty set."
-      },
-      "code": "empty = set()\nprint(type(empty))\nprint(type({}))\nprint(set([1, 1, 2]))\nprint(sorted(set(\"hello\")))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "set() بتعمل set فاضية.",
-            "en": "set() makes an empty set."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "<class 'set'>.",
-            "en": "<class 'set'>."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "{} لوحدها بتعمل قاموس (dict) مش set!",
-            "en": "{} alone makes a dictionary (dict), not a set!"
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "<class 'dict'>.",
-            "en": "<class 'dict'>."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "set بتحوّل قايمة لـ set وتشيل التكرار: {1, 2}.",
-            "en": "set turns a list into a set and removes repeats: {1, 2}."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "set(\"hello\") بتاخد الحروف من غير تكرار، و sorted بترتّبهم عشان نشوفهم: ['e', 'h', 'l', 'o'].",
-            "en": "set(\"hello\") takes the letters without repeats and sorted arranges them so we can see them: ['e', 'h', 'l', 'o']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "كام عنصر مميز؟",
-        "en": "How many unique items?"
-      },
-      "text": {
-        "ar": "set + len.",
-        "en": "set + len."
-      },
-      "code": "print(len(set([1, 2, 2, 3, 3])))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "بنحوّل القايمة لـ set (تشيل التكرار) وبنعدّ: 3.",
-            "en": "We turn the list into a set (removes repeats) and count: 3."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "مالهاش ترتيب",
-        "en": "It has no order"
-      },
-      "text": {
-        "ar": "sorted بترتّبها.",
-        "en": "sorted arranges it."
-      },
-      "code": "print(sorted({3, 1, 2}))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "الـ set مالهاش ترتيب ثابت فمينفعش نطلب عنصر بالرقم، لكن sorted بتطلّعها قايمة مرتبة: [1, 2, 3].",
-            "en": "A set has no fixed order so we cannot ask for an item by number, but sorted gives it as a sorted list: [1, 2, 3]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "{} فاضية قاموس، استخدم set() للـ set الفاضية.",
-          "en": "An empty {} is a dictionary; use set() for an empty set."
-        },
-        {
-          "ar": "مينفعش my_set[0] لأنها من غير ترتيب.",
-          "en": "You cannot do my_set[0] because it has no order."
-        },
-        {
-          "ar": "عناصر الـ set لازم تكون ثابتة (رقم، نص، tuple) مش قايمة.",
-          "en": "Set items must be fixed (number, text, tuple), not a list."
-        },
-        {
-          "ar": "ترتيب العناصر في الطباعة ممكن يتغيّر من مرة للتانية.",
-          "en": "The order of items in printing may change from run to run."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "{} فاضية قاموس، استخدم set() للـ set الفاضية.",
+   "en": "An empty {} is a dictionary; use set() for an empty set."
+  },
+  {
+   "ar": "مينفعش my_set[0] لأنها من غير ترتيب.",
+   "en": "You cannot do my_set[0] because it has no order."
+  },
+  {
+   "ar": "عناصر الـ set لازم تكون ثابتة (رقم، نص، tuple) مش قايمة.",
+   "en": "Set items must be fixed (number, text, tuple), not a list."
+  },
+  {
+   "ar": "ترتيب العناصر في الطباعة ممكن يتغيّر من مرة للتانية.",
+   "en": "The order of items in printing may change from run to run."
+  }
+ ]
 }

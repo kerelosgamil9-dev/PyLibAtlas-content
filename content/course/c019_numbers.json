@@ -1,525 +1,256 @@
 {
-  "id": "c019_numbers",
-  "number": 19,
-  "title": {
-    "ar": "الأرقام",
-    "en": "Numbers"
+ "id": "c019_numbers",
+ "number": 19,
+ "title": {
+  "ar": "الأرقام",
+  "en": "Numbers"
+ },
+ "name": "الأرقام",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "الصحيح والعشري والمركّب، والتقريب والتحويل",
+  "en": "Whole, decimal and complex, rounding and conversion"
+ },
+ "overview": {
+  "ar": "في بايثون 3 أنواع أرقام: int للصحيح، float للعشري، complex للمركّب. الأرقام الصحيحة ممكن تكون كبيرة جداً من غير حد. وفي دوال جاهزة للتحويل والتقريب والقيمة المطلقة والأُس.",
+  "en": "Python has 3 kinds of numbers: int for whole, float for decimal and complex for complex. Whole numbers can be extremely big with no limit. And there are ready functions to convert, round, take the absolute value and the power."
+ },
+ "useCases": [
+  {
+   "ar": "حسابات الأسعار والقياسات",
+   "en": "Calculating prices and measures"
   },
-  "name": "الأرقام",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "تقريب النتايج",
+   "en": "Rounding results"
   },
-  "install": "",
-  "tagline": {
-    "ar": "الصحيح والعشري والمركّب، والتقريب والتحويل",
-    "en": "Whole, decimal and complex, rounding and conversion"
+  {
+   "ar": "التعامل مع أنظمة العد",
+   "en": "Working with number systems"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أشكال الأرقام",
+    "en": "Number shapes"
+   },
+   "explanation": {
+    "ar": "كتابة الأرقام بأشكال مختلفة.",
+    "en": "Writing numbers in different shapes."
+   },
+   "code": "print(10)\nprint(3.14)\nprint(2 + 3j)\nprint(1_000_000)\nprint(1.5e3)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "رقم صحيح: 10.",
+      "en": "A whole number: 10."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "رقم عشري: 3.14.",
+      "en": "A decimal number: 3.14."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "رقم مركّب فيه j: (2+3j).",
+      "en": "A complex number with j: (2+3j)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الشرطة السفلية _ جوه الرقم الكبير للقراءة بس: 1000000.",
+      "en": "The underscore _ inside a big number is only for reading: 1000000."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "e3 معناها «× 10 أُس 3» يعني 1.5 × 1000: 1500.0.",
+      "en": "e3 means “x 10 to the power 3” i.e. 1.5 x 1000: 1500.0."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "في بايثون 3 أنواع أرقام: int للصحيح، float للعشري، complex للمركّب. الأرقام الصحيحة ممكن تكون كبيرة جداً من غير حد. وفي دوال جاهزة للتحويل والتقريب والقيمة المطلقة والأُس.",
-    "en": "Python has 3 kinds of numbers: int for whole, float for decimal and complex for complex. Whole numbers can be extremely big with no limit. And there are ready functions to convert, round, take the absolute value and the power."
+  {
+   "title": {
+    "ar": "تحويل وتقريب",
+    "en": "Convert and round"
+   },
+   "explanation": {
+    "ar": "int وfloat وround وabs وpow.",
+    "en": "int, float, round, abs and pow."
+   },
+   "code": "print(int(3.9))\nprint(float(5))\nprint(round(3.567, 2))\nprint(round(2.5))\nprint(abs(-7))\nprint(pow(2, 5))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "int بتحذف الكسور (مش بتقرّب): 3.",
+      "en": "int removes the fraction (does not round): 3."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "float بتحوّل لرقم عشري: 5.0.",
+      "en": "float turns it into a decimal number: 5.0."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "round بتقرّب لرقمين بعد الفاصلة: 3.57.",
+      "en": "round rounds to two digits after the point: 3.57."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "round(2.5) بتدّي 2 مش 3! بايثون بتقرّب نص الرقم للزوجي (اسمها بنكرز راوندينج).",
+      "en": "round(2.5) gives 2, not 3! Python rounds half to the even number (called banker's rounding)."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "abs بتشيل السالب: 7.",
+      "en": "abs removes the minus: 7."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "pow(2, 5) = 2 أُس 5 = 32.",
+      "en": "pow(2, 5) = 2 to the power 5 = 32."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "أنظمة العد",
+    "en": "Number systems"
+   },
+   "explanation": {
+    "ar": "ثنائي وسداسي عشري.",
+    "en": "Binary and hexadecimal."
+   },
+   "code": "print(bin(10))\nprint(hex(255))\nprint(oct(8))\nprint(0b1010, 0xFF)",
+   "notes": [
     {
-      "ar": "حسابات الأسعار والقياسات",
-      "en": "Calculating prices and measures"
+     "lines": "1",
+     "text": {
+      "ar": "bin بتكتب الرقم بنظام الـ 0 والـ 1 (الثنائي): 0b1010.",
+      "en": "bin writes the number in the 0 and 1 system (binary): 0b1010."
+     }
     },
     {
-      "ar": "تقريب النتايج",
-      "en": "Rounding results"
+     "lines": "2",
+     "text": {
+      "ar": "hex بتكتبه بنظام 16 رمز: 0xff.",
+      "en": "hex writes it in the 16-symbol system: 0xff."
+     }
     },
     {
-      "ar": "التعامل مع أنظمة العد",
-      "en": "Working with number systems"
+     "lines": "3",
+     "text": {
+      "ar": "oct بنظام 8: 0o10.",
+      "en": "oct in the 8 system: 0o10."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "ممكن نكتب الرقم مباشرة بالنظام: 0b1010 هو 10 و0xFF هو 255.",
+      "en": "We can write the number directly in the system: 0b1010 is 10 and 0xFF is 255."
+     }
     }
-  ],
-  "basics": [
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "مشكلة 0.1 + 0.2",
+    "en": "The 0.1 + 0.2 problem"
+   },
+   "explanation": {
+    "ar": "الكمبيوتر بيقرّب الكسور.",
+    "en": "The computer approximates fractions."
+   },
+   "code": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
+   "notes": [
     {
-      "title": {
-        "ar": "أشكال الأرقام",
-        "en": "Number shapes"
-      },
-      "explanation": {
-        "ar": "كتابة الأرقام بأشكال مختلفة.",
-        "en": "Writing numbers in different shapes."
-      },
-      "code": "print(10)\nprint(3.14)\nprint(2 + 3j)\nprint(1_000_000)\nprint(1.5e3)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "رقم صحيح: 10.",
-            "en": "A whole number: 10."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "رقم عشري: 3.14.",
-            "en": "A decimal number: 3.14."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "رقم مركّب فيه j: (2+3j).",
-            "en": "A complex number with j: (2+3j)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "الشرطة السفلية _ جوه الرقم الكبير للقراءة بس: 1000000.",
-            "en": "The underscore _ inside a big number is only for reading: 1000000."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "e3 معناها «× 10 أُس 3» يعني 1.5 × 1000: 1500.0.",
-            "en": "e3 means “x 10 to the power 3” i.e. 1.5 x 1000: 1500.0."
-          }
-        }
-      ]
+     "lines": "1",
+     "text": {
+      "ar": "النتيجة 0.30000000000000004 مش 0.3 بالظبط، لأن الكمبيوتر بيخزّن الكسور بالنظام الثنائي وبيقرّب. ده طبيعي في كل اللغات.",
+      "en": "The result is 0.30000000000000004 not exactly 0.3 because the computer stores fractions in binary and approximates. This is normal in every language."
+     }
     },
     {
-      "title": {
-        "ar": "تحويل وتقريب",
-        "en": "Convert and round"
-      },
-      "explanation": {
-        "ar": "int وfloat وround وabs وpow.",
-        "en": "int, float, round, abs and pow."
-      },
-      "code": "print(int(3.9))\nprint(float(5))\nprint(round(3.567, 2))\nprint(round(2.5))\nprint(abs(-7))\nprint(pow(2, 5))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "int بتحذف الكسور (مش بتقرّب): 3.",
-            "en": "int removes the fraction (does not round): 3."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "float بتحوّل لرقم عشري: 5.0.",
-            "en": "float turns it into a decimal number: 5.0."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "round بتقرّب لرقمين بعد الفاصلة: 3.57.",
-            "en": "round rounds to two digits after the point: 3.57."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "round(2.5) بتدّي 2 مش 3! بايثون بتقرّب نص الرقم للزوجي (اسمها بنكرز راوندينج).",
-            "en": "round(2.5) gives 2, not 3! Python rounds half to the even number (called banker's rounding)."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "abs بتشيل السالب: 7.",
-            "en": "abs removes the minus: 7."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "pow(2, 5) = 2 أُس 5 = 32.",
-            "en": "pow(2, 5) = 2 to the power 5 = 32."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "أنظمة العد",
-        "en": "Number systems"
-      },
-      "explanation": {
-        "ar": "ثنائي وسداسي عشري.",
-        "en": "Binary and hexadecimal."
-      },
-      "code": "print(bin(10))\nprint(hex(255))\nprint(oct(8))\nprint(0b1010, 0xFF)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "bin بتكتب الرقم بنظام الـ 0 والـ 1 (الثنائي): 0b1010.",
-            "en": "bin writes the number in the 0 and 1 system (binary): 0b1010."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "hex بتكتبه بنظام 16 رمز: 0xff.",
-            "en": "hex writes it in the 16-symbol system: 0xff."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "oct بنظام 8: 0o10.",
-            "en": "oct in the 8 system: 0o10."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نكتب الرقم مباشرة بالنظام: 0b1010 هو 10 و0xFF هو 255.",
-            "en": "We can write the number directly in the system: 0b1010 is 10 and 0xFF is 255."
-          }
-        }
-      ]
+     "lines": "2",
+     "text": {
+      "ar": "round بترجّعها 0.3.",
+      "en": "round brings it back to 0.3."
+     }
     }
-  ],
-  "examples": [
+   ]
+  },
+  {
+   "title": {
+    "ar": "أرقام ضخمة",
+    "en": "Huge numbers"
+   },
+   "explanation": {
+    "ar": "int من غير حد.",
+    "en": "int with no limit."
+   },
+   "code": "print(10 ** 30)\nprint(type(10 ** 30))",
+   "notes": [
     {
-      "title": {
-        "ar": "مشكلة 0.1 + 0.2",
-        "en": "The 0.1 + 0.2 problem"
-      },
-      "explanation": {
-        "ar": "الكمبيوتر بيقرّب الكسور.",
-        "en": "The computer approximates fractions."
-      },
-      "code": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "النتيجة 0.30000000000000004 مش 0.3 بالظبط، لأن الكمبيوتر بيخزّن الكسور بالنظام الثنائي وبيقرّب. ده طبيعي في كل اللغات.",
-            "en": "The result is 0.30000000000000004 not exactly 0.3 because the computer stores fractions in binary and approximates. This is normal in every language."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "round بترجّعها 0.3.",
-            "en": "round brings it back to 0.3."
-          }
-        }
-      ]
+     "lines": "1",
+     "text": {
+      "ar": "10 أُس 30 رقم ضخم جداً (1 وبعده 30 صفر)، وبايثون بتحسبه تمام.",
+      "en": "10 to the power 30 is a huge number (1 followed by 30 zeros) and Python computes it fine."
+     }
     },
     {
-      "title": {
-        "ar": "أرقام ضخمة",
-        "en": "Huge numbers"
-      },
-      "explanation": {
-        "ar": "int من غير حد.",
-        "en": "int with no limit."
-      },
-      "code": "print(10 ** 30)\nprint(type(10 ** 30))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "10 أُس 30 رقم ضخم جداً (1 وبعده 30 صفر)، وبايثون بتحسبه تمام.",
-            "en": "10 to the power 30 is a huge number (1 followed by 30 zeros) and Python computes it fine."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نوعه لسه int. مفيش حد أقصى للأرقام الصحيحة في بايثون إلا الذاكرة.",
-            "en": "Its type is still int. There is no maximum for whole numbers in Python except memory."
-          }
-        }
-      ]
+     "lines": "2",
+     "text": {
+      "ar": "نوعه لسه int. مفيش حد أقصى للأرقام الصحيحة في بايثون إلا الذاكرة.",
+      "en": "Its type is still int. There is no maximum for whole numbers in Python except memory."
+     }
     }
-  ],
-  "pitfalls": [
-    {
-      "ar": "0.1 + 0.2 مش 0.3 بالظبط؛ للمقارنة استخدم round أو math.isclose.",
-      "en": "0.1 + 0.2 is not exactly 0.3; to compare use round or math.isclose."
-    },
-    {
-      "ar": "int(3.9) بتدّي 3 مش 4: بتقطع مش بتقرّب.",
-      "en": "int(3.9) gives 3 not 4: it cuts, it does not round."
-    },
-    {
-      "ar": "round(2.5) = 2 و round(3.5) = 4: التقريب للزوجي.",
-      "en": "round(2.5) = 2 and round(3.5) = 4: rounding to even."
-    },
-    {
-      "ar": "int(\"3.5\") بتعمل خطأ، حوّل بـ float الأول.",
-      "en": "int(\"3.5\") raises an error; convert with float first."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "في بايثون 3 أنواع أرقام: int للصحيح، float للعشري، complex للمركّب. الأرقام الصحيحة ممكن تكون كبيرة جداً من غير حد. وفي دوال جاهزة للتحويل والتقريب والقيمة المطلقة والأُس.",
-        "en": "Python has 3 kinds of numbers: int for whole, float for decimal and complex for complex. Whole numbers can be extremely big with no limit. And there are ready functions to convert, round, take the absolute value and the power."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "أشكال الأرقام",
-        "en": "Number shapes"
-      },
-      "text": {
-        "ar": "كتابة الأرقام بأشكال مختلفة.",
-        "en": "Writing numbers in different shapes."
-      },
-      "code": "print(10)\nprint(3.14)\nprint(2 + 3j)\nprint(1_000_000)\nprint(1.5e3)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "رقم صحيح: 10.",
-            "en": "A whole number: 10."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "رقم عشري: 3.14.",
-            "en": "A decimal number: 3.14."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "رقم مركّب فيه j: (2+3j).",
-            "en": "A complex number with j: (2+3j)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "الشرطة السفلية _ جوه الرقم الكبير للقراءة بس: 1000000.",
-            "en": "The underscore _ inside a big number is only for reading: 1000000."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "e3 معناها «× 10 أُس 3» يعني 1.5 × 1000: 1500.0.",
-            "en": "e3 means “x 10 to the power 3” i.e. 1.5 x 1000: 1500.0."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "تحويل وتقريب",
-        "en": "Convert and round"
-      },
-      "text": {
-        "ar": "int وfloat وround وabs وpow.",
-        "en": "int, float, round, abs and pow."
-      },
-      "code": "print(int(3.9))\nprint(float(5))\nprint(round(3.567, 2))\nprint(round(2.5))\nprint(abs(-7))\nprint(pow(2, 5))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "int بتحذف الكسور (مش بتقرّب): 3.",
-            "en": "int removes the fraction (does not round): 3."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "float بتحوّل لرقم عشري: 5.0.",
-            "en": "float turns it into a decimal number: 5.0."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "round بتقرّب لرقمين بعد الفاصلة: 3.57.",
-            "en": "round rounds to two digits after the point: 3.57."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "round(2.5) بتدّي 2 مش 3! بايثون بتقرّب نص الرقم للزوجي (اسمها بنكرز راوندينج).",
-            "en": "round(2.5) gives 2, not 3! Python rounds half to the even number (called banker's rounding)."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "abs بتشيل السالب: 7.",
-            "en": "abs removes the minus: 7."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "pow(2, 5) = 2 أُس 5 = 32.",
-            "en": "pow(2, 5) = 2 to the power 5 = 32."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "أنظمة العد",
-        "en": "Number systems"
-      },
-      "text": {
-        "ar": "ثنائي وسداسي عشري.",
-        "en": "Binary and hexadecimal."
-      },
-      "code": "print(bin(10))\nprint(hex(255))\nprint(oct(8))\nprint(0b1010, 0xFF)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "bin بتكتب الرقم بنظام الـ 0 والـ 1 (الثنائي): 0b1010.",
-            "en": "bin writes the number in the 0 and 1 system (binary): 0b1010."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "hex بتكتبه بنظام 16 رمز: 0xff.",
-            "en": "hex writes it in the 16-symbol system: 0xff."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "oct بنظام 8: 0o10.",
-            "en": "oct in the 8 system: 0o10."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "ممكن نكتب الرقم مباشرة بالنظام: 0b1010 هو 10 و0xFF هو 255.",
-            "en": "We can write the number directly in the system: 0b1010 is 10 and 0xFF is 255."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "مشكلة 0.1 + 0.2",
-        "en": "The 0.1 + 0.2 problem"
-      },
-      "text": {
-        "ar": "الكمبيوتر بيقرّب الكسور.",
-        "en": "The computer approximates fractions."
-      },
-      "code": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "النتيجة 0.30000000000000004 مش 0.3 بالظبط، لأن الكمبيوتر بيخزّن الكسور بالنظام الثنائي وبيقرّب. ده طبيعي في كل اللغات.",
-            "en": "The result is 0.30000000000000004 not exactly 0.3 because the computer stores fractions in binary and approximates. This is normal in every language."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "round بترجّعها 0.3.",
-            "en": "round brings it back to 0.3."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "أرقام ضخمة",
-        "en": "Huge numbers"
-      },
-      "text": {
-        "ar": "int من غير حد.",
-        "en": "int with no limit."
-      },
-      "code": "print(10 ** 30)\nprint(type(10 ** 30))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "10 أُس 30 رقم ضخم جداً (1 وبعده 30 صفر)، وبايثون بتحسبه تمام.",
-            "en": "10 to the power 30 is a huge number (1 followed by 30 zeros) and Python computes it fine."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نوعه لسه int. مفيش حد أقصى للأرقام الصحيحة في بايثون إلا الذاكرة.",
-            "en": "Its type is still int. There is no maximum for whole numbers in Python except memory."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "0.1 + 0.2 مش 0.3 بالظبط؛ للمقارنة استخدم round أو math.isclose.",
-          "en": "0.1 + 0.2 is not exactly 0.3; to compare use round or math.isclose."
-        },
-        {
-          "ar": "int(3.9) بتدّي 3 مش 4: بتقطع مش بتقرّب.",
-          "en": "int(3.9) gives 3 not 4: it cuts, it does not round."
-        },
-        {
-          "ar": "round(2.5) = 2 و round(3.5) = 4: التقريب للزوجي.",
-          "en": "round(2.5) = 2 and round(3.5) = 4: rounding to even."
-        },
-        {
-          "ar": "int(\"3.5\") بتعمل خطأ، حوّل بـ float الأول.",
-          "en": "int(\"3.5\") raises an error; convert with float first."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "0.1 + 0.2 مش 0.3 بالظبط؛ للمقارنة استخدم round أو math.isclose.",
+   "en": "0.1 + 0.2 is not exactly 0.3; to compare use round or math.isclose."
+  },
+  {
+   "ar": "int(3.9) بتدّي 3 مش 4: بتقطع مش بتقرّب.",
+   "en": "int(3.9) gives 3 not 4: it cuts, it does not round."
+  },
+  {
+   "ar": "round(2.5) = 2 و round(3.5) = 4: التقريب للزوجي.",
+   "en": "round(2.5) = 2 and round(3.5) = 4: rounding to even."
+  },
+  {
+   "ar": "int(\"3.5\") بتعمل خطأ، حوّل بـ float الأول.",
+   "en": "int(\"3.5\") raises an error; convert with float first."
+  }
+ ]
 }

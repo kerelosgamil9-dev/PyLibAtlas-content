@@ -1,0 +1,216 @@
+{
+ "id": "b03_variables",
+ "number": 3,
+ "title": {
+  "ar": "المتغيرات",
+  "en": "Variables"
+ },
+ "name": "المتغيرات",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "علب بنحط فيها القيم ونستخدمها بعد كده",
+  "en": "Boxes where we keep values and use them later"
+ },
+ "overview": {
+  "ar": "المتغير زي علبة عليها اسم، بنحط جواها قيمة (رقم أو كلام أو أي حاجة) وبنرجع نفتحها بالاسم وقت ما نحب. بنعمله بعلامة = اللي معناها «حطّ جوه». وتقدر تغيّر اللي جوه العلبة في أي وقت، عشان كده اسمه «متغير».",
+  "en": "A variable is like a box with a name; we put a value inside (a number, words or anything) and open it again by its name when we like. We make it with the = sign which means “put inside”. And you can change what is inside the box any time, that is why it is called a “variable”."
+ },
+ "useCases": [
+  {
+   "ar": "تخزين البيانات",
+   "en": "Storing data"
+  },
+  {
+   "ar": "حفظ نتيجة حساب لاستخدامها بعد كده",
+   "en": "Keeping a result to use later"
+  },
+  {
+   "ar": "جعل الكود مفهوم بأسماء واضحة",
+   "en": "Making code clear with meaningful names"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل علبة ونغيّر اللي جواها",
+    "en": "Make a box and change what is inside"
+   },
+   "explanation": {
+    "ar": "أول متغير في حياتك.",
+    "en": "The first variable in your life."
+   },
+   "code": "name = \"Sara\"\nage = 10\nprint(name)\nprint(age)\nage = 11\nprint(age)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "name = \"Sara\" زي ما تاخد علبة وتكتب عليها «name» وتحط جواها كلمة Sara. علامة = معناها «حطّ جوه» مش «يساوي» زي الحساب. والكلام Sara بين تنصيص.",
+      "en": "name = \"Sara\" is like taking a box, writing “name” on it and putting the word Sara inside. The = sign means “put inside”, not “equals” like in math. And the words Sara are between quotes."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "age علبة تانية فيها الرقم 10. الأرقام من غير تنصيص.",
+      "en": "age is another box holding the number 10. Numbers have no quotes."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "print(name) بتفتح العلبة وتعرض اللي جواها: Sara. مش بتكتب كلمة name نفسها.",
+      "en": "print(name) opens the box and shows what is inside: Sara. It does not write the word name itself."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بتعرض 10.",
+      "en": "It shows 10."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بنحط في علبة age رقم جديد 11. الرقم القديم (10) اتمسح لأن العلبة بتشيل حاجة واحدة بس في المرة.",
+      "en": "We put a new number 11 in the box age. The old number (10) is gone because a box holds only one thing at a time."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بتعرض 11.",
+      "en": "It shows 11."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أسماء المتغيرات وأكتر من واحد",
+    "en": "Variable names and more than one"
+   },
+   "explanation": {
+    "ar": "في قواعد للأسماء.",
+    "en": "There are rules for names."
+   },
+   "code": "first_name = \"Ali\"\nscore1 = 90\nx, y = 5, 7\na = b = 0\nprint(first_name, score1, x, y, a, b)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "اسم المتغير بيتكتب بحروف إنجليزي وأرقام وشرطة سفلية _ من غير مسافات. first_name أحسن من fn لأن اسمه واضح.",
+      "en": "A variable name is written with English letters, digits and the underscore _ with no spaces. first_name is better than fn because its name is clear."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "الاسم ممكن فيه رقم بس مش في أوله: score1 صح، و1score غلط.",
+      "en": "A name can contain a digit but not at the start: score1 is right, 1score is wrong."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "x, y = 5, 7 بتحط قيمتين في علبتين في سطر واحد: x بـ5 و y بـ7.",
+      "en": "x, y = 5, 7 puts two values in two boxes in one line: x gets 5 and y gets 7."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "a = b = 0 بتحط نفس القيمة 0 في العلبتين.",
+      "en": "a = b = 0 puts the same value 0 in both boxes."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "print بتعرض كل حاجة ومعاها مسافة بين كل واحدة: Ali 90 5 7 0 0.",
+      "en": "print shows everything with a space between each: Ali 90 5 7 0 0."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "نزوّد التفاح ونبدّل",
+    "en": "Add apples and swap"
+   },
+   "explanation": {
+    "ar": "بنحدّث العلبة ونبدّل علبتين.",
+    "en": "We update a box and swap two boxes."
+   },
+   "code": "apples = 5\napples = apples + 3\nprint(\"Apples:\", apples)\na, b = 1, 2\na, b = b, a\nprint(a, b)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "عندنا 5 تفاحات في علبة apples.",
+      "en": "We have 5 apples in the box apples."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "apples + 3 بتتحسب الأول (5+3 = 8) وبعدين الناتج 8 بيتحط في نفس العلبة. يعني زوّدنا 3.",
+      "en": "apples + 3 is calculated first (5+3 = 8) and then the result 8 goes into the same box. So we added 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنطبع Apples: 8.",
+      "en": "We print Apples: 8."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "علبتين: a فيها 1 و b فيها 2.",
+      "en": "Two boxes: a holds 1 and b holds 2."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "a, b = b, a بتبدّل اللي جوه العلبتين في سطر واحد: a بقت 2 و b بقت 1. زي ما تبدّل لعبتين.",
+      "en": "a, b = b, a swaps what is in the two boxes in one line: a became 2 and b became 1. Like swapping two toys."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "هيطبع 2 1.",
+      "en": "It prints 2 1."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "بايثون بتفرّق بين الحروف الكبيرة والصغيرة: Age غير age.",
+   "en": "Python tells capital and small letters apart: Age is not age."
+  },
+  {
+   "ar": "ما تسمّيش متغير بكلمة محجوزة زي if أو for أو print.",
+   "en": "Do not name a variable with a reserved word like if, for or print."
+  },
+  {
+   "ar": "اختار أسماء واضحة: price أحسن من p.",
+   "en": "Choose clear names: price is better than p."
+  },
+  {
+   "ar": "لو استخدمت متغير قبل ما تعمله بايثون تقول NameError.",
+   "en": "If you use a variable before making it Python says NameError."
+  }
+ ]
+}

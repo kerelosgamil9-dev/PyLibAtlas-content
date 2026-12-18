@@ -1,568 +1,278 @@
 {
-  "id": "c023_list_methods2",
-  "number": 23,
-  "title": {
-    "ar": "دوال القوائم (2): ترتيب ونسخ",
-    "en": "List methods (2): sort and copy"
+ "id": "c023_list_methods2",
+ "number": 23,
+ "title": {
+  "ar": "دوال القوائم (2): ترتيب ونسخ",
+  "en": "List methods (2): sort and copy"
+ },
+ "name": "دوال القوائم (2): ترتيب ونسخ",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "sort وreverse وindex وcount وcopy وclear",
+  "en": "sort, reverse, index, count, copy and clear"
+ },
+ "overview": {
+  "ar": "دوال تانية للقايمة: sort بترتّب، reverse بتعكس، index بتقولك مكان عنصر، count بتعدّ تكراره، copy بتعمل نسخة مستقلة، clear بتفضّي القايمة. ودالة sorted برة القايمة بترجّع نسخة مرتبة من غير ما تغيّر الأصل.",
+  "en": "More list methods: sort arranges, reverse flips, index tells an item's place, count counts its repeats, copy makes an independent copy, clear empties the list. And the sorted function outside the list returns a sorted copy without changing the original."
+ },
+ "useCases": [
+  {
+   "ar": "ترتيب الدرجات",
+   "en": "Sorting scores"
   },
-  "name": "دوال القوائم (2): ترتيب ونسخ",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "نسخ القوائم بأمان",
+   "en": "Copying lists safely"
   },
-  "install": "",
-  "tagline": {
-    "ar": "sort وreverse وindex وcount وcopy وclear",
-    "en": "sort, reverse, index, count, copy and clear"
+  {
+   "ar": "إحصائيات بسيطة",
+   "en": "Simple statistics"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "ترتيب وعكس",
+    "en": "Sort and reverse"
+   },
+   "explanation": {
+    "ar": "sort بتغيّر، sorted بترجّع نسخة.",
+    "en": "sort changes, sorted returns a copy."
+   },
+   "code": "nums = [5, 2, 9, 1]\nnums.sort()\nprint(nums)\nnums.sort(reverse=True)\nprint(nums)\nnums.reverse()\nprint(nums)\nprint(sorted([3, 1, 2]))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة أرقام مش مرتبة.",
+      "en": "An unsorted list of numbers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "sort بترتّب القايمة نفسها من الأصغر للأكبر.",
+      "en": "sort arranges the list itself from smallest to biggest."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[1, 2, 5, 9].",
+      "en": "[1, 2, 5, 9]."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "reverse=True بترتّب من الأكبر للأصغر.",
+      "en": "reverse=True arranges from biggest to smallest."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "[9, 5, 2, 1].",
+      "en": "[9, 5, 2, 1]."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "reverse بتعكس الترتيب الحالي: [1, 2, 5, 9].",
+      "en": "reverse flips the current order: [1, 2, 5, 9]."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نطبعها.",
+      "en": "We print it."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "sorted برة القايمة بتدّي نسخة مرتبة من غير ما تغيّر الأصل: [1, 2, 3].",
+      "en": "sorted outside the list gives a sorted copy without changing the original: [1, 2, 3]."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "دوال تانية للقايمة: sort بترتّب، reverse بتعكس، index بتقولك مكان عنصر، count بتعدّ تكراره، copy بتعمل نسخة مستقلة، clear بتفضّي القايمة. ودالة sorted برة القايمة بترجّع نسخة مرتبة من غير ما تغيّر الأصل.",
-    "en": "More list methods: sort arranges, reverse flips, index tells an item's place, count counts its repeats, copy makes an independent copy, clear empties the list. And the sorted function outside the list returns a sorted copy without changing the original."
+  {
+   "title": {
+    "ar": "مكان وعدّ ونسخة ومسح",
+    "en": "Place, count, copy and clear"
+   },
+   "explanation": {
+    "ar": "copy مهمة جداً.",
+    "en": "copy is very important."
+   },
+   "code": "letters = [\"a\", \"b\", \"a\", \"c\"]\nprint(letters.index(\"c\"))\nprint(letters.count(\"a\"))\ncopy = letters.copy()\nletters.clear()\nprint(letters, copy)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فيها a مرتين.",
+      "en": "A list with a twice."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "index بتقول مكان c: 3.",
+      "en": "index tells c's place: 3."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "count بتعدّ a: 2.",
+      "en": "count counts a: 2."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "copy بتعمل نسخة مستقلة تماماً.",
+      "en": "copy makes a completely independent copy."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "clear بتفضّي القايمة الأصلية، والنسخة ما اتأثرتش.",
+      "en": "clear empties the original list and the copy is not affected."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بيطبع [] ['a', 'b', 'a', 'c'].",
+      "en": "It prints [] ['a', 'b', 'a', 'c']."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "أعلى 3 درجات",
+    "en": "Top 3 scores"
+   },
+   "explanation": {
+    "ar": "sort وقص.",
+    "en": "sort and slice."
+   },
+   "code": "scores = [70, 95, 80, 60, 88]\nscores.sort(reverse=True)\nprint(scores[:3])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "5 درجات.",
+      "en": "5 scores."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نرتّبها من الأعلى.",
+      "en": "Sort them from the highest."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[:3] بتاخد أول 3: [95, 88, 80].",
+      "en": "[:3] takes the first 3: [95, 88, 80]."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "فخ النسخ",
+    "en": "The copy trap"
+   },
+   "explanation": {
+    "ar": "b = a مش نسخة.",
+    "en": "b = a is not a copy."
+   },
+   "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nc = a.copy()\nc.append(4)\nprint(a, c)",
+   "notes": [
     {
-      "ar": "ترتيب الدرجات",
-      "en": "Sorting scores"
+     "lines": "1",
+     "text": {
+      "ar": "قايمة a.",
+      "en": "The list a."
+     }
     },
     {
-      "ar": "نسخ القوائم بأمان",
-      "en": "Copying lists safely"
+     "lines": "2",
+     "text": {
+      "ar": "b = a مش بتعمل نسخة: a وb اسمين لنفس القايمة.",
+      "en": "b = a does not make a copy: a and b are two names for the same list."
+     }
     },
     {
-      "ar": "إحصائيات بسيطة",
-      "en": "Simple statistics"
+     "lines": "3",
+     "text": {
+      "ar": "بنضيف 3 على b.",
+      "en": "We add 3 to b."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "a اتغيّرت كمان: [1, 2, 3].",
+      "en": "a changed too: [1, 2, 3]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "copy بتعمل نسخة حقيقية.",
+      "en": "copy makes a real copy."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "بنضيف 4 على النسخة c بس.",
+      "en": "We add 4 to the copy c only."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "a ما اتغيّرتش و c اتغيّرت: [1, 2, 3] [1, 2, 3, 4].",
+      "en": "a did not change and c did: [1, 2, 3] [1, 2, 3, 4]."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "ترتيب وعكس",
-        "en": "Sort and reverse"
-      },
-      "explanation": {
-        "ar": "sort بتغيّر، sorted بترجّع نسخة.",
-        "en": "sort changes, sorted returns a copy."
-      },
-      "code": "nums = [5, 2, 9, 1]\nnums.sort()\nprint(nums)\nnums.sort(reverse=True)\nprint(nums)\nnums.reverse()\nprint(nums)\nprint(sorted([3, 1, 2]))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة أرقام مش مرتبة.",
-            "en": "An unsorted list of numbers."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "sort بترتّب القايمة نفسها من الأصغر للأكبر.",
-            "en": "sort arranges the list itself from smallest to biggest."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[1, 2, 5, 9].",
-            "en": "[1, 2, 5, 9]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "reverse=True بترتّب من الأكبر للأصغر.",
-            "en": "reverse=True arranges from biggest to smallest."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[9, 5, 2, 1].",
-            "en": "[9, 5, 2, 1]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "reverse بتعكس الترتيب الحالي: [1, 2, 5, 9].",
-            "en": "reverse flips the current order: [1, 2, 5, 9]."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "نطبعها.",
-            "en": "We print it."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "sorted برة القايمة بتدّي نسخة مرتبة من غير ما تغيّر الأصل: [1, 2, 3].",
-            "en": "sorted outside the list gives a sorted copy without changing the original: [1, 2, 3]."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "مكان وعدّ ونسخة ومسح",
-        "en": "Place, count, copy and clear"
-      },
-      "explanation": {
-        "ar": "copy مهمة جداً.",
-        "en": "copy is very important."
-      },
-      "code": "letters = [\"a\", \"b\", \"a\", \"c\"]\nprint(letters.index(\"c\"))\nprint(letters.count(\"a\"))\ncopy = letters.copy()\nletters.clear()\nprint(letters, copy)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها a مرتين.",
-            "en": "A list with a twice."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "index بتقول مكان c: 3.",
-            "en": "index tells c's place: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "count بتعدّ a: 2.",
-            "en": "count counts a: 2."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "copy بتعمل نسخة مستقلة تماماً.",
-            "en": "copy makes a completely independent copy."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "clear بتفضّي القايمة الأصلية، والنسخة ما اتأثرتش.",
-            "en": "clear empties the original list and the copy is not affected."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بيطبع [] ['a', 'b', 'a', 'c'].",
-            "en": "It prints [] ['a', 'b', 'a', 'c']."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "أعلى 3 درجات",
-        "en": "Top 3 scores"
-      },
-      "explanation": {
-        "ar": "sort وقص.",
-        "en": "sort and slice."
-      },
-      "code": "scores = [70, 95, 80, 60, 88]\nscores.sort(reverse=True)\nprint(scores[:3])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "5 درجات.",
-            "en": "5 scores."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نرتّبها من الأعلى.",
-            "en": "Sort them from the highest."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[:3] بتاخد أول 3: [95, 88, 80].",
-            "en": "[:3] takes the first 3: [95, 88, 80]."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "فخ النسخ",
-        "en": "The copy trap"
-      },
-      "explanation": {
-        "ar": "b = a مش نسخة.",
-        "en": "b = a is not a copy."
-      },
-      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nc = a.copy()\nc.append(4)\nprint(a, c)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة a.",
-            "en": "The list a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "b = a مش بتعمل نسخة: a وb اسمين لنفس القايمة.",
-            "en": "b = a does not make a copy: a and b are two names for the same list."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنضيف 3 على b.",
-            "en": "We add 3 to b."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "a اتغيّرت كمان: [1, 2, 3].",
-            "en": "a changed too: [1, 2, 3]."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy بتعمل نسخة حقيقية.",
-            "en": "copy makes a real copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بنضيف 4 على النسخة c بس.",
-            "en": "We add 4 to the copy c only."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "a ما اتغيّرتش و c اتغيّرت: [1, 2, 3] [1, 2, 3, 4].",
-            "en": "a did not change and c did: [1, 2, 3] [1, 2, 3, 4]."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "sort بتغيّر القايمة وبترجّع None، فما تكتبش x = x.sort().",
-      "en": "sort changes the list and returns None, so do not write x = x.sort()."
-    },
-    {
-      "ar": "sort على قايمة فيها أرقام ونصوص مخلوطة بتعمل خطأ.",
-      "en": "sort on a list mixing numbers and text raises an error."
-    },
-    {
-      "ar": "copy بتعمل نسخة سطحية: القوائم اللي جواها لسه مشتركة.",
-      "en": "copy makes a shallow copy: lists inside are still shared."
-    },
-    {
-      "ar": "sorted بترجّع نسخة والأصل زي ما هو.",
-      "en": "sorted returns a copy and the original stays as it is."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "دوال تانية للقايمة: sort بترتّب، reverse بتعكس، index بتقولك مكان عنصر، count بتعدّ تكراره، copy بتعمل نسخة مستقلة، clear بتفضّي القايمة. ودالة sorted برة القايمة بترجّع نسخة مرتبة من غير ما تغيّر الأصل.",
-        "en": "More list methods: sort arranges, reverse flips, index tells an item's place, count counts its repeats, copy makes an independent copy, clear empties the list. And the sorted function outside the list returns a sorted copy without changing the original."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "ترتيب وعكس",
-        "en": "Sort and reverse"
-      },
-      "text": {
-        "ar": "sort بتغيّر، sorted بترجّع نسخة.",
-        "en": "sort changes, sorted returns a copy."
-      },
-      "code": "nums = [5, 2, 9, 1]\nnums.sort()\nprint(nums)\nnums.sort(reverse=True)\nprint(nums)\nnums.reverse()\nprint(nums)\nprint(sorted([3, 1, 2]))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة أرقام مش مرتبة.",
-            "en": "An unsorted list of numbers."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "sort بترتّب القايمة نفسها من الأصغر للأكبر.",
-            "en": "sort arranges the list itself from smallest to biggest."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[1, 2, 5, 9].",
-            "en": "[1, 2, 5, 9]."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "reverse=True بترتّب من الأكبر للأصغر.",
-            "en": "reverse=True arranges from biggest to smallest."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[9, 5, 2, 1].",
-            "en": "[9, 5, 2, 1]."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "reverse بتعكس الترتيب الحالي: [1, 2, 5, 9].",
-            "en": "reverse flips the current order: [1, 2, 5, 9]."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "نطبعها.",
-            "en": "We print it."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "sorted برة القايمة بتدّي نسخة مرتبة من غير ما تغيّر الأصل: [1, 2, 3].",
-            "en": "sorted outside the list gives a sorted copy without changing the original: [1, 2, 3]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "مكان وعدّ ونسخة ومسح",
-        "en": "Place, count, copy and clear"
-      },
-      "text": {
-        "ar": "copy مهمة جداً.",
-        "en": "copy is very important."
-      },
-      "code": "letters = [\"a\", \"b\", \"a\", \"c\"]\nprint(letters.index(\"c\"))\nprint(letters.count(\"a\"))\ncopy = letters.copy()\nletters.clear()\nprint(letters, copy)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها a مرتين.",
-            "en": "A list with a twice."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "index بتقول مكان c: 3.",
-            "en": "index tells c's place: 3."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "count بتعدّ a: 2.",
-            "en": "count counts a: 2."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "copy بتعمل نسخة مستقلة تماماً.",
-            "en": "copy makes a completely independent copy."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "clear بتفضّي القايمة الأصلية، والنسخة ما اتأثرتش.",
-            "en": "clear empties the original list and the copy is not affected."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بيطبع [] ['a', 'b', 'a', 'c'].",
-            "en": "It prints [] ['a', 'b', 'a', 'c']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "أعلى 3 درجات",
-        "en": "Top 3 scores"
-      },
-      "text": {
-        "ar": "sort وقص.",
-        "en": "sort and slice."
-      },
-      "code": "scores = [70, 95, 80, 60, 88]\nscores.sort(reverse=True)\nprint(scores[:3])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "5 درجات.",
-            "en": "5 scores."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "نرتّبها من الأعلى.",
-            "en": "Sort them from the highest."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[:3] بتاخد أول 3: [95, 88, 80].",
-            "en": "[:3] takes the first 3: [95, 88, 80]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "فخ النسخ",
-        "en": "The copy trap"
-      },
-      "text": {
-        "ar": "b = a مش نسخة.",
-        "en": "b = a is not a copy."
-      },
-      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)\nc = a.copy()\nc.append(4)\nprint(a, c)",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة a.",
-            "en": "The list a."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "b = a مش بتعمل نسخة: a وb اسمين لنفس القايمة.",
-            "en": "b = a does not make a copy: a and b are two names for the same list."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنضيف 3 على b.",
-            "en": "We add 3 to b."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "a اتغيّرت كمان: [1, 2, 3].",
-            "en": "a changed too: [1, 2, 3]."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "copy بتعمل نسخة حقيقية.",
-            "en": "copy makes a real copy."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "بنضيف 4 على النسخة c بس.",
-            "en": "We add 4 to the copy c only."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "a ما اتغيّرتش و c اتغيّرت: [1, 2, 3] [1, 2, 3, 4].",
-            "en": "a did not change and c did: [1, 2, 3] [1, 2, 3, 4]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "sort بتغيّر القايمة وبترجّع None، فما تكتبش x = x.sort().",
-          "en": "sort changes the list and returns None, so do not write x = x.sort()."
-        },
-        {
-          "ar": "sort على قايمة فيها أرقام ونصوص مخلوطة بتعمل خطأ.",
-          "en": "sort on a list mixing numbers and text raises an error."
-        },
-        {
-          "ar": "copy بتعمل نسخة سطحية: القوائم اللي جواها لسه مشتركة.",
-          "en": "copy makes a shallow copy: lists inside are still shared."
-        },
-        {
-          "ar": "sorted بترجّع نسخة والأصل زي ما هو.",
-          "en": "sorted returns a copy and the original stays as it is."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "sort بتغيّر القايمة وبترجّع None، فما تكتبش x = x.sort().",
+   "en": "sort changes the list and returns None, so do not write x = x.sort()."
+  },
+  {
+   "ar": "sort على قايمة فيها أرقام ونصوص مخلوطة بتعمل خطأ.",
+   "en": "sort on a list mixing numbers and text raises an error."
+  },
+  {
+   "ar": "copy بتعمل نسخة سطحية: القوائم اللي جواها لسه مشتركة.",
+   "en": "copy makes a shallow copy: lists inside are still shared."
+  },
+  {
+   "ar": "sorted بترجّع نسخة والأصل زي ما هو.",
+   "en": "sorted returns a copy and the original stays as it is."
+  }
+ ]
 }

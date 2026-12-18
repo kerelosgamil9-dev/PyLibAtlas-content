@@ -1,0 +1,277 @@
+{
+ "id": "unittest",
+ "name": "unittest",
+ "category": {
+  "ar": "اختبار الكود",
+  "en": "Testing code"
+ },
+ "install": "# built-in, no installation needed\nimport unittest",
+ "tagline": {
+  "ar": "اختبارات تلقائية تتأكد إن كودك شغال صح",
+  "en": "Automatic tests that make sure your code works right"
+ },
+ "overview": {
+  "ar": "unittest زي معلّم بيحط لكودك امتحان: بنكتب «لو دخّلت 2 و3 لازم يطلع 5»، والمكتبة بتجرّب وتقولك نجح ولا رسب. كده لو عدّلت الكود بعدين تعرف لو كسرت حاجة.",
+  "en": "unittest is like a teacher giving your code an exam: we write “if I enter 2 and 3 it must give 5”, and the library tries and tells you pass or fail. So if you edit the code later you know if you broke something."
+ },
+ "useCases": [
+  {
+   "ar": "التأكد إن التعديل ما كسرش حاجة",
+   "en": "Making sure an edit broke nothing"
+  },
+  {
+   "ar": "توثيق السلوك المتوقع",
+   "en": "Documenting the expected behavior"
+  },
+  {
+   "ar": "شغل جماعي بثقة",
+   "en": "Teamwork with confidence"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "أول اختبار",
+    "en": "First test"
+   },
+   "explanation": {
+    "ar": "assertEqual بتقارن الناتج بالمتوقع.",
+    "en": "assertEqual compares the result with the expected."
+   },
+   "code": "import unittest\n\ndef add(a, b):\n    return a + b\n\nclass TestAdd(unittest.TestCase):\n    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n\nunittest.main(argv=[\"x\"], exit=False)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق unittest.",
+      "en": "We open the unittest box."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "دي الحركة اللي هنختبرها: add بتجمع رقمين وترجّع الناتج.",
+      "en": "This is the move we will test: add adds two numbers and returns the result."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "كلاس TestAdd هو «ورقة الامتحان». بيرث من unittest.TestCase فياخد كل أدوات الاختبار.",
+      "en": "The class TestAdd is the “exam paper”. It inherits from unittest.TestCase so it gets all the testing tools."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "كل حركة اسمها يبدأ بـ test_ هي سؤال في الامتحان، والمكتبة بتشغّلها لوحدها. self معناها «أنا نفسي».",
+      "en": "Every move whose name starts with test_ is a question in the exam, and the library runs it by itself. self means “myself”."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "assertEqual(add(2, 3), 5) بتقول «الناتج لازم يساوي 5». لو اتساوا نجح الاختبار، ولو لأ رسب وتقولك إيه اللي طلع.",
+      "en": "assertEqual(add(2, 3), 5) says “the result must equal 5”. If equal the test passes, if not it fails and tells you what came out."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "main بتشغّل كل الاختبارات وتطبع النتيجة، زي OK لو نجحوا. argv=[\"x\"] و exit=False بيخلّوها تشتغل جوه برامج تانية من غير ما توقف البرنامج.",
+      "en": "main runs all the tests and prints the result, like OK if they passed. argv=[\"x\"] and exit=False let it work inside other programs without stopping the program."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أنواع تانية من التأكيدات",
+    "en": "Other kinds of checks"
+   },
+   "explanation": {
+    "ar": "assertRaises بتتأكد إن الخطأ بيحصل.",
+    "en": "assertRaises makes sure the error happens."
+   },
+   "code": "import unittest\n\nclass TestMore(unittest.TestCase):\n    def test_true_false(self):\n        self.assertTrue(3 > 2)\n        self.assertFalse(2 > 3)\n        self.assertIn(\"a\", \"cat\")\n\n    def test_error(self):\n        with self.assertRaises(ZeroDivisionError):\n            1 / 0\n\nunittest.main(argv=[\"x\"], exit=False)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح unittest.",
+      "en": "Open unittest."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "ورقة امتحان جديدة.",
+      "en": "A new exam paper."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "السؤال الأول: «حقيقة وكدب».",
+      "en": "The first question: “true and false”."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "assertTrue بتتأكد إن الجملة صح: 3 أكبر من 2، نجح.",
+      "en": "assertTrue makes sure the sentence is right: 3 is greater than 2, passed."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "assertFalse بتتأكد إنها غلط: 2 أكبر من 3 غلط، فنجح.",
+      "en": "assertFalse makes sure it is wrong: 2 greater than 3 is wrong, so passed."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "assertIn بتتأكد إن حاجة موجودة جوه حاجة: حرف a موجود في كلمة cat، نجح.",
+      "en": "assertIn makes sure something is inside something: the letter a is in the word cat, passed."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "السؤال التاني: «لازم يحصل خطأ».",
+      "en": "The second question: “an error must happen”."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "assertRaises بتقول «اللي جوه with لازم يعمل ZeroDivisionError». لو ما عملش الخطأ ده الاختبار يرسب.",
+      "en": "assertRaises says “what is inside with must raise ZeroDivisionError”. If it does not raise that error the test fails."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "القسمة على صفر بتعمل الخطأ المطلوب فالاختبار ينجح.",
+      "en": "Division by zero raises the wanted error so the test passes."
+     }
+    },
+    {
+     "lines": "13",
+     "text": {
+      "ar": "نشغّل كل الاختبارات.",
+      "en": "Run all the tests."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "اختبار مع تجهيز setUp",
+    "en": "A test with setUp preparation"
+   },
+   "explanation": {
+    "ar": "setUp بتشتغل قبل كل اختبار.",
+    "en": "setUp runs before every test."
+   },
+   "code": "import unittest\n\ndef is_even(n):\n    return n % 2 == 0\n\nclass TestEven(unittest.TestCase):\n    def setUp(self):\n        self.numbers = [2, 4, 6]\n\n    def test_all_even(self):\n        for n in self.numbers:\n            self.assertTrue(is_even(n))\n\n    def test_odd(self):\n        self.assertFalse(is_even(7))\n\nunittest.main(argv=[\"x\"], exit=False)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح unittest.",
+      "en": "Open unittest."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "حركة is_even بتقول لو الرقم زوجي: % معناها «باقي القسمة»، لو الباقي على 2 صفر يبقى زوجي.",
+      "en": "The move is_even says whether the number is even: % means “the remainder of division”, if the remainder by 2 is zero it is even."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "ورقة الامتحان.",
+      "en": "The exam paper."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "setUp بتشتغل قبل كل سؤال، زي ما تجهّز القلم والورقة لكل سؤال.",
+      "en": "setUp runs before every question, like preparing the pen and paper for each question."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "بنحط قايمة أرقام زوجية في self.numbers عشان كل اختبار يستخدمها.",
+      "en": "We put a list of even numbers in self.numbers so every test can use it."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "اختبار: كل الأرقام لازم تكون زوجية.",
+      "en": "A test: all numbers must be even."
+     }
+    },
+    {
+     "lines": "11",
+     "text": {
+      "ar": "نلف على الأرقام واحد واحد.",
+      "en": "We go over the numbers one by one."
+     }
+    },
+    {
+     "lines": "12",
+     "text": {
+      "ar": "نتأكد إن كل رقم زوجي، ولو واحد غلط الاختبار يرسب.",
+      "en": "We make sure each number is even, and if one is wrong the test fails."
+     }
+    },
+    {
+     "lines": "14",
+     "text": {
+      "ar": "اختبار تاني: 7 مش زوجي.",
+      "en": "Another test: 7 is not even."
+     }
+    },
+    {
+     "lines": "15",
+     "text": {
+      "ar": "assertFalse بتتأكد إن is_even(7) بترجّع False.",
+      "en": "assertFalse makes sure is_even(7) returns False."
+     }
+    },
+    {
+     "lines": "17",
+     "text": {
+      "ar": "نشغّل الاختبارات: هيقول Ran 2 tests ... OK.",
+      "en": "Run the tests: it says Ran 2 tests ... OK."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "اسم الحركة لازم يبدأ بـ test_ وإلا مش هتتشغّل.",
+   "en": "The move's name must start with test_ or it will not run."
+  },
+  {
+   "ar": "كل اختبار لازم يكون مستقل عن التاني.",
+   "en": "Every test must be independent of the others."
+  },
+  {
+   "ar": "لو عايز اختبارات أقصر استخدم pytest.",
+   "en": "If you want shorter tests use pytest."
+  }
+ ]
+}

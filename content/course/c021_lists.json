@@ -1,498 +1,243 @@
 {
-  "id": "c021_lists",
-  "number": 21,
-  "title": {
-    "ar": "القوائم (Lists)",
-    "en": "Lists"
+ "id": "c021_lists",
+ "number": 21,
+ "title": {
+  "ar": "القوائم (Lists)",
+  "en": "Lists"
+ },
+ "name": "القوائم (Lists)",
+ "category": {
+  "ar": "كورس بايثون الشامل",
+  "en": "Complete Python Course"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "علبة كبيرة فيها حاجات كتير مرتبة",
+  "en": "A big box holding many ordered things"
+ },
+ "overview": {
+  "ar": "القايمة (list) بتخزّن أكتر من قيمة في متغير واحد، بترتيب، وكل عنصر ليه رقم بيبدأ من صفر. بتتكتب بين [ ] وفاصلة بين العناصر. تقدر تحط فيها أي نوع، وتغيّر عناصرها، وتحط قوائم جوه قوائم. القايمة بتتغيّر (mutable).",
+  "en": "A list stores more than one value in one variable, in order, and each item has a number starting from zero. It is written between [ ] with a comma between items. You can put any type in it, change its items and put lists inside lists. A list can change (mutable)."
+ },
+ "useCases": [
+  {
+   "ar": "قايمة أسماء أو أسعار",
+   "en": "A list of names or prices"
   },
-  "name": "القوائم (Lists)",
-  "category": {
-    "ar": "كورس بايثون الشامل",
-    "en": "Complete Python Course"
+  {
+   "ar": "جداول (قوائم جوه قوائم)",
+   "en": "Tables (lists inside lists)"
   },
-  "install": "",
-  "tagline": {
-    "ar": "علبة كبيرة فيها حاجات كتير مرتبة",
-    "en": "A big box holding many ordered things"
+  {
+   "ar": "حفظ نتايج",
+   "en": "Keeping results"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "نعمل قايمة ونوصل لعناصرها",
+    "en": "Make a list and reach its items"
+   },
+   "explanation": {
+    "ar": "نفس قواعد النصوص.",
+    "en": "The same rules as text."
+   },
+   "code": "fruits = [\"apple\", \"banana\", \"kiwi\"]\nprint(fruits)\nprint(fruits[0])\nprint(fruits[-1])\nprint(fruits[0:2])\nprint(len(fruits))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "fruits علبة كبيرة فيها 3 فواكه بين [ ] وفاصلة بين كل واحد.",
+      "en": "fruits is a big box with 3 fruits between [ ] and a comma between each."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبعها كلها: ['apple', 'banana', 'kiwi'].",
+      "en": "We print all of it: ['apple', 'banana', 'kiwi']."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[0] أول عنصر (العدّ من صفر): apple.",
+      "en": "[0] the first item (counting from zero): apple."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "[-1] آخر عنصر: kiwi.",
+      "en": "[-1] the last item: kiwi."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "[0:2] قص من 0 لقبل 2: ['apple', 'banana'].",
+      "en": "[0:2] cuts from 0 to before 2: ['apple', 'banana']."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "len بتعدّ العناصر: 3.",
+      "en": "len counts the items: 3."
+     }
+    }
+   ]
   },
-  "overview": {
-    "ar": "القايمة (list) بتخزّن أكتر من قيمة في متغير واحد، بترتيب، وكل عنصر ليه رقم بيبدأ من صفر. بتتكتب بين [ ] وفاصلة بين العناصر. تقدر تحط فيها أي نوع، وتغيّر عناصرها، وتحط قوائم جوه قوائم. القايمة بتتغيّر (mutable).",
-    "en": "A list stores more than one value in one variable, in order, and each item has a number starting from zero. It is written between [ ] with a comma between items. You can put any type in it, change its items and put lists inside lists. A list can change (mutable)."
+  {
+   "title": {
+    "ar": "تغيير وخلط وقوائم جوه قوائم",
+    "en": "Change, mix and nested lists"
+   },
+   "explanation": {
+    "ar": "القايمة بتقبل أي حاجة.",
+    "en": "A list accepts anything."
+   },
+   "code": "mixed = [1, \"two\", 3.0, True]\nprint(mixed)\nmixed[0] = 100\nprint(mixed)\nmatrix = [[1, 2], [3, 4]]\nprint(matrix[1][0])\nprint([1, 2] + [3])\nprint([0] * 3)\nprint(2 in [1, 2, 3])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة فيها رقم وكلام ورقم عشري وصح: أنواع مخلوطة.",
+      "en": "A list with a number, text, a decimal and true: mixed types."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "بنطبعها.",
+      "en": "We print it."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "بنغيّر أول عنصر لـ 100 (القايمة بتتغيّر، عكس النصوص).",
+      "en": "We change the first item to 100 (a list can change, unlike text)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "بنطبعها بعد التغيير: [100, 'two', 3.0, True].",
+      "en": "We print it after the change: [100, 'two', 3.0, True]."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "matrix قايمة جواها قايمتين: زي جدول صفين وعمودين.",
+      "en": "matrix is a list holding two lists: like a table of two rows and two columns."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "matrix[1][0] الصف رقم 1 والعنصر رقم 0 فيه: 3.",
+      "en": "matrix[1][0] row number 1 and item number 0 in it: 3."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "علامة + بتلزق قايمتين: [1, 2, 3].",
+      "en": "The + sign glues two lists: [1, 2, 3]."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "علامة * بتكرر: [0, 0, 0].",
+      "en": "The * sign repeats: [0, 0, 0]."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "in بتسأل «2 موجود في القايمة؟» True.",
+      "en": "in asks “is 2 in the list?” True."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "من الآخر وبالعكس",
+    "en": "From the end and reversed"
+   },
+   "explanation": {
+    "ar": "[::-1] بتعكس القايمة.",
+    "en": "[::-1] reverses the list."
+   },
+   "code": "numbers = [10, 20, 30, 40]\nprint(numbers[-2])\nprint(numbers[::-1])",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "قايمة 4 أرقام.",
+      "en": "A list of 4 numbers."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "[-2] التاني من الآخر: 30.",
+      "en": "[-2] the second from the end: 30."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "[::-1] بتعكس الترتيب: [40, 30, 20, 10].",
+      "en": "[::-1] reverses the order: [40, 30, 20, 10]."
+     }
+    }
+   ]
   },
-  "useCases": [
+  {
+   "title": {
+    "ar": "نحوّل كلمة لقايمة حروف",
+    "en": "Turn a word into a list of letters"
+   },
+   "explanation": {
+    "ar": "list() بتفكك.",
+    "en": "list() breaks apart."
+   },
+   "code": "print(list(\"abc\"))",
+   "notes": [
     {
-      "ar": "قايمة أسماء أو أسعار",
-      "en": "A list of names or prices"
-    },
-    {
-      "ar": "جداول (قوائم جوه قوائم)",
-      "en": "Tables (lists inside lists)"
-    },
-    {
-      "ar": "حفظ نتايج",
-      "en": "Keeping results"
+     "lines": "1",
+     "text": {
+      "ar": "list بتاخد النص وتطلّع كل حرف عنصر في قايمة: ['a', 'b', 'c'].",
+      "en": "list takes the text and makes each letter an item in a list: ['a', 'b', 'c']."
+     }
     }
-  ],
-  "basics": [
-    {
-      "title": {
-        "ar": "نعمل قايمة ونوصل لعناصرها",
-        "en": "Make a list and reach its items"
-      },
-      "explanation": {
-        "ar": "نفس قواعد النصوص.",
-        "en": "The same rules as text."
-      },
-      "code": "fruits = [\"apple\", \"banana\", \"kiwi\"]\nprint(fruits)\nprint(fruits[0])\nprint(fruits[-1])\nprint(fruits[0:2])\nprint(len(fruits))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "fruits علبة كبيرة فيها 3 فواكه بين [ ] وفاصلة بين كل واحد.",
-            "en": "fruits is a big box with 3 fruits between [ ] and a comma between each."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنطبعها كلها: ['apple', 'banana', 'kiwi'].",
-            "en": "We print all of it: ['apple', 'banana', 'kiwi']."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[0] أول عنصر (العدّ من صفر): apple.",
-            "en": "[0] the first item (counting from zero): apple."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "[-1] آخر عنصر: kiwi.",
-            "en": "[-1] the last item: kiwi."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[0:2] قص من 0 لقبل 2: ['apple', 'banana'].",
-            "en": "[0:2] cuts from 0 to before 2: ['apple', 'banana']."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "len بتعدّ العناصر: 3.",
-            "en": "len counts the items: 3."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "تغيير وخلط وقوائم جوه قوائم",
-        "en": "Change, mix and nested lists"
-      },
-      "explanation": {
-        "ar": "القايمة بتقبل أي حاجة.",
-        "en": "A list accepts anything."
-      },
-      "code": "mixed = [1, \"two\", 3.0, True]\nprint(mixed)\nmixed[0] = 100\nprint(mixed)\nmatrix = [[1, 2], [3, 4]]\nprint(matrix[1][0])\nprint([1, 2] + [3])\nprint([0] * 3)\nprint(2 in [1, 2, 3])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها رقم وكلام ورقم عشري وصح: أنواع مخلوطة.",
-            "en": "A list with a number, text, a decimal and true: mixed types."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنطبعها.",
-            "en": "We print it."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنغيّر أول عنصر لـ 100 (القايمة بتتغيّر، عكس النصوص).",
-            "en": "We change the first item to 100 (a list can change, unlike text)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "بنطبعها بعد التغيير: [100, 'two', 3.0, True].",
-            "en": "We print it after the change: [100, 'two', 3.0, True]."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "matrix قايمة جواها قايمتين: زي جدول صفين وعمودين.",
-            "en": "matrix is a list holding two lists: like a table of two rows and two columns."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "matrix[1][0] الصف رقم 1 والعنصر رقم 0 فيه: 3.",
-            "en": "matrix[1][0] row number 1 and item number 0 in it: 3."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "علامة + بتلزق قايمتين: [1, 2, 3].",
-            "en": "The + sign glues two lists: [1, 2, 3]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "علامة * بتكرر: [0, 0, 0].",
-            "en": "The * sign repeats: [0, 0, 0]."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "in بتسأل «2 موجود في القايمة؟» True.",
-            "en": "in asks “is 2 in the list?” True."
-          }
-        }
-      ]
-    }
-  ],
-  "examples": [
-    {
-      "title": {
-        "ar": "من الآخر وبالعكس",
-        "en": "From the end and reversed"
-      },
-      "explanation": {
-        "ar": "[::-1] بتعكس القايمة.",
-        "en": "[::-1] reverses the list."
-      },
-      "code": "numbers = [10, 20, 30, 40]\nprint(numbers[-2])\nprint(numbers[::-1])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة 4 أرقام.",
-            "en": "A list of 4 numbers."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "[-2] التاني من الآخر: 30.",
-            "en": "[-2] the second from the end: 30."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[::-1] بتعكس الترتيب: [40, 30, 20, 10].",
-            "en": "[::-1] reverses the order: [40, 30, 20, 10]."
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "ar": "نحوّل كلمة لقايمة حروف",
-        "en": "Turn a word into a list of letters"
-      },
-      "explanation": {
-        "ar": "list() بتفكك.",
-        "en": "list() breaks apart."
-      },
-      "code": "print(list(\"abc\"))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "list بتاخد النص وتطلّع كل حرف عنصر في قايمة: ['a', 'b', 'c'].",
-            "en": "list takes the text and makes each letter an item in a list: ['a', 'b', 'c']."
-          }
-        }
-      ]
-    }
-  ],
-  "pitfalls": [
-    {
-      "ar": "الفهرس برة الحدود بيعمل IndexError.",
-      "en": "An index outside the bounds raises IndexError."
-    },
-    {
-      "ar": "b = a ما بيعملش نسخة، الاتنين بيشاوروا على نفس القايمة.",
-      "en": "b = a does not make a copy; both point to the same list."
-    },
-    {
-      "ar": "القايمة بتتغيّر من جوه عكس النص.",
-      "en": "A list changes from inside, unlike text."
-    },
-    {
-      "ar": "[[0] * 2] * 2 بتعمل قائمتين بيشاوروا على نفس الصف، خد بالك.",
-      "en": "[[0] * 2] * 2 makes two rows pointing to the same row; be careful."
-    }
-  ],
-  "blocks": [
-    {
-      "type": "heading",
-      "title": {
-        "ar": "قبل ما نبدأ",
-        "en": "Before we begin"
-      }
-    },
-    {
-      "type": "text",
-      "text": {
-        "ar": "القايمة (list) بتخزّن أكتر من قيمة في متغير واحد، بترتيب، وكل عنصر ليه رقم بيبدأ من صفر. بتتكتب بين [ ] وفاصلة بين العناصر. تقدر تحط فيها أي نوع، وتغيّر عناصرها، وتحط قوائم جوه قوائم. القايمة بتتغيّر (mutable).",
-        "en": "A list stores more than one value in one variable, in order, and each item has a number starting from zero. It is written between [ ] with a comma between items. You can put any type in it, change its items and put lists inside lists. A list can change (mutable)."
-      }
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "شرح الفكرة خطوة بخطوة",
-        "en": "Step-by-step explanation"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نعمل قايمة ونوصل لعناصرها",
-        "en": "Make a list and reach its items"
-      },
-      "text": {
-        "ar": "نفس قواعد النصوص.",
-        "en": "The same rules as text."
-      },
-      "code": "fruits = [\"apple\", \"banana\", \"kiwi\"]\nprint(fruits)\nprint(fruits[0])\nprint(fruits[-1])\nprint(fruits[0:2])\nprint(len(fruits))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "fruits علبة كبيرة فيها 3 فواكه بين [ ] وفاصلة بين كل واحد.",
-            "en": "fruits is a big box with 3 fruits between [ ] and a comma between each."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنطبعها كلها: ['apple', 'banana', 'kiwi'].",
-            "en": "We print all of it: ['apple', 'banana', 'kiwi']."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[0] أول عنصر (العدّ من صفر): apple.",
-            "en": "[0] the first item (counting from zero): apple."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "[-1] آخر عنصر: kiwi.",
-            "en": "[-1] the last item: kiwi."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "[0:2] قص من 0 لقبل 2: ['apple', 'banana'].",
-            "en": "[0:2] cuts from 0 to before 2: ['apple', 'banana']."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "len بتعدّ العناصر: 3.",
-            "en": "len counts the items: 3."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "تغيير وخلط وقوائم جوه قوائم",
-        "en": "Change, mix and nested lists"
-      },
-      "text": {
-        "ar": "القايمة بتقبل أي حاجة.",
-        "en": "A list accepts anything."
-      },
-      "code": "mixed = [1, \"two\", 3.0, True]\nprint(mixed)\nmixed[0] = 100\nprint(mixed)\nmatrix = [[1, 2], [3, 4]]\nprint(matrix[1][0])\nprint([1, 2] + [3])\nprint([0] * 3)\nprint(2 in [1, 2, 3])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة فيها رقم وكلام ورقم عشري وصح: أنواع مخلوطة.",
-            "en": "A list with a number, text, a decimal and true: mixed types."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "بنطبعها.",
-            "en": "We print it."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "بنغيّر أول عنصر لـ 100 (القايمة بتتغيّر، عكس النصوص).",
-            "en": "We change the first item to 100 (a list can change, unlike text)."
-          }
-        },
-        {
-          "lines": "4",
-          "text": {
-            "ar": "بنطبعها بعد التغيير: [100, 'two', 3.0, True].",
-            "en": "We print it after the change: [100, 'two', 3.0, True]."
-          }
-        },
-        {
-          "lines": "5",
-          "text": {
-            "ar": "matrix قايمة جواها قايمتين: زي جدول صفين وعمودين.",
-            "en": "matrix is a list holding two lists: like a table of two rows and two columns."
-          }
-        },
-        {
-          "lines": "6",
-          "text": {
-            "ar": "matrix[1][0] الصف رقم 1 والعنصر رقم 0 فيه: 3.",
-            "en": "matrix[1][0] row number 1 and item number 0 in it: 3."
-          }
-        },
-        {
-          "lines": "7",
-          "text": {
-            "ar": "علامة + بتلزق قايمتين: [1, 2, 3].",
-            "en": "The + sign glues two lists: [1, 2, 3]."
-          }
-        },
-        {
-          "lines": "8",
-          "text": {
-            "ar": "علامة * بتكرر: [0, 0, 0].",
-            "en": "The * sign repeats: [0, 0, 0]."
-          }
-        },
-        {
-          "lines": "9",
-          "text": {
-            "ar": "in بتسأل «2 موجود في القايمة؟» True.",
-            "en": "in asks “is 2 in the list?” True."
-          }
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "title": {
-        "ar": "أمثلة تطبيقية",
-        "en": "Practical examples"
-      }
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "من الآخر وبالعكس",
-        "en": "From the end and reversed"
-      },
-      "text": {
-        "ar": "[::-1] بتعكس القايمة.",
-        "en": "[::-1] reverses the list."
-      },
-      "code": "numbers = [10, 20, 30, 40]\nprint(numbers[-2])\nprint(numbers[::-1])",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "قايمة 4 أرقام.",
-            "en": "A list of 4 numbers."
-          }
-        },
-        {
-          "lines": "2",
-          "text": {
-            "ar": "[-2] التاني من الآخر: 30.",
-            "en": "[-2] the second from the end: 30."
-          }
-        },
-        {
-          "lines": "3",
-          "text": {
-            "ar": "[::-1] بتعكس الترتيب: [40, 30, 20, 10].",
-            "en": "[::-1] reverses the order: [40, 30, 20, 10]."
-          }
-        }
-      ]
-    },
-    {
-      "type": "code",
-      "title": {
-        "ar": "نحوّل كلمة لقايمة حروف",
-        "en": "Turn a word into a list of letters"
-      },
-      "text": {
-        "ar": "list() بتفكك.",
-        "en": "list() breaks apart."
-      },
-      "code": "print(list(\"abc\"))",
-      "notes": [
-        {
-          "lines": "1",
-          "text": {
-            "ar": "list بتاخد النص وتطلّع كل حرف عنصر في قايمة: ['a', 'b', 'c'].",
-            "en": "list takes the text and makes each letter an item in a list: ['a', 'b', 'c']."
-          }
-        }
-      ]
-    },
-    {
-      "type": "warning",
-      "title": {
-        "ar": "أخطاء ونصائح",
-        "en": "Pitfalls and tips"
-      },
-      "items": [
-        {
-          "ar": "الفهرس برة الحدود بيعمل IndexError.",
-          "en": "An index outside the bounds raises IndexError."
-        },
-        {
-          "ar": "b = a ما بيعملش نسخة، الاتنين بيشاوروا على نفس القايمة.",
-          "en": "b = a does not make a copy; both point to the same list."
-        },
-        {
-          "ar": "القايمة بتتغيّر من جوه عكس النص.",
-          "en": "A list changes from inside, unlike text."
-        },
-        {
-          "ar": "[[0] * 2] * 2 بتعمل قائمتين بيشاوروا على نفس الصف، خد بالك.",
-          "en": "[[0] * 2] * 2 makes two rows pointing to the same row; be careful."
-        }
-      ]
-    },
-    {
-      "type": "tip",
-      "title": {
-        "ar": "تدريب قبل الانتقال",
-        "en": "Practice before moving on"
-      },
-      "text": {
-        "ar": "اكتب مثالاً من عندك وغيّر القيم لاختبار فهمك.",
-        "en": "Write your own example and change values to test your understanding."
-      }
-    }
-  ]
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "الفهرس برة الحدود بيعمل IndexError.",
+   "en": "An index outside the bounds raises IndexError."
+  },
+  {
+   "ar": "b = a ما بيعملش نسخة، الاتنين بيشاوروا على نفس القايمة.",
+   "en": "b = a does not make a copy; both point to the same list."
+  },
+  {
+   "ar": "القايمة بتتغيّر من جوه عكس النص.",
+   "en": "A list changes from inside, unlike text."
+  },
+  {
+   "ar": "[[0] * 2] * 2 بتعمل قائمتين بيشاوروا على نفس الصف، خد بالك.",
+   "en": "[[0] * 2] * 2 makes two rows pointing to the same row; be careful."
+  }
+ ]
 }

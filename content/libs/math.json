@@ -1,0 +1,208 @@
+{
+ "id": "math",
+ "name": "math",
+ "category": {
+  "ar": "رياضيات",
+  "en": "Math"
+ },
+ "install": "# built-in, no installation needed\nimport math",
+ "tagline": {
+  "ar": "جذور وأسس وزوايا وثوابت رياضية جاهزة",
+  "en": "Roots, powers, angles and math constants"
+ },
+ "overview": {
+  "ar": "مكتبة math فيها دوال رياضية جاهزة زي الجذر التربيعي واللوغاريتم والمثلثات وثابت باي. بتشتغل على أرقام مفردة، ولو عندك قوائم كبيرة استخدم NumPy.",
+  "en": "The math library has ready math functions like square root, logarithm, trigonometry and pi. It works on single numbers; for big lists use NumPy."
+ },
+ "useCases": [
+  {
+   "ar": "حسابات علمية وهندسية",
+   "en": "Science and engineering calculations"
+  },
+  {
+   "ar": "تقريب الأرقام لفوق ولتحت",
+   "en": "Rounding numbers up and down"
+  },
+  {
+   "ar": "مسافات وزوايا في الألعاب",
+   "en": "Distances and angles in games"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "الجذور والتقريب",
+    "en": "Roots and rounding"
+   },
+   "explanation": {
+    "ar": "math زي آلة حاسبة كبيرة فيها زراير للجذر والأُس وباي.",
+    "en": "math is like a big calculator with buttons for roots, powers and pi."
+   },
+   "code": "import math\nprint(math.sqrt(16))\nprint(math.pow(2, 3))\nprint(math.pi)\nprint(math.floor(3.7), math.ceil(3.2))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح صندوق الحساب math.",
+      "en": "We open the math box."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "sqrt(16) الجذر التربيعي: أي رقم لو ضربناه في نفسه يدّي 16؟ الجواب 4 (بيطلع 4.0 لأنه رقم بكسور).",
+      "en": "sqrt(16) is the square root: which number times itself gives 16? The answer is 4 (shown as 4.0 because it is a fraction-type number)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "pow(2, 3) يعني 2 أُس 3: 2×2×2 = 8.0. الأول هو اللي بنضربه والتاني كام مرة.",
+      "en": "pow(2, 3) means 2 to the power 3: 2x2x2 = 8.0. The first is what we multiply and the second is how many times."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "pi هو رقم باي 3.14159... بيقيس الدواير. من غير أقواس لأنه رقم جاهز مش حركة.",
+      "en": "pi is the number pi 3.14159... used to measure circles. No brackets because it is a ready number, not a move."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "floor(3.7) بتنزل للرقم الصحيح اللي تحت (3) زي ما تنزل على الأرض، و ceil(3.2) بتطلع للرقم الصحيح اللي فوق (4) زي ما تلمس السقف. الفاصلة بتخلّي print تطبع الاتنين: 3 4.",
+      "en": "floor(3.7) goes down to the whole number below (3) like going to the floor, and ceil(3.2) goes up to the whole number above (4) like touching the ceiling. The comma makes print show both: 3 4."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "زوايا ولوغاريتم وأرقام خاصة",
+    "en": "Angles, logs and special numbers"
+   },
+   "explanation": {
+    "ar": "حركات أصعب شوية: زوايا ولوغاريتم ومضروب.",
+    "en": "Slightly harder moves: angles, logarithm and factorial."
+   },
+   "code": "import math\nprint(math.sin(math.radians(90)))\nprint(math.log(100, 10))\nprint(math.factorial(5))\nprint(math.gcd(12, 18))\nprint(math.isclose(0.1 + 0.2, 0.3))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بنفتح math.",
+      "en": "We open math."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "radians(90) بتحوّل 90 درجة للغة اللي الكمبيوتر بيفهمها في الزوايا، و sin بتحسب «ارتفاع» الزاوية، والناتج 1.0. دايماً sin و cos عايزين الراديان مش الدرجات.",
+      "en": "radians(90) turns 90 degrees into the language the computer understands for angles, and sin computes the “height” of the angle, giving 1.0. sin and cos always want radians, not degrees."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "log(100, 10) سؤال: 10 لازم أضربه في نفسه كام مرة عشان يطلع 100؟ الجواب 2.",
+      "en": "log(100, 10) is a question: how many times must 10 multiply itself to reach 100? The answer is 2."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "factorial(5) المضروب: 5×4×3×2×1 = 120.",
+      "en": "factorial(5) is the factorial: 5x4x3x2x1 = 120."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "gcd(12, 18) أكبر رقم بيقسم الاتنين من غير باقي: 6.",
+      "en": "gcd(12, 18) is the biggest number dividing both with nothing left over: 6."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "isclose(0.1 + 0.2, 0.3) بتسأل: هل الرقمين قريبين جداً؟ لأن الكمبيوتر بيحسب 0.1 + 0.2 بالغلط 0.30000000000000004، فمقارنتهم بـ == تقول «لأ»، لكن isclose تقول «أيوه» True.",
+      "en": "isclose(0.1 + 0.2, 0.3) asks: are the numbers very close? The computer wrongly gets 0.1 + 0.2 = 0.30000000000000004, so comparing with == says “no”, but isclose says “yes” True."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "مساحة الدائرة والمسافة",
+    "en": "Circle area and distance"
+   },
+   "explanation": {
+    "ar": "هنعمل حركتين مفيدتين: مساحة دايرة، والمسافة بين نقطتين.",
+    "en": "We make two useful moves: the area of a circle, and the distance between two points."
+   },
+   "code": "import math\n\ndef circle_area(r):\n    return math.pi * r ** 2\n\ndef distance(x1, y1, x2, y2):\n    return math.hypot(x2 - x1, y2 - y1)\n\nprint(round(circle_area(5), 2))\nprint(distance(0, 0, 3, 4))",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نفتح math.",
+      "en": "Open math."
+     }
+    },
+    {
+     "lines": "3-4",
+     "text": {
+      "ar": "حركة circle_area بتاخد نصف القطر r. المساحة = باي × r × r. علامة ** معناها «أُس» فـ r ** 2 هي r×r. return بترجّع الناتج.",
+      "en": "The move circle_area takes the radius r. Area = pi x r x r. The ** sign means “power” so r ** 2 is r x r. return gives the result back."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "حركة distance بتاخد مكان نقطتين. hypot بتحسب أقصر طريق بينهم (زي ما تمشي في خط مستقيم بدل ما تلف). x2 - x1 الفرق الأفقي، و y2 - y1 الفرق الرأسي.",
+      "en": "The move distance takes the places of two points. hypot computes the shortest way between them (like walking straight instead of going around). x2 - x1 is the horizontal gap and y2 - y1 the vertical gap."
+     }
+    },
+    {
+     "lines": "9",
+     "text": {
+      "ar": "مساحة دايرة نصف قطرها 5، وround(..., 2) بتقرّب لرقمين بعد الفاصلة: 78.54.",
+      "en": "The area of a circle with radius 5, and round(..., 2) rounds to two digits after the point: 78.54."
+     }
+    },
+    {
+     "lines": "10",
+     "text": {
+      "ar": "المسافة بين (0,0) و(3,4) هي 5.0.",
+      "en": "The distance between (0,0) and (3,4) is 5.0."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "sin وcos تاخد راديان مش درجات؛ حوّل بـ math.radians.",
+   "en": "sin and cos take radians, not degrees; convert with math.radians."
+  },
+  {
+   "ar": "sqrt لرقم سالب بيعمل ValueError.",
+   "en": "sqrt of a negative number raises ValueError."
+  },
+  {
+   "ar": "0.1 + 0.2 مش بالظبط 0.3؛ قارن بـ math.isclose.",
+   "en": "0.1 + 0.2 is not exactly 0.3; compare with math.isclose."
+  },
+  {
+   "ar": "math لا تقبل قوائم؛ للقوائم استخدم NumPy.",
+   "en": "math does not accept lists; use NumPy for lists."
+  },
+  {
+   "ar": "ما تسمّيش ملفك math.py.",
+   "en": "Do not name your file math.py."
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "id": "pillow",
+ "name": "Pillow",
+ "category": {
+  "ar": "صور",
+  "en": "Images"
+ },
+ "install": "pip install pillow",
+ "tagline": {
+  "ar": "فتح الصور وتصغيرها وتعديلها وحفظها",
+  "en": "Open, resize, edit and save images"
+ },
+ "overview": {
+  "ar": "Pillow هي المكتبة الأساسية للتعامل مع الصور: تفتح JPG وPNG وغيرها، وتغيّر الحجم واللون وتقص وتلف وتحفظ بصيغة تانية. بتتثبّت باسم pillow وتُستدعى باسم PIL.",
+  "en": "Pillow is the main library for images: open JPG, PNG and more, resize, recolor, crop, rotate and save in another format. You install pillow but import PIL."
+ },
+ "useCases": [
+  {
+   "ar": "تصغير صور كتير مرة واحدة",
+   "en": "Shrinking many images at once"
+  },
+  {
+   "ar": "تحويل صيغ الصور",
+   "en": "Converting image formats"
+  },
+  {
+   "ar": "فلاتر وقص ولف",
+   "en": "Filters, cropping and rotating"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "فتح وتصغير وحفظ",
+    "en": "Open, resize and save"
+   },
+   "explanation": {
+    "ar": "Pillow زي كاميرا وبرنامج رسم: بتفتح صورة، تعرف حجمها، تصغّرها، وتحفظها بشكل تاني.",
+    "en": "Pillow is like a camera and a drawing app: it opens a picture, learns its size, shrinks it and saves it in another form."
+   },
+   "code": "from PIL import Image\nimg = Image.open(\"photo.jpg\")\nprint(img.size, img.format)\nsmall = img.resize((200, 200))\nsmall.save(\"small.png\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "بتتثبّت بـ pip install pillow لكن بتتنادى بالاسم القديم PIL. Image هي الأداة اللي بتفتح الصور.",
+      "en": "It is installed with pip install pillow but called by the old name PIL. Image is the tool that opens pictures."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "open بتفتح ملف الصورة (لازم يكون جنب البرنامج). مش بتحمّلها كلها فوراً عشان توفّر الذاكرة.",
+      "en": "open opens the picture file (it must be beside the program). It does not load it all at once to save memory."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "size (العرض، الارتفاع) بالبكسل، و format نوع الصورة زي JPEG.",
+      "en": "size is (width, height) in pixels, and format is the picture type like JPEG."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "resize بترجّع صورة جديدة 200×200. الأصلية ما بتتغيّرش. ممكن الشكل يتمدّد غلط.",
+      "en": "resize returns a new 200x200 picture. The original does not change. The shape may stretch wrongly."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "save بتحفظ الصورة، والنوع (PNG) بيتحدد من اسم الملف. يعني حوّلنا JPG لـ PNG.",
+      "en": "save stores the picture, and the type (PNG) is chosen from the file name. So we turned JPG into PNG."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "ألوان وفلاتر وقص",
+    "en": "Colors, filters and cropping"
+   },
+   "explanation": {
+    "ar": "تعديلات شائعة: أبيض وأسود، تغبيش، لف، وقص. كل واحدة بترجّع صورة جديدة.",
+    "en": "Common edits: black and white, blur, rotate and crop. Each returns a new picture."
+   },
+   "code": "from PIL import Image, ImageFilter\nimg = Image.open(\"photo.jpg\")\ngray = img.convert(\"L\")\nblur = img.filter(ImageFilter.BLUR)\nrotated = img.rotate(90, expand=True)\ncropped = img.crop((0, 0, 100, 100))\ngray.save(\"gray.jpg\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "نجيب Image و ImageFilter (فلاتر جاهزة).",
+      "en": "Bring Image and ImageFilter (ready filters)."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "نفتح الصورة.",
+      "en": "Open the picture."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "convert(\"L\") أبيض وأسود (L معناها سطوع بس).",
+      "en": "convert(\"L\") makes it black and white (L means brightness only)."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "filter(BLUR) تغبيش.",
+      "en": "filter(BLUR) blurs."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "rotate(90, expand=True) لف 90 درجة عكس الساعة. expand بتكبّر الإطار عشان الأطراف ما تتقصش.",
+      "en": "rotate(90, expand=True) turns 90 degrees counterclockwise. expand enlarges the frame so the corners are not cut."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "crop((0, 0, 100, 100)) بتقص مربع بالأرقام (يسار، فوق، يمين، تحت): من أعلى الشمال لحد 100×100.",
+      "en": "crop((0, 0, 100, 100)) cuts a square by (left, top, right, bottom): from the top left up to 100x100."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "نحفظ الصورة الأبيض وأسود.",
+      "en": "Save the black and white picture."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "مصغّرات لكل الصور",
+    "en": "Thumbnails for every image"
+   },
+   "explanation": {
+    "ar": "نعمل نسخة صغيرة من كل صور jpg في المجلد ونحطها في مجلد thumbs.",
+    "en": "Make a small copy of every jpg picture in the folder and put it in a thumbs folder."
+   },
+   "code": "from pathlib import Path\nfrom PIL import Image\n\nPath(\"thumbs\").mkdir(exist_ok=True)\nfor p in Path(\".\").glob(\"*.jpg\"):\n    img = Image.open(p)\n    img.thumbnail((128, 128))\n    img.save(Path(\"thumbs\") / p.name)",
+   "notes": [
+    {
+     "lines": "1-2",
+     "text": {
+      "ar": "نجيب Path للعناوين و Image للصور.",
+      "en": "Bring Path for addresses and Image for pictures."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "نعمل مجلد thumbs لو مش موجود.",
+      "en": "Make the thumbs folder if missing."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "glob بتجيب كل ملفات jpg في المجلد، وfor بتلف عليهم، و p عنوان كل ملف.",
+      "en": "glob finds every jpg file in the folder, for goes over them, and p is each file's address."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "نفتح الصورة.",
+      "en": "Open the picture."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "thumbnail بتصغّر الصورة نفسها (مش بترجّع جديدة) بحيث ما تتعداش 128 في أي اتجاه من غير ما تتشوّه.",
+      "en": "thumbnail shrinks the picture itself (does not return a new one) so it does not pass 128 in any direction without distortion."
+     }
+    },
+    {
+     "lines": "8",
+     "text": {
+      "ar": "نحفظها في thumbs بنفس الاسم.",
+      "en": "Save it in thumbs with the same name."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "اتثبّت pillow لكن اتستدعي PIL.",
+   "en": "You install pillow but import PIL."
+  },
+  {
+   "ar": "JPG مفيهوش شفافية؛ حوّل بـ convert(\"RGB\") قبل الحفظ.",
+   "en": "JPG has no transparency; convert with convert(\"RGB\") before saving."
+  },
+  {
+   "ar": "resize ممكن يشوّه النسبة، و thumbnail يحافظ عليها.",
+   "en": "resize may distort proportions; thumbnail keeps them."
+  },
+  {
+   "ar": "crop ياخد (يسار، فوق، يمين، تحت).",
+   "en": "crop takes (left, top, right, bottom)."
+  }
+ ]
+}

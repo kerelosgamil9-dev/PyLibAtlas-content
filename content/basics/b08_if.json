@@ -1,0 +1,312 @@
+{
+ "id": "b08_if",
+ "number": 8,
+ "title": {
+  "ar": "الشروط if / elif / else",
+  "en": "Conditions if / elif / else"
+ },
+ "name": "الشروط if / elif / else",
+ "category": {
+  "ar": "أساسيات بايثون",
+  "en": "Python Basics"
+ },
+ "install": "",
+ "tagline": {
+  "ar": "نخلّي البرنامج يقرر بنفسه",
+  "en": "Let the program decide by itself"
+ },
+ "overview": {
+  "ar": "الشرط بيخلّي البرنامج يختار الطريق: لو الجواب أيوه ينفذ حاجة، ولو لأ ينفذ حاجة تانية. زي إشارة المرور. بنسأل أسئلة بعلامات المقارنة (== و != و > و < و >= و <=) ونركّب الأسئلة بـ and و or و not.",
+  "en": "A condition lets the program choose a path: if the answer is yes it does something, otherwise something else. Like a traffic light. We ask questions with comparison signs (==, !=, >, <, >=, <=) and combine questions with and, or and not."
+ },
+ "useCases": [
+  {
+   "ar": "تحقق من العمر أو كلمة السر",
+   "en": "Checking age or a password"
+  },
+  {
+   "ar": "تقدير الدرجات",
+   "en": "Grading scores"
+  },
+  {
+   "ar": "ألعاب وقرارات",
+   "en": "Games and decisions"
+  }
+ ],
+ "basics": [
+  {
+   "title": {
+    "ar": "لو وإلا",
+    "en": "If and else"
+   },
+   "explanation": {
+    "ar": "مفترق طرق بسيط.",
+    "en": "A simple fork in the road."
+   },
+   "code": "age = 15\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Child\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "age علبة فيها 15.",
+      "en": "age is a box holding 15."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "if معناها «لو». >= معناها «أكبر من أو يساوي». والنقطتين : لازم في آخر السطر.",
+      "en": "if means “if”. >= means “greater than or equal”. The colon : is required at the end of the line."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "السطر ده فيه مسافات قبله فهو جوه الـ if، بيشتغل لو الشرط صح.",
+      "en": "This line has spaces before it so it is inside the if; it runs if the condition is true."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "else معناها «وإلا» يعني لو الشرط غلط.",
+      "en": "else means “otherwise”, i.e. if the condition is false."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بيشتغل لو الشرط غلط. هنا 15 أصغر من 18 فبيطبع Child.",
+      "en": "It runs if the condition is false. Here 15 is smaller than 18 so it prints Child."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "أكتر من اختيار: elif",
+    "en": "More than two choices: elif"
+   },
+   "explanation": {
+    "ar": "elif معناها «ولو لأ، طب هل...».",
+    "en": "elif means “if not, then is it...”."
+   },
+   "code": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"Try again\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "علبة score فيها 85.",
+      "en": "The box score holds 85."
+     }
+    },
+    {
+     "lines": "2-3",
+     "text": {
+      "ar": "أول سؤال: 90 فأكتر؟ لو أيوه نطبع A ونخلص الباقي.",
+      "en": "First question: 90 or more? If yes we print A and skip the rest."
+     }
+    },
+    {
+     "lines": "4-5",
+     "text": {
+      "ar": "ولو لأ، طب هل 80 فأكتر؟ أيوه (85)، فنطبع B ومش بنكمل الأسئلة اللي بعدها.",
+      "en": "And if not, then is it 80 or more? Yes (85), so we print B and do not continue to the next questions."
+     }
+    },
+    {
+     "lines": "6-7",
+     "text": {
+      "ar": "سؤال تالت: 70 فأكتر؟ بنوصله بس لو الأسئلة اللي قبله جوابها لأ.",
+      "en": "A third question: 70 or more? We reach it only if the questions before it answered no."
+     }
+    },
+    {
+     "lines": "8-9",
+     "text": {
+      "ar": "else لو كل الأسئلة جوابها لأ.",
+      "en": "else if all questions answered no."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "and و or و not والمقارنات",
+    "en": "and, or, not and comparisons"
+   },
+   "explanation": {
+    "ar": "ندمج أكتر من شرط.",
+    "en": "Combine more than one condition."
+   },
+   "code": "age = 20\nhas_ticket = True\nif age >= 18 and has_ticket:\n    print(\"Enter\")\nif not has_ticket or age < 10:\n    print(\"Stop\")\nprint(5 == 5, 5 != 3, 3 < 2)",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "age فيها 20.",
+      "en": "age holds 20."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "has_ticket فيها True (أيوه معاه تذكرة).",
+      "en": "has_ticket holds True (yes he has a ticket)."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "and معناها «و»: الشرطين لازم يتحققوا الاتنين: كبير وعنده تذكرة.",
+      "en": "and means “and”: both conditions must be true: an adult and has a ticket."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "الاتنين صح فبيطبع Enter.",
+      "en": "Both are true so it prints Enter."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "not معناها «مش» و or معناها «أو»: لو مفيش تذكرة أو السن أصغر من 10. الاتنين غلط هنا.",
+      "en": "not means “not” and or means “or”: if no ticket or age below 10. Both are false here."
+     }
+    },
+    {
+     "lines": "6",
+     "text": {
+      "ar": "ما بيتنفذش.",
+      "en": "It does not run."
+     }
+    },
+    {
+     "lines": "7",
+     "text": {
+      "ar": "== معناها يساوي: True، و!= معناها «مش يساوي»: True، و3 < 2 غلط: False. فبيطبع True True False.",
+      "en": "== means equals: True, != means “not equal”: True, and 3 < 2 is false: False. So it prints True True False."
+     }
+    }
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "title": {
+    "ar": "زوجي ولا فردي",
+    "en": "Even or odd"
+   },
+   "explanation": {
+    "ar": "نستخدم % مع if.",
+    "en": "Use % with if."
+   },
+   "code": "number = 7\nif number % 2 == 0:\n    print(number, \"is even\")\nelse:\n    print(number, \"is odd\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "الرقم 7.",
+      "en": "The number 7."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "باقي قسمة 7 على 2 هو 1، يعني مش صفر، فالشرط غلط.",
+      "en": "The remainder of 7 divided by 2 is 1, not zero, so the condition is false."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "كان هيشتغل لو الرقم زوجي.",
+      "en": "It would run if the number were even."
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "else للحالة التانية.",
+      "en": "else for the other case."
+     }
+    },
+    {
+     "lines": "5",
+     "text": {
+      "ar": "بيطبع 7 is odd.",
+      "en": "It prints 7 is odd."
+     }
+    }
+   ]
+  },
+  {
+   "title": {
+    "ar": "تسجيل دخول بسيط",
+    "en": "A simple login"
+   },
+   "explanation": {
+    "ar": "نقارن كلمتين.",
+    "en": "Compare two words."
+   },
+   "code": "password = \"1234\"\nentered = \"1234\"\nif entered == password:\n    print(\"Welcome!\")\nelse:\n    print(\"Wrong password\")",
+   "notes": [
+    {
+     "lines": "1",
+     "text": {
+      "ar": "كلمة السر الصحيحة.",
+      "en": "The correct password."
+     }
+    },
+    {
+     "lines": "2",
+     "text": {
+      "ar": "اللي كتبه المستخدم.",
+      "en": "What the user typed."
+     }
+    },
+    {
+     "lines": "3",
+     "text": {
+      "ar": "نسأل: هل الاتنين زي بعض بالظبط؟",
+      "en": "We ask: are the two exactly the same?"
+     }
+    },
+    {
+     "lines": "4",
+     "text": {
+      "ar": "أيوه فيطبع Welcome!",
+      "en": "Yes so it prints Welcome!"
+     }
+    },
+    {
+     "lines": "5-6",
+     "text": {
+      "ar": "ولو مختلفين else بيطبع Wrong password.",
+      "en": "And if different else prints Wrong password."
+     }
+    }
+   ]
+  }
+ ],
+ "pitfalls": [
+  {
+   "ar": "= بتحط قيمة، و== بتسأل «يساوي؟». الغلط بينهم من أشهر الأخطاء.",
+   "en": "= puts a value and == asks “equal?”. Mixing them is one of the most common mistakes."
+  },
+  {
+   "ar": "لازم النقطتين : بعد الشرط والمسافات في أول السطر اللي جواه.",
+   "en": "The colon : after the condition and the spaces at the start of the line inside it are required."
+  },
+  {
+   "ar": "\"a\" == \"A\" غلط لأن الحروف الكبيرة غير الصغيرة.",
+   "en": "\"a\" == \"A\" is false because capital and small letters differ."
+  },
+  {
+   "ar": "الأسئلة في elif بتتجرّب بالترتيب، رتّبها من الأخص للأعم.",
+   "en": "The elif questions are tried in order; arrange them from most specific to general."
+  }
+ ]
+}
